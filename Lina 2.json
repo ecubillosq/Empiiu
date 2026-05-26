@@ -1,0 +1,112 @@
+[
+{
+"id": 0,
+"module": "INTRO",
+"stage": 0,
+"moduleTitle": "De Cuaderno a Excel",
+"color": "#4A90E2",
+"lightColor": "#E3F2FD",
+"textColor": "#0D47A1",
+"icon": "<Icons.Map />",
+"title": "Evolución Financiera",
+"frontText": "Es hora de digitalizar y profesionalizar tus finanzas empresariales.",
+"backContent": {
+"explanation": "Este módulo te guía para pasar tus finanzas del cuaderno a la matriz en Excel adjunta. Entenderás tus números reales, organizarás tus costos detalladamente y pensarás con estrategia.",
+"example": "Antes anotabas 'insumos' en un papel. Ahora registraremos cada frasco y etiqueta en la pestaña COSTOS de tu archivo, diferenciando fijos y variables para calcular la rentabilidad.",
+"tip": "Mantén la disciplina. La matriz ya tiene tus productos cargados según tu web. Solo concéntrate en las columnas A hasta la F de la pestaña de COSTOS para dar este primer gran salto.",
+"action": "Abre tu archivo Excel 'PDA_Lina_MontañaMia'. Revisa la pestaña COSTOS, familiarízate con las columnas de la A a la F. Respira profundo, y sigue vcada uno de los pasos de las siguientes tarjetas; este es el inicio de tu control financiero total.",
+"resources_links": [
+{
+"title": "Archivo: PDA_Lina_MontañaMia",
+"url": "https://docs.google.com/spreadsheets/d/1n6XW1fWHGX2jfd33VjqP1Iax7nDJC9fsHTyTdciCRjw/edit?usp=sharing"
+}
+]
+}
+},
+{
+"id": 1,
+"module": "Saneamiento Financiero",
+"stage": 1,
+"moduleTitle": "Saneamiento Financiero",
+"color": "#8E44AD",
+"lightColor": "#F4ECF7",
+"textColor": "#4A235A",
+"icon": "<Icons.FileText />",
+"title": "Todo lo que Suma Cuenta",
+"frontText": "Anota cada elemento usado en tu negocio, separando fijos y variables.",
+"backContent": {
+"explanation": "Un costo fijo lo pagas vendas o no, como el arriendo o internet. Un costo variable depende de tu producción, como los envases o las etiquetas de cada shampoo. Ambos son muy vitales.",
+"example": "En la columna A, escribe cada detalle. Si pagas 'Sueldo Lina', es fijo. Si pagas 'Extracto de manzanilla', es variable. No dejes nada por fuera, cada peso afecta tu rentabilidad.",
+"tip": "Escribe absolutamente todo en la columna A. Desde la materia prima hasta el internet que usas. Clasifícalos correctamente en la columna B para que el Excel haga su magia matemática.",
+"action": "Lista en tu cuaderno todos tus elementos. Luego, pásalos a la columna A de tu Excel y clasifícalos en la B como fijo o variable. Dedícale veinte minutos a esta tarea fundamental.",
+"resources_links": [
+{
+"title": "Costos: Qué debes incluir si vendes productos",
+"url": "https://www.instagram.com/reel/DXXUv4GyVw_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+}
+]
+}
+},
+{
+"id": 2,
+"module": "Saneamiento Financiero",
+"stage": 1,
+"moduleTitle": "Saneamiento Financiero",
+"color": "#E67E22",
+"lightColor": "#FEF5E7",
+"textColor": "#7E5109",
+"icon": "<Icons.List />",
+"title": "Especifica cada Insumo",
+"frontText": "Registra los insumos por producto para calcular precios muy precisos.",
+"backContent": {
+"explanation": "Para saber tu rentabilidad real, la matriz necesita saber qué consume cada producto exacto. Aunque dos productos usen el mismo insumo base, debes registrarlos siempre por separado.",
+"example": "Si el extracto del shampoo de cebolla cuesta igual que el de manzanilla, debes anotarlos como filas diferentes en el Excel, asignando a cada uno su línea de producto correspondiente.",
+"tip": "Usa las columnas C y D para seleccionar la línea y el producto específico de los desplegables. Esto asegura que más adelante podamos sugerirte precios correctos y reales del mercado.",
+"action": "Completa las columnas C, D y E para todos tus costos variables. Asigna a cada insumo su producto exacto y su presentación en ml. Revisa tu archivo para asegurar que no te falta nada.",
+"resources_links": []
+}
+},
+{
+"id": 3,
+"module": "Saneamiento Financiero",
+"stage": 1,
+"moduleTitle": "Saneamiento Financiero",
+"color": "#27AE60",
+"lightColor": "#E9F7EF",
+"textColor": "#145A32",
+"icon": "<Icons.Settings />",
+"title": "Domina las Listas",
+"frontText": "Agrega nuevos productos o categorías manteniendo intacta toda la base.",
+"backContent": {
+"explanation": "Tu archivo piloto ya tiene precargados los productos de tu página web. Si lanzas un nuevo producto o categoría y necesitas agregarlo a las listas desplegables, hazlo con mucho cuidado.",
+"example": "Si creas una nueva 'Crema Facial', no escribas directamente sobre la celda validada. Debes ir a la lista de origen de datos en tu Excel y añadir el texto allí para no dañar las celdas.",
+"tip": "Las listas desplegables protegen la estructura de tu modelo financiero. Si escribes algo que no está en la lista, el cálculo posterior fallará. Aprender este truco te dará autonomía.",
+"action": "Aprende a modificar listas desplegables en Excel usando el recurso adjunto. Identifica dónde están las listas en tu archivo y prueba agregar un producto ficticio para ver cómo cambia.",
+"resources_links": [
+{
+"title": "Cómo modificar listas desplegables en Excel",
+"url": "https://www.youtube.com/shorts/XoDj6XAYSjE"
+}
+]
+}
+},
+{
+"id": 4,
+"module": "Saneamiento Financiero",
+"stage": 1,
+"moduleTitle": "Saneamiento Financiero",
+"color": "#C0392B",
+"lightColor": "#FDEDEC",
+"textColor": "#78281F",
+"icon": "<Icons.Calculator />",
+"title": "Verifica el Valor",
+"frontText": "Asigna el valor exacto a cada insumo y evalúa si debes ajustarlo hoy.",
+"backContent": {
+"explanation": "La columna F es crucial. Aquí colocarás el valor en pesos colombianos de cada insumo por unidad o mensualidad. Te servirá para cuestionarte si estás pagando lo justo por tus materiales.",
+"example": "Si pusiste que el envase de 300 ML para Shampoo cuesta $2000, revisa si este valor incluye el envío del proveedor. Un costo mal calculado aquí afectará toda la proyección de tus ventas.",
+"tip": "Aprovecha para revisar las facturas de tus proveedores. A veces creemos que un insumo cuesta un valor, pero al sumar impuestos o fletes, el precio real sube. Usa datos cien por ciento.",
+"action": "Toma cinco facturas recientes de tus proveedores clave y verifica los precios reales. Ingresa estos montos exactos en la columna F de tu archivo piloto. Ajusta cualquier valor estimado.",
+"resources_links": []
+}
+}
+]

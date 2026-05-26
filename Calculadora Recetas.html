@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Costos Pro - EMPIIU</title>
+    
+    <!-- Fuentes Google: Inter para un look moderno tipo SaaS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed', // Color primario EMPIIU (Violeta moderno)
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        },
+                        edit: '#f3e8ff', // Morado claro para celdas editables
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    
+    <!-- Babel para JSX en el navegador -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        /* Estilos base y utilidades para ocultar barras de desplazamiento */
+        body { background-color: #f9fafb; color: #111827; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Celdas Protegidas vs Editables */
+        .cell-protected { background-color: #f9fafb; cursor: not-allowed; color: #6b7280; }
+        .cell-editable { background-color: #f3e8ff; transition: all 0.2s; }
+        .cell-editable:focus-within { background-color: #ffffff; ring: 2px solid #7c3aed; }
+        
+        /* Animaciones suaves */
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* CSS Específico para Impresión PDF */
+        @media print {
+            body, html { background-color: white; height: auto !important; overflow: visible !important; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .print-container { width: 100%; max-width: 100%; margin: 0; padding: 0; box-shadow: none; height: auto !important; overflow: visible !important; display: block !important; }
+            .page-break { page-break-before: always; }
+            .break-inside-avoid { break-inside: avoid; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+
+        // --- ICONOS SVG REUTILIZABLES ---
+        const Icons = {
+            BookOpen: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>,
+            Box: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>,
+            Calculator: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>,
+            Chef: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"></path></svg>,
+            List: () => <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>,
+            Plus: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"></path></svg>,
+            Trash: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>,
+            Download: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>,
+            Refresh: () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+        };
+
+        // --- DATOS INICIALES (Basados en el Excel para uso inmediato) ---
+        const generateId = () => Math.random().toString(36).substr(2, 9);
+        
+        const UNIDADES = ["Gramos", "Mililitros", "Unidades", "Litros", "Kilos", "Libras", "Onzas"];
+
+        const defaultData = {
+            config: { negocio: "Reposteria ABC", moneda: "COP", margenGlobal: 0.4 },
+            inventario: [
+                { id: generateId(), nombre: "Aceite", cantidad: 900, unidad: "Gramos", costo: 8330 },
+                { id: generateId(), nombre: "Azucar blanco", cantidad: 2500, unidad: "Gramos", costo: 9520 },
+                { id: generateId(), nombre: "Azucar morena", cantidad: 1000, unidad: "Gramos", costo: 5380 },
+                { id: generateId(), nombre: "Bolsas de empaques", cantidad: 100, unidad: "Unidades", costo: 5500 },
+                { id: generateId(), nombre: "Chips de chocolate", cantidad: 500, unidad: "Gramos", costo: 11850 },
+                { id: generateId(), nombre: "Harina de trigo", cantidad: 1000, unidad: "Gramos", costo: 5150 },
+                { id: generateId(), nombre: "Huevos", cantidad: 30, unidad: "Unidades", costo: 15900 },
+                { id: generateId(), nombre: "Mantequilla sin sal", cantidad: 250, unidad: "Gramos", costo: 15460 }
+            ],
+            costosFijos: {
+                dias: 24, horas: 8,
+                items: [
+                    { id: generateId(), concepto: "Alquiler", costo: 800000, porcentaje: 1 },
+                    { id: generateId(), concepto: "Luz", costo: 1500, porcentaje: 0.02 },
+                    { id: generateId(), concepto: "Sueldo base", costo: 600000, porcentaje: 1 }
+                ]
+            },
+            recetas: [
+                {
+                    id: generateId(), nombre: "GALLETAS", rendimiento: 18, tiempo: 1.5, unidadTiempo: "HORAS",
+                    margen: 0.4, domicilio: 1500, iva: 0.19,
+                    ingredientes: [
+                        { id: generateId(), idInventario: null, nombreRef: "Harina de trigo", cantidad: 300 },
+                        { id: generateId(), idInventario: null, nombreRef: "Mantequilla sin sal", cantidad: 200 },
+                        { id: generateId(), idInventario: null, nombreRef: "Azucar blanco", cantidad: 100 },
+                        { id: generateId(), idInventario: null, nombreRef: "Azucar morena", cantidad: 100 },
+                        { id: generateId(), idInventario: null, nombreRef: "Huevos", cantidad: 2 }
+                    ]
+                }
+            ]
+        };
+
+        // --- UTILIDADES MATEMÁTICAS Y DE FORMATO ---
+        const safeDiv = (num, den) => (den === 0 || isNaN(den)) ? 0 : num / den;
+        
+        const parseNum = (val) => {
+            if (val === '' || val === null || val === undefined) return 0;
+            const parsed = parseFloat(val);
+            return isNaN(parsed) ? 0 : parsed;
+        };
+        
+        const formatMoney = (amount, currency) => {
+            return new Intl.NumberFormat('es-CO', { 
+                style: 'currency', 
+                currency: currency || 'COP',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            }).format(amount || 0);
+        };
+
+        const formatPercent = (amount) => {
+            return new Intl.NumberFormat('es-CO', { 
+                style: 'percent', 
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 1
+            }).format(amount || 0);
+        };
+
+        // --- COMPONENTES UI REUTILIZABLES ---
+        const Card = ({ children, className = "" }) => (
+            <div className={`bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden ${className}`}>
+                {children}
+            </div>
+        );
+
+        const InputCell = ({ value, onChange, type = "text", placeholder = "", suffix = "", className="" }) => (
+            <div className={`relative flex items-center w-full h-full cell-editable rounded-md px-2 py-1 ${className}`}>
+                <input 
+                    type={type} 
+                    value={value === '' || value === null ? '' : value} 
+                    onChange={e => {
+                        let val = e.target.value;
+                        if (type === 'number') {
+                            // Enviar el raw string para evitar ceros forzados (010). El padre lo parseará si hay contenido.
+                            onChange(val === '' ? '' : val);
+                        } else {
+                            onChange(val);
+                        }
+                    }}
+                    placeholder={placeholder}
+                    step="any"
+                    className="w-full bg-transparent border-none outline-none text-gray-900 placeholder-gray-400 text-sm"
+                />
+                {suffix && <span className="text-xs text-gray-500 ml-1 select-none pointer-events-none">{suffix}</span>}
+            </div>
+        );
+
+        const SelectCell = ({ value, onChange, options, className="" }) => (
+            <div className={`w-full h-full cell-editable rounded-md px-2 py-1 ${className}`}>
+                <select 
+                    value={value} 
+                    onChange={e => onChange(e.target.value)}
+                    className="w-full bg-transparent border-none outline-none text-gray-900 text-sm cursor-pointer"
+                >
+                    <option value="" disabled>Seleccionar...</option>
+                    {options.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                </select>
+            </div>
+        );
+
+        const ProtectedCell = ({ value, prefix = "", suffix = "" }) => (
+            <div className="w-full h-full cell-protected rounded-md px-3 py-2 text-sm font-medium flex items-center justify-between">
+                <span>{prefix}</span>
+                <span>{value}{suffix}</span>
+            </div>
+        );
+
+        // --- MÓDULOS DE LA APLICACIÓN ---
+
+        // 1. GUÍA DE INICIO (Carrusel)
+        const Onboarding = ({ onStart }) => {
+            const [step, setStep] = useState(0);
+            const slides = [
+                {
+                    title: "¡BIENVENIDO A TU CALCULADORA DE COSTOS GASTRONÓMICOS PRO! 🚀",
+                    content: "Sabemos que los números pueden ser un dolor de cabeza, pero son la clave para que tu negocio sea rentable. Esta herramienta está diseñada para que, sin ser un experto en finanzas, puedas costear tus recetas con precisión milimétrica, asegurar tus ganancias y tomar el control de tu emprendimiento. Es fundamental que sigas estos pasos para poder utilizar de manera correcta esta plantilla."
+                },
+                {
+                    title: "LEYENDA DE COLORES",
+                    content: (
+                        <div className="space-y-4 mt-4">
+                            <div className="flex items-center gap-4 p-4 rounded-lg border border-purple-200 bg-purple-50">
+                                <div className="w-8 h-8 rounded bg-[#f3e8ff] border border-purple-300 flex-shrink-0"></div>
+                                <div>
+                                    <h4 className="font-semibold text-purple-900">Morado Claro = Celda de Entrada ✍️</h4>
+                                    <p className="text-sm text-purple-700">Diligenciar: Aquí es donde debes escribir tus datos.</p>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-4 p-4 rounded-lg border border-gray-200 bg-gray-50">
+                                <div className="w-8 h-8 rounded bg-white border border-gray-300 flex-shrink-0"></div>
+                                <div>
+                                    <h4 className="font-semibold text-gray-900">Fondo Blanco = Celda Protegida 🔒</h4>
+                                    <p className="text-sm text-gray-600">No tocar: Contiene cálculos automáticos. El sistema las gestiona por ti.</p>
+                                </div>
+                            </div>
+                        </div>
+                    )
+                },
+                {
+                    title: "PESTAÑAS DE TU PLATAFORMA",
+                    content: (
+                        <ul className="space-y-4 mt-4 text-sm text-gray-700">
+                            <li><strong className="text-brand-600">INVENTARIO:</strong> Tu Despensa general. Aquí configuras tu moneda y registras absolutamente todo lo que compras (ingredientes y empaques) sin importar la receta. La plantilla hará la magia de calcular a cuánto te sale cada gramo, mililitro o unidad.</li>
+                            <li><strong className="text-brand-600">COSTOS FIJOS:</strong> Aquí anotas tus gastos de operación y tus horas de trabajo. Esto calcula cuánto dinero "quema" tu negocio cada hora para cobrarlo en las recetas.</li>
+                            <li><strong className="text-brand-600">MIS RECETAS (MODELO):</strong> Crea infinitas recetas. Configura rendimientos, tiempos e ingredientes. Los costos se calculan solos.</li>
+                            <li><strong className="text-brand-600">CATÁLOGO DE PRECIOS:</strong> Un resumen automático de todos tus productos y márgenes listos para visualizar.</li>
+                        </ul>
+                    )
+                },
+                {
+                    title: "TIPS PARA EL ÉXITO",
+                    content: (
+                        <div className="space-y-3 mt-4 text-sm text-gray-700">
+                            <p><strong>Mermas 👉</strong> Recuerda que si un ingrediente tiene mucho desperdicio, debes ajustar la cantidad comprada en el inventario.</p>
+                            <p><strong>Tiempo de preparación 👉</strong> Sé honesto con el tiempo. Si te demoras más, el costo operativo sube y tu ganancia real baja.</p>
+                            <p><strong>Actualización 👉</strong> Si el proveedor sube el precio de la harina, cámbialo solo en INVENTARIO. ¡Todos tus platos se actualizarán solos!</p>
+                            <p><strong>Costos fijos 👉</strong> Debes ser consciente que elementos como tu sueldo, agua, luz, inclusive internet son costos fijos que debes registrar para cubrirlos mes a mes.</p>
+                            <p className="p-3 bg-blue-50 text-blue-800 rounded-md border border-blue-100">Para que tu ganancia sea real, incluye en tu INVENTARIO y en tus RECETAS los empaques, cajas y etiquetas. ¡Si un postre lleva una caja de $1.000 y no la cuentas, estás perdiendo $1.000 de utilidad en cada venta!</p>
+                            <p><strong>El Margen:</strong> El margen por receta te da libertad de jugar con los precios de cada plato adaptándose a tu estrategia comercial.</p>
+                        </div>
+                    )
+                }
+            ];
+
+            return (
+                <div className="max-w-3xl mx-auto py-12 px-4 fade-in">
+                    <Card className="p-8 text-center sm:text-left shadow-lg border-t-4 border-t-brand-500">
+                        <div className="flex justify-between items-center mb-6">
+                            <div className="flex gap-2">
+                                {slides.map((_, i) => (
+                                    <div key={i} className={`h-2 rounded-full transition-all duration-300 ${i === step ? 'w-8 bg-brand-600' : 'w-2 bg-gray-200'}`}></div>
+                                ))}
+                            </div>
+                            <span className="text-sm font-medium text-brand-600">Paso {step + 1} de {slides.length}</span>
+                        </div>
+                        
+                        <div className="min-h-[300px] flex flex-col justify-center">
+                            <h2 className="text-2xl font-bold text-gray-900 mb-4">{slides[step].title}</h2>
+                            <div className="text-gray-600 text-lg leading-relaxed">{slides[step].content}</div>
+                        </div>
+
+                        <div className="mt-8 flex justify-between pt-6 border-t border-gray-100">
+                            <button 
+                                onClick={() => setStep(Math.max(0, step - 1))}
+                                disabled={step === 0}
+                                className={`px-5 py-2.5 rounded-lg font-medium text-sm transition-colors ${step === 0 ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100'}`}
+                            >
+                                Anterior
+                            </button>
+                            {step === slides.length - 1 ? (
+                                <button 
+                                    onClick={onStart}
+                                    className="px-5 py-2.5 rounded-lg font-medium text-sm transition-colors bg-brand-600 text-white hover:bg-brand-700 shadow-sm"
+                                >
+                                    Empezar a costear mi producto 🚀
+                                </button>
+                            ) : (
+                                <button 
+                                    onClick={() => setStep(Math.min(slides.length - 1, step + 1))}
+                                    className="px-5 py-2.5 rounded-lg font-medium text-sm transition-colors bg-brand-600 text-white hover:bg-brand-700 shadow-sm"
+                                >
+                                    Siguiente
+                                </button>
+                            )}
+                        </div>
+                    </Card>
+                </div>
+            );
+        };
+
+        // 2. INVENTARIO
+        const Inventario = ({ data, setData }) => {
+            const updateConfig = (key, val) => setData(prev => ({...prev, config: {...prev.config, [key]: val}}));
+            
+            const updateItem = (id, field, value) => {
+                setData(prev => ({
+                    ...prev,
+                    inventario: prev.inventario.map(item => item.id === id ? { ...item, [field]: value } : item)
+                }));
+            };
+
+            const addItem = () => {
+                setData(prev => ({
+                    ...prev,
+                    inventario: [...prev.inventario, { id: generateId(), nombre: "", cantidad: 0, unidad: "Gramos", costo: 0 }]
+                }));
+            };
+
+            const deleteItem = (id) => {
+                setData(prev => ({
+                    ...prev,
+                    inventario: prev.inventario.filter(i => i.id !== id)
+                }));
+            };
+
+            return (
+                <div className="space-y-6 fade-in max-w-6xl mx-auto">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <Card className="p-5">
+                            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Nombre del Negocio</label>
+                            <InputCell value={data.config.negocio} onChange={v => updateConfig('negocio', v)} />
+                        </Card>
+                        <Card className="p-5">
+                            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Moneda</label>
+                            <InputCell value={data.config.moneda} onChange={v => updateConfig('moneda', v)} placeholder="Ej. COP, USD, MXN" />
+                        </Card>
+                        <Card className="p-5">
+                            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Margen Global de Ganancia (%)</label>
+                            <InputCell type="number" value={data.config.margenGlobal === '' ? '' : +(data.config.margenGlobal * 100).toFixed(2)} onChange={v => updateConfig('margenGlobal', v === '' ? '' : Number(v) / 100)} suffix="%" />
+                        </Card>
+                    </div>
+
+                    <Card>
+                        <div className="p-5 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
+                            <div>
+                                <h3 className="text-lg font-bold text-gray-900">Insumos y Materiales</h3>
+                                <p className="text-sm text-gray-500">Registra todo lo que compras para calcular el costo base.</p>
+                            </div>
+                            <button onClick={addItem} className="flex items-center gap-2 bg-brand-100 text-brand-700 hover:bg-brand-200 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                <Icons.Plus /> Agregar Insumo
+                            </button>
+                        </div>
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse">
+                                <thead>
+                                    <tr className="bg-gray-50 border-b border-gray-200 text-xs uppercase text-gray-500 tracking-wider">
+                                        <th className="p-4 font-semibold w-1/3">Nombre del Insumo</th>
+                                        <th className="p-4 font-semibold w-1/6">Cantidad Comprada</th>
+                                        <th className="p-4 font-semibold w-1/6">Unidad</th>
+                                        <th className="p-4 font-semibold w-1/6">Costo Total Compra</th>
+                                        <th className="p-4 font-semibold w-1/6">Costo Base (Unidad) 🔒</th>
+                                        <th className="p-4 font-semibold w-16 text-center">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-gray-100">
+                                    {data.inventario.map(item => {
+                                        const costoBase = safeDiv(item.costo, item.cantidad);
+                                        return (
+                                            <tr key={item.id} className="hover:bg-gray-50/50 transition-colors">
+                                                <td className="p-3"><InputCell value={item.nombre} onChange={v => updateItem(item.id, 'nombre', v)} placeholder="Ej. Harina" /></td>
+                                                <td className="p-3"><InputCell type="number" value={item.cantidad} onChange={v => updateItem(item.id, 'cantidad', v)} /></td>
+                                                <td className="p-3"><SelectCell value={item.unidad} options={UNIDADES} onChange={v => updateItem(item.id, 'unidad', v)} /></td>
+                                                <td className="p-3"><InputCell type="number" value={item.costo} onChange={v => updateItem(item.id, 'costo', v)} /></td>
+                                                <td className="p-3"><ProtectedCell value={formatMoney(costoBase, data.config.moneda)} /></td>
+                                                <td className="p-3 text-center">
+                                                    <button onClick={() => deleteItem(item.id)} className="text-gray-400 hover:text-red-500 transition-colors p-1"><Icons.Trash /></button>
+                                                </td>
+                                            </tr>
+                                        )
+                                    })}
+                                    {data.inventario.length === 0 && (
+                                        <tr><td colSpan="6" className="p-8 text-center text-gray-400 text-sm">No hay insumos registrados. Agrega uno para comenzar.</td></tr>
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
+                    </Card>
+                </div>
+            );
+        };
+
+        // 3. COSTOS FIJOS
+        const CostosFijos = ({ data, setData }) => {
+            const updateGlobal = (key, val) => setData(prev => ({...prev, costosFijos: {...prev.costosFijos, [key]: val}}));
+            
+            const updateItem = (id, field, value) => {
+                setData(prev => ({
+                    ...prev,
+                    costosFijos: {
+                        ...prev.costosFijos,
+                        items: prev.costosFijos.items.map(i => i.id === id ? { ...i, [field]: value } : i)
+                    }
+                }));
+            };
+
+            const addItem = () => {
+                setData(prev => ({
+                    ...prev,
+                    costosFijos: {
+                        ...prev.costosFijos,
+                        items: [...prev.costosFijos.items, { id: generateId(), concepto: "", costo: 0, porcentaje: 1 }]
+                    }
+                }));
+            };
+
+            const deleteItem = (id) => {
+                setData(prev => ({
+                    ...prev,
+                    costosFijos: {
+                        ...prev.costosFijos,
+                        items: prev.costosFijos.items.filter(i => i.id !== id)
+                    }
+                }));
+            };
+
+            // Cálculos
+            const totalCostosMes = data.costosFijos.items.reduce((sum, item) => sum + (parseNum(item.costo) * parseNum(item.porcentaje)), 0);
+            const puntoEquilibrio = safeDiv(totalCostosMes, data.config.margenGlobal);
+            const costoFijoHora = safeDiv(totalCostosMes, (parseNum(data.costosFijos.dias) * parseNum(data.costosFijos.horas)));
+
+            return (
+                <div className="space-y-6 fade-in max-w-6xl mx-auto">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <Card className="p-5 border-l-4 border-l-brand-500">
+                            <h4 className="text-xs font-semibold text-gray-500 uppercase">Total Costos Fijos Mes 🔒</h4>
+                            <p className="text-2xl font-bold text-gray-900 mt-1">{formatMoney(totalCostosMes, data.config.moneda)}</p>
+                        </Card>
+                        <Card className="p-5">
+                            <h4 className="text-xs font-semibold text-gray-500 uppercase">Pto. Equilibrio Ventas/Mes 🔒</h4>
+                            <p className="text-xl font-bold text-gray-700 mt-1">{formatMoney(puntoEquilibrio, data.config.moneda)}</p>
+                        </Card>
+                        <Card className="p-5 bg-edit border border-purple-200">
+                            <h4 className="text-xs font-semibold text-purple-700 uppercase mb-2">Días Trab. / Mes ✍️</h4>
+                            <InputCell type="number" value={data.costosFijos.dias} onChange={v => updateGlobal('dias', v)} className="bg-white" />
+                        </Card>
+                        <Card className="p-5 bg-edit border border-purple-200">
+                            <h4 className="text-xs font-semibold text-purple-700 uppercase mb-2">Horas Trab. / Día ✍️</h4>
+                            <InputCell type="number" value={data.costosFijos.horas} onChange={v => updateGlobal('horas', v)} className="bg-white" />
+                        </Card>
+                    </div>
+
+                    <Card className="bg-gradient-to-r from-gray-900 to-gray-800 text-white p-5 flex items-center justify-between">
+                        <div>
+                            <p className="text-sm text-gray-300">Costo Fijo Operativo por Hora</p>
+                            <p className="text-xs text-gray-400">Este valor se cobrará en tus recetas según el tiempo que demores.</p>
+                        </div>
+                        <div className="text-3xl font-bold text-brand-400">
+                            {formatMoney(costoFijoHora, data.config.moneda)} <span className="text-lg font-normal text-gray-400">/hr</span>
+                        </div>
+                    </Card>
+
+                    <Card>
+                        <div className="p-5 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
+                            <div>
+                                <h3 className="text-lg font-bold text-gray-900">Detalle de Gastos Fijos</h3>
+                                <p className="text-sm text-gray-500">Agrega sueldos, servicios, alquiler, etc.</p>
+                            </div>
+                            <button onClick={addItem} className="flex items-center gap-2 bg-brand-100 text-brand-700 hover:bg-brand-200 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                <Icons.Plus /> Agregar Gasto
+                            </button>
+                        </div>
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse">
+                                <thead>
+                                    <tr className="bg-gray-50 border-b border-gray-200 text-xs uppercase text-gray-500 tracking-wider">
+                                        <th className="p-4 font-semibold w-1/3">Concepto del Gasto</th>
+                                        <th className="p-4 font-semibold w-1/5">Costo Mensual Total</th>
+                                        <th className="p-4 font-semibold w-1/5">% Uso en Negocio</th>
+                                        <th className="p-4 font-semibold w-1/5">Costo Real Asignado 🔒</th>
+                                        <th className="p-4 font-semibold w-16 text-center">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-gray-100">
+                                    {data.costosFijos.items.map(item => {
+                                        const costoReal = parseNum(item.costo) * parseNum(item.porcentaje);
+                                        return (
+                                            <tr key={item.id} className="hover:bg-gray-50/50 transition-colors">
+                                                <td className="p-3"><InputCell value={item.concepto} onChange={v => updateItem(item.id, 'concepto', v)} /></td>
+                                                <td className="p-3"><InputCell type="number" value={item.costo} onChange={v => updateItem(item.id, 'costo', v)} /></td>
+                                                <td className="p-3"><InputCell type="number" value={item.porcentaje === '' ? '' : +(item.porcentaje * 100).toFixed(2)} onChange={v => updateItem(item.id, 'porcentaje', v === '' ? '' : Number(v) / 100)} suffix="%" /></td>
+                                                <td className="p-3"><ProtectedCell value={formatMoney(costoReal, data.config.moneda)} /></td>
+                                                <td className="p-3 text-center">
+                                                    <button onClick={() => deleteItem(item.id)} className="text-gray-400 hover:text-red-500 transition-colors p-1"><Icons.Trash /></button>
+                                                </td>
+                                            </tr>
+                                        )
+                                    })}
+                                    {data.costosFijos.items.length === 0 && (
+                                        <tr><td colSpan="5" className="p-8 text-center text-gray-400 text-sm">No hay gastos fijos registrados.</td></tr>
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
+                    </Card>
+                </div>
+            );
+        };
+
+        // 4. RECETA (El núcleo)
+        const RecetaDetalle = ({ receta, data, setData, goBack }) => {
+            const updateReceta = (field, value) => {
+                setData(prev => ({
+                    ...prev,
+                    recetas: prev.recetas.map(r => r.id === receta.id ? { ...r, [field]: value } : r)
+                }));
+            };
+
+            const updateIng = (ingId, field, value) => {
+                setData(prev => ({
+                    ...prev,
+                    recetas: prev.recetas.map(r => {
+                        if (r.id !== receta.id) return r;
+                        return {
+                            ...r,
+                            ingredientes: r.ingredientes.map(ing => ing.id === ingId ? { ...ing, [field]: value } : ing)
+                        };
+                    })
+                }));
+            };
+
+            const addIng = () => {
+                setData(prev => ({
+                    ...prev,
+                    recetas: prev.recetas.map(r => {
+                        if (r.id !== receta.id) return r;
+                        return {
+                            ...r,
+                            ingredientes: [...r.ingredientes, { id: generateId(), nombreRef: "", cantidad: 0 }]
+                        };
+                    })
+                }));
+            };
+
+            const removeIng = (ingId) => {
+                setData(prev => ({
+                    ...prev,
+                    recetas: prev.recetas.map(r => {
+                        if (r.id !== receta.id) return r;
+                        return { ...r, ingredientes: r.ingredientes.filter(i => i.id !== ingId) };
+                    })
+                }));
+            };
+
+            const reiniciarReceta = () => {
+                if(confirm("¿Estás seguro de limpiar todos los datos editables de esta receta?")) {
+                    setData(prev => ({
+                        ...prev,
+                        recetas: prev.recetas.map(r => r.id === receta.id ? {
+                            ...r, rendimiento: 0, tiempo: 0, margen: 0, domicilio: 0, iva: 0, ingredientes: []
+                        } : r)
+                    }));
+                }
+            };
+
+            const exportPDF = () => {
+                window.print();
+            };
+
+            // Helpers de cálculo para la receta
+            const getCostoBaseInv = (nombre) => {
+                const item = data.inventario.find(i => i.nombre === nombre);
+                return item ? safeDiv(item.costo, item.cantidad) : 0;
+            };
+
+            const getUnidadInv = (nombre) => {
+                const item = data.inventario.find(i => i.nombre === nombre);
+                return item ? item.unidad : '-';
+            };
+
+            // Cálculos Finales
+            const costoTotalIngredientes = receta.ingredientes.reduce((sum, ing) => {
+                return sum + (parseNum(ing.cantidad) * getCostoBaseInv(ing.nombreRef));
+            }, 0);
+
+            const totalCostosFijosMes = data.costosFijos.items.reduce((sum, item) => sum + (parseNum(item.costo) * parseNum(item.porcentaje)), 0);
+            const costoFijoHora = safeDiv(totalCostosFijosMes, (parseNum(data.costosFijos.dias) * parseNum(data.costosFijos.horas)));
+            
+            const tiempoHoras = receta.unidadTiempo === 'MINUTOS' ? safeDiv(parseNum(receta.tiempo), 60) : parseNum(receta.tiempo);
+            const costoOperativo = tiempoHoras * costoFijoHora;
+            
+            const costoTotalProduccion = costoTotalIngredientes + costoOperativo;
+            const costoPorPorcion = safeDiv(costoTotalProduccion, parseNum(receta.rendimiento));
+            
+            const precioSugerido = safeDiv(costoPorPorcion, (1 - parseNum(receta.margen)));
+            const precioConIva = precioSugerido * (1 + parseNum(receta.iva));
+            const totalConDomicilio = precioSugerido + parseNum(receta.domicilio);
+
+            const opcionesInventario = [...new Set(data.inventario.map(i => i.nombre).filter(n => n))];
+
+            return (
+                <div className="fade-in max-w-6xl mx-auto space-y-6 print-container pb-12">
+                    {/* Controles Top (No imprimibles) */}
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 no-print">
+                        <button onClick={goBack} className="text-gray-500 hover:text-gray-900 font-medium text-sm flex items-center gap-1">
+                            ← Volver a lista
+                        </button>
+                        <div className="flex gap-2 w-full sm:w-auto">
+                            <button onClick={reiniciarReceta} className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                <Icons.Refresh /> Reiniciar
+                            </button>
+                            <button onClick={exportPDF} className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-gray-900 text-white hover:bg-black px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                <Icons.Download /> Descargar PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Cabecera de Receta (Mantiene 3 columnas al imprimir, pero forzado 1 arriba y 1 abajo si falta espacio) */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 print:grid-cols-1 gap-6">
+                        {/* Datos Básicos */}
+                        <Card className="p-6 col-span-1 lg:col-span-2 print:col-span-1 shadow-md border-t-4 border-t-brand-600 break-inside-avoid">
+                            <div className="mb-6">
+                                <label className="block text-xs font-bold text-brand-600 uppercase tracking-widest mb-2">Nombre del Producto</label>
+                                <input 
+                                    type="text" 
+                                    value={receta.nombre} 
+                                    onChange={e => updateReceta('nombre', e.target.value)}
+                                    className="w-full text-3xl font-bold text-gray-900 border-b-2 border-dashed border-gray-300 focus:border-brand-500 focus:outline-none bg-transparent pb-1"
+                                    placeholder="Ej. Torta de Chocolate"
+                                />
+                            </div>
+                            
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                <div className="bg-edit p-3 rounded-lg border border-purple-100">
+                                    <label className="block text-[10px] font-semibold text-purple-700 uppercase mb-1">Rendimiento (Porciones)</label>
+                                    <InputCell type="number" value={receta.rendimiento} onChange={v => updateReceta('rendimiento', v)} className="bg-white" />
+                                </div>
+                                <div className="bg-edit p-3 rounded-lg border border-purple-100 col-span-2 sm:col-span-1 flex flex-col justify-between">
+                                    <label className="block text-[10px] font-semibold text-purple-700 uppercase mb-1">Tiempo Prep.</label>
+                                    <div className="flex flex-col gap-1">
+                                        <InputCell type="number" value={receta.tiempo} onChange={v => updateReceta('tiempo', v)} className="bg-white w-full" />
+                                        <SelectCell value={receta.unidadTiempo} options={['MINUTOS', 'HORAS']} onChange={v => updateReceta('unidadTiempo', v)} className="bg-white border border-gray-100 w-full" />
+                                    </div>
+                                </div>
+                                <div className="bg-edit p-3 rounded-lg border border-purple-100">
+                                    <label className="block text-[10px] font-semibold text-purple-700 uppercase mb-1">Margen Deseado</label>
+                                    <InputCell 
+                                        type="number" 
+                                        value={receta.margen === '' ? '' : +(receta.margen * 100).toFixed(2)} 
+                                        onChange={v => updateReceta('margen', v === '' ? '' : Number(v) / 100)} 
+                                        suffix="%" 
+                                        className="bg-white" 
+                                    />
+                                </div>
+                            </div>
+                        </Card>
+
+                        {/* Resumen Financiero Principal */}
+                        <Card className="p-6 bg-gray-900 text-white flex flex-col justify-center break-inside-avoid">
+                            <p className="text-sm font-medium text-gray-400 uppercase tracking-wide mb-1">Precio Sugerido Venta</p>
+                            <h2 className="text-4xl font-bold text-white mb-6 tracking-tight">
+                                {formatMoney(precioSugerido, data.config.moneda)}
+                                <span className="text-sm font-normal text-gray-500 ml-2">/ porción</span>
+                            </h2>
+                            
+                            <div className="space-y-3 pt-4 border-t border-gray-700">
+                                <div className="flex justify-between items-center text-sm">
+                                    <span className="text-gray-400">Costo por Porción 🔒</span>
+                                    <span className="font-semibold text-gray-200">{formatMoney(costoPorPorcion, data.config.moneda)}</span>
+                                </div>
+                                <div className="flex justify-between items-center text-sm">
+                                    <span className="text-brand-400 font-medium">Ganancia Pura 🔒</span>
+                                    <span className="font-semibold text-brand-400">{formatMoney(precioSugerido - costoPorPorcion, data.config.moneda)}</span>
+                                </div>
+                            </div>
+                        </Card>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-3 print:grid-cols-1 gap-6 mt-6">
+                        {/* Tabla de Ingredientes (Quitamos break-inside-avoid para que fluya en varias hojas si es necesario) */}
+                        <Card className="col-span-1 lg:col-span-2 print:col-span-1">
+                            <div className="p-4 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
+                                <h3 className="text-md font-bold text-gray-900 flex items-center gap-2">
+                                    <Icons.List /> Ingredientes de la Receta
+                                </h3>
+                                <button onClick={addIng} className="no-print flex items-center gap-1 text-brand-600 hover:text-brand-800 text-sm font-medium transition-colors">
+                                    <Icons.Plus /> Añadir
+                                </button>
+                            </div>
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr className="bg-gray-50 border-b border-gray-200 text-[11px] uppercase text-gray-500 tracking-wider">
+                                            <th className="p-3 font-semibold w-2/5">Ingrediente (Desde Inventario)</th>
+                                            <th className="p-3 font-semibold w-1/5">Cant. Usada</th>
+                                            <th className="p-3 font-semibold w-1/5">Unidad 🔒</th>
+                                            <th className="p-3 font-semibold w-1/5">Costo Total 🔒</th>
+                                            <th className="p-3 font-semibold w-10 text-center no-print"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-gray-100 text-sm">
+                                        {receta.ingredientes.map(ing => {
+                                            const costoTotal = parseNum(ing.cantidad) * getCostoBaseInv(ing.nombreRef);
+                                            return (
+                                                <tr key={ing.id} className="hover:bg-gray-50/50">
+                                                    <td className="p-2">
+                                                        <SelectCell 
+                                                            value={ing.nombreRef} 
+                                                            options={opcionesInventario} 
+                                                            onChange={v => updateIng(ing.id, 'nombreRef', v)} 
+                                                        />
+                                                    </td>
+                                                    <td className="p-2">
+                                                        <InputCell type="number" value={ing.cantidad} onChange={v => updateIng(ing.id, 'cantidad', v)} />
+                                                    </td>
+                                                    <td className="p-2 text-gray-500 px-3">{getUnidadInv(ing.nombreRef)}</td>
+                                                    <td className="p-2 font-medium text-gray-700 px-3">{formatMoney(costoTotal, data.config.moneda)}</td>
+                                                    <td className="p-2 text-center no-print">
+                                                        <button onClick={() => removeIng(ing.id)} className="text-gray-300 hover:text-red-500 p-1"><Icons.Trash /></button>
+                                                    </td>
+                                                </tr>
+                                            )
+                                        })}
+                                        {receta.ingredientes.length === 0 && (
+                                            <tr><td colSpan="5" className="p-8 text-center text-gray-400 text-sm">Agrega ingredientes a tu receta.</td></tr>
+                                        )}
+                                        {/* Fila Total Ingredientes */}
+                                        <tr className="bg-gray-50 font-bold border-t border-gray-200">
+                                            <td colSpan="3" className="p-3 text-right text-gray-600 text-xs uppercase tracking-wide">Costo Total Ingredientes:</td>
+                                            <td colSpan="2" className="p-3 text-gray-900">{formatMoney(costoTotalIngredientes, data.config.moneda)}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </Card>
+
+                        {/* Desglose de Costos Secundario (Con display configurado para imprimir limpio abajo) */}
+                        <div className="space-y-4 print:mt-6">
+                            <Card className="p-5 bg-white border border-gray-200 break-inside-avoid">
+                                <h3 className="text-sm font-bold text-gray-900 mb-4 border-b pb-2 uppercase tracking-wide">Desglose de Producción 🔒</h3>
+                                <div className="space-y-3 text-sm">
+                                    <div className="flex justify-between text-gray-600">
+                                        <span>Costo Ingredientes</span>
+                                        <span className="font-medium">{formatMoney(costoTotalIngredientes, data.config.moneda)}</span>
+                                    </div>
+                                    <div className="flex justify-between text-gray-600">
+                                        <span>Costo Operativo (Tiempo)</span>
+                                        <span className="font-medium">{formatMoney(costoOperativo, data.config.moneda)}</span>
+                                    </div>
+                                    <div className="flex justify-between text-gray-900 font-bold pt-2 border-t border-gray-100">
+                                        <span>COSTO TOTAL PROD.</span>
+                                        <span>{formatMoney(costoTotalProduccion, data.config.moneda)}</span>
+                                    </div>
+                                </div>
+                            </Card>
+
+                            <Card className="p-5 bg-white border border-gray-200 break-inside-avoid">
+                                <h3 className="text-sm font-bold text-gray-900 mb-4 border-b pb-2 uppercase tracking-wide">Impuestos & Envío ✍️</h3>
+                                <div className="space-y-4">
+                                    <div className="flex items-center gap-3">
+                                        <label className="text-xs font-semibold text-gray-500 w-24">Costo Envío</label>
+                                        <InputCell type="number" value={receta.domicilio} onChange={v => updateReceta('domicilio', v)} className="flex-1 border border-purple-100" />
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <label className="text-xs font-semibold text-gray-500 w-24">IVA (%)</label>
+                                        <InputCell 
+                                            type="number" 
+                                            value={receta.iva === '' ? '' : +(receta.iva * 100).toFixed(2)} 
+                                            onChange={v => updateReceta('iva', v === '' ? '' : Number(v) / 100)} 
+                                            suffix="%" 
+                                            className="flex-1 border border-purple-100" 
+                                        />
+                                    </div>
+                                    
+                                    <div className="pt-4 border-t border-gray-100 space-y-2">
+                                        <div className="flex justify-between text-sm text-gray-600">
+                                            <span>Precio + Domicilio 🔒</span>
+                                            <span className="font-medium">{formatMoney(totalConDomicilio, data.config.moneda)}</span>
+                                        </div>
+                                        <div className="flex justify-between text-sm font-bold text-gray-900 bg-gray-50 p-2 rounded">
+                                            <span>PRECIO FINAL (CON IVA) 🔒</span>
+                                            <span className="text-brand-600">{formatMoney(precioConIva, data.config.moneda)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </Card>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const RecetasList = ({ data, setData, onSelect }) => {
+            const addReceta = () => {
+                const newReceta = {
+                    id: generateId(), nombre: "Nueva Receta", rendimiento: 1, tiempo: 1, unidadTiempo: "HORAS",
+                    margen: 0.4, domicilio: 0, iva: 0, ingredientes: []
+                };
+                setData(prev => ({ ...prev, recetas: [...prev.recetas, newReceta] }));
+                onSelect(newReceta);
+            };
+
+            const deleteReceta = (e, id) => {
+                e.stopPropagation();
+                if(confirm("¿Eliminar esta receta permanentemente?")) {
+                    setData(prev => ({ ...prev, recetas: prev.recetas.filter(r => r.id !== id) }));
+                }
+            };
+
+            return (
+                <div className="fade-in max-w-5xl mx-auto">
+                    <div className="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 className="text-2xl font-bold text-gray-900">Mis Recetas</h2>
+                            <p className="text-gray-500 text-sm">Gestiona y costea tus productos individualmente.</p>
+                        </div>
+                        <button onClick={addReceta} className="flex items-center gap-2 bg-brand-600 text-white hover:bg-brand-700 px-5 py-2.5 rounded-lg text-sm font-medium shadow-sm transition-colors">
+                            <Icons.Plus /> Crear Nueva Receta
+                        </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        {data.recetas.map(r => (
+                            <div key={r.id} onClick={() => onSelect(r)} className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 hover:shadow-md hover:border-brand-300 transition-all cursor-pointer group flex flex-col justify-between min-h-[140px]">
+                                <div className="flex justify-between items-start">
+                                    <h3 className="font-bold text-lg text-gray-900 group-hover:text-brand-600 transition-colors line-clamp-2">{r.nombre || "Sin Nombre"}</h3>
+                                    <button onClick={(e) => deleteReceta(e, r.id)} className="text-gray-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity p-1"><Icons.Trash /></button>
+                                </div>
+                                <div className="mt-4 flex gap-3 text-xs text-gray-500">
+                                    <span className="bg-gray-50 px-2 py-1 rounded border border-gray-100">{r.rendimiento} porciones</span>
+                                    <span className="bg-gray-50 px-2 py-1 rounded border border-gray-100">{r.ingredientes.length} ingr.</span>
+                                </div>
+                            </div>
+                        ))}
+                        {data.recetas.length === 0 && (
+                            <div className="col-span-full py-12 text-center text-gray-400 bg-white rounded-xl border border-dashed border-gray-300">
+                                No tienes recetas creadas. ¡Crea la primera!
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        };
+
+        const ModuloRecetas = ({ data, setData }) => {
+            const [selectedRecetaId, setSelectedRecetaId] = useState(null);
+            const selectedReceta = selectedRecetaId ? data.recetas.find(r => r.id === selectedRecetaId) : null;
+
+            if (selectedReceta) {
+                return <RecetaDetalle receta={selectedReceta} data={data} setData={setData} goBack={() => setSelectedRecetaId(null)} />;
+            }
+            return <RecetasList data={data} setData={setData} onSelect={(r) => setSelectedRecetaId(r.id)} />;
+        };
+
+        // 5. CATÁLOGO
+        const Catalogo = ({ data }) => {
+            // Helpers de cálculo rápido para no duplicar lógica
+            const calculatePrices = (receta) => {
+                const getCostoBaseInv = (nombre) => {
+                    const item = data.inventario.find(i => i.nombre === nombre);
+                    return item ? safeDiv(item.costo, item.cantidad) : 0;
+                };
+                
+                const costoIngs = receta.ingredientes.reduce((sum, ing) => sum + (parseNum(ing.cantidad) * getCostoBaseInv(ing.nombreRef)), 0);
+                const costoFijoHora = safeDiv(
+                    data.costosFijos.items.reduce((sum, item) => sum + (parseNum(item.costo) * parseNum(item.porcentaje)), 0),
+                    (parseNum(data.costosFijos.dias) * parseNum(data.costosFijos.horas))
+                );
+                const tiempoHoras = receta.unidadTiempo === 'MINUTOS' ? safeDiv(parseNum(receta.tiempo), 60) : parseNum(receta.tiempo);
+                const costoProd = costoIngs + (tiempoHoras * costoFijoHora);
+                
+                const precioSugerido = safeDiv(safeDiv(costoProd, parseNum(receta.rendimiento)), (1 - parseNum(receta.margen)));
+                
+                return {
+                    costoProd: costoProd,
+                    precioSugerido: precioSugerido,
+                    precioConDomicilio: precioSugerido + parseNum(receta.domicilio),
+                    precioConIva: precioSugerido * (1 + parseNum(receta.iva))
+                };
+            };
+
+            return (
+                <div className="fade-in max-w-6xl mx-auto space-y-6">
+                    <div className="mb-6">
+                        <h2 className="text-2xl font-bold text-gray-900">Catálogo de Precios Automático</h2>
+                        <p className="text-gray-500 text-sm">Resumen global de todos tus productos listos para vender.</p>
+                    </div>
+
+                    <Card>
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse">
+                                <thead>
+                                    <tr className="bg-gray-900 text-white text-xs uppercase tracking-wider">
+                                        <th className="p-4 font-semibold rounded-tl-xl w-1/4">Producto</th>
+                                        <th className="p-4 font-semibold text-gray-300">Costo Prod. (Total)</th>
+                                        <th className="p-4 font-semibold text-gray-300 text-center">Margen %</th>
+                                        <th className="p-4 font-semibold text-brand-300">Precio Sugerido</th>
+                                        <th className="p-4 font-semibold text-gray-300">Con Domicilio</th>
+                                        <th className="p-4 font-semibold text-gray-300 rounded-tr-xl">Con IVA</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-gray-100">
+                                    {data.recetas.map(r => {
+                                        const prices = calculatePrices(r);
+                                        return (
+                                            <tr key={r.id} className="hover:bg-gray-50 transition-colors">
+                                                <td className="p-4 font-bold text-gray-900">{r.nombre || 'Sin nombre'}</td>
+                                                <td className="p-4 text-gray-600">{formatMoney(prices.costoProd, data.config.moneda)}</td>
+                                                <td className="p-4 text-center">
+                                                    <span className="bg-purple-100 text-purple-800 py-1 px-2 rounded font-medium text-xs">
+                                                        {formatPercent(r.margen)}
+                                                    </span>
+                                                </td>
+                                                <td className="p-4 font-bold text-brand-600">{formatMoney(prices.precioSugerido, data.config.moneda)}</td>
+                                                <td className="p-4 text-gray-600">{formatMoney(prices.precioConDomicilio, data.config.moneda)}</td>
+                                                <td className="p-4 font-semibold text-gray-800 bg-gray-50/50">{formatMoney(prices.precioConIva, data.config.moneda)}</td>
+                                            </tr>
+                                        )
+                                    })}
+                                    {data.recetas.length === 0 && (
+                                        <tr><td colSpan="6" className="p-8 text-center text-gray-400">No hay recetas en el catálogo.</td></tr>
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
+                    </Card>
+                </div>
+            );
+        };
+
+
+        // --- APP PRINCIPAL ---
+        const App = () => {
+            const [data, setData] = useState(() => {
+                const saved = localStorage.getItem('empiiu_data');
+                return saved ? JSON.parse(saved) : defaultData;
+            });
+            const [activeTab, setActiveTab] = useState('guia');
+
+            // Auto-guardado
+            useEffect(() => {
+                localStorage.setItem('empiiu_data', JSON.stringify(data));
+            }, [data]);
+
+            const tabs = [
+                { id: 'guia', label: 'Guía de Inicio', icon: Icons.BookOpen },
+                { id: 'inventario', label: 'Inventario', icon: Icons.Box },
+                { id: 'costos', label: 'Costos Fijos', icon: Icons.Calculator },
+                { id: 'recetas', label: 'Mis Recetas', icon: Icons.Chef },
+                { id: 'catalogo', label: 'Catálogo', icon: Icons.List },
+            ];
+
+            return (
+                <div className="flex h-screen print:h-auto print:block bg-[#f9fafb] font-sans">
+                    {/* Sidebar Desktop (Oculto en impresión) */}
+                    <aside className="hidden md:flex flex-col w-64 bg-white border-r border-gray-200 h-full no-print shadow-sm z-10 relative">
+                        <div className="p-6">
+                            <h1 className="text-2xl font-bold tracking-tight text-gray-900 leading-tight">
+                                EMPIIU<span className="text-brand-600">.</span><br/>
+                                <span className="text-xs font-normal text-gray-500 uppercase tracking-widest mt-1 block">Costos Pro</span>
+                            </h1>
+                        </div>
+                        <nav className="flex-1 px-4 space-y-1">
+                            {tabs.map(tab => {
+                                const isActive = activeTab === tab.id;
+                                const Icon = tab.icon;
+                                return (
+                                    <button 
+                                        key={tab.id}
+                                        onClick={() => setActiveTab(tab.id)}
+                                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+                                            isActive 
+                                                ? 'bg-brand-50 text-brand-700 shadow-sm border border-brand-100' 
+                                                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 border border-transparent'
+                                        }`}
+                                    >
+                                        <div className={`${isActive ? 'text-brand-600' : 'text-gray-400'}`}>
+                                            <Icon />
+                                        </div>
+                                        {tab.label}
+                                    </button>
+                                );
+                            })}
+                        </nav>
+                        <div className="p-4 border-t border-gray-100 text-xs text-gray-400 text-center">
+                            Datos guardados localmente
+                        </div>
+                    </aside>
+
+                    {/* Navbar Mobile (Oculto en impresión) */}
+                    <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-50 flex justify-around p-2 pb-safe no-print">
+                        {tabs.map(tab => {
+                            const isActive = activeTab === tab.id;
+                            const Icon = tab.icon;
+                            return (
+                                <button 
+                                    key={tab.id}
+                                    onClick={() => setActiveTab(tab.id)}
+                                    className={`flex flex-col items-center p-2 rounded-lg transition-colors ${isActive ? 'text-brand-600' : 'text-gray-500'}`}
+                                >
+                                    <Icon />
+                                    <span className="text-[10px] font-medium mt-1">{tab.label.split(' ')[0]}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* Main Content */}
+                    <main className="flex-1 h-screen print:h-auto overflow-y-auto print:overflow-visible pb-24 md:pb-8 print:pb-0 hide-scrollbar">
+                        {/* Header móvil */}
+                        <header className="md:hidden bg-white p-4 border-b border-gray-200 no-print sticky top-0 z-40">
+                            <h1 className="text-xl font-bold text-gray-900">EMPIIU<span className="text-brand-600">.</span></h1>
+                        </header>
+
+                        <div className="p-4 md:p-8 pt-6">
+                            {activeTab === 'guia' && <Onboarding onStart={() => setActiveTab('inventario')} />}
+                            {activeTab === 'inventario' && <Inventario data={data} setData={setData} />}
+                            {activeTab === 'costos' && <CostosFijos data={data} setData={setData} />}
+                            {activeTab === 'recetas' && <ModuloRecetas data={data} setData={setData} />}
+                            {activeTab === 'catalogo' && <Catalogo data={data} />}
+                        </div>
+                    </main>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Oportunidades | Emprendedores Colombia</title>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#443785',
+                        secondary: '#6a3c9e',
+                        accent: '#ff5701',
+                        light: '#9debf6',
+                        muted: '#747dd8',
+                        fondo: '#f8fafc'
+                    },
+                    borderRadius: {
+                        '3xl': '1.5rem',
+                        '4xl': '2rem'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ocultar barra de scroll en contenedores horizontales para un look mobile más limpio */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body { background-color: #f8fafc; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+
+    <!-- Cabecera -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 rounded-b-4xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-primary tracking-tight">Monitor de Oportunidades 🚀</h1>
+                    <p class="text-sm text-muted mt-1">Convocatorias, ferias y talleres para emprender en Colombia</p>
+                </div>
+                <!-- Buscador -->
+                <div class="relative w-full md:w-96">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <input type="text" id="searchInput" placeholder="Buscar por nombre, organizador o tema..." class="block w-full pl-11 pr-4 py-3 bg-fondo border border-slate-200 rounded-3xl text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Controles de Filtrado Visuales -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <div class="flex flex-col gap-6 mb-8" id="filtersContainer">
+            <!-- Botones de Categorías -->
+            <div>
+                <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Filtrar por Categoría</h3>
+                <!-- Reemplazamos overflow-x-auto por flex-wrap -->
+                <div class="flex flex-wrap gap-3 pb-2" id="categoryFilters">
+                    <button data-cat="all" class="filter-btn-cat active flex-shrink-0 px-5 py-2.5 rounded-3xl text-sm font-medium transition-colors bg-primary text-white border-2 border-primary">
+                        Todos
+                    </button>
+                    <button data-cat="ferias" class="filter-btn-cat flex-shrink-0 px-5 py-2.5 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-accent hover:text-accent">
+                        🎪 Ferias
+                    </button>
+                    <button data-cat="convocatorias" class="filter-btn-cat flex-shrink-0 px-5 py-2.5 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-primary hover:text-primary">
+                        📜 Convocatorias
+                    </button>
+                    <button data-cat="talleres" class="filter-btn-cat flex-shrink-0 px-5 py-2.5 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-secondary hover:text-secondary">
+                        🎓 Talleres
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botones Temporales (Meses) -->
+            <div>
+                <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Cronograma 2026</h3>
+                <!-- Reemplazamos overflow-x-auto por flex-wrap -->
+                <div class="flex flex-wrap gap-2 pb-2" id="monthFilters">
+                    <button data-month="all" class="filter-btn-month active flex-shrink-0 px-4 py-2 rounded-3xl text-sm font-medium transition-colors bg-slate-800 text-white border-2 border-slate-800">
+                        Todos
+                    </button>
+                    <button data-month="05" class="filter-btn-month flex-shrink-0 px-4 py-2 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-slate-800 hover:text-slate-800">Mayo</button>
+                    <button data-month="06" class="filter-btn-month flex-shrink-0 px-4 py-2 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-slate-800 hover:text-slate-800">Junio</button>
+                    <button data-month="07" class="filter-btn-month flex-shrink-0 px-4 py-2 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-slate-800 hover:text-slate-800">Julio</button>
+                    <button data-month="08" class="filter-btn-month flex-shrink-0 px-4 py-2 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-slate-800 hover:text-slate-800">Agosto</button>
+                    <button data-month="09" class="filter-btn-month flex-shrink-0 px-4 py-2 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-slate-800 hover:text-slate-800">Septiembre</button>
+                    <button data-month="10" class="filter-btn-month flex-shrink-0 px-4 py-2 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-slate-800 hover:text-slate-800">Octubre</button>
+                    <button data-month="11" class="filter-btn-month flex-shrink-0 px-4 py-2 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-slate-800 hover:text-slate-800">Noviembre</button>
+                    <button data-month="12" class="filter-btn-month flex-shrink-0 px-4 py-2 rounded-3xl text-sm font-medium transition-colors bg-white text-slate-600 border-2 border-slate-200 hover:border-slate-800 hover:text-slate-800">Diciembre</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parrilla de Resultados -->
+        <div id="resultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Las tarjetas se inyectan dinámicamente aquí -->
+        </div>
+
+        <!-- Paginación -->
+        <div id="paginationContainer" class="flex flex-wrap justify-center items-center gap-2 mt-10 hidden">
+            <!-- Los botones de paginación se inyectan dinámicamente aquí -->
+        </div>
+        
+        <!-- Estado Vacío (Oculto por defecto) -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-20 text-center">
+            <span class="text-5xl mb-4">🔍</span>
+            <h3 class="text-lg font-semibold text-slate-700">No se encontraron resultados</h3>
+            <p class="text-slate-500 mt-2">Intenta cambiar los filtros o tu término de búsqueda.</p>
+        </div>
+
+    </main>
+
+    <script>
+        // --- 1. DATASET DE EVENTOS (Mayo - Diciembre 2026) ---
+        const events = [
+            // MAYO
+            { id: 1, title: "Fondo Emprender - Multisectorial", category: "convocatorias", org: "SENA", startDate: "20260510", endDate: "20260615", displayDate: "10 May - 15 Jun 2026", month: "05", location: "Nacional (Virtual / Presencial)", link: "https://www.fondoemprender.com", desc: "Capital semilla para emprendedores y planes de negocio de cualquier sector económico en Colombia.", whatsapp: null },
+            { id: 2, title: "Feria de Jóvenes Empresarios", category: "ferias", org: "CCB", startDate: "20260515", endDate: "20260518", displayDate: "15 May - 18 May 2026", month: "05", location: "Corferias, Bogotá", link: "https://www.corferias.com", desc: "Plataforma comercial para mostrar el talento de los jóvenes emprendedores de Bogotá y la región.", whatsapp: "573001234501" },
+            { id: 3, title: "Taller: Finanzas para Startups", category: "talleres", org: "Ruta N", startDate: "20260520", endDate: "20260521", displayDate: "20 May - 21 May 2026", month: "05", location: "Complejo Ruta N, Medellín", link: "https://rutanmedellin.org", desc: "Capacitación práctica en modelaje financiero, flujo de caja y preparación para inversión.", whatsapp: null },
+            { id: 4, title: "Feria Hecho en Bogotá", category: "ferias", org: "Sec. Desarrollo Económico", startDate: "20260522", endDate: "20260524", displayDate: "22 May - 24 May 2026", month: "05", location: "Parque Simón Bolívar, Bogotá", link: "https://desarrolloeconomico.gov.co", desc: "Iniciativa para impulsar la compra local y visibilizar emprendimientos de la capital.", whatsapp: "573100000001" },
+            { id: 5, title: "Capital Semilla Medellín", category: "convocatorias", org: "Alcaldía de Medellín", startDate: "20260505", endDate: "20260530", displayDate: "05 May - 30 May 2026", month: "05", location: "Medellín", link: "https://www.medellin.gov.co", desc: "Concurso que otorga recursos condonables a emprendedores y mipymes de la ciudad.", whatsapp: null },
+            { id: 6, title: "Taller: Marketing para Pymes", category: "talleres", org: "Cámara de Comercio de Cali", startDate: "20260528", endDate: "20260528", displayDate: "28 May 2026", month: "05", location: "Sede Principal, Cali", link: "https://www.ccc.org.co", desc: "Estrategias de pauta digital, redes sociales y posicionamiento orgánico para pequeños negocios.", whatsapp: null },
+            { id: 7, title: "Convocatoria Valle E", category: "convocatorias", org: "Red de Emprendimiento del Valle", startDate: "20260501", endDate: "20260525", displayDate: "01 May - 25 May 2026", month: "05", location: "Valle del Cauca", link: "https://www.vallee.org", desc: "Programa de acompañamiento y aceleración para emprendimientos de alto impacto en el Valle.", whatsapp: null },
+
+            // JUNIO
+            { id: 8, title: "Feria EVA Spring Edition", category: "ferias", org: "Feria EVA", startDate: "20260604", endDate: "20260614", displayDate: "04 Jun - 14 Jun 2026", month: "06", location: "Parque 93 y zona T, Bogotá", link: "https://www.feriaeva.co", desc: "Plataforma comercial para marcas de mujeres emprendedoras en un ambiente tipo boulevard.", whatsapp: "573001234567" },
+            { id: 9, title: "Convocatoria Mujeres Tech", category: "convocatorias", org: "MinTIC", startDate: "20260601", endDate: "20260630", displayDate: "01 Jun - 30 Jun 2026", month: "06", location: "Nacional (Virtual)", link: "https://mintic.gov.co", desc: "Apoyo financiero y formativo para startups tecnológicas lideradas exclusivamente por mujeres.", whatsapp: null },
+            { id: 10, title: "Taller: Ventas B2B", category: "talleres", org: "Connect Bogotá", startDate: "20260610", endDate: "20260611", displayDate: "10 Jun - 11 Jun 2026", month: "06", location: "Centro de Convenciones, Bogotá", link: "https://connectbogota.org", desc: "Metodologías de prospección, negociación y cierre de ventas para empresas que venden a empresas.", whatsapp: null },
+            { id: 11, title: "ExpoBelleza Medellín", category: "ferias", org: "Plaza Mayor", startDate: "20260618", endDate: "20260621", displayDate: "18 Jun - 21 Jun 2026", month: "06", location: "Plaza Mayor, Medellín", link: "https://expobellezamedellin.com", desc: "Feria internacional de la belleza, cosmética y cuidado personal para marcas emergentes.", whatsapp: "573201112233" },
+            { id: 12, title: "ALDEA Escala", category: "convocatorias", org: "iNNpulsa Colombia", startDate: "20260615", endDate: "20260720", displayDate: "15 Jun - 20 Jul 2026", month: "06", location: "Nacional", link: "https://innpulsacolombia.com", desc: "Ruta de acompañamiento especializado para potenciar emprendimientos innovadores de alto impacto.", whatsapp: null },
+            { id: 13, title: "Taller: Design Thinking", category: "talleres", org: "Cámara de Comercio de Barranquilla", startDate: "20260625", endDate: "20260626", displayDate: "25 Jun - 26 Jun 2026", month: "06", location: "Sede Centro, Barranquilla", link: "https://www.camarabaq.org.co", desc: "Taller inmersivo para la ideación y prototipado rápido de productos centrados en el usuario.", whatsapp: null },
+            { id: 14, title: "Agroexpo Emprende", category: "ferias", org: "Corferias", startDate: "20260628", endDate: "20260705", displayDate: "28 Jun - 05 Jul 2026", month: "06", location: "Corferias, Bogotá", link: "https://agroexpo.com", desc: "Pabellón especial dedicado a emprendedores del sector agroindustrial y agrotech.", whatsapp: "573150009988" },
+
+            // JULIO
+            { id: 15, title: "Vassar Feria II Edición", category: "ferias", org: "Asociación Vassar", startDate: "20260715", endDate: "20260720", displayDate: "15 Jul - 20 Jul 2026", month: "07", location: "Parque El Country, Bogotá", link: "https://vassar.com.co", desc: "Espacio de diseño, moda y gastronomía impulsando la economía creativa local y pymes colombianas.", whatsapp: "573109876543" },
+            { id: 16, title: "Colombiamoda - Eje Emprendedores", category: "ferias", org: "Inexmoda", startDate: "20260721", endDate: "20260723", displayDate: "21 Jul - 23 Jul 2026", month: "07", location: "Plaza Mayor, Medellín", link: "https://colombiamoda.com", desc: "Muestra comercial para marcas independientes de moda, calzado y marroquinería.", whatsapp: "573005554433" },
+            { id: 17, title: "Programa Apps.co", category: "convocatorias", org: "MinTIC", startDate: "20260701", endDate: "20260815", displayDate: "01 Jul - 15 Ago 2026", month: "07", location: "Nacional (Virtual)", link: "https://apps.co", desc: "Descubrimiento y crecimiento de negocios digitales. Orientado a emprendedores del sector TI.", whatsapp: null },
+            { id: 18, title: "Taller: Pitch para Inversores", category: "talleres", org: "Endeavor Colombia", startDate: "20260710", endDate: "20260710", displayDate: "10 Jul 2026", month: "07", location: "WeWork 93, Bogotá", link: "https://endeavor.org.co", desc: "Aprende a estructurar un deck de inversión y presentar tu modelo de negocio ante fondos de capital.", whatsapp: null },
+            { id: 19, title: "Convocatoria Destapa Futuro", category: "convocatorias", org: "Fundación Bavaria", startDate: "20260705", endDate: "20260805", displayDate: "05 Jul - 05 Ago 2026", month: "07", location: "Nacional", link: "https://www.fundacionbavaria.dev", desc: "Apoyo a emprendedores con soluciones sostenibles para la cadena de valor del sector bebidas.", whatsapp: null },
+            { id: 20, title: "Feria Sabor Barranquilla", category: "ferias", org: "Corferias / Cruz Roja", startDate: "20260725", endDate: "20260728", displayDate: "25 Jul - 28 Jul 2026", month: "07", location: "Puerta de Oro, Barranquilla", link: "https://saborbarranquilla.com", desc: "El evento gastronómico más importante del Caribe, con zona para microempresas de alimentos.", whatsapp: "573172223344" },
+            { id: 21, title: "Taller: Legalidad para Startups", category: "talleres", org: "Cámara de Comercio de Bogotá", startDate: "20260718", endDate: "20260718", displayDate: "18 Jul 2026", month: "07", location: "Virtual", link: "https://www.ccb.org.co", desc: "Conceptos básicos de constitución, propiedad intelectual, contratos laborales y comerciales.", whatsapp: null },
+
+            // AGOSTO
+            { id: 22, title: "Feria del Hogar - Pabellón Emprende", category: "ferias", org: "Corferias", startDate: "20260820", endDate: "20260906", displayDate: "20 Ago - 06 Sep 2026", month: "08", location: "Corferias, Bogotá", link: "https://feriadelhogar.com", desc: "Exhibición de artículos de decoración, muebles y estilo de vida de fabricantes nacionales.", whatsapp: "573109998877" },
+            { id: 23, title: "Convocatoria Crea Digital", category: "convocatorias", org: "MinCultura / MinTIC", startDate: "20260801", endDate: "20260830", displayDate: "01 Ago - 30 Ago 2026", month: "08", location: "Nacional", link: "https://mincultura.gov.co", desc: "Cofinanciación para el desarrollo de videojuegos, contenidos transmedia y series digitales.", whatsapp: null },
+            { id: 24, title: "Taller: Growth Hacking", category: "talleres", org: "HubBOG", startDate: "20260812", endDate: "20260814", displayDate: "12 Ago - 14 Ago 2026", month: "08", location: "Campus HubBOG, Bogotá", link: "https://hubbog.com", desc: "Estrategias de crecimiento acelerado y adquisición de usuarios a bajo costo para negocios digitales.", whatsapp: null },
+            { id: 25, title: "Nextcar (Accesorios y Servicios)", category: "ferias", org: "Corferias", startDate: "20260810", endDate: "20260813", displayDate: "10 Ago - 13 Ago 2026", month: "08", location: "Corferias, Bogotá", link: "https://nextcar.com.co", desc: "Muestra para emprendimientos dedicados a servicios automotrices, accesorios y tecnología vehicular.", whatsapp: "573123334455" },
+            { id: 26, title: "Concurso Ventures", category: "convocatorias", org: "Corporación Ventures", startDate: "20260805", endDate: "20260915", displayDate: "05 Ago - 15 Sep 2026", month: "08", location: "Nacional", link: "https://ventures.com.co", desc: "Concurso nacional de emprendimiento para proyectos con impacto social, ambiental o tecnológico.", whatsapp: null },
+            { id: 27, title: "Taller: Liderazgo Femenino", category: "talleres", org: "Mujeres Tech Colombia", startDate: "20260825", endDate: "20260826", displayDate: "25 Ago - 26 Ago 2026", month: "08", location: "Virtual", link: "https://mujerestech.co", desc: "Desarrollo de habilidades directivas, negociación y empoderamiento para fundadoras.", whatsapp: null },
+            { id: 28, title: "Emprende País", category: "convocatorias", org: "Fundación Bolívar Davivienda", startDate: "20260815", endDate: "20260930", displayDate: "15 Ago - 30 Sep 2026", month: "08", location: "Nacional", link: "https://fundacionbolivardavivienda.org", desc: "Escalamiento empresarial para compañías en etapa de crecimiento con potencial de internacionalización.", whatsapp: null },
+
+            // SEPTIEMBRE
+            { id: 29, title: "SOFA - Emprendimientos Geek", category: "ferias", org: "Corferias", startDate: "20260910", endDate: "20260914", displayDate: "10 Sep - 14 Sep 2026", month: "09", location: "Corferias, Bogotá", link: "https://enelsofa.com", desc: "El mayor evento de cultura pop. Ideal para marcas de cómics, videojuegos, anime y moda alternativa.", whatsapp: "573007778899" },
+            { id: 30, title: "Capital Lab", category: "convocatorias", org: "iNNpulsa Colombia", startDate: "20260901", endDate: "20260930", displayDate: "01 Sep - 30 Sep 2026", month: "09", location: "Nacional", link: "https://innpulsacolombia.com", desc: "Conexión entre startups en fase seed/pre-seed con redes de ángeles inversionistas.", whatsapp: null },
+            { id: 31, title: "Taller: Impuestos para Startups", category: "talleres", org: "Cámara de Comercio de Bogotá", startDate: "20260915", endDate: "20260916", displayDate: "15 Sep - 16 Sep 2026", month: "09", location: "Sede Empresarial Chapinero, Bogotá", link: "https://www.ccb.org.co", desc: "Capacitación intensiva sobre obligaciones tributarias, IVA, Retefuente y beneficios de la Ley Naranja.", whatsapp: null },
+            { id: 32, title: "Feria Universitaria de Negocios", category: "ferias", org: "Red Universitaria", startDate: "20260920", endDate: "20260922", displayDate: "20 Sep - 22 Sep 2026", month: "09", location: "Universidad Javeriana, Bogotá", link: "https://javeriana.edu.co", desc: "Exposición de proyectos de grado y emprendimientos gestados dentro de la academia.", whatsapp: "573112221100" },
+            { id: 33, title: "Taller: IA para Negocios", category: "talleres", org: "Cámara de Comercio de Medellín", startDate: "20260905", endDate: "20260905", displayDate: "05 Sep 2026", month: "09", location: "Sede Poblado, Medellín", link: "https://camaramedellin.com.co", desc: "Cómo implementar herramientas de Inteligencia Artificial para automatizar procesos y mejorar el marketing.", whatsapp: null },
+            { id: 34, title: "Convocatoria Milab", category: "convocatorias", org: "iNNpulsa Colombia", startDate: "20260910", endDate: "20261010", displayDate: "10 Sep - 10 Oct 2026", month: "09", location: "Nacional", link: "https://innpulsacolombia.com", desc: "Laboratorio de innovación pública para resolver retos del Estado a través de GovTechs.", whatsapp: null },
+            { id: 35, title: "Taller: E-commerce Avanzado", category: "talleres", org: "CCCE", startDate: "20260928", endDate: "20260929", displayDate: "28 Sep - 29 Sep 2026", month: "09", location: "Virtual", link: "https://ccce.org.co", desc: "Optimización de conversión, logística de última milla y pasarelas de pago para tiendas online.", whatsapp: null },
+
+            // OCTUBRE
+            { id: 36, title: "Bootcamp Social Tech", category: "talleres", org: "Ruta N / Créame", startDate: "20261005", endDate: "20261007", displayDate: "05 Oct - 07 Oct 2026", month: "10", location: "Complejo Ruta N, Medellín", link: "https://rutanmedellin.org", desc: "Tres días de inmersión para emprendimientos que resuelven retos sociales usando tecnología.", whatsapp: null },
+            { id: 37, title: "Comic Con Colombia", category: "ferias", org: "Planet Comics", startDate: "20261015", endDate: "20261018", displayDate: "15 Oct - 18 Oct 2026", month: "10", location: "Plaza Mayor, Medellín", link: "https://medellin.comicconcolombia.com", desc: "Stands y vitrinas para negocios de entretenimiento, coleccionables e ilustración.", whatsapp: "573155554444" },
+            { id: 38, title: "Innpulsa Mujeres", category: "convocatorias", org: "iNNpulsa Colombia", startDate: "20261001", endDate: "20261030", displayDate: "01 Oct - 30 Oct 2026", month: "10", location: "Nacional", link: "https://innpulsacolombia.com", desc: "Financiación y mentorías para reducir la brecha de género en el ecosistema empresarial.", whatsapp: null },
+            { id: 39, title: "Feria de Economía Circular", category: "ferias", org: "MinAmbiente", startDate: "20261022", endDate: "20261024", displayDate: "22 Oct - 24 Oct 2026", month: "10", location: "Jardín Botánico, Bogotá", link: "https://minambiente.gov.co", desc: "Espacio para emprendimientos verdes, reciclaje, moda sostenible y productos orgánicos.", whatsapp: "573009876543" },
+            { id: 40, title: "Ruta de los Héroes", category: "convocatorias", org: "iNNpulsa Colombia", startDate: "20261010", endDate: "20261110", displayDate: "10 Oct - 10 Nov 2026", month: "10", location: "Varias Ciudades", link: "https://innpulsacolombia.com", desc: "Gira nacional identificando y premiando a los mejores emprendedores de las regiones de Colombia.", whatsapp: null },
+            { id: 41, title: "Taller: Exportación para PYMES", category: "talleres", org: "ProColombia", startDate: "20261018", endDate: "20261019", displayDate: "18 Oct - 19 Oct 2026", month: "10", location: "Centro de Convenciones, Cali", link: "https://procolombia.co", desc: "Ruta exportadora, normatividad aduanera y adaptación de productos para mercados internacionales.", whatsapp: null },
+            { id: 42, title: "Feria Agroindustrial Buga", category: "ferias", org: "Cámara de Comercio de Buga", startDate: "20261028", endDate: "20261031", displayDate: "28 Oct - 31 Oct 2026", month: "10", location: "Coliseo de Ferias, Buga", link: "https://ccbuga.org", desc: "Vitrina comercial para productores, transformadores y agrotechs del occidente colombiano.", whatsapp: "573121112233" },
+
+            // NOVIEMBRE
+            { id: 43, title: "Chocoshow", category: "ferias", org: "Fedecacao / Corferias", startDate: "20261112", endDate: "20261115", displayDate: "12 Nov - 15 Nov 2026", month: "11", location: "Corferias, Bogotá", link: "https://chocoshow.co", desc: "Feria especializada en la cadena productiva del cacao y el chocolate. Ideal para marcas artesanales.", whatsapp: "573144445555" },
+            { id: 44, title: "C Emprende Escalamiento", category: "convocatorias", org: "iNNpulsa Colombia", startDate: "20261101", endDate: "20261130", displayDate: "01 Nov - 30 Nov 2026", month: "11", location: "Nacional", link: "https://innpulsacolombia.com", desc: "Acceso a laboratorios, espacios de coworking y asesores expertos a través de la red C Emprende.", whatsapp: null },
+            { id: 45, title: "Taller: Innovación Abierta", category: "talleres", org: "Connect Bogotá", startDate: "20261105", endDate: "20261105", displayDate: "05 Nov 2026", month: "11", location: "Universidad de los Andes, Bogotá", link: "https://connectbogota.org", desc: "Cómo colaborar con corporativos para desarrollar pilotos y soluciones conjuntas.", whatsapp: null },
+            { id: 46, title: "Feria Bazar de Marcas", category: "ferias", org: "Plaza Mayor", startDate: "20261120", endDate: "20261122", displayDate: "20 Nov - 22 Nov 2026", month: "11", location: "Plaza Mayor, Medellín", link: "https://plazamayor.com.co", desc: "Descuentos y remates de grandes y medianas marcas. Excelente oportunidad de flujo de caja.", whatsapp: "573205556677" },
+            { id: 47, title: "Convocatoria Mega NN", category: "convocatorias", org: "iNNpulsa / CCB", startDate: "20261115", endDate: "20261215", displayDate: "15 Nov - 15 Dic 2026", month: "11", location: "Bogotá y Cundinamarca", link: "https://innpulsacolombia.com", desc: "Programa de mentoría de alto nivel impartido por presidentes de las empresas más grandes del país.", whatsapp: null },
+            { id: 48, title: "Taller: Retención de Clientes", category: "talleres", org: "Cámara de Comercio de Bucaramanga", startDate: "20261110", endDate: "20261111", displayDate: "10 Nov - 11 Nov 2026", month: "11", location: "Sede Principal, Bucaramanga", link: "https://www.camaradirecta.com", desc: "Estrategias de fidelización, CRM y atención al cliente para asegurar recompras.", whatsapp: null },
+            { id: 49, title: "Feria Emprendedores Navideños", category: "ferias", org: "Alcaldía Local", startDate: "20261128", endDate: "20261130", displayDate: "28 Nov - 30 Nov 2026", month: "11", location: "Plaza de Bolívar, Tunja", link: "https://tunja.gov.co", desc: "Apertura de la temporada navideña para artesanos, gastronomía y regalos corporativos.", whatsapp: "573112223344" },
+
+            // DICIEMBRE
+            { id: 50, title: "Feria Buró - Edición Navideña", category: "ferias", org: "Feria Buró", startDate: "20261210", endDate: "20261215", displayDate: "10 Dic - 15 Dic 2026", month: "12", location: "Hacienda Santa Bárbara, Bogotá", link: "https://www.feriaburo.com", desc: "Feria de nuevo diseño colombiano que reúne arte, fotografía, moda y gastronomía.", whatsapp: "573151112233" },
+            { id: 51, title: "Expoartesanías", category: "ferias", org: "Artesanías de Colombia", startDate: "20261204", endDate: "20261217", displayDate: "04 Dic - 17 Dic 2026", month: "12", location: "Corferias, Bogotá", link: "https://expoartesanias.com", desc: "La feria más importante de artesanías de América Latina. Vitrina internacional para el sector tradicional.", whatsapp: "573001112222" },
+            { id: 52, title: "Convocatoria Lab Digital", category: "convocatorias", org: "MinTIC", startDate: "20261201", endDate: "20261230", displayDate: "01 Dic - 30 Dic 2026", month: "12", location: "Nacional (Virtual)", link: "https://mintic.gov.co", desc: "Financiación de prototipos y pruebas de concepto para herramientas de software como servicio (SaaS).", whatsapp: null },
+            { id: 53, title: "Taller: Planeación 2027", category: "talleres", org: "Cámara de Comercio de Pereira", startDate: "20261205", endDate: "20261206", displayDate: "05 Dic - 06 Dic 2026", month: "12", location: "Expofuturo, Pereira", link: "https://www.camarapereira.org.co", desc: "Definición de OKRs, presupuestos y estrategia comercial para el próximo año.", whatsapp: null },
+            { id: 54, title: "Bazar de Diseño Independiente", category: "ferias", org: "Colectivo Creativo", startDate: "20261218", endDate: "20261220", displayDate: "18 Dic - 20 Dic 2026", month: "12", location: "Museo El Castillo, Medellín", link: "https://museoelcastillo.org", desc: "Espacio cultural y comercial para regalos navideños fuera de lo común.", whatsapp: "573105554433" },
+            { id: 55, title: "Emprendimiento Digital Inclusivo", category: "convocatorias", org: "iNNpulsa Colombia", startDate: "20261205", endDate: "20261228", displayDate: "05 Dic - 28 Dic 2026", month: "12", location: "Nacional", link: "https://innpulsacolombia.com", desc: "Convocatoria para proyectos que reduzcan la brecha tecnológica en poblaciones vulnerables.", whatsapp: null },
+            { id: 56, title: "Taller: Cierre Fiscal y Contable", category: "talleres", org: "Secretaría de Hacienda", startDate: "20261210", endDate: "20261210", displayDate: "10 Dic 2026", month: "12", location: "Virtual", link: "https://shd.gov.co", desc: "Preparación de estados financieros, nómina y proyecciones de flujo para el cierre de año fiscal.", whatsapp: null }
+        ];
+
+        // --- 2. CONFIGURACIÓN VISUAL POR CATEGORÍA ---
+        const categoryConfig = {
+            ferias: { colorCls: 'border-accent', textCls: 'text-accent', bgCls: 'bg-accent/10', icon: '🎪', label: 'Feria' },
+            convocatorias: { colorCls: 'border-primary', textCls: 'text-primary', bgCls: 'bg-primary/10', icon: '📜', label: 'Convocatoria' },
+            talleres: { colorCls: 'border-secondary', textCls: 'text-secondary', bgCls: 'bg-secondary/10', icon: '🎓', label: 'Taller' }
+        };
+
+        // --- 3. ESTADO GLOBAL Y PAGINACIÓN ---
+        let currentCategory = 'all';
+        let currentMonth = 'all';
+        let searchQuery = '';
+        
+        let currentPage = 1;
+        const itemsPerPage = 10;
+
+        // --- 4. ELEMENTOS DEL DOM ---
+        const resultsGrid = document.getElementById('resultsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const catButtons = document.querySelectorAll('.filter-btn-cat');
+        const monthButtons = document.querySelectorAll('.filter-btn-month');
+        const paginationContainer = document.getElementById('paginationContainer');
+
+        // --- 5. LÓGICA DE CALENDARIO ---
+        const generateGoogleCalendarLink = (event) => {
+            const baseUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE";
+            const title = encodeURIComponent(event.title);
+            // Formato Google: YYYYMMDD/YYYYMMDD (Eventos de todo el día)
+            const dates = `${event.startDate}/${event.endDate}`;
+            const details = encodeURIComponent(`${event.desc}\n\nOrganiza: ${event.org}\nMás info: ${event.link}`);
+            const location = encodeURIComponent(event.location);
+            return `${baseUrl}&text=${title}&dates=${dates}&details=${details}&location=${location}`;
+        };
+
+        // --- 6. RENDERIZADO DE PAGINACIÓN ---
+        const renderPagination = (totalPages) => {
+            paginationContainer.innerHTML = ''; // Limpiar contenedor
+
+            // Ocultar paginación si solo hay 1 página (o 0)
+            if (totalPages <= 1) {
+                paginationContainer.classList.add('hidden');
+                return;
+            }
+            paginationContainer.classList.remove('hidden');
+
+            // Función auxiliar para subir suavemente
+            const scrollToTop = () => {
+                const headerOffset = 100;
+                const elementPosition = document.getElementById('filtersContainer').getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+            };
+
+            // Botón Anterior
+            const prevBtn = document.createElement('button');
+            prevBtn.innerHTML = `
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Anterior
+            `;
+            prevBtn.className = `flex items-center px-4 py-2 rounded-3xl text-sm font-medium transition-colors border ${currentPage === 1 ? 'text-slate-400 bg-slate-50 border-slate-200 cursor-not-allowed' : 'text-slate-700 bg-white border-slate-300 hover:bg-slate-50'}`;
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderCards();
+                    scrollToTop();
+                }
+            };
+            paginationContainer.appendChild(prevBtn);
+
+            // Botones de número de página (para simplificar UX en mobile limitamos si hay muchas, pero como max son ~6 pags se pueden mostrar todas)
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.innerText = i;
+                pageBtn.className = `w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium transition-colors border ${i === currentPage ? 'bg-primary text-white border-primary shadow-md' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`;
+                pageBtn.onclick = () => {
+                    currentPage = i;
+                    renderCards();
+                    scrollToTop();
+                };
+                paginationContainer.appendChild(pageBtn);
+            }
+
+            // Botón Siguiente
+            const nextBtn = document.createElement('button');
+            nextBtn.innerHTML = `
+                Siguiente
+                <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            `;
+            nextBtn.className = `flex items-center px-4 py-2 rounded-3xl text-sm font-medium transition-colors border ${currentPage === totalPages ? 'text-slate-400 bg-slate-50 border-slate-200 cursor-not-allowed' : 'text-slate-700 bg-white border-slate-300 hover:bg-slate-50'}`;
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderCards();
+                    scrollToTop();
+                }
+            };
+            paginationContainer.appendChild(nextBtn);
+        };
+
+        // --- 7. RENDERIZADO DE TARJETAS ---
+        const renderCards = () => {
+            resultsGrid.innerHTML = ''; // Limpiar grilla
+
+            // 7.1. Filtrar Data
+            const filteredEvents = events.filter(e => {
+                const matchCat = currentCategory === 'all' || e.category === currentCategory;
+                const matchMonth = currentMonth === 'all' || e.month === currentMonth;
+                const searchLower = searchQuery.toLowerCase();
+                const matchSearch = e.title.toLowerCase().includes(searchLower) || 
+                                    e.org.toLowerCase().includes(searchLower) || 
+                                    e.desc.toLowerCase().includes(searchLower);
+                return matchCat && matchMonth && matchSearch;
+            });
+
+            // 7.2. Manejar Estado Vacío
+            if (filteredEvents.length === 0) {
+                resultsGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                paginationContainer.classList.add('hidden'); // Ocultar paginación si no hay data
+                return;
+            } else {
+                resultsGrid.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+            }
+
+            // 7.3. Calcular paginación sobre los resultados filtrados
+            const totalItems = filteredEvents.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            
+            // Seguridad: Si la página actual es mayor al total por un cambio de filtro, resetear a 1
+            if (currentPage > totalPages) currentPage = 1;
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedEvents = filteredEvents.slice(startIndex, endIndex);
+
+            // 7.4. Construir HTML de las tarjetas (ahora usando paginatedEvents)
+            paginatedEvents.forEach(e => {
+                const config = categoryConfig[e.category];
+                
+                // Botón WhatsApp (Sólo Ferias y si existe el número)
+                const waBtn = (e.category === 'ferias' && e.whatsapp) 
+                    ? `<a href="https://wa.me/${e.whatsapp}?text=Hola,%20me%20interesa%20participar%20en%20${encodeURIComponent(e.title)}" target="_blank" class="w-full flex justify-center items-center gap-2 mt-2 py-3 bg-[#25D366] hover:bg-[#1da851] text-white rounded-3xl font-medium text-sm transition-colors shadow-sm">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.441-1.273.6-1.446c.153-.166.336-.208.453-.208.116 0 .232 0 .332.005.106.005.244-.04.381.287.144.347.491 1.201.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/></svg>
+                        Contactar Asesor
+                       </a>`
+                    : '';
+
+                // Botón Add to Calendar
+                const calLink = generateGoogleCalendarLink(e);
+
+                const cardHtml = `
+                    <article class="bg-white rounded-3xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border-t-8 ${config.colorCls} overflow-hidden flex flex-col hover:shadow-[0_8px_30px_-4px_rgba(0,0,0,0.1)] transition-all duration-300">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <!-- Header de tarjeta -->
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${config.bgCls} ${config.textCls}">
+                                    ${config.icon} ${config.label}
+                                </span>
+                                <span class="text-xs font-medium text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
+                                    ${e.org}
+                                </span>
+                            </div>
+                            
+                            <!-- Contenido -->
+                            <h2 class="text-xl font-bold text-slate-800 leading-tight mb-2">${e.title}</h2>
+                            <p class="text-sm text-slate-500 mb-4 flex-grow line-clamp-3">${e.desc}</p>
+                            
+                            <!-- Metadatos -->
+                            <div class="space-y-2 mb-6">
+                                <div class="flex items-center text-sm text-slate-600">
+                                    <svg class="w-4 h-4 mr-2 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    ${e.displayDate}
+                                </div>
+                                <div class="flex items-center text-sm text-slate-600">
+                                    <svg class="w-4 h-4 mr-2 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    <span class="truncate">${e.location}</span>
+                                </div>
+                            </div>
+
+                            <!-- Acciones -->
+                            <div class="mt-auto space-y-2">
+                                <div class="flex gap-2">
+                                    <a href="${e.link}" target="_blank" class="flex-grow text-center py-3 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-3xl font-medium text-sm transition-colors border border-slate-200">
+                                        Sitio Oficial
+                                    </a>
+                                    <a href="${calLink}" target="_blank" class="flex items-center justify-center px-4 bg-light/30 hover:bg-light/50 text-primary rounded-3xl transition-colors tooltip relative group" title="Añadir a Google Calendar">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                    </a>
+                                </div>
+                                ${waBtn}
+                            </div>
+                        </div>
+                    </article>
+                `;
+                resultsGrid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+
+            // 7.5 Llamar a renderizar los controles de paginación
+            renderPagination(totalPages);
+        };
+
+        // --- 8. EVENT LISTENERS ---
+        
+        // Buscador
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            currentPage = 1; // Volver a pág 1 al buscar
+            renderCards();
+        });
+
+        // Filtrado por Categoría (Estilos y Lógica)
+        catButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Actualizar estado y resetear página
+                currentCategory = btn.dataset.cat;
+                currentPage = 1;
+                
+                // Reiniciar estilos de todos los botones de categoría
+                catButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white', 'border-primary');
+                    b.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                });
+
+                // Aplicar estilo al botón activo
+                if (currentCategory === 'all') {
+                    btn.classList.replace('bg-white', 'bg-primary');
+                    btn.classList.replace('text-slate-600', 'text-white');
+                    btn.classList.replace('border-slate-200', 'border-primary');
+                } else if (currentCategory === 'ferias') {
+                    btn.classList.replace('bg-white', 'bg-accent');
+                    btn.classList.replace('text-slate-600', 'text-white');
+                    btn.classList.replace('border-slate-200', 'border-accent');
+                } else if (currentCategory === 'convocatorias') {
+                    btn.classList.replace('bg-white', 'bg-primary');
+                    btn.classList.replace('text-slate-600', 'text-white');
+                    btn.classList.replace('border-slate-200', 'border-primary');
+                } else if (currentCategory === 'talleres') {
+                    btn.classList.replace('bg-white', 'bg-secondary');
+                    btn.classList.replace('text-slate-600', 'text-white');
+                    btn.classList.replace('border-slate-200', 'border-secondary');
+                }
+
+                renderCards();
+            });
+        });
+
+        // Filtrado por Mes (Estilos y Lógica)
+        monthButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                currentMonth = btn.dataset.month;
+                currentPage = 1; // Resetear página al filtrar
+
+                // Reiniciar estilos
+                monthButtons.forEach(b => {
+                    b.classList.remove('bg-slate-800', 'text-white', 'border-slate-800');
+                    b.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                });
+
+                // Activar actual
+                btn.classList.replace('bg-white', 'bg-slate-800');
+                btn.classList.replace('text-slate-600', 'text-white');
+                btn.classList.replace('border-slate-200', 'border-slate-800');
+
+                renderCards();
+            });
+        });
+
+        // --- 9. INICIALIZACIÓN ---
+        renderCards();
+
+    </script>
+</body>
+</html>

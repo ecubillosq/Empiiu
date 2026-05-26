@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Diagnóstico Estratégico Empresarial</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6C5CE7',
+                        secondary: '#A29BFE',
+                        accent: '#00CEC9',
+                        dark: '#2D3436',
+                        subtext: '#636E72',
+                        borderline: '#DFE6E9',
+                        purewhite: '#FFFFFF'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 10px 30px -5px rgba(108, 92, 231, 0.08)',
+                        'floating': '0 20px 40px -10px rgba(0, 0, 0, 0.05)',
+                        'input': '0 2px 4px rgba(0,0,0,0.02) inset',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilos base obligatorios */
+        body {
+            background-color: #FFFFFF !important;
+            color: #2D3436;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ocultar scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DFE6E9;
+            border-radius: 10px;
+        }
+
+        /* Animaciones suaves */
+        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .slide-up { animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Elementos de formulario SaaS */
+        .saas-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #DFE6E9;
+            border-radius: 0.75rem;
+            background-color: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02) inset;
+            transition: all 0.2s ease;
+            color: #2D3436;
+            font-size: 0.95rem;
+        }
+        .saas-input:focus {
+            outline: none;
+            border-color: #6C5CE7;
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+        }
+        .saas-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2D3436;
+            margin-bottom: 0.4rem;
+        }
+
+        textarea:focus, input:focus, select:focus, button:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+            border-color: #6C5CE7;
+        }
+
+        /* Custom Radio Buttons */
+        .custom-radio input[type="radio"] { display: none; }
+        .custom-radio label {
+            border: 1px solid #DFE6E9;
+            border-radius: 10px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            text-align: center;
+            height: 100%;
+            font-size: 0.9rem;
+        }
+        .custom-radio input[type="radio"]:checked + label {
+            border-color: #6C5CE7;
+            background-color: rgba(108, 92, 231, 0.05);
+            color: #6C5CE7;
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.1);
+        }
+
+        /* Recording Pulsing */
+        .recording-pulse {
+            animation: pulseRecord 1.5s infinite;
+        }
+        @keyframes pulseRecord {
+            0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(231, 76, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+        }
+        
+        /* Stepper Scroller */
+        .stepper-container::-webkit-scrollbar { height: 4px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-secondary selection:text-purewhite">
+
+    <!-- Navbar Global y Barra de Progreso CRÍTICA -->
+    <header class="fixed top-0 w-full bg-white border-b border-borderline z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-purewhite">
+                    <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                </div>
+                <h1 class="font-heading font-semibold text-dark text-base hidden sm:block">Diagnóstico Pro</h1>
+            </div>
+            
+            <!-- Acciones -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button onclick="resetProgress()" class="hidden items-center text-xs font-semibold text-subtext hover:text-red-500 transition-colors" id="btn-reset">
+                    <i data-lucide="rotate-ccw" class="w-3 h-3 mr-1"></i> Reiniciar
+                </button>
+                <button onclick="handleSaveClick()" class="flex items-center gap-2 text-sm font-medium text-dark bg-white border border-borderline px-3 py-1.5 rounded-lg hover:border-primary hover:text-primary transition-colors">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Guardar y continuar después</span>
+                    <span class="sm:hidden">Guardar</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Bar Super Visible -->
+        <div id="progress-container" class="w-full bg-gray-50 border-t border-borderline px-4 sm:px-6 py-3 hidden flex-col transition-all">
+            <div class="max-w-6xl mx-auto w-full flex items-center justify-between mb-2">
+                <span id="step-indicator" class="text-xs sm:text-sm font-bold text-primary tracking-wide uppercase">Paso 1 de 8 <span class="text-subtext font-medium ml-1" id="step-name">- Datos Personales</span></span>
+                <span id="progress-percentage" class="text-sm font-bold text-dark">0%</span>
+            </div>
+            <div class="max-w-6xl mx-auto w-full h-2.5 bg-borderline rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-primary transition-all duration-700 ease-out relative" style="width: 0%">
+                    <div class="absolute top-0 left-0 bottom-0 right-0 overflow-hidden">
+                        <div class="w-full h-full bg-white/20" style="background-image: linear-gradient(45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent); background-size: 1rem 1rem; animation: progress-stripes 1s linear infinite;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HOJA DE RUTA / STEPPER DE SECCIONES -->
+            <div id="section-stepper" class="max-w-6xl mx-auto w-full mt-3 pt-3 border-t border-borderline/50 flex items-center gap-2 overflow-x-auto stepper-container pb-1 hidden">
+                <!-- Se inyecta por JS -->
+            </div>
+        </div>
+    </header>
+
+    <style>
+        @keyframes progress-stripes {
+            from { background-position: 1rem 0; }
+            to { background-position: 0 0; }
+        }
+    </style>
+
+    <!-- Main Content Area -->
+    <main id="app-root" class="flex-grow pt-40 pb-24 px-4 sm:px-6 flex flex-col items-center justify-center min-h-[calc(100vh-80px)]">
+        <!-- El contenido se inyecta dinámicamente aquí -->
+    </main>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-dark text-purewhite px-6 py-3 rounded-full font-medium text-sm shadow-floating flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+        <span id="toast-msg">Progreso guardado correctamente</span>
+    </div>
+
+    <!-- SCRIPT DE LÓGICA Y ARQUITECTURA -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. ARQUITECTURA BASE Y CONECTIVIDAD (CONFIG)
+        // ---------------------------------------------------------
+        
+        const CONFIG = {
+            mode: "local", // "local" o "api"
+            apiUrl: "",
+            supabaseUrl: "", // Ej: "https://xyzcompany.supabase.co"
+            supabaseKey: ""  // Ej: "public-anon-key"
+        };
+
+        async function saveData(section, data) {
+            if (CONFIG.mode === "local") {
+                localStorage.setItem(section, JSON.stringify(data));
+            } else {
+                // INTEGRACIÓN FUTURA (Supabase / API propia)
+                /* ... */
+            }
+        }
+
+        async function loadData(section) {
+            if (CONFIG.mode === "local") {
+                const item = localStorage.getItem(section);
+                return item ? JSON.parse(item) : null;
+            } else {
+                return null;
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 2. CONFIGURACIÓN DEL FORMULARIO Y DATOS
+        // ---------------------------------------------------------
+        const MIN_CHARS = 180;
+        const MAX_AUDIO_TIME = 180; // 3 minutos
+        const MAX_FILE_MB = 5;
+        const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
+
+        let formData = {
+            user: { email: '', firstName: '', lastName: '', phone: '' },
+            business: { name: '', time: '', sector: '', teamSize: '', sales: '', websiteUrl: '', instaUrl: '', otherUrl: '' },
+            marketing: {},
+            finance: {},
+            legal: {},
+            sales: {},
+            customer_service: {}
+        };
+
+        const SECTORS = [
+            "Ganadería", "Agricultura", "Industria textil", "Alimentos y bebidas", 
+            "Arte y artesanías", "Accesorios y diseño", "Electrodomésticos", "Juguetería", 
+            "Hoteles y servicios turísticos", "Restaurantes y cafés", "Transporte", 
+            "Entretenimiento", "Medios de comunicación", "Marketing y publicidad", 
+            "Consultoría", "Tecnología", "Educación", "Diseño", "Servicios de bienestar"
+        ];
+
+        const SECTIONS_ORDER = ['marketing', 'finance', 'legal', 'sales', 'customer_service'];
+        const SECTION_NAMES = {
+            marketing: 'Marketing',
+            finance: 'Finanzas',
+            legal: 'Legal',
+            sales: 'Ventas',
+            customer_service: 'Serv. al Cliente'
+        };
+
+        // Banco de preguntas (Optimizado para 8-15 preguntas por área con branching)
+        const questionsSchema = [
+            // --- MARKETING Y MARCA (Base: 9 | Root: 1 | Branches: 2) -> Total camino: 12
+            { id: 'm1', section: 'marketing', text: '¿Tu emprendimiento tiene un logo y una identidad visual definida (colores, tipografía, estilo)?' },
+            { id: 'm2', section: 'marketing', text: '¿Tienes una estrategia clara para comunicar tu propuesta de valor en redes o medios digitales?' },
+            { id: 'm3', section: 'marketing', text: '¿Tienes un plan o calendario de contenidos?' },
+            { id: 'm4', section: 'marketing', text: '¿Sabes qué tipo de contenido conecta mejor con tu audiencia?' },
+            { id: 'm6', section: 'marketing', text: '¿Tienes página web o landing page operativas?' },
+            { id: 'm7', section: 'marketing', text: '¿Usas herramientas para medir tus resultados (alcance, clics, conversiones)?' },
+            { id: 'm8', section: 'marketing', text: '¿Tienes definida una propuesta de valor clara que te diferencie?' },
+            { id: 'm9', section: 'marketing', text: '¿Has hecho colaboraciones o alianzas para ampliar tu alcance orgánico?' },
+            { id: 'm10', section: 'marketing', text: '¿Tienes un presupuesto mensual asignado exclusivamente para marketing?' },
+            
+            { id: 'm5_root', section: 'marketing', text: '¿Has invertido en publicidad digital paga (Meta Ads, Google Ads, TikTok Ads)?', isBranchRoot: true },
+            { id: 'm_adv1', section: 'marketing', dependsOn: { q: 'm5_root', val: 'SÍ' }, text: '¿Mides el Retorno de Inversión (ROAS) de tus campañas publicitarias y cuál es tu principal canal de pauta?' },
+            { id: 'm_adv2', section: 'marketing', dependsOn: { q: 'm5_root', val: 'SÍ' }, text: '¿Gestionas la publicidad internamente (in-house) o tienes una agencia/freelancer? Describe tu experiencia.' },
+            { id: 'm_bas1', section: 'marketing', dependsOn: { q: 'm5_root', val: 'NO' }, text: '¿Por qué aún no has invertido en publicidad paga? (Falta de presupuesto, conocimiento, no lo crees necesario).' },
+            { id: 'm_bas2', section: 'marketing', dependsOn: { q: 'm5_root', val: 'NO' }, text: 'Al no tener pauta, ¿cuál es tu principal estrategia orgánica para conseguir nuevos clientes?' },
+
+            // --- FINANZAS (Base: 5 | Root: 1 | Branch SÍ: 5 | Branch NO: 3) -> Total camino: 11 o 9
+            { id: 'f1', section: 'finance', text: '¿Cuentas con un presupuesto mensual o anual definido para tu operación?' },
+            { id: 'f2', section: 'finance', text: '¿Tienes deudas o compromisos financieros vigentes relacionados exclusivamente al negocio?' },
+            { id: 'f3', section: 'finance', text: '¿Usas alguna herramienta digital (software, Excel avanzado) para tu control general?' },
+            { id: 'f4', section: 'finance', text: '¿Tienes completamente separado tu dinero personal del dinero del negocio (cuentas distintas)?' },
+            { id: 'f5', section: 'finance', text: '¿Tienes una política o estrategia clara para reinvertir las utilidades en el negocio?' },
+            
+            { id: 'f_root', section: 'finance', text: '¿Llevas un registro mensual estricto de todos tus ingresos, gastos y costos operativos?', isBranchRoot: true },
+            { id: 'f_adv1', section: 'finance', dependsOn: { q: 'f_root', val: 'SÍ' }, text: '¿Tienes definido exactamente cuánto te cuesta producir o vender cada unidad de tu producto/servicio?' },
+            { id: 'f_adv2', section: 'finance', dependsOn: { q: 'f_root', val: 'SÍ' }, text: '¿Sabes cuántas unidades/servicios debes vender al mes para llegar a tu punto de equilibrio?' },
+            { id: 'f_adv3', section: 'finance', dependsOn: { q: 'f_root', val: 'SÍ' }, text: '¿Realizas proyecciones de flujo de caja a futuro (ej. 3 o 6 meses)?' },
+            { id: 'f_adv4', section: 'finance', dependsOn: { q: 'f_root', val: 'SÍ' }, text: '¿Sabes cuál es el margen de rentabilidad neto de tu negocio en la actualidad?' },
+            { id: 'f_adv5', section: 'finance', dependsOn: { q: 'f_root', val: 'SÍ' }, text: 'Basado en tus estados financieros, ¿sabes cuánto vale tu negocio comercialmente hoy?' },
+            { id: 'f_bas1', section: 'finance', dependsOn: { q: 'f_root', val: 'NO' }, text: '¿Cuáles son las principales razones por las que no llevas un control estricto actualmente?' },
+            { id: 'f_bas2', section: 'finance', dependsOn: { q: 'f_root', val: 'NO' }, text: '¿Qué tipo de información crees que te hace falta para organizar tus números?' },
+            { id: 'f_bas3', section: 'finance', dependsOn: { q: 'f_root', val: 'NO' }, text: '¿Qué herramientas o metodologías has intentado aplicar en el pasado sin éxito?' },
+
+            // --- LEGAL (Base: 8 | Root: 1 | Branch SÍ: 2 | Branch NO: 2) -> Total camino: 11
+            { id: 'l2', section: 'legal', text: '¿Tienes contratos estructurados y firmados con proveedores clave o clientes grandes?' },
+            { id: 'l3', section: 'legal', text: '¿Tienes claridad sobre tus obligaciones tributarias (impuestos locales y nacionales)?' },
+            { id: 'l4', section: 'legal', text: '¿Registraste oficialmente el nombre y logo de tu marca ante la SIC u otra entidad?' },
+            { id: 'l5', section: 'legal', text: '¿Cumples con normativas de protección de datos personales (Ley Habeas Data) con tus clientes?' },
+            { id: 'l6', section: 'legal', text: '¿Tienes políticas internas (manuales de convivencia/contratos laborales) para tu equipo?' },
+            { id: 'l7', section: 'legal', text: '¿Tienes identificados claramente los riesgos legales de tu actividad económica particular?' },
+            { id: 'l8', section: 'legal', text: '¿Cuentas con asesoría legal o contable periódica para prevenir sanciones?' },
+            { id: 'l9', section: 'legal', text: '¿Tienes seguros o mecanismos de protección del negocio (contra daños, responsabilidad civil, etc)?' },
+            
+            { id: 'l1_root', section: 'legal', text: '¿Tu negocio está formalmente registrado ante Cámara de Comercio y tienes RUT activo?', isBranchRoot: true },
+            { id: 'l_adv1', section: 'legal', dependsOn: { q: 'l1_root', val: 'SÍ' }, text: '¿Realizas la renovación de tu matrícula mercantil a tiempo y mantienes tus actas al día?' },
+            { id: 'l_adv2', section: 'legal', dependsOn: { q: 'l1_root', val: 'SÍ' }, text: '¿Aprovechas algún beneficio tributario por tu figura jurídica o por el tipo de contratación que manejas?' },
+            { id: 'l_bas1', section: 'legal', dependsOn: { q: 'l1_root', val: 'NO' }, text: '¿Cuál es la barrera o temor principal por el cual aún no te has formalizado?' },
+            { id: 'l_bas2', section: 'legal', dependsOn: { q: 'l1_root', val: 'NO' }, text: '¿Tienes un plan o fecha estipulada a corto plazo para realizar tu formalización comercial?' },
+
+            // --- VENTAS (Base: 9 | Root: 1 | Branch SÍ: 2 | Branch NO: 2) -> Total camino: 12
+            { id: 'v2', section: 'sales', text: '¿Sabes calcular el precio de tus productos/servicios considerando costos fijos, variables y margen deseado?' },
+            { id: 'v3', section: 'sales', text: '¿Conoces a la perfección a tu cliente ideal (edad, gustos, dolores, poder adquisitivo)?' },
+            { id: 'v4', section: 'sales', text: '¿El equipo tiene metas comerciales mensuales claras y documentadas?' },
+            { id: 'v5', section: 'sales', text: '¿Llevas una base de datos o registro histórico de tus clientes y sus compras?' },
+            { id: 'v6', section: 'sales', text: '¿Qué estrategias de fidelización (recompras, cupones, membresías) implementas actualmente?' },
+            { id: 'v7', section: 'sales', text: '¿Sabes exactamente cuál es el producto o servicio que mayor rentabilidad (no solo ingresos) le deja a la empresa?' },
+            { id: 'v8', section: 'sales', text: '¿Tienes medida tu tasa de conversión (de cuántos interesados se genera una venta real)?' },
+            { id: 'v9', section: 'sales', text: '¿Qué canal de venta y método de cierre usas con mayor éxito (chat, llamada, web, presencial)?' },
+            { id: 'v10', section: 'sales', text: '¿Solicitas retroalimentación de forma sistemática a tus clientes después de la compra?' },
+            
+            { id: 'v1_root', section: 'sales', text: '¿Tienes documentado e implementado un embudo o proceso estructurado de ventas paso a paso?', isBranchRoot: true },
+            { id: 'v_adv1', section: 'sales', dependsOn: { q: 'v1_root', val: 'SÍ' }, text: '¿En qué etapa específica de tu embudo de ventas identificas que ocurre la mayor fuga de prospectos?' },
+            { id: 'v_adv2', section: 'sales', dependsOn: { q: 'v1_root', val: 'SÍ' }, text: '¿Utilizas algún software CRM para automatizar o hacer seguimiento al embudo?' },
+            { id: 'v_bas1', section: 'sales', dependsOn: { q: 'v1_root', val: 'NO' }, text: 'Si no hay proceso estructurado, ¿cómo haces seguimiento para que un interesado no se enfríe y compre?' },
+            { id: 'v_bas2', section: 'sales', dependsOn: { q: 'v1_root', val: 'NO' }, text: 'En tu día a día, ¿cuál sientes que es la mayor dificultad para lograr cerrar una venta?' },
+
+            // --- SERVICIO AL CLIENTE (Base: 8 | Root: 1 | Branch SÍ: 2 | Branch NO: 2) -> Total camino: 11
+            { id: 'c1', section: 'customer_service', text: '¿Tienes canales oficiales exclusivos para soporte, dudas o quejas (distintos a los de venta)?' },
+            { id: 'c2', section: 'customer_service', text: '¿Tu tiempo promedio para dar una primera respuesta al cliente es menor a 24 horas?' },
+            { id: 'c3', section: 'customer_service', text: '¿Cuentas con mensajes automatizados o plantillas para preguntas frecuentes?' },
+            { id: 'c5', section: 'customer_service', text: '¿Tienes un documento claro de políticas de devolución, cambios o garantías a la vista del cliente?' },
+            { id: 'c6', section: 'customer_service', text: '¿Tienes medición de referidos? (¿Sabes si tus clientes actuales te traen clientes nuevos?)' },
+            { id: 'c7', section: 'customer_service', text: '¿Has realizado encuestas de satisfacción formales tipo NPS (Net Promoter Score)?' },
+            { id: 'c8', section: 'customer_service', text: '¿Cómo calificas tú la experiencia post-venta del cliente en tu negocio de 1 a 10 y por qué?' },
+            { id: 'c9', section: 'customer_service', text: '¿Recibes tú o tu equipo capacitación periódica en habilidades blandas y manejo de crisis?' },
+            
+            { id: 'c4_root', section: 'customer_service', text: '¿Registras sistemáticamente las PQR (Peticiones, Quejas y Reclamos) para sacar datos de mejora?', isBranchRoot: true },
+            { id: 'c_adv1', section: 'customer_service', dependsOn: { q: 'c4_root', val: 'SÍ' }, text: '¿Cuál es el indicador principal que monitoreas para reducir el volumen de PQR mensuales?' },
+            { id: 'c_adv2', section: 'customer_service', dependsOn: { q: 'c4_root', val: 'SÍ' }, text: 'Menciona un cambio real o mejora en tu producto/servicio que haya nacido del análisis de quejas.' },
+            { id: 'c_bas1', section: 'customer_service', dependsOn: { q: 'c4_root', val: 'NO' }, text: 'Al no registrarlas formalmente, ¿cómo te aseguras de resolver de fondo quejas repetitivas?' },
+            { id: 'c_bas2', section: 'customer_service', dependsOn: { q: 'c4_root', val: 'NO' }, text: '¿Tienen autonomía tus empleados para compensar a un cliente insatisfecho en el momento?' }
+        ];
+
+        let appState = {
+            currentView: 'intro',
+            activeFlow: [],
+            currentIndex: 0,
+            activeTab: 'text'
+        };
+
+        let mediaRecorder;
+        let audioChunks = [];
+        let audioTimerInterval;
+        let audioSeconds = 0;
+
+        // ---------------------------------------------------------
+        // 3. LÓGICA DE FLUJO Y PROGRESS BAR
+        // ---------------------------------------------------------
+        
+        function buildDynamicFlow() {
+            appState.activeFlow = questionsSchema.filter(q => {
+                if (!q.dependsOn) return true;
+                const parentSection = questionsSchema.find(parent => parent.id === q.dependsOn.q).section;
+                const parentAnswerData = formData[parentSection][q.dependsOn.q];
+                
+                if (!parentAnswerData) return false;
+                return parentAnswerData.branchChoice === q.dependsOn.val;
+            });
+        }
+
+        function updateHeader() {
+            const progCont = document.getElementById('progress-container');
+            const progBar = document.getElementById('progress-bar');
+            const stepIndicator = document.getElementById('step-indicator');
+            const percentageText = document.getElementById('progress-percentage');
+            const resetBtn = document.getElementById('btn-reset');
+            const stepperDiv = document.getElementById('section-stepper');
+            
+            if (appState.currentView === 'intro' || appState.currentView === 'final') {
+                progCont.classList.add('hidden');
+                progCont.classList.remove('flex');
+                if (resetBtn) { resetBtn.classList.add('hidden'); resetBtn.classList.remove('sm:flex'); }
+                return;
+            }
+
+            progCont.classList.remove('hidden');
+            progCont.classList.add('flex');
+            if (resetBtn) { resetBtn.classList.remove('hidden'); resetBtn.classList.add('sm:flex'); }
+
+            let currentOverallIndex = 0;
+            let totalOverallItems = 2; // Personal + Business
+
+            if (appState.currentView === 'personal') {
+                currentOverallIndex = 0;
+                stepperDiv.classList.add('hidden');
+                stepIndicator.innerHTML = `Paso 1 de 8 <span class="text-subtext font-medium ml-1 hidden sm:inline">- Datos Personales</span>`;
+            } else if (appState.currentView === 'business') {
+                currentOverallIndex = 1;
+                stepperDiv.classList.add('hidden');
+                stepIndicator.innerHTML = `Paso 2 de 8 <span class="text-subtext font-medium ml-1 hidden sm:inline">- Datos del Negocio</span>`;
+            } else if (appState.currentView === 'question') {
+                const q = appState.activeFlow[appState.currentIndex];
+                totalOverallItems += appState.activeFlow.length;
+                currentOverallIndex = 2 + appState.currentIndex;
+                
+                // Activar Stepper de secciones
+                stepperDiv.classList.remove('hidden');
+                renderSectionStepper(q.section);
+                
+                const currentStepNum = SECTIONS_ORDER.indexOf(q.section) + 3; // +3 porque 1 y 2 son personal/business
+                stepIndicator.innerHTML = `Paso ${currentStepNum} de 8 <span class="text-subtext font-medium ml-1 hidden sm:inline">- ${SECTION_NAMES[q.section]}</span>`;
+            }
+
+            let percent = 0;
+            if (appState.currentView === 'question') {
+                percent = Math.round((currentOverallIndex / totalOverallItems) * 100);
+            } else {
+                percent = Math.round((currentOverallIndex / 15) * 100); // Estimado inicial
+            }
+            if (percent > 100) percent = 100;
+
+            progBar.style.width = `${percent}%`;
+            percentageText.innerText = `${percent}%`;
+        }
+
+        function renderSectionStepper(currentSectionKey) {
+            const stepperDiv = document.getElementById('section-stepper');
+            let html = '';
+            
+            const currentIdx = SECTIONS_ORDER.indexOf(currentSectionKey);
+            
+            SECTIONS_ORDER.forEach((sec, idx) => {
+                const isPast = idx < currentIdx;
+                const isCurrent = idx === currentIdx;
+                const isFuture = idx > currentIdx;
+                
+                let styles = '';
+                let icon = '';
+                
+                if (isPast) {
+                    styles = 'bg-primary/10 text-primary border-primary/20';
+                    icon = '<i data-lucide="check" class="w-3.5 h-3.5"></i>';
+                } else if (isCurrent) {
+                    styles = 'bg-primary text-white shadow-md border-primary';
+                    icon = '<div class="w-2 h-2 rounded-full bg-white animate-pulse"></div>';
+                } else {
+                    styles = 'bg-gray-100 text-subtext border-transparent opacity-60';
+                    icon = `<span class="text-[10px] font-bold">${idx + 1}</span>`;
+                }
+
+                html += `
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap transition-all ${styles}">
+                        ${icon}
+                        ${SECTION_NAMES[sec]}
+                    </div>
+                `;
+                
+                if (idx < SECTIONS_ORDER.length - 1) {
+                    html += `<div class="w-3 h-[1px] bg-borderline shrink-0"></div>`;
+                }
+            });
+            
+            stepperDiv.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // ---------------------------------------------------------
+        // 4. FUNCIONES DE GUARDADO ASÍNCRONAS
+        // ---------------------------------------------------------
+
+        async function handleSaveClick() {
+            await saveProgress(true);
+        }
+
+        async function saveProgress(showToast = true) {
+            await saveData('diag_pro_data', formData);
+            await saveData('diag_pro_state', {
+                currentIndex: appState.currentIndex,
+                currentView: appState.currentView
+            });
+
+            if (showToast) {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none');
+                }, 3000);
+            }
+        }
+
+        async function loadProgressAsync() {
+            const savedData = await loadData('diag_pro_data');
+            const savedState = await loadData('diag_pro_state');
+            
+            if (savedData) formData = savedData;
+            if (savedState) {
+                if(savedState.currentView !== 'final') {
+                    appState.currentView = savedState.currentView;
+                    appState.currentIndex = savedState.currentIndex;
+                }
+            }
+
+            if (appState.currentView === 'question' && (!formData.business || !formData.business.name)) {
+                appState.currentView = 'intro';
+                appState.currentIndex = 0;
+            }
+
+            buildDynamicFlow();
+            renderApp();
+        }
+
+        function resetProgress() {
+            if(confirm('¿Estás seguro de que deseas reiniciar el diagnóstico? Se borrará todo tu progreso local.')) {
+                localStorage.removeItem('diag_pro_data');
+                localStorage.removeItem('diag_pro_state');
+                location.reload();
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 5. RENDERIZADO DE VISTAS
+        // ---------------------------------------------------------
+
+        const root = document.getElementById('app-root');
+
+        function renderApp() {
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (appState.currentView === 'intro') renderIntro();
+            else if (appState.currentView === 'personal') renderPersonal();
+            else if (appState.currentView === 'business') renderBusiness();
+            else if (appState.currentView === 'question') renderQuestion();
+            else if (appState.currentView === 'final') renderFinal();
+            
+            lucide.createIcons();
+            updateHeader();
+        }
+
+        function renderIntro() {
+            root.innerHTML = `
+                <div class="max-w-3xl w-full bg-white rounded-3xl p-8 sm:p-12 shadow-card border border-borderline slide-up text-center">
+                    <div class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-8">
+                        <i data-lucide="compass" class="w-10 h-10 text-primary"></i>
+                    </div>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dark mb-6 leading-tight">Conoce el estado real de tu negocio</h2>
+                    
+                    <div class="space-y-4 text-subtext text-lg mb-10 text-left bg-gray-50/50 p-6 rounded-2xl border border-borderline/50">
+                        <p class="flex items-start gap-3">
+                            <i data-lucide="target" class="w-6 h-6 text-accent shrink-0 mt-0.5"></i>
+                            <span>Este diagnóstico nos permitirá entender el estado real de tu negocio y ayudarte a tomar mejores decisiones.</span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <i data-lucide="clock" class="w-6 h-6 text-accent shrink-0 mt-0.5"></i>
+                            <span><strong>Duración estimada: 15 a 30 minutos.</strong> Está diseñado para profundizar, tómate tu tiempo.</span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-accent shrink-0 mt-0.5"></i>
+                            <span>Entre más honesto y detallado seas, más preciso será tu diagnóstico y plan de acción.</span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <i data-lucide="save" class="w-6 h-6 text-accent shrink-0 mt-0.5"></i>
+                            <span>Puedes guardar tu progreso en cualquier momento y continuar después.</span>
+                        </p>
+                    </div>
+
+                    <button onclick="appState.currentView = 'personal'; renderApp();" class="w-full sm:w-auto bg-primary hover:bg-primary/90 text-purewhite font-semibold text-lg py-4 px-10 rounded-xl shadow-lg shadow-primary/30 transition-all hover:-translate-y-1 flex items-center justify-center gap-2 mx-auto">
+                        <span>Comenzar diagnóstico</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderPersonal() {
+            const d = formData.user || {};
+            const emailVal = d.email || '';
+            const fnameVal = d.firstName || '';
+            const lnameVal = d.lastName || '';
+            const phoneVal = d.phone || '+57 ';
+
+            root.innerHTML = `
+                <div class="w-full max-w-4xl fade-in pb-10">
+                    <div class="text-center mb-10">
+                        <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="user" class="w-8 h-8"></i>
+                        </div>
+                        <h2 class="font-heading text-3xl font-bold text-dark mb-2">Datos Personales</h2>
+                        <p class="text-subtext">Cuéntanos sobre ti antes de evaluar el negocio.</p>
+                    </div>
+
+                    <div class="bg-white border border-borderline rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <label class="saas-label">Correo electrónico (Login)</label>
+                                <input type="email" id="u_email" class="saas-input" placeholder="Ej. tu@correo.com" value="${emailVal}" oninput="validatePersonalForm()">
+                                <p id="email-error" class="text-xs text-red-500 mt-1.5 hidden font-medium">Por favor, ingresa un formato de correo válido.</p>
+                            </div>
+                            <div>
+                                <label class="saas-label">Nombres</label>
+                                <input type="text" id="u_fname" class="saas-input" placeholder="Ej. Juan Carlos" value="${fnameVal}" oninput="validatePersonalForm()">
+                            </div>
+                            <div>
+                                <label class="saas-label">Apellidos</label>
+                                <input type="text" id="u_lname" class="saas-input" placeholder="Ej. Pérez" value="${lnameVal}" oninput="validatePersonalForm()">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="saas-label">Número de contacto (Colombia)</label>
+                                <input type="tel" id="u_phone" class="saas-input" placeholder="+57 300 000 0000" value="${phoneVal}" oninput="validatePersonalForm()">
+                                <p id="phone-error" class="text-xs text-red-500 mt-1.5 hidden font-medium">El número debe contener 10 dígitos (Ej: +57 3001234567).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end mt-8">
+                        <button id="btn-personal-next" onclick="submitPersonal()" class="bg-dark hover:bg-black text-purewhite font-semibold py-3 px-8 rounded-xl shadow-md transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <span>Siguiente Paso</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            validatePersonalForm();
+        }
+
+        function validatePersonalForm() {
+            const email = document.getElementById('u_email').value.trim();
+            const fname = document.getElementById('u_fname').value.trim();
+            const lname = document.getElementById('u_lname').value.trim();
+            const phone = document.getElementById('u_phone').value.trim();
+            
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            const phoneClean = phone.replace(/\s+/g, ''); 
+            const phoneValid = /^(?:\+57)?3\d{9}$/.test(phoneClean);
+
+            const emailErr = document.getElementById('email-error');
+            const phoneErr = document.getElementById('phone-error');
+
+            if (email.length > 0 && !emailValid) emailErr.classList.remove('hidden'); else emailErr.classList.add('hidden');
+            if (phoneClean.length > 3 && !phoneValid) phoneErr.classList.remove('hidden'); else phoneErr.classList.add('hidden');
+
+            const btn = document.getElementById('btn-personal-next');
+            btn.disabled = !(emailValid && fname && lname && phoneValid);
+        }
+
+        async function submitPersonal() {
+            formData.user.email = document.getElementById('u_email').value.trim();
+            formData.user.firstName = document.getElementById('u_fname').value.trim();
+            formData.user.lastName = document.getElementById('u_lname').value.trim();
+            formData.user.phone = document.getElementById('u_phone').value.trim();
+            
+            await saveProgress(false);
+            appState.currentView = 'business';
+            renderApp();
+        }
+
+        function renderBusiness() {
+            const d = formData.business || {};
+            const sectorOptions = SECTORS.map(s => `<option value="${s}" ${d.sector === s ? 'selected' : ''}>${s}</option>`).join('');
+            
+            const nameVal = d.name || '';
+            const teamVal = d.teamSize || '';
+            const webVal = d.websiteUrl || '';
+            const instaVal = d.instaUrl || '';
+            const otherVal = d.otherUrl || '';
+
+            root.innerHTML = `
+                <div class="w-full max-w-4xl fade-in pb-10">
+                    <div class="flex items-center gap-2 mb-6 cursor-pointer text-subtext hover:text-dark transition-colors w-max" onclick="appState.currentView = 'personal'; renderApp();">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> <span class="text-sm font-medium">Volver a Datos Personales</span>
+                    </div>
+
+                    <div class="text-center mb-10">
+                        <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="briefcase" class="w-8 h-8"></i>
+                        </div>
+                        <h2 class="font-heading text-3xl font-bold text-dark mb-2">Datos del Emprendimiento</h2>
+                        <p class="text-subtext">Contexto general necesario para personalizar tu diagnóstico.</p>
+                    </div>
+
+                    <div class="bg-white border border-borderline rounded-2xl p-6 sm:p-8 shadow-sm space-y-8">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <label class="saas-label">Nombre del emprendimiento</label>
+                                <input type="text" id="b_name" class="saas-input" placeholder="Ej. Mi Gran Empresa S.A.S" value="${nameVal}" oninput="validateBusinessForm()">
+                            </div>
+
+                            <div>
+                                <label class="saas-label">Sector del negocio</label>
+                                <select id="b_sector" class="saas-input appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%232D3436%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_1rem_center] bg-[length:1.2em_1.2em]" onchange="validateBusinessForm()">
+                                    <option value="" disabled ${!d.sector ? 'selected' : ''}>Selecciona un sector</option>
+                                    ${sectorOptions}
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="saas-label">Número de personas en el equipo</label>
+                                <input type="number" min="1" id="b_team" class="saas-input" placeholder="Ej. 3" value="${teamVal}" oninput="validateBusinessForm()">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="saas-label mb-3">Tiempo de funcionamiento</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <div class="custom-radio">
+                                    <input type="radio" name="b_time" id="t1" value="Menos de 1 año" ${d.time === 'Menos de 1 año' ? 'checked' : ''} onchange="validateBusinessForm()">
+                                    <label for="t1">Menos de 1 año</label>
+                                </div>
+                                <div class="custom-radio">
+                                    <input type="radio" name="b_time" id="t2" value="1 a 3 años" ${d.time === '1 a 3 años' ? 'checked' : ''} onchange="validateBusinessForm()">
+                                    <label for="t2">1 a 3 años</label>
+                                </div>
+                                <div class="custom-radio">
+                                    <input type="radio" name="b_time" id="t3" value="3 a 6 años" ${d.time === '3 a 6 años' ? 'checked' : ''} onchange="validateBusinessForm()">
+                                    <label for="t3">3 a 6 años</label>
+                                </div>
+                                <div class="custom-radio">
+                                    <input type="radio" name="b_time" id="t4" value="Más de 6 años" ${d.time === 'Más de 6 años' ? 'checked' : ''} onchange="validateBusinessForm()">
+                                    <label for="t4">Más de 6 años</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="saas-label mb-3">Promedio mensual de ventas</label>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <div class="custom-radio">
+                                    <input type="radio" name="b_sales" id="s1" value="No tengo ventas aún" ${d.sales === 'No tengo ventas aún' ? 'checked' : ''} onchange="validateBusinessForm()">
+                                    <label for="s1">Cero (0)</label>
+                                </div>
+                                <div class="custom-radio">
+                                    <input type="radio" name="b_sales" id="s2" value="Menos de 2 millones" ${d.sales === 'Menos de 2 millones' ? 'checked' : ''} onchange="validateBusinessForm()">
+                                    <label for="s2">< $2 Millones</label>
+                                </div>
+                                <div class="custom-radio">
+                                    <input type="radio" name="b_sales" id="s3" value="Entre 2 a 10 millones" ${d.sales === 'Entre 2 a 10 millones' ? 'checked' : ''} onchange="validateBusinessForm()">
+                                    <label for="s3">$2 a $10 M</label>
+                                </div>
+                                <div class="custom-radio">
+                                    <input type="radio" name="b_sales" id="s4" value="Más de 10 millones" ${d.sales === 'Más de 10 millones' ? 'checked' : ''} onchange="validateBusinessForm()">
+                                    <label for="s4">> $10 Millones</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NUEVA SECCIÓN: REDES Y WEB -->
+                        <div class="pt-6 border-t border-borderline">
+                            <h3 class="font-heading font-semibold text-lg text-dark mb-4"><i data-lucide="globe" class="w-5 h-5 inline mr-2 text-primary"></i>Presencia Digital (Opcional pero recomendado)</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="saas-label">Sitio Web</label>
+                                    <input type="url" id="b_web" class="saas-input text-sm" placeholder="ej. www.miempresa.com" value="${webVal}">
+                                </div>
+                                <div>
+                                    <label class="saas-label">Instagram URL/@</label>
+                                    <input type="text" id="b_insta" class="saas-input text-sm" placeholder="ej. @mi_empresa" value="${instaVal}">
+                                </div>
+                                <div>
+                                    <label class="saas-label">Otra Red (LinkedIn, Fb...)</label>
+                                    <input type="url" id="b_other_url" class="saas-input text-sm" placeholder="URL o usuario" value="${otherVal}">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="flex justify-between items-center mt-8">
+                        <span class="text-sm text-subtext flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4"></i> Información confidencial</span>
+                        <button id="btn-business-next" onclick="submitBusiness()" class="bg-dark hover:bg-black text-purewhite font-semibold py-3 px-8 rounded-xl shadow-md transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <span>Comenzar Preguntas</span>
+                            <i data-lucide="play" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            validateBusinessForm();
+        }
+
+        function validateBusinessForm() {
+            const name = document.getElementById('b_name').value.trim();
+            const sector = document.getElementById('b_sector').value;
+            const team = document.getElementById('b_team').value.trim();
+            const timeChecked = document.querySelector('input[name="b_time"]:checked');
+            const salesChecked = document.querySelector('input[name="b_sales"]:checked');
+            
+            const btn = document.getElementById('btn-business-next');
+            btn.disabled = !(name && sector && team && timeChecked && salesChecked);
+        }
+
+        async function submitBusiness() {
+            formData.business.name = document.getElementById('b_name').value.trim();
+            formData.business.sector = document.getElementById('b_sector').value;
+            formData.business.teamSize = document.getElementById('b_team').value.trim();
+            formData.business.time = document.querySelector('input[name="b_time"]:checked').value;
+            formData.business.sales = document.querySelector('input[name="b_sales"]:checked').value;
+            
+            formData.business.websiteUrl = document.getElementById('b_web').value.trim();
+            formData.business.instaUrl = document.getElementById('b_insta').value.trim();
+            formData.business.otherUrl = document.getElementById('b_other_url').value.trim();
+            
+            await saveProgress(false);
+            
+            buildDynamicFlow();
+            appState.currentIndex = 0;
+            appState.currentView = 'question';
+            renderApp();
+        }
+
+        // --- MOTOR DE PREGUNTAS ---
+
+        function renderQuestion() {
+            const q = appState.activeFlow[appState.currentIndex];
+            if (!q) {
+                appState.currentView = 'final';
+                renderApp();
+                return;
+            }
+
+            const currentData = formData[q.section][q.id] || { mode: 'text', text: '', noInfo: false, branchChoice: null };
+            appState.activeTab = currentData.mode || 'text';
+
+            let branchHtml = '';
+            if (q.isBranchRoot) {
+                branchHtml = `
+                    <div class="mb-8 p-6 bg-gray-50 border border-borderline rounded-2xl">
+                        <label class="block text-sm font-semibold text-dark mb-4"><i data-lucide="git-branch" class="w-4 h-4 inline mr-2 text-primary"></i>Selecciona una opción para detallar tu situación real:</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="custom-radio">
+                                <input type="radio" name="branch_${q.id}" id="branch_yes" value="SÍ" ${currentData.branchChoice === 'SÍ' ? 'checked' : ''} onchange="handleBranchChange('${q.id}', 'SÍ')">
+                                <label for="branch_yes" class="bg-white hover:bg-gray-50">SÍ</label>
+                            </div>
+                            <div class="custom-radio">
+                                <input type="radio" name="branch_${q.id}" id="branch_no" value="NO" ${currentData.branchChoice === 'NO' ? 'checked' : ''} onchange="handleBranchChange('${q.id}', 'NO')">
+                                <label for="branch_no" class="bg-white hover:bg-gray-50">NO</label>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const isBranchPending = q.isBranchRoot && !currentData.branchChoice;
+            const blockOpacity = isBranchPending ? 'opacity: 0.4; pointer-events: none; filter: grayscale(100%);' : '';
+
+            root.innerHTML = `
+                <div class="w-full max-w-4xl fade-in pb-10">
+                    
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-md tracking-wider uppercase border border-primary/20">Pregunta ${appState.currentIndex + 1} de ${appState.activeFlow.length}</span>
+                    </div>
+
+                    <h3 class="font-heading text-2xl sm:text-3xl font-bold text-dark mb-8 leading-relaxed max-w-3xl">${q.text}</h3>
+                    
+                    ${branchHtml}
+
+                    <div style="${blockOpacity} transition: all 0.3s ease;">
+                        
+                        <!-- Panel minimalista "No Info" -->
+                        <div class="flex justify-start mb-6">
+                            <label class="bg-gray-50 border border-gray-200 rounded-lg p-3 transition-all hover:bg-gray-100 cursor-pointer flex items-center gap-3 select-none w-max shadow-sm">
+                                <input type="checkbox" id="no-info-check" class="w-4 h-4 text-gray-500 rounded border-gray-300 focus:ring-gray-400 cursor-pointer" onchange="handleNoInfoChange()">
+                                <div class="text-subtext flex flex-col">
+                                    <span class="text-sm font-semibold text-dark leading-none">No cuento con esta información</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Input Container (Tabs) -->
+                        <div class="bg-white border border-borderline rounded-2xl shadow-sm overflow-hidden mb-6 transition-all" id="input-container">
+                            <div class="flex border-b border-borderline bg-gray-50/30">
+                                <button onclick="switchTab('text')" class="flex-1 py-3.5 flex items-center justify-center gap-2 font-medium transition-colors text-sm ${appState.activeTab === 'text' ? 'text-primary border-b-2 border-primary bg-primary/5' : 'text-subtext hover:text-dark'}">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i> Texto
+                                </button>
+                                <button onclick="switchTab('audio')" class="flex-1 py-3.5 flex items-center justify-center gap-2 font-medium transition-colors text-sm ${appState.activeTab === 'audio' ? 'text-primary border-b-2 border-primary bg-primary/5' : 'text-subtext hover:text-dark'} ${currentData.noInfo ? 'opacity-30 cursor-not-allowed' : ''}" ${currentData.noInfo ? 'disabled' : ''}>
+                                    <i data-lucide="mic" class="w-4 h-4"></i> Audio
+                                </button>
+                                <button onclick="switchTab('doc')" class="flex-1 py-3.5 flex items-center justify-center gap-2 font-medium transition-colors text-sm ${appState.activeTab === 'doc' ? 'text-primary border-b-2 border-primary bg-primary/5' : 'text-subtext hover:text-dark'} ${currentData.noInfo ? 'opacity-30 cursor-not-allowed' : ''}" ${currentData.noInfo ? 'disabled' : ''}>
+                                    <i data-lucide="paperclip" class="w-4 h-4"></i> Documento
+                                </button>
+                            </div>
+
+                            <div class="p-6 sm:p-8" id="tab-content">
+                                ${getTabContentHtml(appState.activeTab, currentData)}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="flex items-center justify-between mt-8 pt-6 border-t border-borderline">
+                        <button onclick="prevQuestion()" class="flex items-center gap-2 text-subtext hover:text-dark font-medium transition-colors px-4 py-2 bg-gray-50 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i> Anterior
+                        </button>
+                        
+                        <button id="next-btn" onclick="nextQuestion()" class="bg-dark hover:bg-black text-purewhite font-semibold py-3 px-8 rounded-xl shadow-md transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <span>Siguiente Pregunta</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('no-info-check').checked = !!currentData.noInfo;
+
+            attachTabEvents(appState.activeTab, currentData);
+            validateCurrentAnswer();
+        }
+
+        function getTabContentHtml(tab, data) {
+            const isNoInfo = data.noInfo;
+            const textPlaceholder = isNoInfo ? "Campo Obligatorio: Explica brevemente por qué no cuentas con esta información (ej. estamos en proceso de implementarlo, no tenemos los recursos, no sabemos cómo hacerlo)..." : "Escribe tu respuesta con el mayor detalle posible. Cuéntanos cómo funciona en tu día a día...";
+            
+            if (tab === 'text') {
+                return `
+                    <textarea id="answer-text" class="w-full min-h-[160px] border border-borderline rounded-xl p-5 text-dark resize-none bg-white placeholder:text-subtext transition-all" placeholder="${textPlaceholder}">${data.text || ''}</textarea>
+                    <div class="flex justify-between items-center mt-3">
+                        <span class="text-xs font-medium ${isNoInfo ? 'text-gray-500' : 'text-subtext'}"><i data-lucide="info" class="w-3 h-3 inline mr-1"></i>Mínimo ${MIN_CHARS} caracteres requeridos</span>
+                        <span id="char-counter" class="text-sm font-bold ${data.text && data.text.length >= MIN_CHARS ? 'text-primary' : 'text-subtext'}">${data.text ? data.text.length : 0} / ${MIN_CHARS}</span>
+                    </div>
+                `;
+            } else if (tab === 'audio') {
+                const hasAudio = data.audioRecorded;
+                return `
+                    <div class="flex flex-col items-center justify-center py-6">
+                        <div id="audio-ui-unrecorded" class="${hasAudio ? 'hidden' : 'block'} text-center w-full">
+                            <button id="record-btn" class="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-primary/20 transition-all">
+                                <i data-lucide="mic" class="w-8 h-8"></i>
+                            </button>
+                            <p class="font-medium text-dark mb-1">Grabar nota de voz</p>
+                            <p class="text-sm text-subtext">Máximo 3 minutos. Sé descriptivo.</p>
+                            
+                            <div id="recording-indicator" class="hidden mt-6 bg-red-50 border border-red-100 rounded-xl p-4 w-full max-w-sm mx-auto flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-3 h-3 rounded-full bg-red-500 recording-pulse"></div>
+                                    <span class="font-semibold text-red-600 font-mono text-lg" id="audio-timer">00:00</span>
+                                </div>
+                                <button id="stop-record-btn" class="bg-red-500 text-white p-2 rounded-lg hover:bg-red-600 transition-colors">
+                                    <i data-lucide="square" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="audio-ui-recorded" class="${hasAudio ? 'block' : 'hidden'} w-full bg-primary/5 border border-primary/20 rounded-xl p-6 text-center">
+                            <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="check" class="w-8 h-8"></i>
+                            </div>
+                            <h4 class="font-semibold text-dark text-lg mb-1">Audio guardado correctamente</h4>
+                            <p class="text-sm text-subtext mb-6">Tu respuesta ha sido registrada.</p>
+                            
+                            <button id="rerecord-btn" class="text-primary font-medium text-sm flex items-center justify-center gap-2 mx-auto hover:text-dark transition-colors">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Volver a grabar
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'doc') {
+                const hasDocs = data.docs && data.docs.length > 0;
+                let docsList = '';
+                if(hasDocs) {
+                    docsList = data.docs.map(d => `<div class="flex items-center gap-3 bg-white border border-borderline p-3 rounded-lg text-sm font-medium text-dark"><i data-lucide="file-text" class="w-4 h-4 text-primary"></i> ${d.name}</div>`).join('');
+                }
+
+                return `
+                    <div class="py-4">
+                        <div class="border-2 border-dashed border-borderline rounded-2xl p-10 text-center hover:border-primary hover:bg-primary/5 transition-all cursor-pointer relative" id="dropzone">
+                            <input type="file" id="file-upload" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept=".doc,.docx,.xls,.xlsx" multiple>
+                            <div class="w-14 h-14 bg-white border border-borderline rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm text-subtext">
+                                <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                            </div>
+                            <p class="font-semibold text-dark text-lg mb-1">Sube tus documentos aquí</p>
+                            <p class="text-sm text-subtext mt-1 bg-gray-50 inline-block px-3 py-1 rounded-md">Solo .doc, .docx, .xls, .xlsx <br> (Máx 3 archivos, Máx 5MB c/u)</p>
+                        </div>
+                        
+                        <div id="file-list" class="mt-6 space-y-2 ${hasDocs ? 'block' : 'hidden'}">
+                            <p class="text-xs font-bold text-subtext uppercase tracking-wider mb-3">Archivos adjuntos:</p>
+                            ${docsList}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function switchTab(tab) {
+            const q = appState.activeFlow[appState.currentIndex];
+            const currentData = formData[q.section][q.id] || {};
+            if(currentData.noInfo && tab !== 'text') return;
+            
+            if(!formData[q.section][q.id]) formData[q.section][q.id] = {};
+            formData[q.section][q.id].mode = tab;
+            appState.activeTab = tab;
+            renderQuestion();
+        }
+
+        function handleBranchChange(qId, val) {
+            const q = appState.activeFlow[appState.currentIndex];
+            if(!formData[q.section][q.id]) formData[q.section][q.id] = {};
+            formData[q.section][q.id].branchChoice = val;
+            
+            buildDynamicFlow();
+            renderQuestion();
+        }
+
+        function handleNoInfoChange() {
+            const checkbox = document.getElementById('no-info-check');
+            const q = appState.activeFlow[appState.currentIndex];
+            if(!formData[q.section][q.id]) formData[q.section][q.id] = {};
+            
+            formData[q.section][q.id].noInfo = checkbox.checked;
+            
+            if(checkbox.checked) {
+                formData[q.section][q.id].mode = 'text';
+                appState.activeTab = 'text';
+            }
+            renderQuestion();
+        }
+
+        function attachTabEvents(tab, data) {
+            const q = appState.activeFlow[appState.currentIndex];
+            
+            if (tab === 'text') {
+                const ta = document.getElementById('answer-text');
+                const counter = document.getElementById('char-counter');
+                if(!ta) return;
+
+                ta.addEventListener('input', (e) => {
+                    const len = e.target.value.length;
+                    counter.innerText = `${len} / ${MIN_CHARS}`;
+                    
+                    if(!formData[q.section][q.id]) formData[q.section][q.id] = {};
+                    formData[q.section][q.id].text = e.target.value;
+                    
+                    if (len >= MIN_CHARS) {
+                        counter.classList.remove('text-subtext');
+                        counter.classList.add('text-primary');
+                    } else {
+                        counter.classList.add('text-subtext');
+                        counter.classList.remove('text-primary');
+                    }
+                    validateCurrentAnswer();
+                });
+            } else if (tab === 'audio' && !data.noInfo) {
+                const recBtn = document.getElementById('record-btn');
+                const stopBtn = document.getElementById('stop-record-btn');
+                const rerecordBtn = document.getElementById('rerecord-btn');
+                
+                if(recBtn) recBtn.addEventListener('click', startRecording);
+                if(stopBtn) stopBtn.addEventListener('click', stopRecording);
+                if(rerecordBtn) rerecordBtn.addEventListener('click', () => {
+                    formData[q.section][q.id].audioRecorded = false;
+                    renderQuestion();
+                });
+            } else if (tab === 'doc' && !data.noInfo) {
+                const fileIn = document.getElementById('file-upload');
+                if(fileIn) fileIn.addEventListener('change', (e) => {
+                    // Limitar cantidad máxima (3) y tamaño (5MB)
+                    const rawFiles = Array.from(e.target.files);
+                    let validFiles = [];
+                    let hasError = false;
+
+                    for(let i=0; i<rawFiles.length; i++) {
+                        if(rawFiles[i].size > MAX_FILE_BYTES) {
+                            alert(`El archivo "${rawFiles[i].name}" supera el límite de 5MB. Por favor, elige uno más pequeño.`);
+                            hasError = true;
+                        } else {
+                            validFiles.push(rawFiles[i]);
+                        }
+                    }
+
+                    if(hasError && validFiles.length === 0) return; // Si todo falló, cancelar
+
+                    // Solo tomar máximo 3 permitidos
+                    const finalFiles = validFiles.slice(0, 3);
+                    if(rawFiles.length > 3) alert('Solo se adjuntarán los primeros 3 archivos válidos seleccionados.');
+
+                    if(!formData[q.section][q.id]) formData[q.section][q.id] = {};
+                    formData[q.section][q.id].docs = finalFiles.map(f => ({ name: f.name, size: f.size }));
+                    
+                    renderQuestion();
+                });
+            }
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startRecording() {
+            navigator.mediaDevices.getUserMedia({ audio: true })
+                .then(stream => {
+                    document.getElementById('record-btn').parentElement.querySelector('p').style.display = 'none';
+                    document.getElementById('record-btn').parentElement.querySelector('.text-sm').style.display = 'none';
+                    document.getElementById('record-btn').style.display = 'none';
+                    document.getElementById('recording-indicator').classList.remove('hidden');
+                    
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+                    audioSeconds = 0;
+                    document.getElementById('audio-timer').innerText = "00:00";
+
+                    audioTimerInterval = setInterval(() => {
+                        audioSeconds++;
+                        document.getElementById('audio-timer').innerText = formatTime(audioSeconds);
+                        if(audioSeconds >= MAX_AUDIO_TIME) stopRecording();
+                    }, 1000);
+
+                    mediaRecorder.ondataavailable = e => { if(e.data.size > 0) audioChunks.push(e.data); };
+                    
+                    mediaRecorder.onstop = () => {
+                        clearInterval(audioTimerInterval);
+                        stream.getTracks().forEach(track => track.stop());
+                        
+                        const q = appState.activeFlow[appState.currentIndex];
+                        if(!formData[q.section][q.id]) formData[q.section][q.id] = {};
+                        formData[q.section][q.id].audioRecorded = true;
+                        
+                        renderQuestion();
+                        validateCurrentAnswer();
+                    };
+
+                    mediaRecorder.start();
+                })
+                .catch(err => {
+                    alert('Se requieren permisos de micrófono para grabar. Por favor, usa la opción de Texto.');
+                    switchTab('text');
+                });
+        }
+
+        function stopRecording() {
+            if(mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            }
+        }
+
+        function validateCurrentAnswer() {
+            const btn = document.getElementById('next-btn');
+            if(!btn) return;
+
+            const q = appState.activeFlow[appState.currentIndex];
+            const data = formData[q.section][q.id] || {};
+            
+            let isValid = false;
+
+            if (q.isBranchRoot && !data.branchChoice) {
+                btn.disabled = true;
+                return;
+            }
+
+            if (data.noInfo) {
+                isValid = (data.text && data.text.length >= MIN_CHARS);
+            } else {
+                const mode = data.mode || 'text';
+                if (mode === 'text') isValid = (data.text && data.text.length >= MIN_CHARS);
+                else if (mode === 'audio') isValid = !!data.audioRecorded;
+                else if (mode === 'doc') isValid = (data.docs && data.docs.length > 0);
+            }
+
+            btn.disabled = !isValid;
+        }
+
+        async function nextQuestion() {
+            const btn = document.getElementById('next-btn');
+            if(btn.disabled) return;
+
+            await saveProgress(false);
+            
+            if (appState.currentIndex < appState.activeFlow.length - 1) {
+                appState.currentIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                appState.currentView = 'final';
+                renderApp();
+            }
+        }
+
+        function prevQuestion() {
+            if (appState.currentIndex > 0) {
+                appState.currentIndex--;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                appState.currentView = 'business';
+                renderApp();
+            }
+        }
+
+        function renderFinal() {
+            root.innerHTML = `
+                <div class="max-w-2xl w-full bg-white rounded-3xl p-8 sm:p-12 shadow-card border border-borderline slide-up text-center">
+                    <div class="w-24 h-24 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-8 relative">
+                        <i data-lucide="check" class="w-12 h-12 text-accent absolute z-10"></i>
+                        <div class="absolute inset-0 bg-accent/20 rounded-full animate-ping opacity-50"></div>
+                    </div>
+                    
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-dark mb-4">Ya tenemos tu información 🙌</h2>
+                    <p class="text-lg text-subtext mb-10 max-w-md mx-auto leading-relaxed">
+                        Ahora vamos a analizar tu negocio en detalle. En las próximas horas recibirás tu diagnóstico profundo y un plan de acción personalizado diseñado exclusivamente para ti.
+                    </p>
+
+                    <div class="bg-gray-50 border border-borderline rounded-2xl p-6 mb-10 flex items-center gap-4 text-left">
+                        <i data-lucide="mail" class="w-8 h-8 text-primary shrink-0"></i>
+                        <div>
+                            <p class="font-semibold text-dark mb-1">Revisa tu bandeja de entrada</p>
+                            <p class="text-sm text-subtext">Te notificaremos por correo cuando el análisis esté completado.</p>
+                        </div>
+                    </div>
+
+                    <button onclick="finishProcess()" class="bg-dark hover:bg-black text-purewhite font-semibold text-lg py-4 px-12 rounded-xl shadow-lg transition-all hover:-translate-y-1 w-full sm:w-auto inline-block">
+                        Finalizar
+                    </button>
+                </div>
+            `;
+        }
+
+        function finishProcess() {
+            alert("Proceso completado con éxito. (Datos listos para enviar al backend)");
+            localStorage.clear();
+            location.reload();
+        }
+
+        // ---------------------------------------------------------
+        // 6. INICIALIZACIÓN
+        // ---------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgressAsync();
+        });
+
+    </script>
+</body>
+</html>

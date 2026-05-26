@@ -1,0 +1,74 @@
+[
+{
+"id": 0,
+"module": "INTRO",
+"stage": 0,
+"moduleTitle": "Bienvenida al Plan de Acción",
+"color": "bg-slate-900",
+"lightColor": "bg-slate-50",
+"textColor": "text-slate-900",
+"icon": "<Icons.Target />",
+"title": "Tu Hoja de Ruta Financiera",
+"frontText": "Organiza tus finanzas para transformar rutas en ventas reales.",
+"backContent": {
+"explanation": "Este plan te guiará para dominar tu matriz financiera. Aprenderás a centralizar costos, validar precios en euros y proyectar tu negocio a un año, garantizando que cada expedición sea rentable.",
+"example": "Entenderás por qué cobrar 1.390 euros por la Ruta Express es correcto o si debes ajustar el precio según tus gastos reales en transporte, alojamiento y el valor de tu tiempo profesional.",
+"tip": "La clave es la disciplina de ingreso de datos. No necesitas ser experta en finanzas, solo seguir los pasos de la matriz para que la herramienta trabaje por ti y te dé respuestas claras hoy.",
+"action": "Abre tu archivo de Google Sheets 'PDA_ELENA_Rincones y Veredas'. Familiarízate con las pestañas y prepárate para ingresar datos reales. Realiza este proceso en un máximo de 48 horas.",
+"resources_links": [
+{
+"title": "INGRESA A: PDA_ELENA_Rincones y Veredas",
+"url": "https://docs.google.com/spreadsheets/d/19LZ6e9rnQCgIgcMYIEfHQGr_z6Xf82R0Qxzpj04s1PQ/edit?usp=sharing"
+}
+]
+}
+},
+{
+"id": 1,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Diligenciamiento Base",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "<Icons.FileText />",
+"title": "Diligenciamiento de la Matriz",
+"frontText": "Llena solo las columnas esenciales para activar tu sistema.",
+"backContent": {
+"explanation": "Para que tu modelo funcione, solo debes llenar las columnas A, B, C y E de la pestaña COSTOS. Esto permite que calculemos automáticamente tus márgenes y utilidades netas sin errores y puedas tomar decisiones estratégicas basadas en datos reales",
+"example": "Si pones 'Guía Local' en la columna A, 'Variable' en la B, 'Ruta Express' en la C y '50' en la E, podrás tomar desiciones estratégicas de tu negocio en los próximos accionables.",
+"tip": "No borres o edites las fórmulas. Concéntrate únicamente en estas cuatro columnas clave para evitar fallos técnicos y asegurar que tus matemáticas de expedición sean siempre exactas.",
+"action": "Abre el archivo adjunto, revisa la estructura y familiarizate que ya este será tu nuevo documento de seguimiento financiero.",
+"resources_links": [
+{
+"title": "INGRESA A: PDA_ELENA_Rincones y Veredas",
+"url": "https://docs.google.com/spreadsheets/d/19LZ6e9rnQCgIgcMYIEfHQGr_z6Xf82R0Qxzpj04s1PQ/edit?usp=sharing"
+}
+]
+}
+},
+{
+"id": 2,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Diligenciamiento Base",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "<Icons.Layers />",
+"title": "Categorización de Gastos",
+"frontText": "Aprende a diferenciar entre costos fijos y variables hoy.",
+"backContent": {
+"explanation": "En el archivo vas a ingresar todos los rubros en la columnas A (Item), B (Tipo), C (Ruta) y E (Valor Euros). Debes elegir correctamente el tipo de gasto. Los fijos ocurren siempre; los variables solo si el turista viaja. Es vital para tu punto de equilibrio real.",
+"example": "El hosting de tu web es un costo Fijo (columna B). El pago del almuerzo de un turista en la Ruta Ancestral es un costo Variable. Esta distinción le dice a la matriz cómo calcular tu ganancia. Piensa a profundidad en cada gasto, por ejemplo tu sueldo, el costo de luz e internet, el dominio, etc, ya que estos son costos que no todos los emprendedores incluyen en su matriz, pero son esenciales para que tu negocio sea rentable y sostenible a largo plazo.",
+"tip": "Si tienes dudas sobre un gasto, pregúntate: ¿Debo pagar esto si no vendo ni un solo cupo este mes? Si la respuesta es sí, es un costo Fijo. Ponlo así en la columna B para no errar nunca.",
+"action": "Diligencia la columna A en tu pestaña COSTOS teniendo en cuenta todo lo que necesitas para cada uno de tus viajes y asignalo a tus rutas en la columna C. Asegúrate de que la columna B tenga asignado correctamente 'FIJO' o 'VARIABLE' según la naturaleza del gasto. Ingresa en la columna E, en EUROS lo que te cuesta cada item.Tu tarea es realizar este proceso en un máximo de 48 horas para desarrollar tus siguientes pasos.",
+"resources_links": [
+                    {
+                    "title": "Video: Costos cuando vendes Servicios",
+                    "url": "https://www.instagram.com/reel/DXpBqCnBjhL/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+                    }
+                ]
+}
+}
+]

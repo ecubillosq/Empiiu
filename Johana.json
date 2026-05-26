@@ -1,0 +1,729 @@
+[
+  {
+    "id": 0,
+    "module": "INTRO",
+    "stage": 0,
+    "moduleTitle": "Bienvenida a tu Plan de Acción",
+    "color": "bg-purple-600",
+    "lightColor": "bg-purple-50",
+    "textColor": "text-purple-600",
+    "icon": "<Icons.Flag />",
+    "title": "Tu camino hacia Maisa",
+    "frontText": "Transforma tu idea creativa en un negocio estructurado y viable.",
+    "backContent": {
+      "explanation": "Este plan está diseñado para que logres aterrizar la marca Maisa, pasando de los retazos y la idea mental a un producto físico real con costos claros y una estructura de negocio sólida.",
+      "example": "Aprenderás a calcular desde el valor de cada trozo de tela hasta el tiempo que inviertes tejiendo, asegurando que tu pasión por el linaje femenino sea también un proyecto rentable.",
+      "tip": "La disciplina de ejecutar pequeñas acciones diarias te permitirá avanzar a pesar de tu tiempo limitado y tus responsabilidades laborales, construyendo tu sueño paso a paso sin pausa.",
+      "action": "Dedica 20 minutos hoy a leer este plan completo y prepara una libreta exclusiva para los ejercicios de Maisa, marcando así el inicio formal de tu etapa como empresaria creativa.",
+      "resources_links": [
+        {
+          "title": "Guía: Qué es un Plan de Acción",
+          "url": "https://asana.com/es/resources/action-plan"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "Inventario y Realidad Creativa",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "<Icons.Flag />",
+    "title": "Diagnóstico de Recursos",
+    "frontText": "Organiza lo que ya tienes para saber qué te falta para el primer bolso.",
+    "backContent": {
+      "explanation": "Johanna, tienes materiales como un kilo de retazos y telas amigables con el medio ambiente. El primer paso es listar cada recurso físico para evitar compras innecesarias.",
+      "example": "Saca de tu oficina todos los retazos, las telas beige compradas y las agujas de tejido que ya posees. Agrúpalos por tipo de material para visualizar tu inventario actual.",
+      "tip": "No subestimes lo que ya tienes; los retazos pueden ser la clave para reducir costos en la fase de prototipado inicial, permitiéndote experimentar con la estética de las matrioskas.",
+      "action": "Realiza un listado en papel de todos tus materiales (telas, hilos, retazos) y herramientas de tejido. Esto te tomará solo 15 minutos y te dará claridad sobre tu punto de partida.",
+      "resources_links": [
+        {
+          "title": "Cómo hacer un inventario básico",
+          "url": "https://www.youtube.com/watch?v=E91nhVsCv3c"
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "Inventario y Realidad Creativa",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "<Icons.Flag />",
+    "title": "Mapa de Habilidades",
+    "frontText": "Identifica qué procesos harás tú y cuáles delegarás en el futuro.",
+    "backContent": {
+      "explanation": "Sabes que tejer es costoso y por eso tomas clases. Identificar tus fortalezas y debilidades te ayudará a definir quién confeccionará los bolsos y bordará las matrioskas.",
+      "example": "Anota: 'Yo tejo la matrioska, mi esposo diseña el concepto visual, necesito una costurera para el forro y bolsillo'. Este desglose define tu futura estructura operativa.",
+      "tip": "Sé honesta con tu tiempo. Si un proceso te toma demasiado, ese es el primer candidato para ser delegado a las mujeres cabeza de hogar que deseas vincular a Maisa.",
+      "action": "Escribe en dos columnas: 'Lo que sé hacer' y 'Lo que necesito que alguien más haga'. Enfócate especialmente en la confección del bolso con forro y bolsillo interno.",
+      "resources_links": [
+        {
+          "title": "Delegar para crecer",
+          "url": "https://anatrenza.com/importancia-delegar-crecimiento-empresarial/"
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "Inventario y Realidad Creativa",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "<Icons.Flag />",
+    "title": "Definición del Concepto",
+    "frontText": "Aclara las 3 líneas iniciales: Abuela, Madre e Hija.",
+    "backContent": {
+      "explanation": "El corazón de Maisa es la identidad y el linaje. Debes definir qué colores y elementos distinguirán visualmente cada una de las tres líneas fundamentales de tus bolsos.",
+      "example": "Para la línea 'Abuela', podrías usar el delantal y la camándula que mencionaste. Para la 'Madre', elige un color o símbolo que represente su esencia específica.",
+      "tip": "Usa el apoyo de tu esposo ilustrador para plasmar estas ideas en dibujos simples antes de tejerlos. Esto te ahorrará horas de prueba y error con el hilo y la aguja.",
+      "action": "Escribe tres frases cortas, una para cada línea (Abuela, Madre, Hija), describiendo el símbolo o color principal que llevará cada una basado en tus recuerdos personales.",
+      "resources_links": [
+        {
+          "title": "Storytelling de marca",
+          "url": "https://www.youtube.com/watch?v=LE_OewPOxvE"
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "Inventario y Realidad Creativa",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "<Icons.Flag />",
+    "title": "Gestión del Tiempo",
+    "frontText": "Bloquea 3 horas semanales sagradas para tu emprendimiento.",
+    "backContent": {
+      "explanation": "Mencionaste que dedicas unas 3 horas semanales al tejido y los moldes. Para avanzar sin agotarte, necesitas que ese tiempo sea productivo y esté libre de distracciones laborales.",
+      "example": "Si trabajas desde casa algunos días, usa tus pausas activas para escribir poesía para los bolsos en Canva o para practicar un nuevo punto de tejido por 15 minutos.",
+      "tip": "Aprovecha los audiolibros mientras haces informes del trabajo para nutrir tu creatividad, integrando tus dos mundos de manera fluida y sin generar estrés adicional.",
+      "action": "Elige un día de la semana y una hora específica para tu 'Sesión Maisa'. Agréndalo en tu celular y respétalo como si fuera una reunión de tu trabajo actual.",
+      "resources_links": [
+        {
+          "title": "Productividad para emprendedores",
+          "url": "https://www.iebschool.com/hub/mejorar-productividad-emprendedor-creacion-empresas/"
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "La Ciencia del Costo",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "<Icons.Flag />",
+    "title": "Materiales al Detalle",
+    "frontText": "Calcula cuánto cuesta exactamente la tela y el hilo de un solo bolso.",
+    "backContent": {
+      "explanation": "Muchos emprendedores creativos fallan al no costear los pequeños insumos. Debes saber cuánto material consumes por bolso (tela beige, hilos para la matrioska y macramé).",
+      "example": "Si el metro de tela cuesta $20.000 y usas medio metro, el costo es $10.000. Suma forros, bolsillos, hilos y las correas artesanales en macramé que imaginaste.",
+      "tip": "Usa ChatGPT para que te ayude a crear una tabla de Excel simple donde metas estos datos; aunque los números no sean lo tuyo, la IA será tu gran aliada.",
+      "action": "Toma un bolso que ya tengas de referencia, mide cuánta tela gastaría y busca en tus facturas recientes el precio de compra de esos materiales. Anota el subtotal hoy mismo.",
+      "resources_links": [
+        {
+          "title": "Calcula tus costos de materiales",
+          "url": "https://www.google.com/search?newwindow=1&sca_esv=57ab64e06544be1e&sxsrf=ANbL-n60NBqGgUYiDEb-nVhYxI5Y01hppQ:1772833512061&udm=7&fbs=ADc_l-bpk8W4E-qsVlOvbGJcDwpnOBVJztdmfPUwciK9aMW8m4JpibKX1EDcNMK6yt5lPZcncEMf0VNnk2CQqnSZY8q8ZQ0VU-jKLPs-2RMvgHyNuN1bvSw5jjcQcwhNq_ECAGZjzRSqO1UPO6vyt6RIAGXSai2vr9kh38osZqPBtD072JSpOB3PCFhqr06VwgYmQahbOa2kTcbckyWPFaNylcITFm4FBaVhUH6Mm20RyY_v51KM69E&q=calcular+los+costos+de+los+materiales+en+marroquineria&sa=X&ved=2ahUKEwirzu29n4yTAxWEaDABHcCmHs4QtKgLegQIGhAB&biw=1440&bih=645&dpr=2#fpstate=ive&vld=cid:e974c312,vid:UxoL9JsxNqQ,st:0"
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "La Ciencia del Costo",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "<Icons.Flag />",
+    "title": "Valorando tu Tiempo",
+    "frontText": "Asigna un valor económico a cada hora que pasas tejiendo.",
+    "backContent": {
+      "explanation": "Tu trabajo manual es valioso. Si tejer una matrioska te toma 3 horas, ese tiempo debe pagarse. Si no cobras por tu tiempo, el negocio no será sostenible a largo plazo.",
+      "example": "Define un 'sueldo por hora'. Si decides que tu hora vale $15.000 y el bolso toma 5 horas en total, debes sumar $75.000 al costo total de producción de esa pieza única.",
+      "tip": "Aunque ahora sea un hobby, proyecta este costo pensando en las mujeres que contratarás. Ellas necesitarán un pago justo por su labor artesanal.",
+      "action": "Cronometra cuánto tiempo tardas en tejer una sola matrioska pequeña. Multiplica ese tiempo por un valor por hora razonable y súmalo a tu hoja de costos actual.",
+      "resources_links": [
+        {
+          "title": "Poner precio a tu mano de obra",
+          "url": "https://www.google.com/search?newwindow=1&sa=X&sca_esv=57ab64e06544be1e&sxsrf=ANbL-n7vOkRPVPYJd_qJnt4VX8Ap98mGQw:1772833717573&udm=7&fbs=ADc_l-bpk8W4E-qsVlOvbGJcDwpn60DczFdcvPnuv8WQohHLTaMb_WtLz8zQ41bNqiqMK_04Ozv42qQXGXRTVAFht9zrxKRrC957s7UePa8UGAP5emsJINUukcK1IFL3ND2_x73iSq1CzFQe_Jak9E6E7is2JiGkz3piUHTOC2-QIkzUMPX66UF3UWc1wwIernwtJxMP5eDr6XDbWEPGBNIXtVlfBx2ifnPGYqpr4niFLR7KDUcgso0&q=poner+precio+a+la+mano+de+obra&ved=2ahUKEwjjh-2foIyTAxUoTjABHeb8MPkQtKgLegQIDBAB&biw=1440&bih=645&dpr=2#fpstate=ive&vld=cid:45345821,vid:gq_SS24IQdY,st:0"
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "La Ciencia del Costo",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "<Icons.Flag />",
+    "title": "Insumos Invisibles",
+    "frontText": "No olvides los costos de transporte, agujas y empaques.",
+    "backContent": {
+      "explanation": "Mencionaste ir a comprar retazos y tomar clases. Esos desplazamientos y el desgaste de tus herramientas también son parte de la inversión del negocio y deben registrarse.",
+      "example": "Suma el transporte al centro para comprar telas, el costo de las clases de tejido y el posible empaque donde entregarás el bolso Maisa para que sea un regalo especial.",
+      "tip": "Asigna un pequeño porcentaje (ej. 5%) sobre el costo de materiales para cubrir estos 'gastos varios'. Esto te protege de pérdidas imprevistas en la operación diaria.",
+      "action": "Haz una lista de 3 gastos que hayas tenido este mes para Maisa que NO sean telas o hilos (ej: pasajes, agujas, clases) y súmalos a tu inversión inicial de este mes.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 8,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "La Ciencia del Costo",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "<Icons.Flag />",
+    "title": "Costo Total de Producción",
+    "frontText": "Suma todo para obtener el costo real por bolso.",
+    "backContent": {
+      "explanation": "Ahora que tienes materiales, tiempo e insumos invisibles, únelos. Este es el valor mínimo que cuesta fabricar un bolso Maisa antes de añadir tu ganancia",
+      "example": "Materiales ($25k) + Tiempo ($75k) + Gastos varios ($5k) = $105.000. Si alguien te cobra $200.000 solo por tejerlo, ya sabes que ese proceso debe optimizarse.",
+      "tip": "Tener este número claro te dará seguridad al hablar con posibles aliados o clientas, pues sabrás exactamente cuánto dinero se requiere para producir cada nueva pieza.",
+      "action": "Suma los resultados de las 3 tarjetas anteriores y escribe en grande: 'Costo de 1 bolso Maisa = $X'. Este número será la base para definir tu precio de venta futuro.",
+      "resources_links": [
+        {
+          "title": "Plantilla de costos Excel",
+          "url": "https://www.google.com/search?newwindow=1&sca_esv=57ab64e06544be1e&sxsrf=ANbL-n6Xa1w6MJz8kKKj-_Q7ziwRMxVzkw:1772833859367&udm=7&fbs=ADc_l-bpk8W4E-qsVlOvbGJcDwpn60DczFdcvPnuv8WQohHLTaMb_WtLz8zQ41bNqiqMK_2tAHCL8fGF2xU6_n5bwc1VQnfR-2i3m-Hxw8AVipIz45kzFjjDCxYaze00BT7L6r9jskn6XEYEdpuNPF3Q09fLgLbNQMsSCb7Clb7u6z4_SxS5TH1Cjo4yXOSLe7ZEfuKq-ee1NA2ljk7_iLjEEAgh_ElWAdmg2Xv_Kl0Ec9Sdf_a98Xc&q=plantilla+de+costos+en+excel+gratis&sa=X&ved=2ahUKEwjXuLvjoIyTAxXYQTABHcOqLlYQtKgLegQIGBAB&biw=1440&bih=645&dpr=2#fpstate=ive&vld=cid:4b2c0191,vid:0jnXnsPHJGk,st:0"
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Construyendo el MVP",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "<Icons.Flag />",
+    "title": "Selección del Modelo Único",
+    "frontText": "Elige un solo diseño de bolso para tu primer prototipo real.",
+    "backContent": {
+      "explanation": "Tienes muchas ideas en la cabeza. Para avanzar, debes elegir un solo tamaño y diseño (ej. el bolso beige con matrioska tejida) para crear tu Producto Mínimo Viable (MVP).",
+      "example": "En lugar de pensar en 10 variaciones, enfócate en el bolso que imaginaste con correa de macramé y forro interno. Ese será tu modelo de prueba maestro.",
+      "tip": "El MVP no tiene que ser perfecto, pero debe ser 'funcional'. El objetivo es que alguien pueda usarlo y darte su opinión sobre el peso, la comodidad y la estética del diseño.",
+      "action": "Dibuja el esquema del bolso que vas a fabricar primero, incluyendo las medidas aproximadas y dónde irá ubicada la matrioska. No te compliques, un boceto a mano basta.",
+      "resources_links": [
+        {
+          "title": "Qué es un MVP y para qué sirve",
+          "url": "https://www.youtube.com/shorts/854fabkeI8Y"
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Construyendo el MVP",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "<Icons.Flag />",
+    "title": "Unión de Técnicas",
+    "frontText": "Combina retazos y tejido para un diseño único y económico.",
+    "backContent": {
+      "explanation": "Consideraste usar solo retazos para bajar costos, pero amas el tejido. El MVP ideal puede ser una combinación de ambos: un cuerpo de retazos con la matrioska tejida encima.",
+      "example": "Usa la tela beige como base, añade detalles con tus retazos favoritos y destaca la matrioska con la técnica de tejido que estás aprendiendo en tus clases semanales.",
+      "tip": "Esta mezcla no solo ahorra dinero, sino que refuerza el concepto de 'identidad' y 'piezas únicas' que quieres transmitir con Maisa, haciendo cada bolso irrepetible.",
+      "action": "Elige 3 retazos de tu colección que combinen bien con la tela beige. Alfiléréalos sobre la tela para visualizar cómo se verían integrados en el diseño del bolso.",
+      "resources_links": [
+        {
+          "title": "Patchwork: Combinar telas",
+          "url": "https://www.google.com/search?newwindow=1&sca_esv=57ab64e06544be1e&sxsrf=ANbL-n6cUc-XAu0qtTL19OdHM4PfXMLjOg:1772833985027&udm=7&fbs=ADc_l-bpk8W4E-qsVlOvbGJcDwpn60DczFdcvPnuv8WQohHLTaMb_WtLz8zQ41bNqiqMK_0GCDA2eBSrpJajLJh54y7KaCHLPvoYcuFrrCOzk_nugrV4iIWfPa091uWzhe1c92-JzF-rN68BLKtfLAyu3BJu7h4s0gVaklPerkyVM83e84uGwH1ulfguqBOOfRuJJCY4EsZdnbfBWJGjulqj5odSFoSEQKGQl6CTwdYSr-gxd-x2on4&q=que+es+Patchwork:+Combinar+telas&sa=X&ved=2ahUKEwjhk7GfoYyTAxWEQjABHf86I2EQtKgLegQIFxAB&biw=1440&bih=645&dpr=2#fpstate=ive&vld=cid:b544201c,vid:jPA6akdPWGU,st:0"
+        }
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Construyendo el MVP",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "<Icons.Flag />",
+    "title": "Bordado de Prueba",
+    "frontText": "Teje tu primera matrioska fuera del bolso primero.",
+    "backContent": {
+      "explanation": "Es más fácil bordar o tejer la matrioska antes de armar el bolso. Debes practicar la figura de la matrioska sola para dominar el tiempo y la técnica antes de la pieza final.",
+      "example": "Toma un trozo de tela de prueba y teje la matrioska 'Abuela' con su delantal. Esto te permitirá medir el tiempo exacto de labor manual sin arriesgar el bolso completo.",
+      "tip": "No busques la perfección artística ahora; busca consistencia. Si logras hacer 3 iguales en el mismo tiempo, habrás estandarizado tu proceso más importante para Maisa.",
+      "action": "Dedica 30 minutos de tu próxima clase de tejido exclusivamente a dar forma a la silueta de la matrioska. No hagas detalles, solo define el contorno para ganar velocidad.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 12,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Construyendo el MVP",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "<Icons.Flag />",
+    "title": "Finalización del Prototipo",
+    "frontText": "Ensambla todas las partes: cuerpo, matrioska y correa.",
+    "backContent": {
+      "explanation": "El momento de la verdad es unir la tela beige, el forro interno con bolsillo y la correa artesanal. Si no puedes coserlo tú, es hora de buscar el apoyo externo mencionado.",
+      "example": "Lleva tus materiales y la matrioska tejida a una costurera local y pídele que arme un 'bolso tote' con bolsillo interno siguiendo tus indicaciones de diseño.",
+      "tip": "Pide que te dejen ver el proceso de ensamble. Esto te enseñará qué partes del diseño son difíciles de fabricar y te ayudará a simplificar futuros modelos para reducir costos.",
+      "action": "Busca hoy en Google Maps o en tu barrio 3 talleres de costura o costureras independientes. Llámalas para preguntar si realizan trabajos por unidad para emprendedores.",
+      "resources_links": [
+        {
+          "title": "Cómo hacer un bolso forrado",
+          "url": "https://www.youtube.com/watch?v=mhWtxyHVWCw"
+        }
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Identidad y Mensaje",
+    "color": "bg-pink-600",
+    "lightColor": "bg-pink-50",
+    "textColor": "text-pink-600",
+   "icon": "<Icons.Flag />",
+    "title": "Poesía en el Producto",
+    "frontText": "Integra tus versos de la maestría en el concepto de Maisa.",
+    "backContent": {
+      "explanation": "Estudias escritura creativa y poesía. Cada bolso puede llevar un poema corto que explique el significado del linaje femenino, dándole un valor agregado emocional inmenso.",
+      "example": "Imprime un verso sobre la 'Abuela' en una tarjeta de papel reciclado que cuelgue del bolso o que vaya impresa en el forro interno. Esto hará que Maisa no sea solo un bolso.",
+      "tip": "Usa Canva, herramienta que ya estás explorando, para diseñar estas tarjetas con una estética minimalista y profesional que acompañe la marca.",
+      "action": "Elige uno de tus poemas actuales o escribe uno de 4 versos inspirado en tu abuela y sus cuidados. Guárdalo en una carpeta de Canva llamada 'Maisa Versos'.",
+      "resources_links": [
+        {
+          "title": "Tutorial básico de Canva",
+          "url": "https://www.youtube.com/watch?v=pIl-JKvHj3A"
+        }
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Identidad y Mensaje",
+    "color": "bg-pink-600",
+    "lightColor": "bg-pink-50",
+    "textColor": "text-pink-600",
+    "icon": "<Icons.Flag />",
+    "title": "Marca Maisa",
+    "frontText": "Define por qué el nombre Maisa resuena con tu historia.",
+    "backContent": {
+      "explanation": "El nombre Maisa surgió tras un ejercicio consciente. Debes escribir su significado para poder explicarlo a tus clientes de forma coherente y apasionada.",
+      "example": "Escribe: 'Maisa representa la unión de mis ancestras...'. Tener este relato claro te ayudará cuando alguien te pregunte por la calle qué significa tu bolso.",
+      "tip": "No necesitas registrar la marca aún, pero sí apropiarte de su narrativa. Esto te dará la base para crear contenido digital cuando decidas abrir redes sociales.",
+      "action": "Redacta en tu libreta el 'Manifiesto Maisa' en un solo párrafo. Responde: ¿Por qué existe esta marca y a quién honra?. Úsalo como tu guía espiritual de negocio.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 15,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Identidad y Mensaje",
+    "color": "bg-pink-600",
+    "lightColor": "bg-pink-50",
+    "textColor": "text-pink-600",
+    "icon": "<Icons.Flag />",
+    "title": "Diseño Visual con Apoyo",
+    "frontText": "Colabora con tu esposo para estandarizar los diseños.",
+    "backContent": {
+      "explanation": "Él es ilustrador y ya te hizo una muestra de cómo quedaría el bolso. Aprovecha su talento para crear una guía visual que puedas seguir cada vez que tejas.",
+      "example": "Pídele que dibuje las 3 matrioskas (Abuela, Madre, Hija) en tamaño real sobre papel. Úsalas como plantillas para asegurar que el tamaño sea siempre el mismo en cada bolso.",
+      "tip": "Involucrar a tu familia en tareas específicas (como el diseño) te quita carga de encima y profesionaliza el look de Maisa desde el primer día sin costo adicional.",
+      "action": "Pídele a tu esposo que digitalice o dibuje firmemente los 3 diseños base. Ponlos en tu zona de trabajo como referencia visual constante para tus sesiones de tejido.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 16,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Identidad y Mensaje",
+    "color": "bg-pink-600",
+    "lightColor": "bg-pink-50",
+    "textColor": "text-pink-600",
+    "icon": "<Icons.Flag />",
+    "title": "Propuesta de Valor Única",
+    "frontText": "¿Por qué alguien compraría un bolso Maisa?",
+    "backContent": {
+      "explanation": "No es solo un bolso, es un concepto de arraigo y afecto femenino. Tu propuesta de valor es la conexión emocional con la figura materna a través de una pieza artesanal.",
+      "example": "Mientras otras marcas venden 'bolsos de tela', tú vendes 'homenajes portátiles a nuestras abuelas' Esta distinción te permite cobrar un precio justo por el arte.",
+      "tip": "Cuando hables de tu negocio, no empieces por 'hago bolsos', empieza por 'ayudo a las mujeres a llevar consigo el legado de sus ancestras'. Nota la diferencia de impacto emocional.",
+      "action": "Usa ChatGPT para que te ayude a pulir tu 'Propuesta de Valor'. Escribe: 'Hago bolsos artesanales con matrioskas, quiero honrar a las abuelas. ¿Cómo puedo decir esto en una frase impactante?.",
+      "resources_links": [
+        {
+          "title": "Video: Propuesta de valor creativa",
+          "url": "https://www.youtube.com/watch?v=46xFqJTJZLM"
+        }
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Operación y Eficiencia",
+    "color": "bg-yellow-600",
+    "lightColor": "bg-yellow-50",
+    "textColor": "text-yellow-600",
+    "icon": "<Icons.Flag />",
+    "title": "Optimización del Ensamble",
+    "frontText": "Simplifica el diseño para que la costurera trabaje más rápido.",
+    "backContent": {
+      "explanation": "Si el bolso es muy complejo, el costo de confección subirá. Debes revisar tu MVP y ver si hay costuras o detalles que se puedan simplificar sin perder la esencia estética.",
+      "example": "Quizás el bolsillo interno no necesita cremallera sino un cierre simple, o la correa artesanal puede unirse con un nudo estético en lugar de costuras complicadas.",
+      "tip": "Pregúntale a tu costurera de confianza: '¿Qué parte de este bolso te toma más tiempo?'. Usa esa respuesta para rediseñar esa pieza específica y bajar tu costo de producción.",
+      "action": "Toma tu prototipo y marca con un hilo rojo las partes donde crees que se gastó demasiado tiempo o hilo. Piensa en una forma de hacerlo con la mitad de pasos.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 18,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Operación y Eficiencia",
+    "color": "bg-yellow-600",
+    "lightColor": "bg-yellow-50",
+    "textColor": "text-yellow-600",
+    "icon": "<Icons.Flag />",
+    "title": "Estandarización de Moldes",
+    "frontText": "Crea moldes rígidos en cartón para cortar la tela siempre igual.",
+    "backContent": {
+      "explanation": "Mencionaste estar cortando moldes. Si los haces en cartón rígido, el corte de la tela será exacto y desperdiciarás menos material, optimizando tu inventario de telas beige.",
+      "example": "Crea un molde para el cuerpo del bolso, otro para el forro y uno pequeño para el bolsillo interno. Márcalos con el nombre de la pieza y la cantidad de veces que debe cortarse.",
+      "tip": "Un corte preciso de tela facilita enormemente la costura posterior, reduciendo errores y piezas que deben ser descartadas, lo cual impacta directamente en tu margen de ganancia.",
+      "action": "Dedica 20 minutos a pasar tus moldes de papel a una cartulina o cartón grueso. Así no se doblarán al trazar sobre la tela de tus bolsos reales.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 19,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Operación y Eficiencia",
+    "color": "bg-yellow-600",
+    "lightColor": "bg-yellow-50",
+    "textColor": "text-yellow-600",
+    "icon": "<Icons.Flag />",
+    "title": "Logística de Insumos",
+    "frontText": "Compra materiales por volumen para reducir el costo unitario.",
+    "backContent": {
+      "explanation": "Ahora compras por kilo o metros sueltos. A medida que valides tu MVP, comprar rollos de tela beige o conos de hilo más grandes reducirá el costo de cada bolso fabricado.",
+      "example": "Si compras 10 metros de tela, el precio por metro suele bajar un 15-20%. Aplica lo mismo para los hilos de tejido de tus matrioskas y los insumos del forro.",
+      "tip": "Lleva un registro de tus proveedores en tu celular. Anota quién tiene la mejor tela y quién el mejor precio en hilos para no perder tiempo buscando cada vez que necesites material.",
+      "action": "Busca el contacto de 2 mayoristas de telas en tu ciudad (ej. en el centro de Medellín) y pregunta por el precio del rollo de tela ecológica beige que usas.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 20,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Operación y Eficiencia",
+    "color": "bg-yellow-600",
+    "lightColor": "bg-yellow-50",
+    "textColor": "text-yellow-600",
+    "icon": "<Icons.Flag />",
+    "title": "Control de Calidad",
+    "frontText": "Define 3 puntos críticos que cada bolso debe cumplir.",
+    "backContent": {
+      "explanation": "Para que Maisa sea una marca reconocida, la calidad debe ser constante. Debes definir qué hace que un bolso esté 'perfecto' antes de ser entregado a una clienta.",
+      "example": "1. La matrioska no debe tener hilos sueltos. 2. El bolsillo interno debe estar bien cosido. 3. La correa de macramé debe resistir peso sin deformarse.",
+      "tip": "Revisar estos puntos te toma 2 minutos, pero te ahorra devoluciones y malas críticas, asegurando que el concepto de 'identidad' se entregue con excelencia artesanal.",
+      "action": "Escribe tu 'Lista de Chequeo' de 3 puntos. Pégala en tu área de trabajo para que siempre la veas antes de terminar una pieza.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 21,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Rentabilidad y Márgenes",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "<Icons.Flag />",
+    "title": "Margen de Ganancia",
+    "frontText": "Decide cuánto dinero quieres ganar por cada bolso vendido.",
+    "backContent": {
+      "explanation": "Dijiste que los números no son lo tuyo, pero necesitas una ganancia que te motive. El margen es la diferencia entre lo que te cuesta hacerlo y en cuánto lo vendes.",
+      "example": "Si el costo total es $105.000 y lo vendes en $160.000, tu ganancia es de $55.000 (aprox. 34%). Este dinero es lo que te permitirá reinvertir en Maisa.",
+      "tip": "En productos artesanales, un margen del 30% al 50% es saludable. Recuerda que este dinero cubrirá tu tiempo y el crecimiento futuro de tu sueño.",
+      "action": "Define hoy mismo tu 'Margen Ideal'. ¿Te sentirías feliz ganando $40.000 por bolso? Úsalo para calcular tu precio de venta final sumándolo a tu costo total de producción.",
+      "resources_links": [
+        {
+          "title": "Cómo calcular el margen de ganancia",
+          "url": "https://www.tiktok.com/@timoteo_garcia/video/7470158118891031863"
+        }
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Rentabilidad y Márgenes",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "<Icons.Flag />",
+    "title": "Precios de Mercado",
+    "frontText": "Investiga cuánto cuestan bolsos artesanales similares.",
+    "backContent": {
+      "explanation": "Mencionaste que tejer es costoso y que has visto artesanías lindas. Debes comparar tu precio proyectado con lo que el mercado paga por bolsos de autor o artesanales.",
+      "example": "Busca en Instagram marcas de bolsos en tela con bordados. Si ellas venden a $180.000 y tu costo+ganancia da $160.000, estás en un rango competitivo y justo.",
+      "tip": "No compitas por precio bajo; compite por el concepto de 'identidad' y el 'trabajo manual'. Tu cliente valorará la historia detrás de la matrioska, no solo la tela beige.",
+      "action": "Busca 3 marcas de bolsos artesanales en Colombia y anota sus precios. Esto te servirá para validar si tu precio de venta es coherente con el mercado.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 23,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Rentabilidad y Márgenes",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "<Icons.Flag />",
+    "title": "Punto de Equilibrio",
+    "frontText": "¿Cuántos bolsos debes vender para cubrir tus gastos fijos?",
+    "backContent": {
+      "explanation": "Si inviertes $500.000 en telas y clases, necesitas saber cuántos bolsos vender para recuperar esa inversión inicial. Eso se llama punto de equilibrio.",
+      "example": "Si ganas $50.000 netos por bolso, debes vender 10 bolsos para recuperar los $500.000 invertidos. A partir del bolso 11, todo es ganancia real para ti o para Maisa.",
+      "tip": "Saber esto te quita la ansiedad de 'no estar ganando'. Al principio, el objetivo es recuperar lo invertido para que el negocio se financie solo y no salga de tu sueldo actual.",
+      "action": "Suma todo lo que has gastado en Maisa hasta hoy. Divide ese total por tu ganancia proyectada por bolso. El resultado es el número de bolsos que debes vender para 'quedar en ceros'.",
+      "resources_links": [
+        {
+          "title": "Calculadora Punto de Equilibrio",
+          "url": "https://www.pymesfuturo.com/puntodequilibrio.php"
+        }
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Rentabilidad y Márgenes",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "<Icons.Flag />",
+    "title": "Fondo de Reinversión",
+    "frontText": "Separa una parte de cada venta para comprar más material.",
+    "backContent": {
+      "explanation": "Para no quedarte sin dinero para la siguiente producción, debes separar el costo del material apenas vendas un bolso. Así, Maisa crecerá con sus propias ventas.",
+      "example": "De los $160.000 recibidos, guarda inmediatamente los $55.000 que cuesta el material y la costura del siguiente bolso. Los otros $55k son tu ganancia y los $50k son el pago de tu tiempo.",
+      "tip": "Usa una cuenta separada o una 'bolsa' digital en tu app de banco para este dinero. Esto evitará que lo uses en gastos personales y te asegura tener siempre stock de telas beige.",
+      "action": "Abre una 'meta' o 'bolsillo' en tu aplicación bancaria llamado 'Insumos Maisa'. Comprométete a pasar allí el costo de reposición de cada bolso que vendas en el futuro.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 25,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Validación y Feedback",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "<Icons.Flag />",
+    "title": "Círculo de Confianza",
+    "frontText": "Presenta tu MVP a 3 amigas o familiares para recibir crítica.",
+    "backContent": {
+      "explanation": "El MVP sirve para ser evaluado. No busques solo halagos; busca entender si el bolso es práctico, si el tamaño es correcto y si la historia de la matrioska se entiende bien.",
+      "example": "Muestra el bolso a tu hija adulta o a tus amigas emprendedoras. Pregúntales: '¿Qué le cambiarías?' o '¿Cuánto pagarías por un bolso que honra a tu abuela?",
+      "tip": "Anota cada crítica sin defenderte. Si dos personas mencionan que la correa de macramé es muy larga, ya tienes una mejora clara para tu próximo lote de producción.",
+      "action": "Escribe los nombres de 3 personas a las que les mostrarás el bolso esta semana. Llámalas o envíales un mensaje hoy mismo para agendar un café corto de validación.",
+      "resources_links": [
+        {
+          "title": "Cómo validar tu idea de negocio",
+          "url": "https://kaizen.com/es/insights-es/validar-ideas-negocio/"
+        }
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Validación y Feedback",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "<Icons.Flag />",
+    "title": "Ajustes del Prototipo",
+    "frontText": "Aplica una mejora real basada en los comentarios recibidos.",
+    "backContent": {
+      "explanation": "No te quedes en la fase de experimentación infinita. Elige la mejora más importante mencionada por tus evaluadoras y aplícala en el siguiente bolso que fabriques.",
+      "example": "Si te dijeron que el bolsillo interno es muy pequeño para el celular, cámbialo en tus moldes de cartón inmediatamente. Así tu producto evoluciona con el cliente real.",
+      "tip": "Validar y ajustar es lo que separa un hobby de un negocio. Cada ajuste te acerca al producto que la gente realmente quiere comprar y recomendar a otros.",
+      "action": "Identifica la mejora número 1. Redibuja el molde correspondiente o cambia el paso del tejido necesario para solucionarlo en menos de 30 minutos.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 27,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Validación y Feedback",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "<Icons.Flag />",
+    "title": "Sesión Fotográfica Casera",
+    "frontText": "Toma 3 fotos de alta calidad de tu bolso terminado.",
+    "backContent": {
+      "explanation": "Como Maisa será muy digital[, necesitas buenas imágenes. No necesitas una cámara profesional, solo buena luz natural y un fondo que resalte la tela beige.",
+      "example": "Pon el bolso cerca de una ventana a media mañana. Toma una foto del bolso completo, un plano detalle del tejido de la matrioska y una foto de alguien usándolo",
+      "tip": "Limpia el lente de tu celular antes de disparar. La nitidez en los detalles del bordado es lo que convencerá a una clienta de la calidad artesanal de Maisa.",
+      "action": "Toma 5 fotos de tu prototipo hoy. Elige las 3 mejores y guárdalas en una carpeta de tu celular llamada 'Catálogo Maisa'.",
+      "resources_links": [
+        {
+          "title": "Fotografía de producto con celular",
+          "url": "https://www.youtube.com/watch?v=dJfroXxjSBw"
+        }
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Validación y Feedback",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "<Icons.Flag />",
+    "title": "Primera Preventa Test",
+    "frontText": "Ofrece el bolso a tu círculo cercano antes de producir más.",
+    "backContent": {
+      "explanation": "La validación final es la venta real. Antes de comprar más tela, ofrece fabricar 3 bolsos bajo pedido a personas que ya conocen tu pasión por las matrioskas.",
+      "example": "Escribe por WhatsApp: '¡Hola! Lancé el primer modelo de Maisa que honra a nuestras abuelas. Haré solo 3 este mes. ¿Te gustaría tener uno?",
+      "tip": "Cobrar un anticipo (ej. el 50%) te dará el dinero para comprar los insumos sin tocar tu presupuesto personal, validando que el negocio es financieramente sano desde el día 1.",
+      "action": "Envía ese mensaje a 5 personas de total confianza. El objetivo no es solo vender, sino ver si el precio que definiste es aceptado sin dudas por el cliente.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 29,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Hoja de Ruta Digital",
+    "color": "bg-red-600",
+    "lightColor": "bg-red-50",
+    "textColor": "text-red-600",
+    "icon": "<Icons.Flag />",
+    "title": "Catálogo en WhatsApp",
+    "frontText": "Usa WhatsApp Business para mostrar tus 3 líneas de bolsos.",
+    "backContent": {
+      "explanation": "Dijiste que no eres buena con redes sociales. WhatsApp Business es mucho más sencillo y te permite tener un catálogo con fotos y precios sin complicaciones técnicas.",
+      "example": "Sube las fotos que tomaste y crea 3 productos: 'Línea Abuela', 'Línea Madre', 'Línea Hija'. Añade el precio y una descripción corta con tu toque poético.",
+      "tip": "Esta herramienta te permite ser profesional desde el inicio. Cuando alguien te pregunte por tus bolsos, solo envías el enlace del catálogo y listo; ahorras tiempo y te ves organizada.",
+      "action": "Descarga WhatsApp Business y configura tu perfil de empresa con el nombre 'Maisa'. Sube tu primer producto usando la foto del prototipo ajustado.",
+      "resources_links": [
+        {
+          "title": "Cómo usar WhatsApp Business",
+          "url": "https://www.youtube.com/watch?v=el4-NbSwhhs"
+        }
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Hoja de Ruta Digital",
+    "color": "bg-red-600",
+    "lightColor": "bg-red-50",
+    "textColor": "text-red-600",
+    "icon": "<Icons.Flag />",
+    "title": "ChatGPT para Contenidos",
+    "frontText": "Pide a la IA que escriba las descripciones de tus bolsos.",
+    "backContent": {
+      "explanation": "Ya usas ChatGPT y es tu 'mejor amigo' Úsalo para que redacte textos que vendan, integrando tus ideas de matrioskas y tu formación en escritura creativa[.",
+      "example": "Escribe a la IA: 'Tengo un bolso beige con una matrioska tejida que honra a las abuelas. Escribe una descripción de 3 frases que sea poética y me ayude a venderlo",
+      "tip": "La IA te ahorra el 'bloqueo creativo' y te permite sonar profesional aunque sientas que no sabes de marketing. Es tu aliada perfecta para optimizar tu poco tiempo libre.",
+      "action": "Pide a ChatGPT que escriba 3 opciones de biografía para tu futuro perfil de Instagram de Maisa. Elige la que más te guste y guárdala en tus notas.",
+      "resources_links": [
+        {
+          "title": "Prompts para vender productos",
+          "url": "https://blog.hubspot.es/sales/prompt-ia-ventas"
+        }
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Hoja de Ruta Digital",
+    "color": "bg-red-600",
+    "lightColor": "bg-red-50",
+    "textColor": "text-red-600",
+    "icon": "<Icons.Flag />",
+    "title": "Plan de Convocatorias",
+    "frontText": "Identifica fechas para apoyos gubernamentales o capital semilla.",
+    "backContent": {
+      "explanation": "Te interesa sumarte a temas gubernamentales o de la alcaldía. Necesitas estar pendiente de las convocatorias para emprendimientos sociales y artesanales en tu ciudad.",
+      "example": "Busca programas como 'Capital Semilla' o proyectos de la Gobernación que apoyen a mujeres emprendedoras que trabajen con población vulnerable como tú.",
+      "tip": "Tener tus costos claros y un MVP fotografiado (lo que hiciste en módulos anteriores) es el 80% de lo que te pedirán para postularte a estos apoyos económicos.",
+      "action": "Entra a la página de la Alcaldía de Medellín o Gobernación de Antioquia y busca la sección de 'Emprendimiento'. Anota 2 fechas de convocatorias próximas en tu calendario.",
+      "resources_links": [
+        {
+          "title": "Capital Semilla",
+          "url": "https://www.creame.com.co/capital-semilla"
+        }
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Hoja de Ruta Digital",
+    "color": "bg-red-600",
+    "lightColor": "bg-red-50",
+    "textColor": "text-red-600",
+    "icon": "<Icons.Flag />",
+    "title": "Tu Visión a 3 Años",
+    "frontText": "Proyecta tu vida viviendo de Maisa a largo plazo.",
+    "backContent": {
+      "explanation": "Te ves funcionando muy bien digitalmente en 3 años. El plan termina aquí, pero tu ejecución debe continuar para lograr ese sueño de independencia y propósito social.",
+      "example": "Imagina a una mujer en la calle reconociendo 'el bolso de la línea abuela' de Maisa. Ese es tu motor para seguir cuando el trabajo actual te agote emocionalmente.",
+      "tip": "Recuerda que este es un proyecto a largo plazo. No te compares con otros; tu ritmo es único y cada pequeño avance en este plan de acción cuenta para tu éxito futuro.",
+      "action": "Escribe una carta a tu 'Yo' de dentro de 3 años, describiendo cómo se ve Maisa y cuántas mujeres están trabajando contigo. Guárdala junto a tus moldes de cartón.",
+      "resources_links": []
+    }
+  }
+]

@@ -1,0 +1,649 @@
+[
+{
+"id": 0,
+"module": "INTRO",
+"stage": 0,
+"moduleTitle": "Bienvenida al Plan de Acción",
+"color": "bg-slate-900",
+"lightColor": "bg-slate-50",
+"textColor": "text-slate-900",
+"icon": "Icons.Target",
+"title": "Tu Ruta Hacia el Orden",
+"frontText": "Convierte el caos administrativo en tiempo libre para crear.",
+"backContent": {
+"explanation": "Julián, este cambio de mentalidad hacia la gestión es lo que te permitirá, a mediano plazo, contratar a ese experto que mencionamos y delegarle un sistema que ya funciona, no un enorme caos.",
+"example": "Pasaremos de tener todos los procesos operativos en tu cabeza a un tablero visual. Así, si tu equipo necesita pedir insumos o resolver un gran problema, sabrán exactamente cómo hacerlo solos.",
+"tip": "La gestión empresarial no es aburrida, es la herramienta principal que protegerá tu energía y garantizará que la calma de la marca se viva también adentro del negocio todos los santos días.",
+"action": "Dedica 30 minutos al día a estas tarjetas. Al final, tendrás un Sistema Operativo de Gestión básico y un Manual de Cultura listos para que tu equipo opere con gran autonomía y sin dudas.",
+"resources_links": []
+}
+},
+{
+"id": 1,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Diagnóstico de la Carga Operativa",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.AlertTriangle",
+"title": "Fugas de Energía",
+"frontText": "Mapea las tareas que más energía creativa te roban hoy.",
+"backContent": {
+"explanation": "Para liberar tu tiempo y recuperar la paz mental, primero debemos saber en qué lo pierdes. Las tareas repetitivas y dudas constantes del equipo son fugas de energía que debes frenar de raíz.",
+"example": "Si cada semana debes explicarle a alguien cómo hacer el pedido de insumos o te estresas recordando qué hay pendiente, ahí hay una inmensa fuga de tu preciado tiempo creativo todos los días.",
+"tip": "No intentes solucionar todo el caos de golpe. El primer paso es simplemente observar y registrar con mucha honestidad qué procesos te marchitan y te alejan fuertemente de tu gran innovación.",
+"action": "Anota en tu celular las cinco tareas operativas que más odias hacer o las dudas que tu equipo más repite en la semana. Esta pequeña lista será la base real de tu nuevo sistema organizativo.",
+"resources_links": []
+}
+},
+{
+"id": 2,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Diagnóstico de la Carga Operativa",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.Brain",
+"title": "La Fatiga de Decisión",
+"frontText": "Mide cómo las micro-decisiones frenan tu talento creativo.",
+"backContent": {
+"explanation": "La falta de una estructura administrativa sólida drena tu energía creativa. Tomar micro-decisiones todo el día sobre operaciones de rutina agota tu mente y frena tu gran capacidad empresarial.",
+"example": "Cuando el equipo pregunta constantemente qué sigue o dependes de revisar tu WhatsApp personal para recordar qué hacer hoy, sufres fatiga de decisión. Tu mente necesita un sistema liberador.",
+"tip": "El cerebro humano está diseñado para crear recetas y experiencias increíbles, no para almacenar listas operativas rígidamente. Al delegar tu memoria a un gran sistema, el estrés cae rápido.",
+"action": "Revisa los chats con tu equipo de los últimos tres días. Identifica tres micro-decisiones operativas que tomaste tú y que alguien más podría haber resuelto con una simple regla muy clara.",
+"resources_links": []
+}
+},
+{
+"id": 3,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Diagnóstico de la Carga Operativa",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.Calendar",
+"title": "Mapeo de Obligaciones",
+"frontText": "Saca todos los compromisos urgentes de tu mente ahora.",
+"backContent": {
+"explanation": "Tratar de recordar cada compromiso agota diariamente. Para volver a fluir, necesitas un lugar externo donde vivan los datos, desde pagos a proveedores hasta las tediosas tareas semanales hoy.",
+"example": "En lugar de tener una lista mental estresante que diga el jueves envío panes a Medellín y pido harina, todo esto debe estar en un calendario digital que te avise automáticamente sin fallar.",
+"tip": "Este es el primer paso del Sistema Operativo de Gestión. Al externalizar las obligaciones, eliminas los cuellos de botella constantes en la operación diaria de tu amado emprendimiento Paneros.",
+"action": "Abre Google Calendar. Crea eventos recurrentes para tus compromisos fijos y envíos más críticos. Ponles una gran alarma visual para que te avisen exactamente dos días antes sin falta alguna.",
+"resources_links": []
+}
+},
+{
+"id": 4,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Diagnóstico de la Carga Operativa",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.Smartphone",
+"title": "Separación de Espacios",
+"frontText": "Desliga tu vida personal de la comunicación del negocio.",
+"backContent": {
+"explanation": "Mezclar tu vida personal con el caos operativo en tu celular es insostenible. Centralizar y separar la comunicación del negocio es un paso vital para proteger tu energía y lograr plena paz.",
+"example": "Si usas tu WhatsApp personal para que el equipo te pregunte cómo hacer una receta o para recordar un pendiente, nunca descansas. El negocio necesita obligatoriamente sus canales independientes.",
+"tip": "Poner límites digitales estrictos es absolutamente necesario para todo emprendedor. Si no hay barreras claras, el trabajo te consume. Centraliza las tareas fuera de tu sagrado chat privado.",
+"action": "Si aún no lo haces, define un canal exclusivo para operaciones con tu equipo usando WhatsApp Business. Mueve allí todas las dudas operativas de rutina que hoy llegan directo a tu número base.",
+"resources_links": []
+}
+},
+{
+"id": 5,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Cultura Paneros",
+"color": "bg-indigo-600",
+"lightColor": "bg-indigo-50",
+"textColor": "text-indigo-600",
+"icon": "Icons.Heart",
+"title": "Valores Innegociables",
+"frontText": "Define exactamente cómo hacemos las cosas aquí en Paneros.",
+"backContent": {
+"explanation": "La cultura organizacional alinea al equipo bajo una misma visión y reduce inmensamente la necesidad de supervisión constante. Es la regla maestra de cómo se actúa ante cada duda operativa.",
+"example": "La esencia de calma y paciencia que vendes a tus clientes debe vivirse puertas adentro. Si tu cocina es un caos de estrés y gritos, hay una fuerte y peligrosa desconexión con la marca real.",
+"tip": "Una cultura laboral sólida permite que tu equipo tome decisiones correctas y alineadas cuando tú no estás presente. Es la base indispensable para que el negocio crezca de forma profesional.",
+"action": "Reúne a tu equipo principal mañana mismo. Definan juntos los cinco valores innegociables de la marca (ejemplo: calidad sin atajos y calma absoluta) y anótenlos de inmediato en un papel.",
+"resources_links": [
+{
+"title": "Qué es la cultura organizacional",
+"url": "https://www.youtube.com/watch?v=SSXAijwp3U4"
+}
+]
+}
+},
+{
+"id": 6,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Cultura Paneros",
+"color": "bg-indigo-600",
+"lightColor": "bg-indigo-50",
+"textColor": "text-indigo-600",
+"icon": "Icons.Target",
+"title": "Propósito del Equipo",
+"frontText": "Conecta a tus colaboradores con tu visión de tranquilidad.",
+"backContent": {
+"explanation": "Para que tu equipo no opere como simples ejecutores aburridos, necesitan conectar con tu visión. Tu propósito es ser una semilla para que la gente viva mejor; el alimento es la gran excusa.",
+"example": "Dile a tu gente: Nosotros no solo horneamos galletas maravillosas o pizzas, le damos enorme tranquilidad y equilibrio a las familias. Ese profundo cambio de enfoque eleva el compromiso hoy.",
+"tip": "El verdadero sentido de pertenencia se construye recordando constantemente el gran por qué hacen las cosas todos los días. Cuando el equipo entiende su impacto, su calidad mejora muchísimo.",
+"action": "Al iniciar la próxima jornada, tómate exactamente cinco minutos para contarle a todo el equipo la historia real de un cliente que haya agradecido la inmensa calidad y calma que ustedes dan.",
+"resources_links": []
+}
+},
+{
+"id": 7,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Cultura Paneros",
+"color": "bg-indigo-600",
+"lightColor": "bg-indigo-50",
+"textColor": "text-indigo-600",
+"icon": "Icons.ShieldCheck",
+"title": "Normas de Convivencia",
+"frontText": "Reglas claras para proteger la energía pacífica del local.",
+"backContent": {
+"explanation": "Para proteger la esencia de Paneros, necesitas establecer límites operativos y de convivencia. Estas normas son el escudo protector de tu cultura laboral, evitando la gran ambigüedad de tareas.",
+"example": "Una norma clave podría ser: Si hay un error operativo gravísimo, se comunica al instante sin buscar culpables para solucionarlo en equipo. Esto fomenta confianza y rapidez de resolución.",
+"tip": "Las reglas internas bien claras no son para castigar o vigilar a nadie, son para dar seguridad absoluta. Un ambiente donde todos saben perfectamente qué es inaceptable fluye con gran armonía.",
+"action": "Redacta tres normas básicas de convivencia para tu cocina basadas en los valores pacíficos previamente definidos. Imprímelas y colócalas en un lugar visible. Serán parte de tu nuevo Manual.",
+"resources_links": []
+}
+},
+{
+"id": 8,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Cultura Paneros",
+"color": "bg-indigo-600",
+"lightColor": "bg-indigo-50",
+"textColor": "text-indigo-600",
+"icon": "Icons.Users",
+"title": "Perfil y Contratación",
+"frontText": "Define quién encaja verdaderamente en la familia Paneros.",
+"backContent": {
+"explanation": "Diseñar tu cultura también te sirve enormemente para filtrar a quienes sumas al equipo. No cualquier experto técnico encaja en un modelo de comida lenta y sumamente pacífica como es tu marca.",
+"example": "Prefieres a un panadero con menos técnica pero alta disposición a aprender y trabajar en calma, que a un gran experto supremamente soberbio que desestabilice la energía y la paz de la cocina.",
+"tip": "Contrata siempre por actitud y valores; la habilidad técnica se entrena después. Tu gran cultura documentada será la mejor herramienta gerencial para evitar costosos errores de reclutamiento.",
+"action": "Escribe dos actitudes que son un rotundo no para el negocio y dos que valoras profundamente. Úsalas como guía estricta y segura la próxima vez que debas contratar a un nuevo colaborador hoy.",
+"resources_links": []
+}
+},
+{
+"id": 9,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "Manual de Identidad Operativa",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.BookOpen",
+"title": "La Base del Manual",
+"frontText": "Une la gran filosofía con la práctica en un solo lugar.",
+"backContent": {
+"explanation": "El Manual de Identidad Operativa une la filosofía con la práctica diaria. No es solo cómo hacer pan, sino cómo operar con altísima excelencia. Este documento elimina tu supervisión agobiante.",
+"example": "Puede vivir ordenadamente en una carpeta física en la cocina o en una plataforma digital como Notion. La primera sección tendrá los valores y normas de convivencia que ya definiste en equipo.",
+"tip": "Este documento clave debe ser vivo y sumamente accesible. Si un proceso falla, no se regaña a la persona, se mejora el manual general. Es la verdadera columna vertebral de tu crecimiento.",
+"action": "Crea un documento en Notion o una carpeta física hoy. Llama al archivo Manual de Identidad Paneros. Añade como primera página los cinco valores innegociables y las tres normas de convivencia.",
+"resources_links": [
+{
+"title": "Cómo usar Notion para documentar procesos",
+"url": "https://www.youtube.com/watch?v=ck-B54QV24c"
+}
+]
+}
+},
+{
+"id": 10,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "Manual de Identidad Operativa",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.ClipboardList",
+"title": "Las 10 Tareas Críticas",
+"frontText": "Escribe el paso a paso detallado de las rutinas clave.",
+"backContent": {
+"explanation": "Para dejar de repetir instrucciones básicas todo el tiempo, debes documentar paso a paso las rutinas operativas. Estandarizar rutinas permite que cualquier persona capacitada ejecute muy bien.",
+"example": "Documentar no es hacer bella literatura. Es una lista simple y directa: Cierre de local: uno limpiar mesas, dos apagar hornos, tres cuadrar caja, cuatro botar basura. Claro y sin confusión.",
+"tip": "Empieza siempre por las tareas operativas que más dudas y fricción generan. Si logras documentar las diez tareas más importantes, recuperarás al menos diez valiosas horas de tu tiempo al mes.",
+"action": "Haz una lista de las diez tareas operativas que más se repiten en tu local. Elige la más crítica de todas hoy mismo y escribe su paso a paso exacto en la segunda página de tu nuevo Manual.",
+"resources_links": []
+}
+},
+{
+"id": 11,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "Manual de Identidad Operativa",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.FileText",
+"title": "Estandarización de Producción",
+"frontText": "Fija las medidas exactas para proteger la promesa de valor.",
+"backContent": {
+"explanation": "Asegurar la calidad cuando tú no cocinas directamente requiere medidas exactas, no aproximaciones. La receta estandarizada es vital dentro del Manual para proteger la promesa dada al cliente.",
+"example": "Cambia las instrucciones ambiguas como hornear hasta que dore por reglas estrictas como hornear a 180 grados por 15 minutos. Esto elimina la interpretación subjetiva del nuevo personal hoy.",
+"tip": "Estandarizar tus procesos nunca mata tu genial creatividad, más bien la protege celosamente. Al tener la línea base asegurada al cien, ganas tranquilidad y muchísimo más tiempo para inventar.",
+"action": "Toma la receta de tu producto estrella de ventas. Reescríbela eliminando cualquier medida ambigua, usando solo gramos y tiempos precisos. Inclúyela en la sección de producción de tu Manual.",
+"resources_links": []
+}
+},
+{
+"id": 12,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "Manual de Identidad Operativa",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.UserCheck",
+"title": "Entrenamiento Autónomo",
+"frontText": "Prepara el camino seguro para tus futuras inducciones.",
+"backContent": {
+"explanation": "Tu Manual de Identidad también revolucionará la forma en cómo entrenas a los nuevos colaboradores. Una inducción muy estructurada ahorra valioso tiempo y demuestra verdadero profesionalismo.",
+"example": "El primer día, el nuevo colaborador no te sigue a todas partes ansioso. Se sienta a leer el Manual de Cultura y Rutinas en paz. Luego, la jefa de cocina le muestra el proceso estandarizado.",
+"tip": "Un colaborador muy bien inducido adquiere confianza rapidísimo en su cargo. Entender desde el día uno cómo se hacen las cosas en Paneros evita que tomen decisiones contradictorias a futuro.",
+"action": "Redacta en el Manual una hoja de ruta de inducción de tres días para futuros ingresos. Día uno Cultura básica, Día dos Observación de recetas, Día tres Ejecución acompañada estrictamente hoy.",
+"resources_links": []
+}
+},
+{
+"id": 13,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Sistema Operativo de Gestión",
+"color": "bg-pink-600",
+"lightColor": "bg-pink-50",
+"textColor": "text-pink-600",
+"icon": "Icons.Layout",
+"title": "El Tablero de Comando",
+"frontText": "Crea la estructura visual para centralizar la operación.",
+"backContent": {
+"explanation": "El Sistema Operativo de Gestión centraliza fuertemente tu operación. Es un tablero de mando donde ves todos los compromisos y pendientes sin que vivan en tu cabeza, eliminando la improvisación.",
+"example": "Usaremos la poderosa metodología ágil con un tablero Kanban en Trello o Notion. No más listas de papel que se pierden fácil. Aquí verás el flujo real del trabajo de todo tu equipo diario.",
+"tip": "Digitalizar tu gestión te convierte en el gran arquitecto de tu crecimiento. Al tener un lugar único y centralizado de verdad para las tareas, dejas de ser un simple bombero que apaga fuegos.",
+"action": "Crea una cuenta gratuita en Trello. Abre un tablero nuevo llamado SOG Paneros y crea tres columnas básicas y estrictas para empezar a operar hoy: Pendientes, En Proceso y Finalizado ahora.",
+"resources_links": [
+{
+"title": "Guía básica de Trello para equipos",
+"url": "https://www.youtube.com/watch?v=PvggrbuZA9Y"
+}
+]
+}
+},
+{
+"id": 14,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Sistema Operativo de Gestión",
+"color": "bg-pink-600",
+"lightColor": "bg-pink-50",
+"textColor": "text-pink-600",
+"icon": "Icons.Copy",
+"title": "Vaciado de Tareas",
+"frontText": "Mueve todas las obligaciones a tu nuevo tablero Kanban.",
+"backContent": {
+"explanation": "Ahora debes poblar tu increíble y nuevo sistema visual. Mueve todas las tareas operativas, compras de insumos y mantenimientos a este tablero para que dejen de ser un enorme peso en tu mente.",
+"example": "Crea una tarjeta ágil para Comprar harina el miércoles y otra para Revisar permisos. Al verlas ubicadas en la columna de Pendientes, tu ansiedad baja y todo el equipo sabe qué hay por hacer.",
+"tip": "El verdadero secreto de este sistema es la férrea disciplina visual. Si una tarea no está en el tablero, simplemente no existe. Acostumbra al equipo a revisar el SOG antes de interrogarte.",
+"action": "Toma la lista de fugas de energía que anotaste en el Módulo 1 y conviértelas en tarjetas dentro de la columna Pendientes. Asigna una fecha límite realista a cada una de estas nuevas tarjetas.",
+"resources_links": []
+}
+},
+{
+"id": 15,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Sistema Operativo de Gestión",
+"color": "bg-pink-600",
+"lightColor": "bg-pink-50",
+"textColor": "text-pink-600",
+"icon": "Icons.CheckSquare",
+"title": "Fichas de Rutina Administrativa",
+"frontText": "Incorpora las instrucciones del Manual dentro del SOG.",
+"backContent": {
+"explanation": "Dentro del grandioso SOG, las tareas repetitivas deben tener instrucciones incorporadas de inmediato. Esto se llama Estandarización de Rutinas y es clave para que cualquiera ejecute con éxito.",
+"example": "Si la tarjeta visual dice Cierre de Caja, adentro de esa misma tarjeta en Trello debe estar el checklist paso a paso. Así el equipo simplemente marca las casillas mientras avanza muy seguro.",
+"tip": "Al unir el paso a paso exacto del Manual con la tarjeta del SOG, creas una herramienta infalible de verdad. Reducirás casi a cero las llamadas de pánico cuando no estés en tu querido local.",
+"action": "Elige la tarjeta de una tarea repetitiva en tu tablero. Ábrela y añade un Checklist interno copiando el paso a paso exacto que redactaste valiosamente para esa misma tarea en tu gran Manual.",
+"resources_links": []
+}
+},
+{
+"id": 16,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Sistema Operativo de Gestión",
+"color": "bg-pink-600",
+"lightColor": "bg-pink-50",
+"textColor": "text-pink-600",
+"icon": "Icons.UserCheck",
+"title": "Claridad de Responsables",
+"frontText": "Asigna un único dueño claro a cada tarjeta del tablero.",
+"backContent": {
+"explanation": "Un sistema ágil fracasa estrepitosamente si todos son responsables de todo a la vez. El SOG requiere que cada tarjeta tenga un único dueño claro, eliminando la confusión y mejorando procesos.",
+"example": "La tarjeta visual de Inventario semanal debe tener asignada a tu excelente jefa de cocina. Ella sabrá que es su deber moverla a En proceso y luego a Finalizado sin que tú debas perseguirla.",
+"tip": "Delegar con el increíble SOG es sumamente fácil. Asignas la tarea en la tarjeta y solo revisas si se movió de columna. Esto te da control absoluto sin necesidad de hacer tediosa microgestión.",
+"action": "Revisa las tarjetas creadas de tu columna Pendientes. Asigna explícitamente el nombre de un responsable de tu equipo o a ti mismo a cada una de ellas para establecer la rendición de cuentas.",
+"resources_links": []
+}
+},
+{
+"id": 17,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Ritmo de Gestión",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.Calendar",
+"title": "La Hora Estratégica",
+"frontText": "Establece la reunión más importante para alinear al equipo.",
+"backContent": {
+"explanation": "No puedes liderar este negocio corriendo siempre. El Ritmo de Gestión requiere una reunión semanal innegociable. Este espacio reemplaza decenas de interrupciones y alinea a todo el gran equipo.",
+"example": "Llama a esta vital reunión La Hora Estratégica. Cada lunes a primera hora, te sientas con tu mano derecha frente al tablero SOG para revisar qué se logró y qué bloqueos severos hay esta semana.",
+"tip": "Respeta este espacio sagrado como tu cita más importante. Anticiparte firmemente a los pagos, insumos y problemas durante esta hora es lo que te dará la paz mental para crear los demás días.",
+"action": "Bloquea cuarenta y cinco minutos en tu agenda para el próximo lunes a primera hora. Invita a tu jefa de cocina formalmente para tener la primera gran sesión de revisión de tu nuevo sistema SOG.",
+"resources_links": []
+}
+},
+{
+"id": 18,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Ritmo de Gestión",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.List",
+"title": "Dinámica de la Reunión",
+"frontText": "Mantén la Hora Estratégica ágil y orientada a resultados.",
+"backContent": {
+"explanation": "Una reunión sin ninguna estructura es una enorme y costosa pérdida de tiempo. Debes enfocarte exclusivamente en mover tarjetas en tu SOG y resolver bloqueos operativos rápidos, no en charlar.",
+"example": "La agenda es simple: uno Revisar tarjetas en Finalizado y celebrar, dos Revisar qué se estancó en la columna En proceso, tres Asignar las nuevas prioridades urgentes en la zona de Pendientes.",
+"tip": "Si un tema operativo severo toma más de cinco minutos en resolverse durante la reunión, conviértelo inmediatamente en una nueva tarjeta del SOG para investigarlo después. Mantén agilidad total.",
+"action": "Escribe la agenda de tres pasos mencionada en el ejemplo dentro de una nota o en la descripción principal de tu tablero SOG. Úsala estrictamente como guía para tu primera reunión semanal hoy.",
+"resources_links": []
+}
+},
+{
+"id": 19,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Ritmo de Gestión",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.AlertTriangle",
+"title": "Gestión de Urgencias",
+"frontText": "Aprende a apagar incendios sin romper la calma de la marca.",
+"backContent": {
+"explanation": "A pesar de tener un gran sistema, siempre surgirán fuegos. El objetivo principal es que las urgencias no rompan la cultura de calma de Paneros. El SOG debe absorber los imprevistos en silencio.",
+"example": "Si un proveedor clave falla y falta harina urgente, en lugar de gritar estresado, se crea una etiqueta roja de Urgente en Trello. El equipo sabe que esa tarjeta tiene prioridad sobre todo hoy.",
+"tip": "Trata las urgencias operativas siempre como fallas del sistema, no de las personas. Después de apagar el gran incendio, pregúntate qué puedes agregar al Manual para que esto no vuelva a pasar.",
+"action": "Configura una etiqueta de color rojo vibrante en tu tablero SOG llamada Urgencia Operativa. Explícale a tu valioso equipo que solo debe usarse cuando un proceso crítico esté totalmente roto.",
+"resources_links": []
+}
+},
+{
+"id": 20,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Ritmo de Gestión",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.Database",
+"title": "Sincronización de Calendarios",
+"frontText": "Blindar la operación conectando tu tablero con alertas.",
+"backContent": {
+"explanation": "El fabuloso SOG visual en Trello o Notion debe trabajar en perfecta armonía con tus alertas. Las obligaciones inamovibles deben tener un poderoso eco en tu calendario para asegurar cumplimientos.",
+"example": "El tablero SOG visual dice que hay que renovar permisos la próxima semana, pero tu Google Calendar te lanza la gran alarma obligatoria dos días antes para que gestiones el trámite sin fallar.",
+"tip": "Complementar la excelente visión global del SOG con las notificaciones agresivas del calendario digital es la mejor manera de blindar toda la operación administrativa y evitar el fuerte estrés.",
+"action": "Revisa detalladamente tu columna de Pendientes en el SOG. Elige las tres tareas que tengan fechas de vencimiento críticas y asegúrate de que tengan una alarma programada en tu Google Calendar.",
+"resources_links": []
+}
+},
+{
+"id": 21,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "Control de la Operación Diaria",
+"color": "bg-amber-600",
+"lightColor": "bg-amber-50",
+"textColor": "text-amber-600",
+"icon": "Icons.Workflow",
+"title": "Autonomía del Equipo",
+"frontText": "Acostumbra a tu gente a usar el Manual antes de preguntarte.",
+"backContent": {
+"explanation": "Si diseñaste bien el hermoso Manual y el SOG, tu equipo debe empezar a volar solo velozmente. La cultura Paneros exige que ellos operen con total autonomía basándose en las reglas ya escritas.",
+"example": "Cuando un empleado absolutamente nuevo tenga una duda operativa sobre cómo despachar a Santa Elena, tu jefa de cocina lo guiará hacia la ficha en el Manual, en lugar de llamarte corriendo a ti.",
+"tip": "Fomentar el gran uso del sistema requiere muchísima y sabia paciencia. Cada vez que los rediriges al SOG o al Manual, estás construyendo el pilar fundamental que te permitirá ausentarte mañana.",
+"action": "A partir de mañana, cuando alguien de tu amado equipo te haga una pregunta operativa de rutina, respóndele amablemente con esta frase: ¿Ya revisaste qué nos dice el Manual sobre este paso hoy?",
+"resources_links": [
+{
+"title": "Cómo delegar tareas efectivamente",
+"url": "https://asana.com/es/resources/how-to-delegate"
+}
+]
+}
+},
+{
+"id": 22,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "Control de la Operación Diaria",
+"color": "bg-amber-600",
+"lightColor": "bg-amber-50",
+"textColor": "text-amber-600",
+"icon": "Icons.Repeat",
+"title": "Flujo Constante",
+"frontText": "Evita cuellos de botella asegurando que las tarjetas se muevan.",
+"backContent": {
+"explanation": "Las valiosas tarjetas del SOG no son hermosos adornos; deben moverse. Un tablero totalmente estático es señal inequívoca de que el sistema operativo está siendo ignorado peligrosamente por todos.",
+"example": "Si la vital tarjeta de Inventario lleva tres largos días atascada en la columna En Proceso, hay un gran cuello de botella. Debes identificar pronto si faltan herramientas, tiempo o motivación.",
+"tip": "El movimiento visual constante genera una inmensa satisfacción psicológica en el cerebro. Ver cómo las tarjetas llegan victoriosas a Finalizado eleva la moral del equipo y demuestra gran avance.",
+"action": "Abre tu tablero SOG en este momento. Identifica cualquier tarjeta que lleve más de dos días estancada en la columna En Proceso. Escríbele al responsable preguntando exactamente qué necesita hoy.",
+"resources_links": []
+}
+},
+{
+"id": 23,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "Control de la Operación Diaria",
+"color": "bg-amber-600",
+"lightColor": "bg-amber-50",
+"textColor": "text-amber-600",
+"icon": "Icons.PieChart",
+"title": "Evaluando la Carga",
+"frontText": "Protege a tu equipo del burnout redistribuyendo el trabajo.",
+"backContent": {
+"explanation": "El grandioso SOG te muestra rápidamente si estás exigiendo demasiado a una sola persona del equipo. Si ves treinta tarjetas acumuladas en tu jefa de cocina y dos en el auxiliar, hay un gran error.",
+"example": "Gracias a la maravillosa visibilidad del tablero, puedes notar la severa sobrecarga antes de que tu equipo sufra gran estrés laboral. Esto protege intensamente la cultura de tranquilidad real.",
+"tip": "Un gran y sabio líder ajusta la carga de trabajo basándose únicamente en datos visuales reales. Redistribuir tareas a tiempo asegura que la alta calidad de tus alimentos nunca baje por cansancio.",
+"action": "Revisa los responsables asignados a las tarjetas en tu SOG. Si notas que una sola persona concentra más del sesenta por ciento de las tareas operativas, reasigna dos labores a alguien distinto.",
+"resources_links": []
+}
+},
+{
+"id": 24,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "Control de la Operación Diaria",
+"color": "bg-amber-600",
+"lightColor": "bg-amber-50",
+"textColor": "text-amber-600",
+"icon": "Icons.Trash2",
+"title": "Limpieza Semanal",
+"frontText": "Archiva lo terminado para mantener la higiene mental del equipo.",
+"backContent": {
+"explanation": "Un sistema ágil saturado de tareas viejas genera fuerte rechazo visual. Parte de la vital higiene de tu gestión empresarial es archivar lo terminado y limpiar el tablero para iniciar la semana.",
+"example": "Al finalizar la grandiosa reunión de la Hora Estratégica, tomas todas las viejas tarjetas de la columna Finalizado y las archivas. El tablero queda totalmente impecable y listo para operar bien.",
+"tip": "Mantener el sistema pulcro y limpio previene la peligrosa ceguera de taller. Si el equipo ve el tablero lleno de cosas viejas constantemente, dejarán de prestarle atención y tu esfuerzo morirá.",
+"action": "Crea una regla innegociable y estricta en tu equipo: todos los lunes, después de la reunión estratégica, la columna de Finalizado debe quedar totalmente archivada y vacía para dar inicio al mes.",
+"resources_links": []
+}
+},
+{
+"id": 25,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "Medición y Optimización",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.TrendingUp",
+"title": "Índice de Cumplimiento (ICO)",
+"frontText": "Calcula el porcentaje de tareas que realmente se ejecutan.",
+"backContent": {
+"explanation": "Lo que no se mide no se mejora jamás. El Índice de Cumplimiento Operativo evalúa si tu SOG funciona bien. Es la métrica definitiva para saber si estás dejando de ser un todero desorganizado hoy.",
+"example": "Si tu SOG genial tenía veinte tareas programadas para el mes y lograste mover dieciocho a la columna de Finalizado, tu ICO es del noventa por ciento. Esto significa operación con alta precisión.",
+"tip": "Apunta siempre a un maravilloso ICO superior al ochenta y cinco por ciento. No busques la perfección absoluta al inicio, busca gran constancia. Este número te dirá si la cultura rinde frutos hoy.",
+"action": "Al cierre de este mes de validación, cuenta el total de tarjetas completadas frente a las planificadas inicialmente. Calcula tu porcentaje ICO y compártelo orgullosamente con tu gran equipo hoy.",
+"resources_links": []
+}
+},
+{
+"id": 26,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "Medición y Optimización",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.Timer",
+"title": "Reducción de Urgencias",
+"frontText": "Comprueba cómo tu Manual disminuye las odiosas interrupciones.",
+"backContent": {
+"explanation": "Otra métrica absolutamente vital es medir cómo disminuyen los temidos incendios. Si el sistema funciona, las consultas hacia ti por dudas básicas deben caer al menos un cincuenta por ciento hoy.",
+"example": "Antes de iniciar tu organización, el equipo te interrumpía diez veces diarias. Hoy, gracias a las grandiosas fichas de estandarización, solo te buscan dos veces para temas críticos de estrategia.",
+"tip": "Tu valioso tiempo ininterrumpido es el mayor indicador de éxito del increíble SOG. Cada hora extra que pasas innovando sin que suene tu WhatsApp por temas de inventario, es una victoria enorme.",
+"action": "Haz un conteo muy rápido hoy: anota en un papel cuántas veces el equipo te hace preguntas operativas básicas. Compara este número exacto en dos semanas para evidenciar la reducción de fricción.",
+"resources_links": []
+}
+},
+{
+"id": 27,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "Medición y Optimización",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.CheckCircle",
+"title": "Pagos Anticipados",
+"frontText": "Usa el sistema para nunca más correr con los vencimientos.",
+"backContent": {
+"explanation": "La eficiencia de tu SOG se nota intensamente en tu tranquilidad con los compromisos. Una meta del tablero y tus alertas es lograr que todos los pagos fijos se hagan dos días antes de vencer.",
+"example": "Pagar a tiempo elimina feos recargos por mora y mejora drásticamente tus valiosas relaciones con proveedores. El SOG transforma el grave estrés de los últimos días en un proceso muy predecible.",
+"tip": "Usar el maravilloso calendario para anticipar pagos es la cura directa para tu fatiga financiera. Dejar de improvisar con los vencimientos protege tu valioso flujo y te posiciona como gran líder.",
+"action": "Revisa tu útil Google Calendar ahora mismo. Verifica minuciosamente que las alertas de tus cinco pagos operativos más importantes estén configuradas exactamente cuarenta y ocho horas antes de vencer.",
+"resources_links": []
+}
+},
+{
+"id": 28,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "Medición y Optimización",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.MessageSquare",
+"title": "Feedback de Cultura",
+"frontText": "Valida si el equipo siente que la gestión respeta la calma.",
+"backContent": {
+"explanation": "El grandioso Manual y el SOG son herramientas vivas. Debes validar con el equipo si sienten que estas nuevas estructuras respetan y promueven profundamente la esencia de calma y calidad de Paneros.",
+"example": "Pregúntale a tu jefa de cocina: Sientes que usar el increíble tablero de Trello nos ayuda a trabajar con más paciencia y menos gritos. Si la respuesta es sí rotundo, la gestión está alineada.",
+"tip": "Un gran sistema operativo empresarial nunca en la vida debe sentirse como una burocracia pesada o fría. Debe percibirse siempre como un canal muy claro que facilita el trabajo y reduce el estrés.",
+"action": "En tu próxima valiosa Hora Estratégica, dedica los últimos tres minutos a preguntarle abiertamente a tu equipo cómo se sienten usando el nuevo sistema visual y si creen que facilita sus labores.",
+"resources_links": []
+}
+},
+{
+"id": 29,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Preparando el Terreno para el Experto",
+"color": "bg-red-600",
+"lightColor": "bg-red-50",
+"textColor": "text-red-600",
+"icon": "Icons.Star",
+"title": "El Valor del Sistema",
+"frontText": "Construye hoy la máquina que delegarás al experto mañana.",
+"backContent": {
+"explanation": "Julián, el gran cambio de mentalidad hacia la gestión tiene un enorme fin: delegar a un experto a mediano plazo. Construir este SOG hoy significa que no entregarás un terrible caos para ordenar.",
+"example": "Cuando contrates a un excelente administrador, no gastará seis meses descifrando cómo haces las cosas. Le darás acceso a Notion o Trello, le entregarás el Manual, y operará desde el primer día.",
+"tip": "Los mejores y más talentosos profesionales administrativos huyen de negocios desordenados. Al tener un sistema sólido en marcha, atraes talento superior que potenciará el crecimiento de Paneros.",
+"action": "Escribe en una nota las tres habilidades principales que buscarías en un futuro coordinador administrativo, sabiendo que ya no tendrá que adivinar procesos sino mantener tu SOG funcionando bien.",
+"resources_links": []
+}
+},
+{
+"id": 30,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Preparando el Terreno para el Experto",
+"color": "bg-red-600",
+"lightColor": "bg-red-50",
+"textColor": "text-red-600",
+"icon": "Icons.Palette",
+"title": "Tu Nuevo Rol Directivo",
+"frontText": "Pasa de ser el todero cansado al verdadero director creativo.",
+"backContent": {
+"explanation": "Al profesionalizar por fin la gestión operativa, tu rol cambia de todero cansado a director creativo puro. El negocio ya no depende de que tú empujes cada pequeña tarea de rutina para avanzar.",
+"example": "Puedes enfocarte maravillosamente en diseñar nuevos talleres gastronómicos o mejorar las experiencias locales, sabiendo que el SOG y tu jefa de cocina aseguran que la producción salga a perfección.",
+"tip": "Aceptar este nuevo y grandioso rol requiere soltar fuertemente el control táctico. Confía plenamente en el sistema que tú mismo construiste y dirige tu energía hacia la innovación y la expansión.",
+"action": "Bloquea cuatro horas ininterrumpidas en tu agenda de esta misma semana y titúlalas Tiempo Creativo Intocable. Usa este bloque solo para diseñar algo nuevo para Paneros, lejos de la operación.",
+"resources_links": []
+}
+},
+{
+"id": 31,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Preparando el Terreno para el Experto",
+"color": "bg-red-600",
+"lightColor": "bg-red-50",
+"textColor": "text-red-600",
+"icon": "Icons.Settings",
+"title": "Mantenimiento del Sistema",
+"frontText": "Revisa y ajusta trimestralmente para que tu SOG no se oxide.",
+"backContent": {
+"explanation": "Un increíble SOG abandonado se oxida rápido. La mejora continua es vital. Debes evaluar periódicamente si las herramientas, el Manual y la Cultura siguen soportando bien el volumen de tus ventas.",
+"example": "Si Paneros logra duplicar sus ventas en seis meses, quizás el tablero Kanban básico requiera más columnas o la cocina necesite nuevas normas. Revisar trimestralmente asegura la gran vigencia.",
+"tip": "Sé muy paciente y sabio con los ajustes. Adaptar la estructura administrativa toma tiempo, pero es el único camino seguro para que Paneros escale sin que tú tengas que sacrificar horas de sueño.",
+"action": "Crea un evento recurrente en tu Google Calendar para el último viernes de cada trimestre. Llámalo Revisión Maestra SOG para actualizar el gran Manual de Identidad y optimizar tu tablero visual.",
+"resources_links": []
+}
+},
+{
+"id": 32,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Preparando el Terreno para el Experto",
+"color": "bg-red-600",
+"lightColor": "bg-red-50",
+"textColor": "text-red-600",
+"icon": "Icons.Trophy",
+"title": "Celebrar la Calma",
+"frontText": "Disfruta al máximo el fruto de estructurar tu creatividad.",
+"backContent": {
+"explanation": "Lograste firmemente lo más difícil: estructurar la creatividad. Diseñar una cultura sólida y un sistema de gestión permitió que la esencia de gran equilibrio de Paneros se viva puertas adentro.",
+"example": "Ahora tus amados procesos de comida lenta están respaldados por una administración tranquila y muy predecible. Resolviste el gran caos y construiste los pilares de una empresa real y escalable.",
+"tip": "La tremenda disciplina organizativa es el mayor acto de amor propio para un gran emprendedor. Te devolviste tu propio tiempo y aseguraste que tu hermosa semilla para vivir mejor crezca muy fuerte.",
+"action": "Tómate un tiempo profundo hoy para reconocer el inmenso esfuerzo que tú y tu equipo han hecho implementando el SOG. La estructura está lista; ahora, disfruta liderando con pura claridad y paz.",
+"resources_links": []
+}
+}
+]

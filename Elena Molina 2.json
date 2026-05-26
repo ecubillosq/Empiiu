@@ -1,0 +1,649 @@
+[
+{
+"id": 0,
+"module": "INTRO",
+"stage": 0,
+"moduleTitle": "Bienvenida al Plan Financiero",
+"color": "bg-slate-900",
+"lightColor": "bg-slate-50",
+"textColor": "text-slate-900",
+"icon": "Icons.Target",
+"title": "Cuentas Claras para Elena",
+"frontText": "Domina tus números para que tu local crezca con seguridad.",
+"backContent": {
+"explanation": "Este plan te enseñará a organizar tus finanzas. Pasaremos de notas sueltas a un solo archivo o cuaderno claro donde sabrás cuánto ganas. Es hora de dominar el dinero con pasos muy sencillos.",
+"example": "Aprenderás a sumar cuánto te cuesta realmente preparar las carnes al barril del fin de semana y los postres de los días de semana, asegurando que cada producto que vendas deje ganancias.",
+"tip": "No le temas a los números, lo haremos paso a paso con palabras muy simples. La clave de tu éxito financiero será la disciplina diaria para anotar cada movimiento en tu cuaderno o archivo.",
+"action": "Dedica veinte minutos hoy para revisar cómo organizarás la información. Busca un cuaderno exclusivo solo para Antojos y Detalles Elena o abre un documento de Excel totalmente en blanco.",
+"resources_links": []
+}
+},
+{
+"id": 1,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "El Tablero de Entradas y Salidas",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.BookOpen",
+"title": "El Registro Diario",
+"frontText": "Controla cada moneda que ingresa y sale.",
+"backContent": {
+"explanation": "Para tener control, debes anotar cada peso que entra y sale. Ya no mezclaremos notas. Un registro diario es como un mapa que te muestra la salud financiera de tu local de forma muy clara.",
+"example": "Si compras huevos por la mañana, anotas como salida. Si vendes un postre por la tarde, anotas como entrada. Incluso la compra más pequeña, como una cinta o bolsa, debe ser registrada hoy.",
+"tip": "Nunca dejes el registro para el final de la semana porque la memoria suele fallar. Anotar de inmediato te garantiza que no haya fugas de dinero invisibles que se coman todas tus ganancias.",
+"action": "Abre tu Excel en blanco y nombra la primera pestaña 'Día a Día'. Haz dos columnas simples: 'Entradas' y 'Salidas'. Anota los tres últimos movimientos que hiciste hoy para empezar el hábito.",
+"resources_links": [
+{
+"title": "Conoce Microsoft Excel",
+"url": "https://www.microsoft.com/es-xl/microsoft-365/excel"
+}
+]
+}
+},
+{
+"id": 2,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "El Tablero de Entradas y Salidas",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.UserCheck",
+"title": "La Separación del Dinero",
+"frontText": "El negocio tiene sus propios recursos.",
+"backContent": {
+"explanation": "El error más común es usar la plata del negocio para compras de tu hogar. Tu local es diferente a ti. Debes tener una caja o cuenta separada estrictamente para tu emprendimiento desde hoy.",
+"example": "Si necesitas comprar pan para el desayuno de tu familia, no saques el dinero de la caja de Antojos y Detalles Elena. Ese dinero le pertenece únicamente a tu local físico y sus ingredientes.",
+"tip": "Usa un monedero o cuenta diferente. Cuando veas dinero en la caja de tu negocio, recuerda que no todo es ganancia libre; gran parte es para reponer los ingredientes que usarás mañana mismo.",
+"action": "Busca una caja, sobre o alcancía que usarás desde hoy exclusivamente para el efectivo de tu local. Colócale una etiqueta que diga 'Plata del Negocio - No Tocar para Uso Personal' de una vez.",
+"resources_links": []
+}
+},
+{
+"id": 3,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "El Tablero de Entradas y Salidas",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.Layers",
+"title": "Categorizar los Gastos",
+"frontText": "Entiende en qué estás invirtiendo el capital.",
+"backContent": {
+"explanation": "No todas las salidas de dinero son iguales. Para entender tus finanzas, clasifica los gastos en ingredientes, empaques o servicios. Esto te dirá por dónde se escapa tu capital base diario.",
+"example": "Al registrar una salida en tu pestaña 'Día a Día', no pongas solo 'compras'. Escribe 'Carne para barril' o 'Luz del local'. Así sabrás si gastaste más en productos para vender o en extras.",
+"tip": "Agrupar los gastos de esta manera tan sencilla te permite ver claramente si un proveedor está subiendo mucho los precios y si necesitas buscar alternativas más económicas para tu emprendimiento.",
+"action": "Revisa las salidas de la última semana y clasifícalas en tres listas muy simples: ingredientes, elementos de empaque y gastos del local. Anota esto en tu cuaderno o en la hoja de tu Excel.",
+"resources_links": []
+}
+},
+{
+"id": 4,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "El Tablero de Entradas y Salidas",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.BarChart",
+"title": "El Balance Semanal",
+"frontText": "El momento de evaluar el resultado del esfuerzo.",
+"backContent": {
+"explanation": "Al final de la semana, suma todas las entradas y réstale todas las salidas. Este cálculo tan fácil te dirá si la semana te dejó dinero libre o si el negocio consumió tus ahorros anteriores.",
+"example": "Si de lunes a domingo entraron quinientos mil pesos por ventas, pero salieron cuatrocientos mil en gastos, sabes que tu saldo a favor es de cien mil pesos. Esa será tu primera gran victoria.",
+"tip": "Elige un día tranquilo, como el lunes por la mañana o el domingo por la noche, para hacer este cierre semanal. Convierte este momento en un ritual sagrado y especial para cuidar tu capital.",
+"action": "En tu misma pestaña 'Día a Día', suma todo lo que anotaste en Entradas y réstale lo de Salidas. Haz esta simple resta con los datos de esta semana para conocer el saldo final de tu local.",
+"resources_links": []
+}
+},
+{
+"id": 5,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Estructura de los Costos",
+"color": "bg-cyan-600",
+"lightColor": "bg-cyan-50",
+"textColor": "text-cyan-600",
+"icon": "Icons.Home",
+"title": "Los Costos Fijos",
+"frontText": "Las bases que mantienen el negocio abierto.",
+"backContent": {
+"explanation": "Los costos fijos son los gastos que siempre debes pagar cada mes, sin importar si vendes mucho o no vendes nada. Son los cimientos que mantienen abierto tu punto de venta todos los meses.",
+"example": "El arriendo de tu local físico y el pago del internet son costos fijos. Aunque llueva y no vendas carnes al barril el fin de semana, igual tendrás que pagar esos gastos a fin de cada mes.",
+"tip": "Mantén tus costos fijos lo más bajos posible al inicio. Entre menos gastos obligatorios tengas en tu mes, menos presión vas a sentir para alcanzar metas de ventas que sean muy exageradas.",
+"action": "Abre una segunda pestaña en tu Excel llamada 'Costos Fijos'. Escribe ahí todos los gastos mensuales obligatorios de tu local. Anota el valor de cada uno y súmalos para saber cuánto te cuesta.",
+"resources_links": []
+}
+},
+{
+"id": 6,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Estructura de los Costos",
+"color": "bg-cyan-600",
+"lightColor": "bg-cyan-50",
+"textColor": "text-cyan-600",
+"icon": "Icons.Package",
+"title": "Los Costos Variables",
+"frontText": "Los insumos que hacen posibles las ventas.",
+"backContent": {
+"explanation": "Los costos variables son aquellos que suben o bajan dependiendo de cuánto vendas. Si produces más, gastas más. Estos están ligados directamente a la preparación de tus carnes y los postres.",
+"example": "La carne, el carbón para el barril y las cajas de empaque son gastos variables. Si un fin de semana logras vender el doble de porciones, tendrás que comprar el doble de todos estos insumos.",
+"tip": "Busca siempre proveedores mayoristas para los ingredientes que más usas. Un pequeño ahorro en el precio de la carne o empaques aumentará tu ganancia directa en cada plato que logres vender.",
+"action": "Crea una tercera pestaña en Excel llamada 'Costos Variables'. Anota ahí la lista de los ingredientes que necesitas para preparar tu producto más vendido y ponle al lado cuánto te costó comprar.",
+"resources_links": []
+}
+},
+{
+"id": 7,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Estructura de los Costos",
+"color": "bg-cyan-600",
+"lightColor": "bg-cyan-50",
+"textColor": "text-cyan-600",
+"icon": "Icons.Eye",
+"title": "La Trampa Oculta",
+"frontText": "Los gastos hormiga que arruinan la ganancia.",
+"backContent": {
+"explanation": "Los gastos ocultos o gastos hormiga son compras muy pequeñas que parecen insignificantes, pero que al sumarlas arruinan tus ganancias. Un pasaje, una bolsa extra, todo esto siempre suma.",
+"example": "Si todos los días sacas mil pesos de la caja para comprarte una botella de agua, al mes son treinta mil pesos menos de ganancia. Esto afecta directamente a las cuentas de tu local físico.",
+"tip": "La mejor forma de combatir los gastos ocultos es la disciplina radical. Anota en tu pestaña de Día a Día hasta la moneda más pequeña que salga de la caja, así verás a dónde se va la plata.",
+"action": "Durante los próximos tres días, comprométete a anotar en tu Excel cualquier gasto menor a cinco mil pesos. Al final del tercer día, suma estos pequeños gastos y analiza cuánto suman en total.",
+"resources_links": []
+}
+},
+{
+"id": 8,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Estructura de los Costos",
+"color": "bg-cyan-600",
+"lightColor": "bg-cyan-50",
+"textColor": "text-cyan-600",
+"icon": "Icons.Monitor",
+"title": "Tu Propia Herramienta",
+"frontText": "Un archivo sencillo hecho por ti misma.",
+"backContent": {
+"explanation": "Llevar las cuentas en Excel en un solo archivo con varias pestañas te ayudará a evitar errores de sumas y te ahorrará horas de trabajo manual. Es tu mejor aliado para crecer con mucho orden.",
+"example": "Si anotas tus ventas y gastos en tu Excel 'Mis Cuentas', puedes usar la herramienta de suma automática. Si un proveedor te cambia el precio de la carne, solo lo actualizas y listo, muy fácil.",
+"tip": "No busques plantillas complicadas de internet. Tu propio Excel con las tres pestañas que creaste es más que suficiente para empezar a dominar los números de Antojos y Detalles Elena hoy mismo.",
+"action": "Entra a tu Excel 'Mis Cuentas'. Revisa que tengas las pestañas 'Día a Día', 'Costos Fijos' y 'Costos Variables'. Familiarízate con pasar de una hoja a otra. Será tu única herramienta contable.",
+"resources_links": [
+{
+"title": "Hojas de Cálculo Simples",
+"url": "https://www.google.com/intl/es/sheets/about/"
+}
+]
+}
+},
+{
+"id": 9,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "La Merma y los Desperdicios",
+"color": "bg-teal-600",
+"lightColor": "bg-teal-50",
+"textColor": "text-teal-600",
+"icon": "Icons.Scissors",
+"title": "Entendiendo la Merma",
+"frontText": "El peso real después de la preparación.",
+"backContent": {
+"explanation": "La merma es la reducción natural de un producto al prepararlo. Lo que compras crudo no pesa igual cuando está asado. Entender este detalle es súper importante para poner el precio correcto.",
+"example": "Si compras un kilo de carne cruda para el barril, después de asarla puede pesar menos por la pérdida de sus jugos. Tu costo real de la carne debe calcularse sobre el peso que ya está cocinado.",
+"tip": "Si ignoras que la carne se reduce, estarás regalando una parte de tu inversión sin darte cuenta. Pesa siempre tus ingredientes antes y después de meterlos al barril para conocer esta diferencia.",
+"action": "El próximo fin de semana, pesa una porción de carne cruda y luego pésala cuando salga del barril. Anota la diferencia en gramos en tu cuaderno para que sepas cuánta carne se reduce al asarla.",
+"resources_links": []
+}
+},
+{
+"id": 10,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "La Merma y los Desperdicios",
+"color": "bg-teal-600",
+"lightColor": "bg-teal-50",
+"textColor": "text-teal-600",
+"icon": "Icons.Trash2",
+"title": "Frenar el Desperdicio",
+"frontText": "Comida botada es dinero de tu bolsillo botado.",
+"backContent": {
+"explanation": "El desperdicio es la comida que se daña por errores o mala manipulación. A diferencia de la reducción natural de la carne, este gasto sí se puede evitar con buena organización en tu cocina.",
+"example": "Si preparas muchos postres entre semana y no se venden, se dañan. Esos postres botados son billetes perdidos de tu caja. Es mejor producir menos y vender todo, que producir mucho y luego botar.",
+"tip": "Implementa el sistema donde lo primero que guardas en la nevera, es lo primero que debes usar. Pon los ingredientes más antiguos adelante para asegurar que nada se te pase de su fecha límite.",
+"action": "Revisa tu nevera y tu despensa hoy mismo. Coloca al frente los ingredientes que lleven más tiempo ahí guardados para que sean los primeritos que uses en las preparaciones de esta nueva semana.",
+"resources_links": []
+}
+},
+{
+"id": 11,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "La Merma y los Desperdicios",
+"color": "bg-teal-600",
+"lightColor": "bg-teal-50",
+"textColor": "text-teal-600",
+"icon": "Icons.ShoppingBag",
+"title": "Costear el Empaque",
+"frontText": "Ninguna caja o servilleta es un regalo libre.",
+"backContent": {
+"explanation": "El recipiente, la servilleta y la bolsita no son un regalo para el cliente, son parte integral del gasto de tu producto. Cada cosita que entregas debe ser cobrada en tu precio de venta final.",
+"example": "Si vendes una carne al barril, debes sumar lo que te costó la bandeja, el papel aluminio y los cubiertos. Ese combo de empaque puede sumar fácilmente un valor extra que no estabas cobrando hoy.",
+"tip": "Compra todos tus empaques al por mayor siempre que puedas. Si compras por poquitos en la tienda, tus gastos van a subir muchísimo y afectarás la ganancia libre de tu propio emprendimiento local.",
+"action": "Saca un empaque completo de los que usas para entregar la carne. En tu pestaña 'Costos Variables', anota cuánto te cuesta la caja, la bolsa y las servilletas de manera individual y suma el total.",
+"resources_links": []
+}
+},
+{
+"id": 12,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "La Merma y los Desperdicios",
+"color": "bg-teal-600",
+"lightColor": "bg-teal-50",
+"textColor": "text-teal-600",
+"icon": "Icons.PieChart",
+"title": "Porciones Estándar",
+"frontText": "El cliente recibe lo mismo cada vez que compra.",
+"backContent": {
+"explanation": "Servir al ojo o calcular sin medidas es el enemigo de las cuentas claras. Debes establecer una cantidad exacta para cada plato y asegurarte de cumplirla siempre en tu punto de venta al público.",
+"example": "Si hoy sirves un buen trozo de carne y mañana uno más grande por el mismo precio, estás perdiendo platica y confundiendo a tu cliente. Mantener siempre el mismo tamaño es tu mejor herramienta.",
+"tip": "Usa una pequeña báscula de cocina o tazas medidoras para tus postres. La precisión no significa ser tacaña con el cliente, significa ser muy profesional y asegurar que tu negocio no pierda dinero.",
+"action": "Compra o usa una gramera. Define el peso exacto en gramos que debe tener la porción de carne al barril y anótalo en una hojita que pegues en un lugar muy visible de tu área de trabajo hoy mismo.",
+"resources_links": []
+}
+},
+{
+"id": 13,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Tu Trabajo Vale",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.User",
+"title": "El Tiempo no es Gratis",
+"frontText": "Eres empleada de tu propio negocio.",
+"backContent": {
+"explanation": "El error de muchos emprendedores es no incluir su propio pago dentro de los gastos del negocio. Si no cobras por tu tiempo y esfuerzo, tu local te está esclavizando lentamente sin darte ganancia.",
+"example": "Si tú no estuvieras horneando o asando en el barril, tendrías que pagarle a alguien para que lo haga. Ese pago del ayudante es el valor que debes asignarle a tu propio trabajo de todos los días.",
+"tip": "No puedes pretender ganar millones el primer mes, pero sí debes ponerle un valor base a tus horas de trabajo. Esto dignifica tu labor diaria y establece un gasto real para los productos vendidos.",
+"action": "Define un valor realista para tu hora de trabajo basándote en lo básico más un extra por tu gran sazón. Abre una pestaña nueva en Excel llamada 'Mi Pago' y anota ese valor por hora que decidiste.",
+"resources_links": []
+}
+},
+{
+"id": 14,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Tu Trabajo Vale",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.Timer",
+"title": "Tiempo de Preparación",
+"frontText": "El cronómetro define la rentabilidad real.",
+"backContent": {
+"explanation": "El gasto de producción no solo lleva los ingredientes y el empaque, también incluye tus minutos de trabajo. Debes sumar un poquito de tu valor por hora al gasto base de cada preparación que haces.",
+"example": "Si hacer diez postres te toma una hora completa, divide el valor de tu hora entre diez. Ese pequeño cobro por tu trabajo debe sumarse al gasto individual de cada postre que haces en la semana.",
+"tip": "Hazte el hábito de medir el tiempo real de preparación. Un detalle que lleva muchísimas horas de trabajo manual debe tener un precio de venta más alto, o no será un negocio rentable para ti jamás.",
+"action": "Toma un reloj y mide cuántos minutos te toma preparar una orden de carne al barril de principio a fin. Anota este tiempo en tu pestaña 'Mi Pago' para saber cuánto vale ese gran esfuerzo de tu parte.",
+"resources_links": []
+}
+},
+{
+"id": 15,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Tu Trabajo Vale",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.Calendar",
+"title": "Fijar tu Salario",
+"frontText": "Recibe un pago ordenado y dignifica tu trabajo.",
+"backContent": {
+"explanation": "En lugar de sacar platica de la caja cada vez que necesitas algo personal, debes fijarte un pago quincenal o mensual. El negocio te pagará a ti en unas fechas específicas que tú misma vas a elegir.",
+"example": "Puedes decidir pagarte a ti misma cada quince días, por ejemplo, una cantidad básica y fija. Así vas a respetar el dinero de la caja registradora y al mismo tiempo vas a ordenar tu propia economía.",
+"tip": "Comienza con un pago pequeñito. A medida que el local de Antojos y Detalles Elena genere más ventas, podrás subirte el pago. Lo vital en esta fase inicial es proteger el dinero base del negocio.",
+"action": "Escribe en tu pestaña 'Mi Pago' la cantidad fija que vas a retirar para ti el próximo mes. Ponle fechas exactas de cobro, como los días quince y treinta, para mantener un orden estricto siempre.",
+"resources_links": []
+}
+},
+{
+"id": 16,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Tu Trabajo Vale",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.FolderLock",
+"title": "Proteger la Caja",
+"frontText": "Efectivo disponible no es dinero libre.",
+"backContent": {
+"explanation": "A veces el negocio hace plata rápido, pero recuerda que no todo el efectivo en la caja es ganancia para ti. Una gran parte es para reponer la carne y otra parte es para pagar servicios del local.",
+"example": "Si un domingo vendes todo y tienes cien mil pesos en caja, no te los gastes. Al menos sesenta mil serán obligatorios para comprar los insumos que vas a necesitar para la siguiente semana de ventas.",
+"tip": "Usa la técnica de los sobres de papel. Reparte el efectivo en sobres marcados: pago de carne, pago de luz, y finalmente tu pago. De esta manera tan visual no vas a tocar dinero que está reservado.",
+"action": "Consigue tres sobres de papel. Marca uno con 'Mi Pago' y otro con 'Insumos'. Al final del día domingo, separa la platica correspondiente de las ventas y guárdala en su sobre para no mezclar nada.",
+"resources_links": []
+}
+},
+{
+"id": 17,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Costo Total del Producto",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "Icons.Calculator",
+"title": "La Suma Muy Sencilla",
+"frontText": "Suma todos los elementos de tu producción.",
+"backContent": {
+"explanation": "Para poner un precio muy justo a tus productos, primero debes sumar todos los ingredientes, el empaque y un poquito de tu tiempo. Esta suma total es lo que realmente te cuesta hacer un solo plato.",
+"example": "Tu costo es sumar: lo que valió la porción de carne ya asada, las papas, la bolsita, la caja y los diez minutos de tu trabajo. Con esto ya sabes que hacer un solo plato te cuesta diez mil pesos.",
+"tip": "Nunca copies los precios de otros locales. Ellos tienen otros proveedores y pagan arriendos distintos. Debes calcular tus propios números para asegurar que a ti sí te quede ganancia en el bolsillo.",
+"action": "Ve a la pestaña 'Costos Variables' en tu Excel. Haz una lista sencilla sumando el valor de la carne, el empaque y tu tiempo. El total de esa suma será el verdadero costo de un plato de barril.",
+"resources_links": []
+}
+},
+{
+"id": 18,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Costo Total del Producto",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "Icons.Shield",
+"title": "El Margen de Error",
+"frontText": "Protege tu negocio si la comida sube de precio.",
+"backContent": {
+"explanation": "Los precios de los alimentos en Colombia suben y bajan mucho. Hoy compras la papa barata y mañana amanece muy cara. Por eso debes sumar un poquito de dinero extra al costo para estar muy protegida.",
+"example": "Si hacer un plato te cuesta diez mil pesos al sumar todo, asume mentalmente que te cuesta diez mil quinientos. Esos quinientos pesitos extra te van a proteger si la carne sube de precio de repente.",
+"tip": "Revisa a cómo estás comprando los ingredientes principales cada quincena. Si notas que la carne subió de precio de manera definitiva, tendrás que subir tu precio de venta final para no perder dinero.",
+"action": "Súmale quinientos o mil pesos extra al costo de tu plato principal. Anota en tu Excel este nuevo número y llámalo 'Costo Protegido'. Esto te servirá como un pequeño colchón de seguridad mensual.",
+"resources_links": []
+}
+},
+{
+"id": 19,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Costo Total del Producto",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "Icons.ArrowDownUp",
+"title": "Ayuda para el Arriendo",
+"frontText": "El plato debe ayudar a pagar el arriendo mensual.",
+"backContent": {
+"explanation": "Cada plato que vendes debe ayudar a pagar el arriendo y servicios. Por eso, además de los ingredientes, debes sumarle un valor pequeñito a cada venta para que ayude a cubrir los gastos de tu local.",
+"example": "Si la luz llega por cien mil pesos y vendes cien platos al mes, cada plato debe ayudar a pagar mil pesos de esa luz. Ese mil se lo sumas al costo para saber el valor final real de tu preparación.",
+"tip": "Entre más postres y carnes vendas en tu local cada mes, más fácil será pagar el arriendo porque el gasto se reparte entre muchas más ventas, haciendo que tu negocio crezca de manera muy saludable.",
+"action": "Piensa en cuántos platos de carne vendes al mes. Divide el valor de tu luz y arriendo entre esa cantidad de ventas. Súmale ese pequeño valor al costo de tu plato en la pestaña de tu Excel hoy.",
+"resources_links": []
+}
+},
+{
+"id": 20,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Costo Total del Producto",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "Icons.Smartphone",
+"title": "Tu Archivo Sencillo",
+"frontText": "Tu Excel es todo lo que necesitas para triunfar.",
+"backContent": {
+"explanation": "Usar fórmulas complicadas solo trae dolores de cabeza. La belleza de tu archivo de Excel 'Mis Cuentas' es que con sumar y restar ya tienes todo el control necesario para triunfar en tu negocio.",
+"example": "No necesitas saber de economía avanzada. Si en tu hoja sumas diez mil de carne, dos mil de empaque y tres mil de tu tiempo, sabes que el plato cuesta quince mil. Así de fácil y sin ningún estrés.",
+"tip": "Aprovecha que tu Excel puede sumar automáticamente una columna. Confía en tu archivo, mantenlo muy sencillo y no agregues datos que no entiendas. Un archivo simple significa mucho más control total.",
+"action": "Revisa tu pestaña 'Costos Variables'. Asegúrate de que solo tenga tres columnas: Nombre del ingrediente, Cantidad usada y Valor. Borra cualquier otra cosa que sea complicada o que no vayas a usar.",
+"resources_links": []
+}
+},
+{
+"id": 21,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "El Semáforo de la Ganancia",
+"color": "bg-yellow-600",
+"lightColor": "bg-yellow-50",
+"textColor": "text-yellow-600",
+"icon": "Icons.TrendingUp",
+"title": "Tu Platica Libre",
+"frontText": "El dinero que hace crecer tu emprendimiento local.",
+"backContent": {
+"explanation": "La utilidad es la platica pura que te sobra después de pagar gastos e ingredientes. Es la ganancia real que hará crecer a Antojos y Detalles Elena mes a mes sin ningún problema en tus finanzas.",
+"example": "Si vendes un plato a treinta mil, pero hacerlo te costó veinte mil sumando empaques, servicios y tu pago, esos diez mil libres son tu utilidad. Es la platica que va a capitalizar tu emprendimiento.",
+"tip": "No confundas la venta con la ganancia. Toda la plata que entra a la caja se ve muy bonita, pero la ganancia real es solo esa porción libre que queda luego de pagar todo lo que necesitas para tu local.",
+"action": "Toma el plato que más vendes los fines de semana. Réstale lo que te cuesta hacerlo al precio al que lo vendes. Escribe con un color verde en tu cuaderno el valor exacto de la platica libre obtenida.",
+"resources_links": []
+}
+},
+{
+"id": 22,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "El Semáforo de la Ganancia",
+"color": "bg-yellow-600",
+"lightColor": "bg-yellow-50",
+"textColor": "text-yellow-600",
+"icon": "Icons.AlertTriangle",
+"title": "La Alerta del Color Rojo",
+"frontText": "Vender a pérdida destruye tu platica ganada.",
+"backContent": {
+"explanation": "Usaremos el Semáforo. Si al restar tus gastos al precio de venta el resultado es cero o menor, estás en luz roja. Ese plato te está dando pérdidas silenciosas y debes tomar medidas urgentes hoy mismo.",
+"example": "Vendes un detalle a veinte mil, pero al sumar bien bolsitas, dulces y tu tiempo, ves que armarlo cuesta veintidós mil. Estás en rojo, perdiendo dos mil pesos cada vez que un cliente te hace una compra.",
+"tip": "Si un producto de tu menú está en luz roja, tienes dos opciones: o le subes un poquito el precio de venta, o buscas proveedores mucho más económicos para reducir drásticamente todos tus gastos actuales.",
+"action": "Haz la resta sencilla entre precio de venta y gastos para tus tres productos principales. Si alguno te deja menos de dos mil pesos libres, márcalo en tu cuaderno con un círculo grande de color rojo.",
+"resources_links": []
+}
+},
+{
+"id": 23,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "El Semáforo de la Ganancia",
+"color": "bg-yellow-600",
+"lightColor": "bg-yellow-50",
+"textColor": "text-yellow-600",
+"icon": "Icons.Star",
+"title": "El Triunfo del Color Verde",
+"frontText": "Los productos estrella que sostienen tu negocio.",
+"backContent": {
+"explanation": "Si la resta te deja una ganancia muy buena y saludable que te alegra el día, estás en luz verde. Este es el producto estrella de tu negocio y es el que más debes impulsar con los clientes desde hoy mismo.",
+"example": "Si tu porción de barril te cuesta quince mil en total y la vendes a treinta y cinco mil, te deja una muy buena platica. Este plato en luz verde es el motor financiero que sostiene tu local todos los meses.",
+"tip": "Enfócate con tus energías en vender esos platos en verde. Hazles mucha publicidad de boca a boca y dales todo el protagonismo en tu menú, porque ellos son los que más rápido multiplicarán tu propio dinero.",
+"action": "Identifica cuál plato del menú te deja más platica libre en verde. Mañana, ubica este producto en la sección más bonita de tu vitrina o ofréceselo de primerito a todos los clientes que entren a comprar.",
+"resources_links": []
+}
+},
+{
+"id": 24,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "El Semáforo de la Ganancia",
+"color": "bg-yellow-600",
+"lightColor": "bg-yellow-50",
+"textColor": "text-yellow-600",
+"icon": "Icons.PenTool",
+"title": "Subir los Precios",
+"frontText": "Cobrar lo justo asegura la calidad de tu plato.",
+"backContent": {
+"explanation": "Subir precios da algo de miedo, pero vender a pérdida es peor. Ajusta tus valores con seguridad, confiando en la deliciosa sazón de tu carne y en el amor inmenso que le pones a todas tus preparaciones.",
+"example": "Si un postre estaba en rojo y debes subirle mil pesos, justifica ese pequeño aumento con tu gran sonrisa al atender o mejorando lo linda que se ve la cajita cuando se la entregas en la mano a tu cliente.",
+"tip": "Cuéntale a tus clientes fijos sobre los nuevos precios con total tranquilidad. La gente valora lo rico que cocinas y entenderá que los insumos suben. Tu trabajo lo vale, así que cobra siempre lo más justo.",
+"action": "Toma un producto que marcaste en rojo en tu cuaderno. Piénsalo bien, anota al lado el nuevo precio justo al que lo vas a vender y prepárate para empezar a cobrar ese valor desde este mismo fin de semana.",
+"resources_links": []
+}
+},
+{
+"id": 25,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "El Punto de Equilibrio",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.Target",
+"title": "Conociendo Tu Meta",
+"frontText": "Vender para asegurar el arriendo sin perder nada.",
+"backContent": {
+"explanation": "El punto de equilibrio es simplemente el día del mes donde ya pagaste todo y no debes nada. Es saber con total exactitud cuántos platos de carne debes vender para cubrir el arriendo y la luz de tu local.",
+"example": "Si al sumar tu arriendo y servicios pagas trescientos mil, y cada plato te deja diez mil libres, con vender treinta platos en el mes ya salvaste los gastos fijos. Del plato treinta y uno en adelante, ganas.",
+"tip": "Conocer este número te dará mucha paz. Ya no vas a abrir tu local cruzando los dedos, sino con una meta clarita. Sabrás en qué semana del mes lograste pagar todo y en qué momento empieza la ganancia libre.",
+"action": "Toma el total mensual de tus servicios y arriendo, y divídelo entre la ganancia libre que te deja tu plato principal. Ese número de platos es tu meta obligatoria de ventas cada mes para no perder dinero.",
+"resources_links": []
+}
+},
+{
+"id": 26,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "El Punto de Equilibrio",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.Calendar",
+"title": "Pasitos de Fin de Semana",
+"frontText": "Divide la meta grande en retos muy facilitos.",
+"backContent": {
+"explanation": "Cuando sepas cuántos platos debes vender en el mes, divide esa meta grande en fines de semana. Esto convierte un reto asustador en pequeños pasitos diarios que son muy fáciles de lograr con buena motivación.",
+"example": "Si la meta del mes es vender cuarenta carnes, significa que debes vender diez cada fin de semana. Si el sábado vendes solo ocho, ya sabes que el domingo te toca sonreír muchísimo más y lograr vender doce.",
+"tip": "Compra una pequeña pizarra o usa una cartulina en la cocina para llevar la cuenta con rayitas. Ir tachando cada plato que vendes te llenará de energía para ofrecer un postre más a todos los que entren.",
+"action": "Calcula cuántos platos debes vender este sábado y domingo para cumplir tu parte de la semana. Escribe ese número grande en una hoja visible y hazle una marca feliz cada vez que despaches un pedido nuevo.",
+"resources_links": []
+}
+},
+{
+"id": 27,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "El Punto de Equilibrio",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.Smartphone",
+"title": "Vender con WhatsApp",
+"frontText": "Usa tu celular para atraer vecinos y clientes.",
+"backContent": {
+"explanation": "Para vender más platos y lograr tu meta del mes, usa tu celular. WhatsApp es la herramienta más poderosa y sencilla para mostrarle tus postres y carnes al barril a todos tus vecinos y clientes más cercanos.",
+"example": "En vez de esperar a que la gente pase por tu calle, tómale una foto bien linda a la carne asada y ponla en tus estados de WhatsApp el viernes. Así vas a antojar a tus contactos y te harán pedidos anticipados.",
+"tip": "Usa la aplicación WhatsApp Business. Es gratuita y te permite tener respuestas guardadas para no escribir el menú cien veces, además de poner un catálogo con las fotos de Antojos y Detalles Elena fácilmente.",
+"action": "Si no la tienes, pide ayuda a un familiar para instalar WhatsApp Business en tu teléfono. Pon la mejor foto de tu carne al barril en tu estado este mismo viernes con un mensaje que diga 'Haz tu pedido hoy'.",
+"resources_links": [
+{
+"title": "Vende con WhatsApp",
+"url": "https://business.whatsapp.com/"
+}
+]
+}
+},
+{
+"id": 28,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "El Punto de Equilibrio",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.ArrowRight",
+"title": "La Ñapa Voluntaria",
+"frontText": "Logra que cada cliente te compre un postrecito.",
+"backContent": {
+"explanation": "Para llegar a tu meta de ventas rápido sin tener que buscar gente nueva, debes lograr de manera muy amable que los clientes que ya entraron a tu local gasten unos pesitos extras en otras cositas deliciosas.",
+"example": "Si un cliente te pide una carne, ofrécele con mucha alegría una buena bebida fría o uno de tus postres de la semana. Esa venta extra sube muchísimo tu ganancia sin que tengas que hacer un gran esfuerzo.",
+"tip": "El secreto es ofrecer tus postres en el momento exacto en que te están pidiendo la comida. Dilo con muchísima naturalidad: '¿Te empaco también un rico postre para que te lleves de ñapa para la familia en casa?'.",
+"action": "Inventa hoy mismo un 'combo' que mezcle tu plato fuerte de barril con un postre y una bebida. Ponle un precio atractivo a todo junto y ofrécelo con una sonrisa a los primeros tres clientes del día sábado.",
+"resources_links": []
+}
+},
+{
+"id": 29,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Cuentas Claras, Negocio Largo",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.ShieldCheck",
+"title": "El Salvavidas de Elena",
+"frontText": "Un tarrito protector para los meses duros.",
+"backContent": {
+"explanation": "Las sorpresas pasan: la nevera molesta, hay un apagón, o la carne sube de precio en el mercado. Para proteger la vida de tu lindo negocio físico, debes crear un pequeño guardadito secreto con tus ganancias.",
+"example": "De todo lo que te quedó libre de ganancia, guarda solo un diez por ciento. Si ganaste cien mil pesitos libres, guarda diez mil en un tarrito. En un mes difícil, ese pequeño tarrito va a salvar tu negocio.",
+"tip": "Nunca uses este guardadito para comprar papas normales o para los pasajes de la casa. Ese dinero es un escudo protector exclusivo de Antojos y Detalles Elena para solucionar urgencias grandes que pasen.",
+"action": "Destina una alcancía sellada, un tarrito plástico o una cuenta gratuita. Escríbele con marcador 'Salvavidas de Elena'. Guarda ahí tus primeros cinco mil pesos hoy para inaugurar este gran fondo protector.",
+"resources_links": []
+}
+},
+{
+"id": 30,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Cuentas Claras, Negocio Largo",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.RefreshCw",
+"title": "Mimos para el Local",
+"frontText": "Alimenta tu negocio para que se vea muy lindo.",
+"backContent": {
+"explanation": "El local necesita mimos para verse mejor cada día. No te gastes toda la ganancia mensual; separa un poquito de esa plata libre para mejorar cosas de tu punto de venta que te ayuden a trabajar mucho más feliz.",
+"example": "Con la plata libre que guardaste en dos meses, puedes comprar una vitrina más bonita para tus postres, un nuevo cuchillo filoso o pintar una pared. Esas pequeñas mejoras hacen que tu negocio luzca gigante.",
+"tip": "Haz una lista de deseos para tu local: ollas nuevas, luces o un gran letrero. Cuando logres tener unas semanas de buenas ganancias libres, cómprate el primer premio de la lista para motivarte a seguir creciendo.",
+"action": "Abre tu cuaderno y escribe las tres cositas que más te gustaría comprarle al local para que se vea más profesional. Ponles un precio aproximado y elige cuál será la primera que comprarás este mismo año.",
+"resources_links": []
+}
+},
+{
+"id": 31,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Cuentas Claras, Negocio Largo",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.Image",
+"title": "Menú Digital Bonito",
+"frontText": "Una foto bien linda multiplica tus pedidos.",
+"backContent": {
+"explanation": "Un menú muy bonito atrae clientes. Ya tienes buenos precios y sabes que ganas plata, ahora hay que mostrarlo con orgullo. Hacer un menú digital con tu celular te ayudará a que la gente sepa qué delicias ofreces.",
+"example": "Usa una foto súper provocativa de tu carne asada y ponle los precios que ya calculaste. Si le mandas esa imagen clara a tus vecinos por WhatsApp, vas a evitar enredos y te lloverán muchísimos más encargos.",
+"tip": "La comida entra primero por los ojos. Limpia muy bien la cámara de tu celular, busca una ventana con mucha luz natural y toma fotos preciosas de tus ricos platos justo antes de entregárselos a todos tus clientes.",
+"action": "Ingresa a la aplicación gratuita Canva. Busca una plantilla que diga 'Menú de Comida'. Sube la mejor foto de tu carne, ponle los precios reales que sacaste en tu Excel y descárgala para mandarla el viernes.",
+"resources_links": [
+{
+"title": "Menús Fáciles en Canva",
+"url": "https://www.canva.com/s/templates?query=menu+restaurante"
+}
+]
+}
+},
+{
+"id": 32,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Cuentas Claras, Negocio Largo",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.CheckSquare",
+"title": "Un Negocio para Años",
+"frontText": "El gran esfuerzo asegura tu vida financiera.",
+"backContent": {
+"explanation": "Tener las cuentas claras no es trabajo de un solo domingo, es una rutina de amor diario que asegura el futuro de tu negocio. Con el Excel que creaste, armaste tu propio sistema de control para cuidar cada peso.",
+"example": "Pasaste de hojas revueltas a un Excel con pestañas de Día a Día y Costos. Ahora sabes cuánto ganas, separas tu plata y cobras sin miedo. Tu local físico de Antojos y Detalles está súper listo para durar por años.",
+"tip": "Celebra todos tus pequeños triunfos. El día que alcances la gran meta de ventas del mes sin ningún estrés financiero, prepárate el postre que más te guste y cómetelo con orgullo. Eres una gran emprendedora.",
+"action": "Abre la última hoja de tu cuaderno y escribe este compromiso: 'Prometo anotar cada venta y gasto diariamente en mi archivo para cuidar el futuro de mi negocio'. Fírmalo hoy mismo con mucho amor propio y orgullo.",
+"resources_links": []
+}
+}
+]

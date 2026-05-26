@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta Automatización Híbrida del Diagnóstico - Juli Arb</title>
+
+    <!-- React y ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel para traducir JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes bounce-short {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .animate-bounce-short {
+            animation: bounce-short 1s infinite;
+        }
+
+        /* Estilos para enlaces dentro de las tarjetas */
+        .card-link {
+            color: #2563eb;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .card-link:hover {
+            color: #1e40af;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+        
+        // --- ÍCONOS SVG ---
+        const Icons = {
+            Wallet: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></svg>,
+            User: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>,
+            Tag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" /><path d="M7 7h.01" /></svg>,
+            Home: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>,
+            Package: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7.5 4.27 9 5.15" /><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.27 6.96 8.73 5.05 8.73-5.05" /><path d="M12 22.08V12" /></svg>,
+            ClipboardList: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg>,
+            AlertTriangle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" x2="12" y1="9" y2="13" /><line x1="12" x2="12.01" y1="17" y2="17" /></svg>,
+            Trash2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>,
+            Calculator: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>,
+            FileText: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="16" x2="8" y1="13" y2="13" /><line x1="16" x2="8" y1="17" y2="17" /><line x1="10" x2="8" y1="9" y2="9" /></svg>,
+            TrendingUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>,
+            BarChart3: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>,
+            BookOpen: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>,
+            ArrowDownUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 16 4 4 4-4" /><path d="M7 20V4" /><path d="m21 8-4-4-4 4" /><path d="M17 4v16" /></svg>,
+            Calendar: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2" /><line x1="16" x2="16" y1="2" y2="6" /><line x1="8" x2="8" y1="2" y2="6" /><line x1="3" x2="21" y1="10" y2="10" /></svg>,
+            Smartphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><line x1="12" x2="12" y1="18" y2="18" /></svg>,
+            Map: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" /><line x1="9" x2="9" y1="3" y2="18" /><line x1="15" x2="15" y1="6" y2="21" /></svg>,
+            Zap: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>,
+            MessageCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>,
+            ShieldCheck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>,
+            Timer: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>,
+            LineChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>,
+            Megaphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg>,
+            PiggyBank: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z" /><path d="M7 11h.01" /><path d="M11 7.5h4" /></svg>,
+            Star: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>,
+            Scissors: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><line x1="20" x2="8.12" y1="4" y2="15.88" /><line x1="14.47" x2="20" y1="14.48" y2="20" /><line x1="8.12" x2="12" y1="8.12" y2="12" /></svg>,
+            Users: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
+            Trophy: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg>,
+            Target: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>,
+            Shield: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>,
+            Coins: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>,
+            Layout: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="9" x2="9" y1="21" y2="9" /></svg>,
+            Lock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>,
+            RotateCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg>,
+            WhatsApp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>,
+            CheckCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>,
+            ChevronLeft: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>,
+            ChevronRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>,
+            Clock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+            UserCheck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>,
+            FileSearch: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>,
+            Layers: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polygon points="2 17 12 22 22 17"/><polygon points="2 12 12 17 22 12"/></svg>,
+            Cpu: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>,
+            Settings: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>,
+            Type: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>,
+            Palette: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.836-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>,
+            Terminal: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>,
+            FileUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><polyline points="12 12 12 18"/><polyline points="9 15 12 12 15 15"/></svg>,
+            MessageSquare: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
+            Copy: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>,
+            Heart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>,
+            Eye: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>,
+            Sparkles: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>,
+            Workflow: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>,
+            Mail: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
+            FolderLock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5"/><rect width="8" height="5" x="14" y="17" rx="1"/><path d="M20 17v-2a2 2 0 1 0-4 0v2"/></svg>,
+            BarChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>,
+            Repeat: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>,
+            Mic: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>,
+            Link: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
+            Database: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>,
+            PenTool: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>,
+            PlayCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>,
+            Video: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>,
+            Image: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>,
+            Share2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>,
+            Upload: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>,
+            Activity: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+            CheckSquare: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>,
+            Award: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>,
+            
+            // -- NEW ICONS FOR CARDS --
+            Book: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>,
+            Grid: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>,
+            PieChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>,
+            DollarSign: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>,
+            Crosshair: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>,
+            BarChart2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>,
+            Key: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>,
+            ShoppingBag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>,
+            Camera: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>,
+            List: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>,
+            HelpCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>,
+            ArrowRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>,
+            Unlock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>,
+            CreditCard: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>,
+            RefreshCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        };
+        // --- DATOS DEL CURSO ---
+        const cardsData = [
+            {
+                "id": 0,
+                "module": "INTRO",
+                "stage": 0,
+                "moduleTitle": "Bienvenido al Plan",
+                "color": "bg-gray-800",
+                "lightColor": "bg-gray-100",
+                "textColor": "text-gray-800",
+                "icon": <Icons.Target />,
+                "title": "Tu camino hacia el control",
+                "frontText": "Validar antes de gastar: el secreto del éxito de tu academia.",
+                "backContent": {
+                    "explanation": "Este plan te enseñará a crear un Producto Mínimo Viable y validarlo usando un archivo de Excel paso a paso. Así tomarás la decisión de alquilar tu local basándote en datos reales y no en fe.",
+                    "example": "Aprenderás a calcular tu costo por hora, fijar precios rentables y usar WhatsApp Business para captar estudiantes. El Excel te mostrará cuántos alumnos necesitas para cubrir los gastos fijos.",
+                    "tip": "La disciplina es tu mejor aliada. Llena tu Excel a medida que avanzas en cada tarjeta. Este documento será tu mapa financiero para asegurar que tu academia de moda sea completamente sostenible.",
+                    "action": "Lee las treinta y dos tarjetas siguientes. Abre una nueva hoja de cálculo en tu computador y prepárate para registrar cada número de tu academia. Tu experiencia merece un negocio muy sólido.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 1,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "El MVP en tu Excel",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.Book />,
+                "title": "Definición del MVP",
+                "frontText": "Diseña un solo curso corto para probar la demanda del mercado.",
+                "backContent": {
+                    "explanation": "Un Producto Mínimo Viable reduce el riesgo de inversión. En vez de lanzar siete cursos simultáneos, diseñarás un curso único. Esto te permite medir la demanda antes de comprometer tu capital.",
+                    "example": "Elige el curso de patronaje básico como tu MVP. Será un programa corto de cuatro semanas donde enseñarás a hacer faldas. Este formato atrae a estudiantes sin saturarte operativamente al inicio.",
+                    "tip": "No te preocupes si sientes que ofreces poco al principio. Los estudiantes valoran más dominar una habilidad específica rápidamente que abrumarse con un plan de estudios inmenso e interminable.",
+                    "action": "Abre tu nuevo archivo de Excel. En la primera pestaña escribe el nombre de tu curso piloto. Detalla el objetivo principal que lograrán tus estudiantes y la duración exacta de estas clases hoy.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 2,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "El MVP en tu Excel",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.Users />,
+                "title": "Perfil del estudiante",
+                "frontText": "Define en tu Excel a quién le enseñarás con claridad total.",
+                "backContent": {
+                    "explanation": "Comprender a quién le vendes determina cómo te comunicas. No todos buscan lo mismo; tu curso piloto debe enfocarse en un solo perfil de estudiante dispuesto a pagar por tu experiencia técnica.",
+                    "example": "Tu cliente ideal podría ser un joven emprendedor que desea aprender a coser streetwear para iniciar su propia marca de ropa, diferenciándose de alguien que solo busca hacer simples arreglos.",
+                    "tip": "Si tratas de venderle a todo el mundo, tu mensaje se diluirá. Definir a tu cliente facilitará crear contenido atractivo y te ayudará a evitar graves confusiones en tu publicidad de expectativa.",
+                    "action": "En tu documento de Excel, crea una sección llamada 'Perfil del Estudiante'. Escribe su edad promedio, su mayor frustración técnica y el objetivo exacto que cumplirá al matricularse en tu curso.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 3,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "El MVP en tu Excel",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.Award />,
+                "title": "Promesa de valor",
+                "frontText": "Vende la gran transformación final, no solo horas de clase.",
+                "backContent": {
+                    "explanation": "La promesa de valor es la transformación real que garantizas. Los clientes no compran simples horas de costura, compran la capacidad de crear sus prendas. Sé muy claro sobre el gran resultado.",
+                    "example": "En lugar de ofrecer un simple 'Curso de confección', tu promesa será: 'Aprende a diseñar y confeccionar tu primera colección de moda urbana en solo cuatro semanas, sin experiencia previa'.",
+                    "tip": "Utiliza palabras que generen acción y mucha esperanza. Si tu promesa de valor es confusa o suena idéntica a la de cualquier otra escuela técnica, perderás la atención de esos prospectos rápido.",
+                    "action": "Redacta tres opciones de promesa de valor en tu Excel. Pídele a una herramienta de inteligencia artificial que evalúe cuál de las tres alternativas resulta más persuasiva para tu cliente ideal.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 4,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "El MVP en tu Excel",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.Grid />,
+                "title": "Estructura académica",
+                "frontText": "Asegura un proceso de aprendizaje que sea lógico y medible.",
+                "backContent": {
+                    "explanation": "Una clase estructurada asegura que el estudiante aprenda y vuelva. Debes dividir el conocimiento en pasos muy lógicos, garantizando que cada encuentro tenga un objetivo práctico claro y medible.",
+                    "example": "Semana uno: toma de medidas. Semana dos: patronaje base. Semana tres: corte de tela. Semana cuatro: confección. Cada clase debe terminar con un avance físico real que emocione al estudiante.",
+                    "tip": "Evita el exceso de teoría aburrida y pesada. Como docente experto, sabes que la mejor forma de mantener el entusiasmo es permitirles interactuar con las máquinas desde el primer minuto de clase.",
+                    "action": "En tu archivo Excel, crea la pestaña 'Estructura'. Divide las semanas y asigna una meta específica a cada clase. Define todos los materiales exactos que necesitará el alumno para poder cumplir.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 5,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "Estructura de Costos",
+                "color": "bg-indigo-600",
+                "lightColor": "bg-indigo-50",
+                "textColor": "text-indigo-600",
+                "icon": <Icons.Home />,
+                "title": "Gastos fijos base",
+                "frontText": "Identifica y anota en tu documento lo que pagas vendas o no.",
+                "backContent": {
+                    "explanation": "Los costos fijos son gastos obligatorios que debes pagar sin importar si tienes diez alumnos o ninguno. Identificarlos es el primer paso vital para evitar sorpresas financieras en tu academia.",
+                    "example": "El arriendo mensual de tu futuro espacio comercial, los servicios de agua, energía e internet, y tu sueldo básico, son costos fijos. Estos números no cambian según la cantidad de clases dadas.",
+                    "tip": "Registrar estos valores en tu Excel te dará la claridad necesaria. No puedes proyectar una academia rentable si omites gastos esenciales creyendo que podrás cubrirlos con tu fondo de ahorros.",
+                    "action": "Abre una pestaña en Excel llamada 'Costos Fijos Mensuales'. Lista los gastos inamovibles de tu futura academia, asigna valores estimados muy realistas y programa una celda con la suma total.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 6,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "Estructura de Costos",
+                "color": "bg-indigo-600",
+                "lightColor": "bg-indigo-50",
+                "textColor": "text-indigo-600",
+                "icon": <Icons.Scissors />,
+                "title": "Gastos variables",
+                "frontText": "Conoce detalladamente lo que inviertes por cada estudiante.",
+                "backContent": {
+                    "explanation": "Los costos variables dependen directamente del número de inscritos. Cada nuevo estudiante incrementa este gasto, por lo que debes conocerlo exactamente para no perder dinero al vender tus cupos.",
+                    "example": "Los hilos, el papel periódico para patronar, las agujas especiales y el mantenimiento extra de las máquinas de coser por uso frecuente son ejemplos claros de tus costos variables por cada alumno.",
+                    "tip": "Registra hasta el detalle más pequeño posible. Un carrete de hilo puede parecer insignificante, pero multiplicar pequeños descuidos por muchos alumnos destruirá todo tu margen de ganancia mensual.",
+                    "action": "En tu Excel, crea una columna de 'Costo Variable Unitario'. Enumera cada insumo que gastarás por un solo estudiante durante tu curso MVP. Suma los valores para obtener el costo por alumno hoy.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 7,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "Estructura de Costos",
+                "color": "bg-indigo-600",
+                "lightColor": "bg-indigo-50",
+                "textColor": "text-indigo-600",
+                "icon": <Icons.UserCheck />,
+                "title": "Tu propio salario",
+                "frontText": "Un negocio responsable siempre debe sostener a su propio dueño.",
+                "backContent": {
+                    "explanation": "Es un error gravísimo no incluir tu propio salario en los costos. Si no te pagas un sueldo desde el inicio, estarás subsidiando el negocio con tu trabajo gratuito y terminarás muy agotado pronto.",
+                    "example": "Imagina que vendes muchos cursos pero el dinero solo alcanza para el arriendo. Si no asignaste una cifra para tu sueldo mensual dentro de los gastos fijos del Excel, estarás trabajando gratis.",
+                    "tip": "Define un salario realista para esta primera etapa de validación. No ganarás millones el primer mes, pero establecer un pago básico asegura que tu esfuerzo como docente sea siempre recompensado.",
+                    "action": "Determina el valor exacto del salario mensual que necesitas para cubrir tus gastos personales básicos. Agrega esta cifra inmediatamente a la pestaña de 'Costos Fijos' en tu archivo de Excel hoy.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 8,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "Estructura de Costos",
+                "color": "bg-indigo-600",
+                "lightColor": "bg-indigo-50",
+                "textColor": "text-indigo-600",
+                "icon": <Icons.PieChart />,
+                "title": "Totalización y meta",
+                "frontText": "Suma tus rubros para conocer tu requerimiento de liquidez total.",
+                "backContent": {
+                    "explanation": "Totalizar tus finanzas te mostrará la realidad operativa del negocio. Al sumar tus costos fijos y variables, sabrás la cantidad exacta de dinero que requiere tu academia para funcionar un mes.",
+                    "example": "Si tus gastos fijos suman dos millones y tienes cinco estudiantes que te cuestan cincuenta mil pesos cada uno, tu gasto total mensual será de dos millones doscientos cincuenta mil pesos netos.",
+                    "tip": "Mantén este documento de Excel completamente actualizado. Las cifras te permitirán saber si el capital de tu liquidación es suficiente para sostener los primeros tres meses de total operación.",
+                    "action": "En tu hoja de Excel, crea una fórmula automática que sume el total de tus costos fijos con la proyección de gastos variables para cinco estudiantes. Este será tu presupuesto operativo inicial.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 9,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Capacidad y Precio",
+                "color": "bg-teal-600",
+                "lightColor": "bg-teal-50",
+                "textColor": "text-teal-600",
+                "icon": <Icons.Clock />,
+                "title": "Capacidad operativa",
+                "frontText": "Establece tu inventario de horas de enseñanza disponibles.",
+                "backContent": {
+                    "explanation": "La capacidad instalada define tu verdadero límite. No puedes dar clases las veinticuatro horas. Debes calcular el tiempo que puedes dedicar a enseñar sin descuidar la administración del local.",
+                    "example": "Si dictas tres clases semanales de cuatro horas cada una, sumarás doce horas. Esto equivale a cuarenta y ocho horas mensuales de enseñanza, marcando tu límite máximo de ingresos por servicios.",
+                    "tip": "Utiliza herramientas que te ayuden a medir tu esfuerzo laboral. Reservar horas exclusivas para tareas administrativas y descanso evitará que la pasión por enseñar termine destruyendo tu salud.",
+                    "action": "Calcula cuántas horas a la semana darás clases de forma realista. Multiplica ese número por cuatro semanas y anótalo en el Excel. Usa la herramienta de Empiiu recomendada en los recursos abajo.",
+                    "resources_links": [
+                        {
+                            "title": "Calculadora Horas Laborales",
+                            "url": "https://www.empiiu.com/herramienta-horas-empiiu"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 10,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Capacidad y Precio",
+                "color": "bg-teal-600",
+                "lightColor": "bg-teal-50",
+                "textColor": "text-teal-600",
+                "icon": <Icons.Activity />,
+                "title": "Costo de tu hora",
+                "frontText": "Divide tus costos para hallar el valor crítico de tu trabajo.",
+                "backContent": {
+                    "explanation": "Saber el costo de tu hora de trabajo es fundamental para no regalar tu inmenso conocimiento. Al dividir tus gastos mensuales entre las horas de enseñanza, conocerás tu costo mínimo operativo real.",
+                    "example": "Si tus gastos fijos son dos millones y solo puedes enseñar cincuenta horas al mes, tu hora de enseñanza te cuesta cuarenta mil pesos. Cobrar menos de esa cifra significa perder dinero siempre.",
+                    "tip": "Este dato numérico suele ser muy revelador. Muchos docentes fijan tarifas bajas por puro miedo, ignorando que cada clase impartida por debajo del costo real genera grandes e invisibles pérdidas.",
+                    "action": "Toma el total de tus gastos fijos en el Excel y divídelo entre tu número máximo de horas mensuales de clase. Anota y resalta ese valor: este es el costo mínimo absoluto por cada hora enseñada.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 11,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Capacidad y Precio",
+                "color": "bg-teal-600",
+                "lightColor": "bg-teal-50",
+                "textColor": "text-teal-600",
+                "icon": <Icons.TrendingUp />,
+                "title": "Margen de ganancia",
+                "frontText": "Añade rentabilidad obligatoria a tu negocio formativo pronto.",
+                "backContent": {
+                    "explanation": "El margen de rentabilidad es el oxígeno que permite crecer a tu empresa. Cobrar solo para cubrir tus costos te estanca totalmente. Debes agregar un porcentaje de utilidad para asegurar expansión.",
+                    "example": "Si tu costo operativo por hora es de cuarenta mil pesos, debes sumarle un margen de ganancia del treinta por ciento. Así, el precio real que deberás cobrar subirá a cincuenta y dos mil pesos.",
+                    "tip": "El margen ideal nunca debe ser inferior al treinta por ciento. Este dinero sobrante te permitirá a futuro modernizar tus máquinas, invertir en publicidad digital o soportar meses muy difíciles.",
+                    "action": "Abre tu hoja de Excel, toma el costo de tu hora calculada y multiplícalo por uno punto tres. Ese nuevo resultado será el precio de venta sugerido por hora para asegurar un negocio sostenible.",
+                    "resources_links": [
+                        {
+                            "title": "Cómo calcular precios",
+                            "url": "https://www.youtube.com/watch?v=9baGsfK1T2w"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 12,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Capacidad y Precio",
+                "color": "bg-teal-600",
+                "lightColor": "bg-teal-50",
+                "textColor": "text-teal-600",
+                "icon": <Icons.DollarSign />,
+                "title": "Precio de venta",
+                "frontText": "Define el valor exacto a cobrar multiplicando horas y ganancias.",
+                "backContent": {
+                    "explanation": "El precio final de tu curso no se basa en adivinanzas, sino en una estructura sólida. Multiplicar tu precio de venta por hora por la duración total del programa definirá el valor exacto a cobrar.",
+                    "example": "Si tu hora con ganancia cuesta cincuenta mil pesos y tu curso piloto dura dieciséis horas repartidas en cuatro semanas, el valor total que el estudiante deberá pagar será ochocientos mil pesos.",
+                    "tip": "No reduzcas tu precio final por temor. Si el monto te parece alto, aumenta la calidad de la experiencia educativa en el aula, en lugar de sacrificar injustamente toda tu rentabilidad financiera.",
+                    "action": "Define el total de horas de tu curso piloto. Multiplica esa cantidad por tu precio por hora con ganancia. Registra el precio oficial de venta final en la celda correspondiente de tu archivo Excel.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 13,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Punto de Equilibrio",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.Crosshair />,
+                "title": "Fórmula de equilibrio",
+                "frontText": "Calcula cuántas matrículas necesitas para cubrir todo el mes.",
+                "backContent": {
+                    "explanation": "El punto de equilibrio es el número mágico de estudiantes donde no ganas ni pierdes dinero. Conocer esta cifra exacta te da mucha tranquilidad, sabiendo cuántos cupos necesitas llenar por mes.",
+                    "example": "Si los costos fijos totales de tu academia suman un millón y la ganancia por cada curso vendido es de cien mil pesos, necesitarás asegurar diez alumnos mensuales para poder cubrir los gastos.",
+                    "tip": "Este indicador numérico elimina toda la ansiedad de las ventas ciegas. Saber exactamente cuántas personas requieres permite que tus esfuerzos de publicidad se vuelvan muy específicos y claros.",
+                    "action": "Divide tus costos fijos totales de Excel entre la ganancia neta que deja cada curso. El resultado te indicará la cantidad de estudiantes requerida al mes para no generar pérdidas operativas.",
+                    "resources_links": [
+                        {
+                            "title": "Calcular Punto Equilibrio",
+                            "url": "https://www.youtube.com/watch?v=Q5ZC2Xv6Ui0"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 14,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Punto de Equilibrio",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.Target />,
+                "title": "Metas de ventas",
+                "frontText": "Alinea tu equilibrio financiero con tus horas de instrucción.",
+                "backContent": {
+                    "explanation": "Una vez calculado el punto de equilibrio, debes transformarlo en una meta de ventas real. Esto conecta tus ejercicios financieros de Excel con tu futura estrategia comercial de forma muy directa.",
+                    "example": "Si tu Excel dictamina que requieres quince estudiantes mensuales para lograr rentabilidad, debes definir si tienes la capacidad de dictar suficientes clases para acomodar a esas quince personas.",
+                    "tip": "Comparar tu meta de estudiantes con tu límite de capacidad instalada te dirá de inmediato si tu modelo de negocio funciona. Si requieres más alumnos de los que puedes atender, debes subir precios.",
+                    "action": "Compara en tu Excel la cantidad de alumnos del punto de equilibrio con tu capacidad mensual de enseñanza. Asegúrate de que tu límite de tiempo te permita aceptar a todos los estudiantes necesarios.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 15,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Punto de Equilibrio",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.BarChart2 />,
+                "title": "Escenarios futuros",
+                "frontText": "Planifica posibilidades positivas y negativas para tu negocio.",
+                "backContent": {
+                    "explanation": "Planificar diferentes escenarios te prepara para enfrentar la realidad sin pánico. Debes crear una proyección pesimista, una realista y una optimista para saber cómo reaccionará tu gran academia.",
+                    "example": "Escenario bajo: tres alumnos. Escenario normal: seis alumnos. Escenario alto: doce alumnos. Analizar esto detenidamente antes de abrir el local te permitirá medir riesgos financieros con certeza.",
+                    "tip": "No tomes decisiones importantes basándote solo en el escenario optimista. Evalúa qué harías si el primer mes consigues pocos estudiantes. Esto evitará que gastes el dinero de tu liquidación mal.",
+                    "action": "Escribe en tu Excel los ingresos proyectados para los tres escenarios mencionados. Si tu escenario realista no supera el punto de equilibrio, ajusta inmediatamente tus costos o sube el precio.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 16,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Punto de Equilibrio",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.Key />,
+                "title": "La gran decisión",
+                "frontText": "Define si arriendas un local o validas tu producto digitalmente.",
+                "backContent": {
+                    "explanation": "El objetivo de llenar este Excel es tomar decisiones informadas. Los números te mostrarán si firmar un contrato de arriendo ahora mismo es prudente, o si primero debes validar consiguiendo leads.",
+                    "example": "Si el Excel muestra que necesitas veinte alumnos para pagar el local, y hoy no tienes a ninguno interesado, lo más sabio es postergar el arriendo y enfocarte de lleno en vender tu curso piloto.",
+                    "tip": "Los números no mienten, nunca los ignores. El Excel que acabas de construir es tu principal herramienta gerencial para garantizar que el emprendimiento crezca de manera sólida y muy sostenible.",
+                    "action": "Analiza tu documento Excel finalizado. Escribe en la última celda una conclusión honesta sobre tu viabilidad financiera actual. Esto marcará el inicio de la siguiente gran etapa: el prelanzamiento.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 17,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Configuración Digital",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.Smartphone />,
+                "title": "WhatsApp de empresa",
+                "frontText": "Separa tu vida personal creando un robusto canal profesional.",
+                "backContent": {
+                    "explanation": "Separar tu vida personal de la academia proyecta total autoridad. WhatsApp Business te permite automatizar mensajes, configurar horarios de servicio y crear un perfil muy serio para tus clientes.",
+                    "example": "Cuando un alumno escriba, en lugar de ver una foto informal tuya, verá el logotipo corporativo de la academia. Podrá consultar horarios y el catálogo de servicios sin esperar que le respondas.",
+                    "tip": "La informalidad suele espantar a los clientes que pagan buenas tarifas. Responder desde un perfil empresarial brinda mucha seguridad, especialmente cuando vendes servicios educativos tan valiosos.",
+                    "action": "Descarga la aplicación WhatsApp Business en tu celular hoy. Configura cuidadosamente el perfil de empresa con el nombre de tu academia, ubicación precisa, categoría educativa y horarios de clase.",
+                    "resources_links": [
+                        {
+                            "title": "Guía de WhatsApp Business",
+                            "url": "https://www.youtube.com/watch?v=el4-NbSwhhs"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 18,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Configuración Digital",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.MessageCircle />,
+                "title": "Mensajes inmediatos",
+                "frontText": "Automatiza la bienvenida para que nadie se quede sin respuesta.",
+                "backContent": {
+                    "explanation": "No tienes el tiempo libre para responder exactamente lo mismo todo el día. Los mensajes automáticos aseguran que los interesados reciban respuestas rápidas, elevando la percepción de calidad total.",
+                    "example": "Un buen mensaje inicial: 'Hola, gracias por contactar a la academia. En breve te asesoraremos. Mientras tanto, conoce el temario de nuestro curso piloto de patronaje ingresando a este enlace'.",
+                    "tip": "No abuses de las respuestas robóticas. Usa un mensaje de bienvenida cálido para saludar y un mensaje de ausencia amable si te escriben tarde. La calidez humana siempre debe sentirse en el texto.",
+                    "action": "Ve a las herramientas para empresa en WhatsApp Business. Activa un mensaje de bienvenida amigable que salude al prospecto e incluya una breve pregunta sobre su actual nivel de experiencia en moda.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 19,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Configuración Digital",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.ShoppingBag />,
+                "title": "Catálogo del curso",
+                "frontText": "Evita escribir largos textos mostrando el curso visualmente.",
+                "backContent": {
+                    "explanation": "Tu catálogo de WhatsApp es la vitrina más accesible que posees. Mostrar tu MVP aquí evita largas explicaciones y permite que el cliente potencial visualice el temario y el precio muy rápidamente.",
+                    "example": "Crea un ítem titulado 'Curso MVP de Patronaje'. En la descripción, coloca la promesa de valor que creaste en el Excel, la duración y el precio. Sube una foto llamativa de tus máquinas de coser.",
+                    "tip": "Mantén este catálogo digital muy simple. Como estamos en fase de validación, no publiques aún los siete cursos que planeas ofrecer. Concéntrate exclusivamente en vender el curso piloto inicial.",
+                    "action": "Ingresa a tu WhatsApp Business y añade un artículo al catálogo. Usa la información de tu archivo Excel para detallar el precio real y los beneficios clave que obtendrán los futuros estudiantes.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 20,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Configuración Digital",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.Camera />,
+                "title": "Ecosistema Instagram",
+                "frontText": "Prepara tus redes para conectar tráfico hacia el WhatsApp hoy.",
+                "backContent": {
+                    "explanation": "Las redes sociales deben funcionar como embudos hacia tu WhatsApp. Convertir tu cuenta de Instagram a perfil profesional te brindará estadísticas útiles y te dejará insertar botones de contacto.",
+                    "example": "Con una cuenta profesional sabrás si tus seguidores realmente interactúan con tus videos educativos de costura y podrás agregar un botón para que te escriban a WhatsApp con tan solo dar un clic.",
+                    "tip": "El perfil de la academia no es para subir tus fotos personales. Cada publicación debe educar o invitar a tomar acción. Utiliza un logotipo limpio para poder transmitir el máximo profesionalismo.",
+                    "action": "Entra a la configuración de tu cuenta de Instagram. Cámbiate a 'Perfil Profesional', elige la categoría de 'Educación' y enlaza directamente tu nuevo número de WhatsApp Business en la biografía.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 21,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Google Forms y Lista",
+                "color": "bg-purple-600",
+                "lightColor": "bg-purple-50",
+                "textColor": "text-purple-600",
+                "icon": <Icons.List />,
+                "title": "La lista de espera",
+                "frontText": "No intentes vender de golpe; primero mide si hay reales deseos.",
+                "backContent": {
+                    "explanation": "Antes de invertir tus ahorros en maquinaria, necesitas garantizar que hay clientes. Una lista de espera gratuita permite medir la demanda de tu curso MVP evaluando el interés real del gran mercado.",
+                    "example": "En lugar de lanzar una agresiva oferta de ventas, puedes anunciar: 'Lanzaremos un curso intensivo de patronaje. Únete a la lista de espera oficial para recibir un gran beneficio exclusivo pronto'.",
+                    "tip": "Las listas de espera generan urgencia de forma natural. Las personas valoran mucho más aquello que parece ser limitado o que exige una reserva, incrementando los registros de clientes potenciales.",
+                    "action": "Define el beneficio exacto para quienes se registren en la lista. Podría ser un descuento sobre el precio que fijaste en Excel o una revisión gratuita. Anótalo para usarlo en el próximo módulo.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 22,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Google Forms y Lista",
+                "color": "bg-purple-600",
+                "lightColor": "bg-purple-50",
+                "textColor": "text-purple-600",
+                "icon": <Icons.FileText />,
+                "title": "Creación del Google Form",
+                "frontText": "Guarda ordenadamente los datos de todos tus prospectos clave.",
+                "backContent": {
+                    "explanation": "Necesitas una plataforma sencilla para almacenar la información de los prospectos. Google Forms es gratis y agrupa automáticamente las respuestas en una base de datos perfecta para un seguimiento.",
+                    "example": "Un usuario abre tu formulario web y escribe su nombre y celular. Tú recibes esta valiosa información al instante, formando una lista de contactos que contactarás el día central del lanzamiento.",
+                    "tip": "No solicites demasiada información en el formulario. Si haces demasiadas preguntas, la mayoría de personas abandonará la página. Pide únicamente los datos de contacto absolutamente indispensables.",
+                    "action": "Abre Google Forms y diseña un formulario corto llamado 'Lista de Espera: Curso Piloto'. Ajusta los colores al estilo de tu marca y escribe un texto de agradecimiento cálido y profesional al final.",
+                    "resources_links": [
+                        {
+                            "title": "Tutorial Google Forms",
+                            "url": "https://www.youtube.com/watch?v=LeGf66M-r60"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 23,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Google Forms y Lista",
+                "color": "bg-purple-600",
+                "lightColor": "bg-purple-50",
+                "textColor": "text-purple-600",
+                "icon": <Icons.HelpCircle />,
+                "title": "Preguntas estratégicas",
+                "frontText": "Perfila a tu estudiante mediante interrogantes bien directas.",
+                "backContent": {
+                    "explanation": "Hacer las preguntas correctas te permite perfilar adecuadamente a cada cliente. Debes solicitar su contacto directo, pero también incluir una consulta que te revele su principal barrera técnica.",
+                    "example": "Pregunta clave uno: Nombre completo. Pregunta dos: Número de WhatsApp. Pregunta tres: ¿Cuál ha sido tu mayor frustración al coser? Estas respuestas te darán ideas para tus videos promocionales.",
+                    "tip": "Asegúrate de marcar la casilla del teléfono como un campo estrictamente obligatorio. Sin ese valioso número de contacto, te será totalmente imposible lograr cierres de venta exitosos más adelante.",
+                    "action": "Añade las tres preguntas principales a tu Google Form. Configura el campo del celular para que valide que solo se ingresen números y conviértelo en un requisito obligatorio antes de enviar todo.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 24,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Google Forms y Lista",
+                "color": "bg-purple-600",
+                "lightColor": "bg-purple-50",
+                "textColor": "text-purple-600",
+                "icon": <Icons.Link />,
+                "title": "El enlace siempre visible",
+                "frontText": "Facilita la captura de datos colocándolo en todas tus redes.",
+                "backContent": {
+                    "explanation": "El formulario no tendrá éxito si nadie sabe dónde encontrarlo. Es vital colocar el enlace directo en tus redes sociales para canalizar de forma correcta el tráfico hacia tu gran lista de espera.",
+                    "example": "Tu perfil de Instagram debería indicar: 'Aprende a crear tus prendas desde cero. Asegura tu lugar en nuestro nuevo taller de patronaje registrándote aquí', apuntando con una flecha hacia el link.",
+                    "tip": "Considera utilizar un acortador de enlaces gratuito para que la URL se vea más atractiva y limpia. Un enlace excesivamente largo suele generar desconfianza y reduce radicalmente la tasa de clics.",
+                    "action": "Copia el enlace final de tu Google Form. Dirígete a tu Instagram, pégalo en el campo 'Sitio Web' y realiza una prueba desde tu celular para verificar que el formulario se abra sin ningún problema.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 25,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Expectativa y Autoridad",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.Calendar />,
+                "title": "Calendario del prelanzamiento",
+                "frontText": "Prepara tus contenidos semanales para calentar la gran venta.",
+                "backContent": {
+                    "explanation": "El pre-lanzamiento busca encender la necesidad genuina del cliente. Publicarás contenido educativo que active su profundo deseo de compra varias semanas antes de ofrecer formalmente el curso MVP.",
+                    "example": "Día uno: un error fatal de costura. Día cinco: compartiendo tu historia como profesional. Día doce: revelando el temario de tu curso. Día catorce: avisando que pronto abrirás muy pocos cupos.",
+                    "tip": "La anticipación filtra curiosos y enfoca la atención. Si las personas consumen estos valiosos videos preparatorios, estarán más abiertas emocionalmente a pagar cuando finalmente ofrezcas los cupos.",
+                    "action": "Abre una nueva pestaña en tu Excel llamada 'Plan de Contenidos'. Crea un calendario simple de catorce días, asignando un tema educativo específico para publicar en tus redes cada cuarenta horas.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 26,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Expectativa y Autoridad",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.Video />,
+                "title": "Soluciones instantáneas",
+                "frontText": "Demuestra tu experticia resolviendo fallas muy comunes rápido.",
+                "backContent": {
+                    "explanation": "Tus redes no deben ser un catálogo aburrido. Tienes que demostrar tus amplios conocimientos resolviendo de forma gratuita los problemas habituales de la audiencia para ganar su absoluta confianza.",
+                    "example": "En vez de solo afirmar que llevas doce años trabajando, graba un video dinámico explicando el error más repetido al enhebrar una máquina de coser análoga y cómo corregirlo en muy pocos segundos.",
+                    "tip": "La educación práctica genera increíbles resultados. Si enseñas algo muy valioso gratis, la gente asumirá inevitablemente que tu programa de pago posee una inmensa calidad y deseará inscribirse.",
+                    "action": "En la sección de contenidos de tu Excel, lista tres problemas técnicos recurrentes de los principiantes. Graba un primer video corto solucionando uno de ellos desde la comodidad de tu celular hoy.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 27,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Expectativa y Autoridad",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.User />,
+                "title": "Tu verdadera historia",
+                "frontText": "Conecta emocionalmente compartiendo tus enormes doce años.",
+                "backContent": {
+                    "explanation": "La experiencia personal conecta mucho más que cualquier teoría. Tu audiencia debe saber quién les enseñará. Contar tu historia de doce años en la industria valida inmediatamente tu gran autoridad.",
+                    "example": "Sube un video narrando brevemente cómo iniciaste en el mundo del diseño y cómo esa experiencia te inspiró a crear una academia diferente para ayudar a emprendedores a lanzar sus marcas de ropa.",
+                    "tip": "No necesitas la mejor cámara de cine para compartir anécdotas inspiradoras. La honestidad siempre triunfa. Las personas conectan y compran a otros seres humanos que lucen genuinos y profesionales.",
+                    "action": "Escribe en tu Excel los puntos principales de tu historia profesional. Graba un video sincero de un minuto relatando tu trayectoria y explicando la misión detrás de la creación de esta gran academia.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 28,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Expectativa y Autoridad",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.ArrowRight />,
+                "title": "Llamado a la acción",
+                "frontText": "Cada video debe dirigir a las personas al formulario creado.",
+                "backContent": {
+                    "explanation": "De nada sirve generar contenido excelente si no le indicas a la gente el paso siguiente a seguir. Toda publicación debe concluir con una clara invitación hacia tu enlace de la gran lista de espera.",
+                    "example": "Al terminar un video, menciona: 'Si deseas aprender a lograr acabados perfectos, inscríbete a la lista de espera de nuestro próximo taller haciendo clic en el enlace oficial de mi perfil hoy mismo'.",
+                    "tip": "Jamás sientas pena por vender tus conocimientos. Posees una experiencia técnica que tu zona requiere. Ofrecerles la brillante oportunidad de capacitarse contigo es brindarles un servicio grandioso.",
+                    "action": "Define una instrucción clara para cerrar cada video. A partir de este momento, finalizarás todas tus publicaciones educativas invitando a las personas a visitar el formulario de la lista de espera.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 29,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Apertura y Cierre",
+                "color": "bg-yellow-600",
+                "lightColor": "bg-yellow-50",
+                "textColor": "text-yellow-600",
+                "icon": <Icons.Unlock />,
+                "title": "El anuncio de ventas",
+                "frontText": "Avisa a tu lista de espera que las puertas ya están abiertas.",
+                "backContent": {
+                    "explanation": "El lanzamiento oficial es el día central en que habilitas la recepción del dinero. Inicia contactando primero a tu gran lista de espera, pues ellos demostraron interés y merecen toda la prioridad.",
+                    "example": "Manda un mensaje emotivo por WhatsApp: '¡Hoy iniciamos! Solo dispongo de cinco cupos para el programa de diseño. Responde a este mensaje para recibir los datos de pago y asegurar tu lugar rápido'.",
+                    "tip": "La escasez real estimula fuertemente las ventas. Si dijiste que solo ofrecerías cupos limitados, cúmplelo estrictamente. Esto garantiza que las personas tomen decisiones de pago sin mucha demora.",
+                    "action": "Redacta tu mensaje persuasivo de venta final. Incluye un saludo cordial, la oferta central respaldada por tu Excel, el precio exacto y la advertencia clara de que dispones de muy pocos lugares.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 30,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Apertura y Cierre",
+                "color": "bg-yellow-600",
+                "lightColor": "bg-yellow-50",
+                "textColor": "text-yellow-600",
+                "icon": <Icons.CreditCard />,
+                "title": "Plataformas de pago",
+                "frontText": "Elimina barreras habilitando billeteras digitales muy veloces.",
+                "backContent": {
+                    "explanation": "Debes evitar complicaciones financieras en el cobro. Si el prospecto tiene dificultades para transferir, perderás esa venta. Habilitar plataformas digitales es clave para lograr recibir anticipos.",
+                    "example": "Ofrecer excelentes alternativas virtuales de pago inmediato, como transferencias interbancarias directas o el uso de Nequi, garantiza que el estudiante pueda inscribirse en muy pocos minutos.",
+                    "tip": "Exige tu comprobante de transacción rápidamente. Jamás cuentes un lugar como vendido oficialmente hasta que los fondos aparezcan confirmados en tu cuenta. Las meras intenciones no pagan recibos.",
+                    "action": "Comprueba que tus aplicaciones bancarias operen correctamente y sin ningún tipo de límite de recepción. Elabora un mensaje con tus datos bancarios precisos, listo para enviarse con solo un clic.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 31,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Apertura y Cierre",
+                "color": "bg-yellow-600",
+                "lightColor": "bg-yellow-50",
+                "textColor": "text-yellow-600",
+                "icon": <Icons.RefreshCw />,
+                "title": "Seguimiento amistoso",
+                "frontText": "Recupera ventas pausadas contactando a indecisos sutilmente.",
+                "backContent": {
+                    "explanation": "Algunas personas preguntarán, pero guardarán un completo silencio después. Esto es muy normal. Realizar un seguimiento cuidadoso y amable puede recuperar muchísimas ventas que considerabas perdidas.",
+                    "example": "Escríbeles al día siguiente: 'Hola María, noté tu interés pero parece que hay dudas. Solo me quedan dos vacantes disponibles ahora. ¿Existe algo sobre el precio o temario en lo que pueda ayudarte?'.",
+                    "tip": "Ejecutar seguimientos no significa rogar; representa una estupenda atención al usuario. A menudo los prospectos no completan el pago porque se distrajeron o tuvieron un problema técnico temporal.",
+                    "action": "Revisa todas las conversaciones de WhatsApp y arma una lista con quienes no pagaron aún. Mándales un texto empático y personalizado buscando comprender y resolver la pequeña barrera que los frena.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 32,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Apertura y Cierre",
+                "color": "bg-yellow-600",
+                "lightColor": "bg-yellow-50",
+                "textColor": "text-yellow-600",
+                "icon": <Icons.CheckCircle />,
+                "title": "Evaluación del éxito",
+                "frontText": "Compara las ventas con las proyecciones de tu Excel final.",
+                "backContent": {
+                    "explanation": "Concluido este valioso ejercicio, analiza los números finales. Este pre-lanzamiento validará la rentabilidad usando los parámetros de Excel, permitiéndote decidir si alquilas o no un gran local.",
+                    "example": "Si el Excel indicaba que requerías diez alumnos para abrir operaciones, y lograste vender doce cupos en la validación online, sabrás con absoluta certeza que tu plan de negocio funciona perfecto.",
+                    "tip": "Si generaste varias inscripciones, ya tienes un negocio operando. Si los resultados fueron nulos, analiza los errores, ajusta los precios o renueva tu propuesta sin gastar la preciada liquidación.",
+                    "action": "Suma el ingreso recaudado durante esta etapa y regístralo en tu Excel. Evalúa detalladamente si lograste cumplir tu punto de equilibrio y toma una decisión objetiva antes de firmar cualquier arriendo.",
+                    "resources_links": []
+                }
+            }
+        ];
+
+        function SEOFlashCards() {
+            const routeName = "Arquitectura Financiera y Validación Pre-Lanzamiento";
+            const businessName = "Geovanny Mejia";
+            const routeDescription = "campaña de expectativa"
+
+            // Obtenemos los módulos únicos, pero NO añadimos "Todos" al principio
+            const modules = useMemo(() => [...new Set(cardsData.map(c => c.module))], []);
+
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [isFlipped, setIsFlipped] = useState(false);
+            const [filter, setFilter] = useState(modules[0]); // Iniciar en Módulo 1
+
+            // ESTADO DE DESBLOQUEO (Inicia en 1)
+            const [unlockedStage, setUnlockedStage] = useState(1);
+
+            const [showUnlockModal, setShowUnlockModal] = useState(false);
+            const [showFinalModal, setShowFinalModal] = useState(false);
+            const [unlockCodeInput, setUnlockCodeInput] = useState("");
+            const [unlockError, setUnlockError] = useState("");
+
+            // Filtrado
+            const filteredCards = filter === "Todos"
+                ? cardsData
+                : cardsData.filter(card => card.module === filter);
+
+            const currentCard = filteredCards[currentIndex];
+
+            // Lógica de Bloqueo
+            const isCardLocked = currentCard.stage > unlockedStage;
+
+            // Manejador de Cambio de Módulo
+            const handleFilterChange = (newFilter) => {
+                const sampleCard = cardsData.find(c => c.module === newFilter);
+                if (sampleCard && sampleCard.stage > unlockedStage) {
+                    setShowUnlockModal(true);
+                    return;
+                }
+                setFilter(newFilter);
+                setCurrentIndex(0);
+                setIsFlipped(false);
+            };
+
+            // Navegación Siguiente
+            const nextCard = (e) => {
+                // Detiene propagación para evitar conflictos con el giro de la tarjeta
+                if (e) {
+                    e.stopPropagation();
+                    e.nativeEvent.stopImmediatePropagation();
+                }
+
+                // Si estamos en la última tarjeta del filtro actual
+                if (currentIndex === filteredCards.length - 1) {
+                    // Modal final del curso
+                    if (currentCard.backContent.unlockFinal) {
+                        setShowFinalModal(true);
+                        return;
+                    }
+
+                    // Si el filtro actual es "Todos" (ya no se usa pero por seguridad) o en un módulo
+                    // Verificar si el siguiente módulo está bloqueado
+                    // En este caso, si estamos al final del módulo y no es el final del curso, probablemente debamos
+                    // cambiar de módulo o mostrar el modal si el siguiente está bloqueado.
+                    // Pero como filtramos por módulo, "filteredCards.length - 1" es el final del módulo visualizado.
+
+                    // Lógica para avanzar al siguiente módulo automáticamente o mostrar modal
+                    const currentModuleIndex = modules.indexOf(filter);
+                    if (currentModuleIndex < modules.length - 1) {
+                        const nextModule = modules[currentModuleIndex + 1];
+                        const nextModuleSample = cardsData.find(c => c.module === nextModule);
+
+                        if (nextModuleSample.stage > unlockedStage) {
+                            setShowUnlockModal(true);
+                            return;
+                        } else {
+                            // Si está desbloqueado, cambiamos de filtro al siguiente módulo
+                            setFilter(nextModule);
+                            setCurrentIndex(0);
+                            setIsFlipped(false);
+                            return;
+                        }
+                    }
+                }
+
+                // Voltea la tarjeta al frente para la transición
+                setIsFlipped(false);
+
+                // Espera la mitad de la animación (250ms) para cambiar el contenido
+                setTimeout(() => {
+                    const nextIndex = (currentIndex + 1) % filteredCards.length;
+
+                    // Doble verificación de seguridad
+                    if (filteredCards[nextIndex].stage > unlockedStage) {
+                        setShowUnlockModal(true);
+                    } else {
+                        setCurrentIndex(nextIndex);
+                    }
+                }, 250);
+            };
+
+            const prevCard = (e) => {
+                if (e) e.stopPropagation();
+                setIsFlipped(false);
+                setTimeout(() => {
+                    setCurrentIndex((prev) => (prev - 1 + filteredCards.length) % filteredCards.length);
+                }, 250);
+            };
+
+            const handleFlip = () => {
+                if (!isCardLocked) {
+                    setIsFlipped(!isFlipped);
+                } else {
+                    setShowUnlockModal(true);
+                }
+            };
+
+            const handleUnlockSubmit = (e) => {
+                e.preventDefault();
+
+                // CÓDIGOS ACTUALIZADOS
+                const validCodes = {
+                    1: "PRODUCTO_MINIMO_VIABLE", // Pasa a Nivel 2
+                    2: "CONFIGURACION_DIGITAL",   // Pasa a Nivel 3
+                    3: "EXPECTATIVA_Y_AUTORIDAD",        // Pasa a Nivel 4
+                };
+
+                const inputClean = unlockCodeInput.trim().toUpperCase();
+                const expectedCode = validCodes[unlockedStage];
+
+                if (inputClean === expectedCode) {
+                    setUnlockedStage(prev => Math.min(prev + 1, 4));
+                    setShowUnlockModal(false);
+                    setUnlockCodeInput("");
+                    setUnlockError("");
+                } else {
+                    setUnlockError("Código incorrecto. Pídelo por WhatsApp.");
+                }
+            };
+
+            const openWhatsApp = (msg) => {
+                const phone = "573014619330";
+                const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+                window.open(url, '_blank');
+            };
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
+                    {/* Header */}
+                    <header className="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+                        <div className="px-6 py-4 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden">
+                                    <img src="Empii (1).png" alt="Empiiu Robot" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.parentElement.innerHTML = '🤖' }} />
+                                </div>
+                                <div>
+                                    <h1 className="text-lg font-bold tracking-tight text-slate-800 leading-none">{routeName}</h1>
+                                    <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-0.5">{businessName}</p>
+                                </div>
+                            </div>
+                            <div className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                                Nivel {unlockedStage}/4
+                            </div>
+                        </div>
+                    </header>
+
+                    <main className="flex-1 max-w-5xl mx-auto w-full p-4 flex flex-col items-center justify-start gap-4 pb-12">
+
+                        {/* Intro Box */}
+                        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-left relative overflow-hidden w-full max-w-3xl">
+                            <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+                            <h2 className="text-lg font-bold text-slate-800 mb-2">{routeName}</h2>
+                            <p className="text-slate-600 text-sm leading-relaxed mb-3">
+                                Esta ruta práctica de 4 semanas está diseñada para {routeDescription}. Sin teoría infinita, solo acciones reales para <strong>{businessName}</strong>.
+                            </p>
+                            <p className="text-xs text-slate-500 italic">
+                                💡 Avanza con calma: 2 módulos por semana. Haz los ejercicios.
+                            </p>
+                        </div>
+
+                        {/* Module Filter - AJUSTADO: Ahora usa flex-wrap para verse completo en mobile */}
+                        <div className="w-full py-1 flex flex-wrap justify-center gap-2 px-2">
+                            {modules.map((mod) => {
+                                const modSample = cardsData.find(c => c.module === mod);
+                                const isLocked = modSample && modSample.stage > unlockedStage;
+
+                                return (
+                                    <button
+                                        key={mod}
+                                        onClick={() => handleFilterChange(mod)}
+                                        className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide transition-all whitespace-nowrap border flex items-center gap-2 mb-1 ${filter === mod
+                                            ? "bg-slate-800 text-white border-slate-800 shadow-md"
+                                            : isLocked
+                                                ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                                                : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"
+                                            }`}
+                                    >
+                                        {isLocked && <div className="w-3 h-3"><Icons.Lock /></div>}
+                                        {mod.replace("MÓDULO ", "M")}
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        {/* Card Container: Fixed Size for All Cards */}
+                        <div className="relative w-full max-w-2xl perspective-1000 group transition-all duration-300 ease-in-out">
+                            {filteredCards.length > 0 ? (
+                                <div
+                                    onClick={handleFlip}
+                                    className={`relative w-full duration-500 transform-style-3d cursor-pointer transition-all ${isFlipped ? "rotate-y-180" : ""
+                                        }`}
+                                >
+                                    {/* FRENTE */}
+                                    <div
+                                        className={`w-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col backface-hidden overflow-visible transition-all duration-300 ease-in-out ${isFlipped ? "hidden" : ""}`}
+                                    >
+                                        {/* Overlay de Bloqueo Visual */}
+                                        {isCardLocked && (
+                                            <div className="absolute inset-0 bg-slate-100/95 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-8">
+                                                <div className="bg-white p-4 rounded-full shadow-lg mb-4 text-slate-400">
+                                                    <Icons.Lock />
+                                                </div>
+                                                <h3 className="text-xl font-bold text-slate-700 mb-2">Contenido Bloqueado</h3>
+                                                <p className="text-sm text-slate-500 mb-6">Debes completar los módulos anteriores e ingresar tu código.</p>
+                                                <button
+                                                    onClick={(e) => { e.stopPropagation(); setShowUnlockModal(true); }}
+                                                    className="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-bold shadow-lg hover:bg-slate-700 transition-colors"
+                                                >
+                                                    Desbloquear Nivel
+                                                </button>
+                                            </div>
+                                        )}
+
+                                        <div className="w-full flex-1 flex flex-col items-center justify-center px-4 md:px-8 py-12 text-center">
+                                            <div className={`mb-4 p-3 rounded-2xl shadow-sm ${currentCard.lightColor} ${currentCard.textColor}`}>
+                                                {currentCard.icon}
+                                            </div>
+                                            <div className={`text-[10px] font-black uppercase tracking-widest mb-1 ${currentCard.textColor}`}>
+                                                {currentCard.module}
+                                            </div>
+                                            <div className="text-xs font-medium text-slate-400 mb-2">
+                                                {currentCard.moduleTitle}
+                                            </div>
+                                            <h3 className="text-xl md:text-2xl font-bold text-slate-800 mb-3 leading-tight">
+                                                {currentCard.title}
+                                            </h3>
+                                            <p className="text-slate-600 text-base md:text-lg font-medium leading-relaxed max-w-md mx-auto">
+                                                {currentCard.frontText}
+                                            </p>
+                                        </div>
+
+                                        {/* Footer Frontal */}
+                                        <div className="w-full p-4 border-t border-slate-50 flex items-center justify-center gap-2 text-slate-400 text-sm bg-white">
+                                            <Icons.RotateCw />
+                                            <span className="uppercase font-bold text-xs tracking-wide">Voltear tarjeta</span>
+                                        </div>
+                                    </div>
+
+                                    {/* REVERSO */}
+                                    <div
+                                        className={`w-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col backface-hidden rotate-y-180 rounded-3xl transition-all duration-300 ease-in-out ${isFlipped ? "" : "hidden"}`}
+                                    >
+                                        {/* Header Absoluto Trasero */}
+                                        <div className={`shrink-0 px-6 py-3 border-b border-slate-100 flex items-center gap-3 bg-white rounded-3xl ${currentCard.textColor}`}>
+                                            <div className="scale-75 origin-left">{currentCard.icon}</div>
+                                            <span className="font-bold text-xs uppercase tracking-wide truncate max-w-[300px]">{currentCard.title}</span>
+                                        </div>
+
+                                        {/* Contenido */}
+                                        <div className="flex-1 p-5 md:p-8 space-y-3 md:space-y-5 text-left">
+                                            {currentCard.backContent.explanation && (
+                                                <div>
+                                                    <h4 className="font-bold text-slate-900 text-sm mb-1 flex items-center gap-2">
+                                                        💡 Explicación
+                                                    </h4>
+                                                    <p className="text-slate-600 text-sm leading-relaxed">
+                                                        {currentCard.backContent.explanation}
+                                                    </p>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.example && (
+                                                <div className="pl-4 border-l-4 border-slate-200 py-1 bg-slate-50 p-3 rounded-r-lg">
+                                                    <h4 className="font-bold text-slate-700 text-xs mb-1">EJEMPLO {businessName}</h4>
+                                                    <p className="text-slate-500 text-sm italic">"{currentCard.backContent.example}"</p>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.action && (
+                                                <>
+                                                    {currentCard.hasWhatsAppAction ? (
+                                                        /* BOTÓN WHATSAPP SÓLIDO */
+                                                        <button
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                openWhatsApp(`Hola, quiero el código para desbloquear el nivel: ${currentCard.backContent.action.replace("Solicita el código para ", "")}`);
+                                                            }}
+                                                            className="w-full flex gap-3 items-center bg-green-500 p-4 rounded-xl shadow-md hover:bg-green-600 transition-colors text-left group/btn text-white"
+                                                        >
+                                                            <div className="p-1">
+                                                                <Icons.WhatsApp />
+                                                            </div>
+                                                            <div>
+                                                                <span className="block text-xs font-bold text-green-100 uppercase mb-1">Tu Misión: Pedir Código</span>
+                                                                <p className="text-sm font-bold text-white leading-tight">
+                                                                    {currentCard.backContent.action}
+                                                                </p>
+                                                            </div>
+                                                        </button>
+                                                    ) : (
+                                                        /* ACCIÓN NORMAL */
+                                                        <div className="flex gap-3 items-start bg-emerald-50 p-4 rounded-xl border border-emerald-100 shadow-sm">
+                                                            <div className="bg-emerald-100 p-1.5 rounded-full mt-0.5 shrink-0 text-emerald-700">
+                                                                <Icons.CheckCircle />
+                                                            </div>
+                                                            <div>
+                                                                <span className="block text-xs font-bold text-emerald-800 uppercase mb-1">Tu Misión</span>
+                                                                <p className="text-sm text-emerald-900 font-medium">
+                                                                    {currentCard.backContent.action}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                </>
+                                            )}
+
+                                            {currentCard.backContent.tip && (
+                                                <div className="text-xs text-slate-500 bg-slate-100 p-3 rounded-lg flex gap-2">
+                                                    <span>☝️</span>
+                                                    <span className="font-semibold text-slate-600">Tip Pro: {currentCard.backContent.tip}</span>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.resources_links && currentCard.backContent.resources_links.length > 0 && (
+                                                <div>
+                                                    <h4 className="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                                                        📚 Recursos
+                                                    </h4>
+                                                    <div className="space-y-2">
+                                                        {currentCard.backContent.resources_links.map((resource, idx) => (
+                                                            <a
+                                                                key={idx}
+                                                                href={resource.url}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                onClick={(e) => e.stopPropagation()}
+                                                                className="card-link block text-sm p-3 bg-blue-50 border border-blue-100 rounded-lg hover:bg-blue-100 transition-colors"
+                                                            >
+                                                                {resource.title}
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Footer Trasero */}
+                                        <div className="w-full p-4 flex justify-between items-center bg-white border-t border-slate-100 text-slate-400 text-xs">
+                                            <span>{currentCard.module}</span>
+                                            <button
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setIsFlipped(false);
+                                                }}
+                                                className="flex items-center gap-1 font-bold text-slate-600 hover:text-emerald-600 transition-colors z-30 relative px-4 py-2 rounded-lg hover:bg-slate-50"
+                                            >
+                                                Voltear <Icons.RotateCw />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="w-full h-full flex items-center justify-center bg-white rounded-3xl border-2 border-dashed border-slate-300">
+                                    <p className="text-slate-400 font-medium">Selecciona un módulo para empezar.</p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Controles Externos */}
+                        <div className="flex items-center justify-center gap-6 mt-6 mb-8">
+                            <button onClick={prevCard} className="p-4 rounded-full bg-white border border-slate-200 shadow-sm text-slate-500 active:scale-95 transition-all"><Icons.ChevronLeft /></button>
+                            <div className="text-sm font-bold text-slate-400 tracking-widest">{currentIndex + 1} / {filteredCards.length}</div>
+                            <button onClick={(e) => nextCard(null)} className="p-4 rounded-full bg-slate-800 shadow-lg text-white active:scale-95 transition-all"><Icons.ChevronRight /></button>
+                        </div>
+
+                        {/* === MODAL DESBLOQUEO DE NIVEL === */}
+                        {showUnlockModal && (
+                            <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                                <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 animate-bounce-short" style={{ animation: 'none' }}>
+                                    <div className="flex justify-between items-start mb-4">
+                                        <div className="bg-amber-100 p-2 rounded-full text-amber-600"><Icons.Lock /></div>
+                                        <button onClick={() => setShowUnlockModal(false)} className="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-slate-800 mb-2">Siguiente Nivel Bloqueado</h3>
+                                    <p className="text-slate-600 text-sm mb-6">
+                                        Para acceder a los módulos {unlockedStage * 2 + 1} y {unlockedStage * 2 + 2}, necesitas el código de acceso.
+                                    </p>
+
+                                    <button
+                                        onClick={() => openWhatsApp("Hola, ya terminé los módulos de la Ruta Automatización Híbrida del Diagnóstico y quiero desbloquear el siguiente nivel.")}
+                                        className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-sm py-3 rounded-xl mb-6 transition-colors shadow-green-200 shadow-lg"
+                                    >
+                                        <Icons.WhatsApp />
+                                        <span>Pedir código por WhatsApp</span>
+                                    </button>
+
+                                    <form onSubmit={handleUnlockSubmit} className="border-t border-slate-100 pt-4">
+                                        <p className="text-xs text-center text-slate-400 uppercase font-bold mb-2">Ingresar Contraseña</p>
+                                        <input
+                                            type="text"
+                                            value={unlockCodeInput}
+                                            onChange={(e) => setUnlockCodeInput(e.target.value.toUpperCase())}
+                                            placeholder="CÓDIGO"
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-slate-800 focus:ring-2 focus:ring-slate-100 outline-none text-center font-mono uppercase tracking-widest text-lg mb-2"
+                                        />
+                                        {unlockError && <p className="text-red-500 text-xs text-center mb-2">{unlockError}</p>}
+                                        <button
+                                            type="submit"
+                                            className="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition-colors"
+                                        >
+                                            Desbloquear
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* === MODAL FINAL OBLIGATORIO === */}
+                        {showFinalModal && (
+                            <div className="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+                                <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center relative overflow-hidden">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-blue-500"></div>
+                                    <div className="bg-emerald-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-600">
+                                        <Icons.CheckCircle />
+                                    </div>
+                                    <h2 className="text-2xl font-black text-slate-800 mb-2">¡Ruta Completada!</h2>
+                                    <p className="text-slate-600 mb-8">
+                                        Has terminado los 8 módulos. Ahora necesitamos revisar tus avances en rinconesyveredas.com y definir los siguientes pasos.
+                                    </p>
+
+                                    <button
+                                        onClick={() => openWhatsApp("Hola, ya terminé la ruta Automatización Híbrida del Diagnóstico completa y quiero revisar resultados y siguientes pasos.")}
+                                        className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-xl shadow-green-200 transition-all hover:scale-105"
+                                    >
+                                        <Icons.WhatsApp />
+                                        <span>Contactar para Revisión Final</span>
+                                    </button>
+                                    <p className="text-[10px] text-slate-400 mt-4">No hay contenido posterior sin esta validación.</p>
+                                </div>
+                            </div>
+                        )}
+
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<SEOFlashCards />);
+    </script>
+</body>
+
+</html>

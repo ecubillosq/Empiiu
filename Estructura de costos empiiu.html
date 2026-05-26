@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Financiero Empiiu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { primary: '#4f46e5', secondary: '#0f172a', bgLight: '#f8fafc' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; color: #0f172a; overflow-x: hidden; }
+        .tab-btn { transition: all 0.2s; }
+        .tab-btn.active { background-color: #e0e7ff; color: #4f46e5; border-right: 4px solid #4f46e5; font-weight: 600; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); padding: 1.25rem; border: 1px solid #e2e8f0; }
+        .input-field { width: 100%; padding: 0.4rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; transition: border 0.2s; }
+        .input-field:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.875rem; }
+        th { font-weight: 600; color: #475569; background-color: #f8fafc; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .negative-val { color: #dc2626; font-weight: 600; }
+        .positive-val { color: #16a34a; font-weight: 600; }
+
+        /* Prevención de Scroll Desktop */
+        @media (min-width: 1024px) {
+            .desktop-fit { height: calc(100vh - 4rem); overflow: hidden; }
+            .desktop-content { height: 100%; overflow-y: auto; padding: 1rem 2rem; }
+        }
+        @media (max-width: 1023px) {
+            .desktop-content { padding: 1rem; }
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col h-full z-10 flex-shrink-0 hidden md:flex">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-secondary tracking-tight">empiiu.</h1>
+            <p class="text-xs text-gray-500 mt-1 uppercase tracking-wider">Modelo Financiero</p>
+        </div>
+        <nav class="flex-1 overflow-y-auto hide-scroll flex flex-col gap-1 px-4 pb-6" id="nav-tabs">
+            <button onclick="switchTab('resumen')" id="btn-resumen" class="tab-btn active text-left px-4 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 flex items-center gap-3">📊 1. Resumen</button>
+            <button onclick="switchTab('costos')" id="btn-costos" class="tab-btn text-left px-4 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 flex items-center gap-3">💸 2. Costos</button>
+            <button onclick="switchTab('valor-hora')" id="btn-valor-hora" class="tab-btn text-left px-4 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 flex items-center gap-3">⏱️ 3. Valor Hora</button>
+            <button onclick="switchTab('pricing')" id="btn-pricing" class="tab-btn text-left px-4 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 flex items-center gap-3">🏷️ 4. Pricing</button>
+            <button onclick="switchTab('operacion')" id="btn-operacion" class="tab-btn text-left px-4 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 flex items-center gap-3">⚙️ 5. Operación</button>
+            <button onclick="switchTab('equilibrio')" id="btn-equilibrio" class="tab-btn text-left px-4 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 flex items-center gap-3">⚖️ 6. Equilibrio</button>
+            <button onclick="switchTab('unit')" id="btn-unit" class="tab-btn text-left px-4 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 flex items-center gap-3">🧩 7. Unit Economics</button>
+            <button onclick="switchTab('proyeccion')" id="btn-proyeccion" class="tab-btn text-left px-4 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 flex items-center gap-3">📈 8. Proyección</button>
+            <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn text-left px-4 py-3 rounded-lg text-sm text-gray-600 hover:bg-gray-50 flex items-center gap-3">🎨 9. Dashboard</button>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 desktop-content relative w-full overflow-x-hidden">
+        
+        <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <h2 id="tab-title" class="text-2xl font-bold text-secondary">Dashboard Ejecutivo Empiiu</h2>
+            <div id="mix-alert" class="hidden bg-red-50 text-red-700 px-4 py-1.5 rounded-lg font-semibold text-xs border border-red-200 shadow-sm animate-pulse">
+                🚨 ALERTA: TOTAL MIX NO SUMA 100% (1.0)
+            </div>
+        </header>
+
+        <!-- TABS CONTENT CONTAINERS -->
+
+        <!-- TAB 1: RESUMEN -->
+        <div id="tab-resumen" class="tab-content space-y-4">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="card bg-white border-l-4 border-indigo-500 shadow-sm py-3">
+                    <p class="text-[10px] md:text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1">Costo Operativo Mensual</p>
+                    <p class="text-xl md:text-2xl font-bold text-gray-900" id="out-res-costo-op">$0</p>
+                </div>
+                <div class="card bg-white border-l-4 border-green-500 shadow-sm py-3">
+                    <p class="text-[10px] md:text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1">Valor de nuestra hora</p>
+                    <p class="text-xl md:text-2xl font-bold text-gray-900" id="out-res-val-hora">$0</p>
+                </div>
+                <div class="card bg-white border-l-4 border-blue-500 shadow-sm py-3">
+                    <p class="text-[10px] md:text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1">Horas máximas al mes</p>
+                    <p class="text-xl md:text-2xl font-bold text-gray-900" id="out-res-horas-max">0</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                
+                <div class="card space-y-5">
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">1. SELECCIONAR ESCENARIO:</label>
+                        <select id="in-escenario" class="input-field py-1.5 text-sm font-semibold bg-gray-50 text-gray-800" onchange="calculateModel()">
+                            <option value="A">Escenario A: Precios Iniciales</option>
+                            <option value="B" selected>Escenario B: Precios Calculados</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <h3 class="text-sm font-bold mb-2 border-b border-gray-100 pb-1 text-secondary uppercase">2. SIMULADOR DE MIX (META DE VENTAS)</h3>
+                        <table class="w-full text-xs">
+                            <thead>
+                                <tr class="bg-gray-50"><th class="py-1 px-2">PLAN</th><th class="py-1 px-2 text-right">% DEL MIX</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-50"><td class="py-1 px-2 font-medium text-gray-700">Plan Semilla</td><td class="py-1 px-2"><div class="relative w-20 ml-auto"><input type="number" id="in-mix-sem" class="input-field py-0.5 text-right pr-6" value="5" oninput="calculateModel()"><span class="absolute right-2 top-1 text-gray-400 text-[10px]">%</span></div></td></tr>
+                                <tr class="border-b border-gray-50"><td class="py-1 px-2 font-medium text-gray-700">Plan Crece</td><td class="py-1 px-2"><div class="relative w-20 ml-auto"><input type="number" id="in-mix-cre" class="input-field py-0.5 text-right pr-6" value="5" oninput="calculateModel()"><span class="absolute right-2 top-1 text-gray-400 text-[10px]">%</span></div></td></tr>
+                                <tr class="border-b border-gray-50"><td class="py-1 px-2 font-medium text-gray-700">Plan Expandir</td><td class="py-1 px-2"><div class="relative w-20 ml-auto"><input type="number" id="in-mix-exp" class="input-field py-0.5 text-right pr-6" value="15" oninput="calculateModel()"><span class="absolute right-2 top-1 text-gray-400 text-[10px]">%</span></div></td></tr>
+                                <tr class="border-b border-gray-50"><td class="py-1 px-2 font-medium text-gray-700">Plan Enterprise</td><td class="py-1 px-2"><div class="relative w-20 ml-auto"><input type="number" id="in-mix-ent" class="input-field py-0.5 text-right pr-6" value="75" oninput="calculateModel()"><span class="absolute right-2 top-1 text-gray-400 text-[10px]">%</span></div></td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-indigo-50/50 font-bold"><td class="text-right py-2 px-2 text-gray-800">TOTAL MIX</td><td id="out-mix-total" class="text-primary text-sm text-right py-2 px-2 pr-6">100%</td></tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div>
+                        <h3 class="text-sm font-bold mb-2 border-b border-gray-100 pb-1 text-secondary uppercase">3. CALCULADORA DE ESCENARIOS (RENTABILIDAD DEL MIX)</h3>
+                        
+                        <!-- Responsive Table wrapper -->
+                        <div class="w-full">
+                            <table class="w-full text-xs table-fixed block md:table">
+                                <colgroup class="hidden md:table-column-group">
+                                    <col class="w-[44%]">
+                                    <col class="w-[28%]">
+                                    <col class="w-[28%]">
+                                </colgroup>
+                                <thead class="hidden md:table-header-group">
+                                    <tr class="text-[10px] text-center bg-gray-50 border-b border-gray-200">
+                                        <th class="text-left py-1.5 px-2 text-gray-600">Concepto</th>
+                                        <th class="py-1.5 px-2 text-gray-600">ESC A: PRECIOS INICIALES</th>
+                                        <th class="py-1.5 px-2 text-primary">ESC B: PRECIOS CALC</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="block md:table-row-group">
+                                    
+                                    <!-- Row: Ticket -->
+                                    <tr class="block md:table-row border border-gray-200 md:border-0 md:border-b md:border-gray-100 hover:bg-gray-50 mb-3 md:mb-0 rounded-lg md:rounded-none p-2 md:p-0 bg-white">
+                                        <td class="block md:table-cell text-[11px] md:text-xs font-semibold text-gray-600 py-1 md:py-2 px-2 border-b md:border-0 mb-1 md:mb-0">Ticket Promedio <br class="hidden md:block"><span class="font-normal text-[10px] text-gray-400">(Ingreso por venta)</span></td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-gray-800 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. A:</span> <span id="out-calc-ta">$0</span></td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-primary md:bg-indigo-50/30 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. B:</span> <span id="out-calc-tb">$0</span></td>
+                                    </tr>
+                                    
+                                    <!-- Row: Margen -->
+                                    <tr class="block md:table-row border border-gray-200 md:border-0 md:border-b md:border-gray-100 hover:bg-gray-50 mb-3 md:mb-0 rounded-lg md:rounded-none p-2 md:p-0 bg-white">
+                                        <td class="block md:table-cell text-[11px] md:text-xs font-semibold text-gray-600 py-1 md:py-2 px-2 border-b md:border-0 mb-1 md:mb-0">Margen Promedio <br class="hidden md:block"><span class="font-normal text-[10px] text-gray-400">(Ganancia real)</span></td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. A:</span> <span id="out-calc-ma">$0</span></td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-green-600 md:bg-indigo-50/30 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. B:</span> <span id="out-calc-mb">$0</span></td>
+                                    </tr>
+
+                                    <!-- Row: PE -->
+                                    <tr class="block md:table-row border border-gray-200 md:border-0 md:border-b md:border-gray-100 hover:bg-gray-50 mb-1 md:mb-0 rounded-t-lg md:rounded-none p-2 md:p-0 bg-gray-50 md:bg-white">
+                                        <td class="block md:table-cell text-[11px] md:text-xs font-bold text-gray-700 py-1.5 md:py-2 px-2 border-b md:border-0 mb-1 md:mb-0">VENTAS PUNTO EQUILIBRIO</td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-gray-800 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. A:</span> <span id="out-calc-pe-a">0</span></td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-primary md:bg-indigo-50/30 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. B:</span> <span id="out-calc-pe-b">0</span></td>
+                                    </tr>
+                                    <!-- PE Sub-rows -->
+                                    <tr class="block md:table-row border-x border-gray-200 md:border-0 md:border-b border-gray-50 hover:bg-gray-50 px-2 md:px-0 bg-white"><td class="block md:table-cell text-[10px] text-gray-500 py-0.5 md:py-1 px-4 italic">... de los cuales Plan Semilla</td><td class="flex justify-between md:table-cell text-center font-medium text-gray-600 text-[10px] md:text-xs py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. A:</span> <span id="out-calc-pe-sem-a">0</span></td><td class="flex justify-between md:table-cell text-center font-medium text-indigo-600 text-[10px] md:text-xs md:bg-indigo-50/30 py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. B:</span> <span id="out-calc-pe-sem-b">0</span></td></tr>
+                                    <tr class="block md:table-row border-x border-gray-200 md:border-0 md:border-b border-gray-50 hover:bg-gray-50 px-2 md:px-0 bg-white"><td class="block md:table-cell text-[10px] text-gray-500 py-0.5 md:py-1 px-4 italic">... de los cuales Plan Crece</td><td class="flex justify-between md:table-cell text-center font-medium text-gray-600 text-[10px] md:text-xs py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. A:</span> <span id="out-calc-pe-cre-a">0</span></td><td class="flex justify-between md:table-cell text-center font-medium text-indigo-600 text-[10px] md:text-xs md:bg-indigo-50/30 py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. B:</span> <span id="out-calc-pe-cre-b">0</span></td></tr>
+                                    <tr class="block md:table-row border-x border-gray-200 md:border-0 md:border-b border-gray-50 hover:bg-gray-50 px-2 md:px-0 bg-white"><td class="block md:table-cell text-[10px] text-gray-500 py-0.5 md:py-1 px-4 italic">... de los cuales Plan Expandir</td><td class="flex justify-between md:table-cell text-center font-medium text-gray-600 text-[10px] md:text-xs py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. A:</span> <span id="out-calc-pe-exp-a">0</span></td><td class="flex justify-between md:table-cell text-center font-medium text-indigo-600 text-[10px] md:text-xs md:bg-indigo-50/30 py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. B:</span> <span id="out-calc-pe-exp-b">0</span></td></tr>
+                                    <tr class="block md:table-row border-x border-b border-gray-200 md:border-0 md:border-b border-gray-50 hover:bg-gray-50 rounded-b-lg md:rounded-none px-2 md:px-0 bg-white mb-3 md:mb-0"><td class="block md:table-cell text-[10px] text-gray-500 py-0.5 md:py-1 px-4 italic">... de los cuales Plan Enterprise</td><td class="flex justify-between md:table-cell text-center font-medium text-gray-600 text-[10px] md:text-xs py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. A:</span> <span id="out-calc-pe-ent-a">0</span></td><td class="flex justify-between md:table-cell text-center font-medium text-indigo-600 text-[10px] md:text-xs md:bg-indigo-50/30 py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. B:</span> <span id="out-calc-pe-ent-b">0</span></td></tr>
+
+                                    <!-- Row: Tiempo P.E. -->
+                                    <tr class="block md:table-row border border-gray-200 md:border-0 md:border-b md:border-gray-100 hover:bg-gray-50 mb-3 md:mb-0 rounded-lg md:rounded-none p-2 md:p-0 bg-white">
+                                        <td class="block md:table-cell text-[11px] md:text-xs font-semibold text-gray-600 py-1 md:py-2 px-2 border-b md:border-0 mb-1 md:mb-0">Tiempo tomaría el P.E. (Horas)</td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-gray-800 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. A:</span> <span id="out-calc-pehrs-a">0</span></td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-primary md:bg-indigo-50/30 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. B:</span> <span id="out-calc-pehrs-b">0</span></td>
+                                    </tr>
+                                    
+                                    <!-- Row: META SIMULAR (INPUT) -->
+                                    <tr class="block md:table-row border border-indigo-200 md:border-0 md:border-b md:border-indigo-100 bg-indigo-50/50 mb-1 md:mb-0 rounded-t-lg md:rounded-none p-2 md:p-0">
+                                        <td class="block md:table-cell text-[11px] md:text-xs font-bold text-indigo-900 py-2 px-2 text-center md:text-left border-b md:border-0">META DE VENTAS A SIMULAR</td>
+                                        <td colspan="2" class="flex justify-center md:table-cell text-center py-2">
+                                            <input type="number" id="in-meta-ventas" value="30" class="input-field py-0.5 text-xs font-bold text-primary w-20 text-center mx-auto shadow-sm border-indigo-300" oninput="calculateModel()">
+                                        </td>
+                                    </tr>
+                                    <!-- Meta Sub-rows -->
+                                    <tr class="block md:table-row border-x border-gray-200 md:border-0 md:border-b border-gray-50 hover:bg-gray-50 px-2 md:px-0 bg-white"><td class="block md:table-cell text-[10px] text-gray-500 py-0.5 md:py-1 px-4 italic">... de los cuales Plan Semilla</td><td class="flex justify-between md:table-cell text-center font-medium text-gray-600 text-[10px] md:text-xs py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. A:</span> <span id="out-calc-met-sem-a">0</span></td><td class="flex justify-between md:table-cell text-center font-medium text-indigo-600 text-[10px] md:text-xs md:bg-indigo-50/30 py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. B:</span> <span id="out-calc-met-sem-b">0</span></td></tr>
+                                    <tr class="block md:table-row border-x border-gray-200 md:border-0 md:border-b border-gray-50 hover:bg-gray-50 px-2 md:px-0 bg-white"><td class="block md:table-cell text-[10px] text-gray-500 py-0.5 md:py-1 px-4 italic">... de los cuales Plan Crece</td><td class="flex justify-between md:table-cell text-center font-medium text-gray-600 text-[10px] md:text-xs py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. A:</span> <span id="out-calc-met-cre-a">0</span></td><td class="flex justify-between md:table-cell text-center font-medium text-indigo-600 text-[10px] md:text-xs md:bg-indigo-50/30 py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. B:</span> <span id="out-calc-met-cre-b">0</span></td></tr>
+                                    <tr class="block md:table-row border-x border-gray-200 md:border-0 md:border-b border-gray-50 hover:bg-gray-50 px-2 md:px-0 bg-white"><td class="block md:table-cell text-[10px] text-gray-500 py-0.5 md:py-1 px-4 italic">... de los cuales Plan Expandir</td><td class="flex justify-between md:table-cell text-center font-medium text-gray-600 text-[10px] md:text-xs py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. A:</span> <span id="out-calc-met-exp-a">0</span></td><td class="flex justify-between md:table-cell text-center font-medium text-indigo-600 text-[10px] md:text-xs md:bg-indigo-50/30 py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. B:</span> <span id="out-calc-met-exp-b">0</span></td></tr>
+                                    <tr class="block md:table-row border-x border-b border-gray-200 md:border-0 md:border-b border-gray-50 hover:bg-gray-50 rounded-b-lg md:rounded-none px-2 md:px-0 bg-white mb-3 md:mb-0"><td class="block md:table-cell text-[10px] text-gray-500 py-0.5 md:py-1 px-4 italic">... de los cuales Plan Enterprise</td><td class="flex justify-between md:table-cell text-center font-medium text-gray-600 text-[10px] md:text-xs py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. A:</span> <span id="out-calc-met-ent-a">0</span></td><td class="flex justify-between md:table-cell text-center font-medium text-indigo-600 text-[10px] md:text-xs md:bg-indigo-50/30 py-0.5 md:py-1 px-2"><span class="md:hidden text-[10px] text-gray-400">Esc. B:</span> <span id="out-calc-met-ent-b">0</span></td></tr>
+
+                                    <!-- Row: Ingresos -->
+                                    <tr class="block md:table-row border border-gray-200 md:border-0 md:border-b md:border-gray-100 hover:bg-gray-50 mb-3 md:mb-0 rounded-lg md:rounded-none p-2 md:p-0 bg-white">
+                                        <td class="block md:table-cell text-[11px] md:text-xs font-semibold text-gray-600 py-1 md:py-2 px-2 border-b md:border-0 mb-1 md:mb-0">Ingresos Proyectados</td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-gray-800 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. A:</span> <span id="out-calc-ing-a">$0</span></td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-primary md:bg-indigo-50/30 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. B:</span> <span id="out-calc-ing-b">$0</span></td>
+                                    </tr>
+                                    <!-- Row: Utilidad -->
+                                    <tr class="block md:table-row border border-gray-200 md:border-0 md:border-b md:border-gray-100 hover:bg-gray-50 mb-3 md:mb-0 rounded-lg md:rounded-none p-2 md:p-0 bg-white">
+                                        <td class="block md:table-cell text-[11px] md:text-xs font-semibold text-gray-600 py-1 md:py-2 px-2 border-b md:border-0 mb-1 md:mb-0">UTILIDAD NETA PROY</td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. A:</span> <span id="out-calc-uti-a">$0</span></td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold md:bg-indigo-50/30 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. B:</span> <span id="out-calc-uti-b">$0</span></td>
+                                    </tr>
+                                    <!-- Row: Tiempo Invertido -->
+                                    <tr class="block md:table-row border border-gray-200 md:border-0 hover:bg-gray-50 rounded-lg md:rounded-none p-2 md:p-0 bg-white">
+                                        <td class="block md:table-cell text-[11px] md:text-xs font-semibold text-gray-600 py-1 md:py-2 px-2 border-b md:border-0 mb-1 md:mb-0">Tiempo invertido (Horas)</td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-gray-800 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. A:</span> <span id="out-calc-invhrs-a">0</span></td>
+                                        <td class="flex justify-between md:table-cell text-center font-bold text-primary md:bg-indigo-50/30 py-1 md:py-2 px-2"><span class="md:hidden text-[10px] font-normal text-gray-500">Esc. B:</span> <span id="out-calc-invhrs-b">0</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card space-y-4">
+                    <h3 class="text-sm font-bold mb-1 border-b border-gray-100 pb-1 text-secondary uppercase">
+                        ANÁLISIS DE RENTABILIDAD: <span id="lbl-rentabilidad-esc" class="text-primary ml-1 block sm:inline">Precios Calculados</span>
+                    </h3>
+                    
+                    <div class="w-full h-40 md:h-52 relative flex justify-center items-center">
+                        <canvas id="chartRentabilidad"></canvas>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs mt-2">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200 text-[10px]">
+                                    <th class="py-1 px-2 text-left text-gray-600">PLAN</th>
+                                    <th class="py-1 px-2 text-green-700 text-right">VALOR POSITIVO (+)</th>
+                                    <th class="py-1 px-2 text-red-700 text-right">VALOR NEGATIVO (-)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-rentabilidad-body">
+                                <!-- JS fills this -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB 2: COSTOS -->
+        <div id="tab-costos" class="tab-content hidden space-y-6">
+            <div class="card">
+                <div class="flex justify-between items-center mb-6 border-b pb-4">
+                    <h3 class="text-lg font-bold text-secondary">Costos Operativos (Fijos + Variables)</h3>
+                    <div class="flex items-center gap-3">
+                        <label class="text-sm font-medium text-gray-600">TRM Actual:</label>
+                        <input type="number" id="in-trm" class="input-field w-32 font-bold text-primary" value="3637.69834" oninput="calculateModel()">
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ITEM</th>
+                                <th>CATEGORÍA</th>
+                                <th>TIPO</th>
+                                <th>MONEDA</th>
+                                <th class="bg-indigo-50 text-indigo-900 w-32">VALOR MES (Input)</th>
+                                <th>VALOR COP</th>
+                                <th>ANUAL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-costos-body">
+                            <!-- JS Fills this ONCE -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-gray-100 font-bold text-gray-800 border-t-2 border-primary">
+                                <td colspan="5" class="text-right">TOTAL COSTOS MENSUALES (FIJOS + VARIABLES):</td>
+                                <td id="out-costos-total-mes" class="text-primary text-lg">$0</td>
+                                <td id="out-costos-total-anio" class="text-gray-500">$0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: VALOR HORA Y CAPACIDAD -->
+        <div id="tab-valor-hora" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card">
+                    <h3 class="text-lg font-bold border-b pb-2 mb-4 text-secondary">Valor Hora y Capacidad Humana</h3>
+                    <table class="w-full text-sm">
+                        <tbody>
+                            <tr><td class="py-2 text-gray-600">Salario deseado Socio 1</td><td class="font-semibold text-right" id="vh-sal1">0</td></tr>
+                            <tr class="border-b"><td class="py-2 text-gray-600">Salario deseado Socio 2</td><td class="font-semibold text-right" id="vh-sal2">0</td></tr>
+                            <tr class="bg-gray-50"><td class="py-2 font-bold text-gray-800">Total salarios</td><td class="font-bold text-right text-primary" id="vh-saltotal">0</td></tr>
+                            
+                            <tr><td class="py-2 text-gray-600">Horas laborales mes socio 1</td><td class="font-semibold text-right">160</td></tr>
+                            <tr class="border-b"><td class="py-2 text-gray-600">Horas laborales mes socio 2</td><td class="font-semibold text-right">160</td></tr>
+                            <tr class="bg-gray-50"><td class="py-2 font-bold text-gray-800">Horas Totales Disponibles</td><td class="font-bold text-right" id="vh-htotal">320</td></tr>
+                            
+                            <tr class="border-b"><td class="py-2 text-gray-600">Factor de eficiencia</td><td class="font-semibold text-right text-orange-600">0.8</td></tr>
+                            <tr class="bg-indigo-50"><td class="py-2 font-bold text-gray-800">Horas operativas reales</td><td class="font-bold text-right text-lg text-primary" id="vh-hreales">256</td></tr>
+                            
+                            <tr class="bg-green-50 border-t-2 border-green-200 mt-2"><td class="py-3 font-bold text-gray-800 text-base">Costo por hora base promedio</td><td class="font-bold text-right text-xl text-green-700" id="vh-costohora">$0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card bg-slate-50 border-gray-200">
+                    <h3 class="text-lg font-bold mb-4 border-b border-gray-200 pb-2 text-secondary">Tiempos de Operación Promedio</h3>
+                    <p class="text-xs text-gray-500 mb-4">* Estos valores son el <b>promedio ponderado</b> basado en tu Mix de Ventas. Las horas exactas por plan son editables en la pestaña <b>Pricing</b>.</p>
+                    <table class="w-full text-sm">
+                        <tbody>
+                            <tr class="border-b border-gray-200"><td class="py-2 text-gray-600">Promedio Tiempo Configuración (Setup)</td><td class="font-semibold text-right text-primary" id="vh-avg-setup">0 h</td></tr>
+                            <tr class="border-b border-gray-200"><td class="py-2 text-gray-600">Promedio Tiempo Soporte (Mentoría)</td><td class="font-semibold text-right text-primary" id="vh-avg-sop">0 h</td></tr>
+                            <tr class="bg-indigo-50 border-t border-indigo-100"><td class="py-3 font-bold text-indigo-900">Total Horas Promedio / Cliente</td><td class="font-bold text-right text-primary text-lg" id="vh-avg-total">0 h</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: PRICING -->
+        <div id="tab-pricing" class="tab-content hidden space-y-6">
+            <div class="card overflow-x-auto">
+                <h3 class="text-lg font-bold text-secondary mb-2 border-b pb-2">Tabla de Pricing y Márgenes</h3>
+                <p class="text-xs text-gray-500 mb-4">Nota: Edita las <b>Horas Setup</b> y <b>Horas Mentoría</b> específicas para cada plan directamente en la tabla.</p>
+                <table>
+                    <thead>
+                        <tr class="text-xs">
+                            <th>Nombre del Plan</th>
+                            <th class="bg-blue-50 text-blue-900">Horas Setup (Mes)</th>
+                            <th class="bg-blue-50 text-blue-900">Horas Mentoría (Mes)</th>
+                            <th>Costo Op. Mensual</th>
+                            <th class="bg-red-50 text-red-900">Precios Iniciales</th>
+                            <th class="bg-red-50 text-red-900">Margen Inicial ($)</th>
+                            <th class="bg-red-50 text-red-900">Margen Inicial (%)</th>
+                            <th class="bg-green-50 text-green-900">Margen OBJETIVO (%)</th>
+                            <th class="bg-green-50 text-green-900">Precios Calculados</th>
+                            <th class="bg-green-50 text-green-900">Margen Precios Calculados ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-pricing-body">
+                        <!-- JS Fills this ONCE -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card overflow-x-auto">
+                <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                    <h3 class="text-md font-bold text-secondary">Proyección por Licencias</h3>
+                    <div class="flex items-center gap-2">
+                        <label class="text-sm font-medium text-gray-600">Número de Clientes / Licencias a Simular:</label>
+                        <input type="number" id="in-clientes-simular" class="input-field w-24 border-primary" value="20" oninput="calculateModel()">
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="w-1/3">MÉTRICA ANUAL (Proyección a 12 Meses)</th>
+                            <th class="text-center">SEMILLA</th>
+                            <th class="text-center">CRECE</th>
+                            <th class="text-center">EXPANDIR</th>
+                            <th class="text-center">ENTERPRISE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-pricing-licencias">
+                        <!-- JS Fills this part dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 5: OPERACIÓN -->
+        <div id="tab-operacion" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Supuestos -->
+                <div class="card">
+                    <h3 class="text-lg font-bold border-b pb-2 mb-4 text-secondary">Supuestos de Operación</h3>
+                    <table>
+                        <thead><tr><th>Concepto</th><th class="w-32">Valor / Fórmula</th><th>Nota</th></tr></thead>
+                        <tbody>
+                            <tr><td class="text-sm font-medium">Usuarios Iniciales</td><td><input type="number" id="in-usuarios-iniciales" class="input-field py-1" value="40" oninput="calculateModel()"></td><td class="text-xs text-gray-500">Meta inicia piloto</td></tr>
+                            <tr><td class="text-sm font-medium">Crecimiento Mensual (%)</td><td><div class="relative"><input type="number" id="in-crecimiento" class="input-field py-1" value="15" oninput="calculateModel()"><span class="absolute right-2 top-1.5 text-xs text-gray-400">%</span></div></td><td class="text-xs text-gray-500">Cuánto esperamos crecer</td></tr>
+                            <tr><td class="text-sm font-medium">CAC Marketing</td><td><input type="number" id="op-in-cac" class="input-field py-1 bg-gray-100 font-bold text-primary" readonly></td><td class="text-xs text-gray-500">Publicidad / Nuevos Usuarios</td></tr>
+                            <tr><td class="text-sm font-medium">Churn Rate (%)</td><td><div class="relative"><input type="number" id="in-churn" class="input-field py-1" value="5" oninput="calculateModel()"><span class="absolute right-2 top-1.5 text-xs text-gray-400">%</span></div></td><td class="text-xs text-gray-500">Tasa de abandono</td></tr>
+                            <tr><td class="text-sm font-medium">Tiempo Setup (Promedio)</td><td><input type="number" id="op-in-setup" class="input-field py-1 bg-gray-100" readonly></td><td class="text-xs text-gray-500">Promedio según Mix</td></tr>
+                            <tr><td class="text-sm font-medium">Tiempo Soporte (Promedio)</td><td><input type="number" id="op-in-soporte" class="input-field py-1 bg-gray-100" readonly></td><td class="text-xs text-gray-500">Promedio según Mix</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Capacidad -->
+                <div class="card bg-slate-50">
+                    <h3 class="text-lg font-bold border-b pb-2 mb-4 text-secondary">Capacidad Operativa Diaria</h3>
+                    <table class="w-full text-sm">
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-2 text-gray-600">Días hábiles por mes</td>
+                                <td class="font-bold text-right text-primary">
+                                    <input type="number" id="in-dias-habiles" class="input-field py-1 text-sm w-20 text-center inline-block shadow-sm border-primary" value="20" oninput="calculateModel()">
+                                </td>
+                            </tr>
+                            <tr class="border-b"><td class="py-2 text-gray-600">Clientes nuevos a procesar por día</td><td class="font-bold text-right text-primary" id="out-clientes-dia">0</td></tr>
+                            <tr class="border-b"><td class="py-2 text-gray-600">Horas Setup Diarias</td><td class="font-bold text-right" id="out-horas-setup-dia">0</td></tr>
+                            <tr class="border-b"><td class="py-2 text-gray-600">Horas Seguimiento Diarias</td><td class="font-bold text-right" id="out-horas-seg-dia">0</td></tr>
+                            <tr class="border-b bg-red-50"><td class="py-2 font-bold text-gray-800 px-2">TOTAL HORAS OCUPADAS AL DÍA</td><td class="font-bold text-right text-red-600 px-2" id="out-horas-ocupadas-dia">0</td></tr>
+                            <tr class="bg-green-50"><td class="py-3 font-bold text-gray-800 text-base px-2">HORAS LIBRES PARA VENTAS AL DÍA</td><td class="font-bold text-right text-green-700 text-lg px-2" id="out-horas-libres-dia">0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: PUNTO DE EQUILIBRIO -->
+        <div id="tab-equilibrio" class="tab-content hidden space-y-6">
+            <div class="card">
+                <h3 class="text-lg font-bold mb-4 border-b pb-2 text-secondary">Punto de Equilibrio General (Mix)</h3>
+                <table class="mb-6">
+                    <thead>
+                        <tr><th class="w-1/2">Métrica de Equilibrio</th><th>Cantidad / Valor</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="font-semibold text-gray-700">Costos Fijos Mensuales</td><td class="font-bold text-gray-900" id="pe-costos">$0</td></tr>
+                        <tr><td class="font-semibold text-gray-700">Precio Promedio Licencia (Mix)</td><td class="font-bold text-gray-900" id="pe-precio">$0</td></tr>
+                        <tr><td class="font-semibold text-gray-700">Margen Promedio Real (Mix)</td><td class="font-bold text-gray-900" id="pe-margen">$0</td></tr>
+                        <tr class="bg-indigo-50 border-t-2 border-primary">
+                            <td class="font-bold text-primary py-4">PUNTO DE EQUILIBRIO (Clientes Totales)</td>
+                            <td class="font-bold text-2xl text-primary py-4">
+                                <span id="pe-clientes">0</span>
+                                <span class="text-sm font-normal text-gray-500 block" id="pe-valor">$0 (Ingresos)</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="text-lg font-bold mb-4 border-b pb-2 text-secondary mt-8">Análisis de Estrés (Diagnóstico por Plan)</h3>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Escenario 100%</th>
+                                <th>Margen Real</th>
+                                <th>Punto Equilibrio - Clientes</th>
+                                <th>Horas que exigirían</th>
+                                <th>Diagnóstico</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-pe-body">
+                            <!-- JS Fills this -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 7: UNIT ECONOMICS -->
+        <div id="tab-unit" class="tab-content hidden space-y-6">
+            <div class="card">
+                <h3 class="text-lg font-bold mb-4 border-b pb-2 text-secondary">Unit Economics por Plan (Escenario <span id="lbl-escenario-unit"></span>)</h3>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Métrica</th>
+                                <th>Semilla</th>
+                                <th>Crece</th>
+                                <th>Expandir</th>
+                                <th>Enterprise</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-unit-body">
+                            <!-- JS Fills this -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 8: PROYECCIÓN -->
+        <div id="tab-proyeccion" class="tab-content hidden space-y-6">
+            <div class="card overflow-x-auto">
+                <h3 class="text-lg font-bold mb-4 border-b pb-2 text-secondary">Proyección Financiera a 12 Meses (Escenario <span id="lbl-escenario-proy"></span>)</h3>
+                <table class="text-xs">
+                    <thead>
+                        <tr class="bg-slate-100" id="tr-proy-header">
+                            <!-- JS fills M1 to M12 -->
+                        </tr>
+                    </thead>
+                    <tbody id="table-proy-body">
+                        <!-- JS Fills this -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 9: DASHBOARD FINAL (UI ESTÉTICA EMPIIU SAAS) -->
+        <div id="tab-dashboard" class="tab-content hidden space-y-6">
+            <div class="card bg-white shadow-sm border border-gray-200">
+                <h3 class="text-xl font-bold mb-6 text-center text-secondary border-b border-gray-100 pb-4">Escenario Estratégico PRECIOS INICIALES</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-gray-600 bg-gray-50 border-b border-gray-200">
+                                <th class="py-3 px-4 rounded-tl-lg font-bold text-left">Plan / Mix</th>
+                                <th class="py-3 px-4 font-bold text-left">PRECIO BASE</th>
+                                <th class="py-3 px-4 font-bold text-left">Margen Real (Ganancia/Pérdida)</th>
+                                <th class="py-3 px-4 text-center font-bold">Clientes Punto Eq.</th>
+                                <th class="py-3 px-4 text-center font-bold">Horas de trabajo al mes</th>
+                                <th class="py-3 px-4 rounded-tr-lg font-bold text-left">VEREDICTO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-table-a">
+                            <!-- Fills dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card bg-white shadow-sm border border-indigo-100">
+                <h3 class="text-xl font-bold mb-6 text-center text-primary border-b border-indigo-50 pb-4">Escenario Estratégico PRECIOS CALCULADOS</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-indigo-900 bg-indigo-50/50 border-b border-indigo-100">
+                                <th class="py-3 px-4 rounded-tl-lg font-bold text-left">Plan / Mix</th>
+                                <th class="py-3 px-4 font-bold text-left">PRECIO SUGERIDO</th>
+                                <th class="py-3 px-4 font-bold text-left">Margen Real (Ganancia/Pérdida)</th>
+                                <th class="py-3 px-4 text-center font-bold">Clientes Punto Eq.</th>
+                                <th class="py-3 px-4 text-center font-bold">Horas de trabajo al mes</th>
+                                <th class="py-3 px-4 rounded-tr-lg font-bold text-left">VEREDICTO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-table-b">
+                            <!-- Fills dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Formateadores Globales
+        const money = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        const num = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 });
+        const numFull = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 8 });
+        const num0 = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }); // Añadido para mostrar valores redondeados
+
+        const PLANES = ['Semilla', 'Crece', 'Expandir', 'Enterprise'];
+        const PLANES_ID = ['sem', 'cre', 'exp', 'ent'];
+        let chartRentObj = null;
+        let isFirstRender = true; // Controla la creación de inputs interactivos
+
+        // Estructura Fiel al Excel
+        const state = {
+            preciosIniciales: [30000, 70000, 120000, 250000],
+            margenesObjetivos: [50, 60, 70, 80],
+            pricingSetup: [3, 3, 3, 3],     
+            pricingSoporte: [1, 1, 1, 1],   
+            itemsCostos: [
+                { id: 'gemini', nombre: 'Gemini (Plan)', cat: 'Tecnología', tipo: 'FIJO', moneda: 'COP', val: 80000 },
+                { id: 'wix', nombre: 'Wix', cat: 'Tecnología', tipo: 'FIJO', moneda: 'USD', val: 13 },
+                { id: 'canva', nombre: 'Canva', cat: 'Tecnología', tipo: 'FIJO', moneda: 'COP', val: 30000 },
+                { id: 'hosting', nombre: 'Hosting', cat: 'Tecnología', tipo: 'FIJO', moneda: 'COP', val: 25000 },
+                { id: 'dominio', nombre: 'Dominio', cat: 'Tecnología', tipo: 'FIJO', moneda: 'USD', val: 42 },
+                { id: 'salario1', nombre: 'Salario Socio 1', cat: 'Humano', tipo: 'FIJO', moneda: 'COP', val: 3000000 },
+                { id: 'salario2', nombre: 'Salario Socio 2', cat: 'Humano', tipo: 'FIJO', moneda: 'COP', val: 3000000 },
+                { id: 'internet', nombre: 'Internet / Luz', cat: 'Servicios', tipo: 'FIJO', moneda: 'COP', val: 133800 },
+                { id: 'publicidad', nombre: 'Publicidad (Meta/Google)', cat: 'Marketing', tipo: 'VARIABLE', moneda: 'COP', val: 100000 },
+                { id: 'sim', nombre: 'SIM Tigo (Recargas)', cat: 'Marketing', tipo: 'VARIABLE', moneda: 'COP', val: 5000 }
+            ]
+        };
+
+        function getValClass(val) { return val >= 0 ? 'positive-val' : 'negative-val'; }
+        
+        function getVeredictoBadge(v) {
+            if(v === "VIABLE") return `<span class="px-2 py-1 bg-green-100 text-green-700 border border-green-200 rounded text-xs font-bold whitespace-nowrap">${v}</span>`;
+            if(v === "QUIEBRA OPERATIVA") return `<span class="px-2 py-1 bg-yellow-100 text-yellow-700 border border-yellow-200 rounded text-xs font-bold whitespace-nowrap">${v}</span>`;
+            return `<span class="px-2 py-1 bg-red-100 text-red-700 border border-red-200 rounded text-xs font-bold whitespace-nowrap">${v}</span>`;
+        }
+
+        function calculateModel() {
+            // --- LECTURA INPUTS GLOBALES ---
+            const escenario = document.getElementById('in-escenario').value; 
+            const mix = [
+                parseFloat(document.getElementById('in-mix-sem').value) / 100,
+                parseFloat(document.getElementById('in-mix-cre').value) / 100,
+                parseFloat(document.getElementById('in-mix-exp').value) / 100,
+                parseFloat(document.getElementById('in-mix-ent').value) / 100
+            ];
+            
+            const mixTotal = mix.reduce((a, b) => a + b, 0);
+            const mixEl = document.getElementById('out-mix-total');
+            const alertEl = document.getElementById('mix-alert');
+            mixEl.textContent = (mixTotal * 100).toFixed(0) + '%';
+            if(Math.abs(mixTotal - 1) > 0.001) { alertEl.classList.remove('hidden'); mixEl.classList.replace('text-primary', 'text-red-600'); } 
+            else { alertEl.classList.add('hidden'); mixEl.classList.replace('text-red-600', 'text-primary'); }
+
+            const trm = parseFloat(document.getElementById('in-trm').value);
+            const clientesSim = parseFloat(document.getElementById('in-clientes-simular').value);
+            const usrIniciales = parseFloat(document.getElementById('in-usuarios-iniciales').value);
+            const crecimiento = parseFloat(document.getElementById('in-crecimiento').value) / 100;
+            const churn = parseFloat(document.getElementById('in-churn').value) / 100;
+            const metaVentas = parseFloat(document.getElementById('in-meta-ventas').value) || 0;
+            const diasHab = parseFloat(document.getElementById('in-dias-habiles').value) || 20;
+
+            // --- COSTOS Y VALOR HORA ---
+            let totalFijosMes = 0;
+            let sal1 = 0, sal2 = 0;
+            let valPublicidad = 0;
+            
+            state.itemsCostos.forEach((item, idx) => {
+                let el = document.getElementById(`in-costo-${idx}`);
+                if(el) item.val = parseFloat(el.value) || 0;
+                
+                item.valCop = item.moneda === 'USD' ? item.val * trm : item.val;
+                
+                if(item.id === 'salario1') sal1 = item.valCop;
+                if(item.id === 'salario2') sal2 = item.valCop;
+                if(item.id === 'publicidad') valPublicidad = item.valCop;
+                
+                totalFijosMes += item.valCop;
+            });
+
+            const horasSocio = 160, horasTotalesDisp = 320, factorEfi = 0.8;
+            const horasReales = horasTotalesDisp * factorEfi;
+            const costoHora = horasTotalesDisp > 0 ? (sal1 + sal2) / horasTotalesDisp : 0;
+
+            // --- PRICING, SETUP/SOPORTE POR PLAN ---
+            let pCalc = [], ganA = [], ganB = [], costoOpPlanes = [];
+            let sumSetupMix = 0, sumSoporteMix = 0;
+
+            let arrHrsAnual = [], arrCostoAnual = [];
+            let arrIngresoA = [], arrGanA = [], arrIngresoB = [], arrGanB = [];
+
+            for(let i=0; i<4; i++) {
+                let elSetup = document.getElementById(`in-pri-setup-${i}`);
+                let elSop = document.getElementById(`in-pri-sop-${i}`);
+                if(elSetup) state.pricingSetup[i] = parseFloat(elSetup.value) || 0;
+                if(elSop) state.pricingSoporte[i] = parseFloat(elSop.value) || 0;
+
+                let stp = state.pricingSetup[i];
+                let sop = state.pricingSoporte[i];
+                
+                sumSetupMix += stp * mix[i];
+                sumSoporteMix += sop * mix[i];
+
+                let costoLocal = (stp + sop) * costoHora;
+                costoOpPlanes.push(costoLocal);
+
+                let pInc = document.getElementById(`in-pinc-${i}`) ? parseFloat(document.getElementById(`in-pinc-${i}`).value) || 0 : state.preciosIniciales[i];
+                let mObj = document.getElementById(`in-mobj-${i}`) ? parseFloat(document.getElementById(`in-mobj-${i}`).value) || 0 : state.margenesObjetivos[i];
+                
+                state.preciosIniciales[i] = pInc; 
+                state.margenesObjetivos[i] = mObj;
+                
+                let pCalculado = mObj < 100 ? costoLocal / (1 - (mObj/100)) : 0;
+                pCalc.push(pCalculado);
+                ganA.push(pInc - costoLocal);
+                ganB.push(pCalculado - costoLocal);
+
+                // Vectores Métrica Anual
+                let hrsLicPlan = (stp + sop) * clientesSim;
+                arrHrsAnual.push(hrsLicPlan);
+                arrCostoAnual.push(hrsLicPlan * costoHora * 12);
+                arrIngresoA.push(pInc * clientesSim * 12);
+                arrGanA.push((pInc - costoLocal) * clientesSim * 12);
+                arrIngresoB.push(pCalculado * clientesSim * 12);
+                arrGanB.push((pCalculado - costoLocal) * clientesSim * 12);
+            }
+
+            const avgSetup = sumSetupMix;
+            const avgSoporte = sumSoporteMix;
+            const avgHorasPlan = avgSetup + avgSoporte;
+
+            // --- CAC ---
+            const usuariosNuevos = usrIniciales * crecimiento;
+            const cac = usuariosNuevos > 0 ? valPublicidad / usuariosNuevos : 0;
+
+            // --- RESUMEN (Calculadora Escenarios) ---
+            let tktA = 0, marA = 0, tktB = 0, marB = 0;
+            for(let i=0; i<4; i++) {
+                tktA += (state.preciosIniciales[i] * mix[i]);
+                marA += (ganA[i] * mix[i]);
+                tktB += (pCalc[i] * mix[i]);
+                marB += (ganB[i] * mix[i]);
+            }
+            const activeTkt = escenario === 'A' ? tktA : tktB;
+            const activeMar = escenario === 'A' ? marA : marB;
+            const activePrecios = escenario === 'A' ? state.preciosIniciales : pCalc;
+            const activeGan = escenario === 'A' ? ganA : ganB;
+
+            const peClientesA = marA !== 0 ? totalFijosMes / marA : 0;
+            const peClientesB = marB !== 0 ? totalFijosMes / marB : 0;
+            const hrsA_totales = peClientesA * avgHorasPlan;
+            const hrsB_totales = peClientesB * avgHorasPlan;
+
+            const ingA = metaVentas * tktA;
+            const ingB = metaVentas * tktB;
+            const utiA = (metaVentas * marA) - totalFijosMes;
+            const utiB = (metaVentas * marB) - totalFijosMes;
+            const invhrsA = metaVentas * avgHorasPlan;
+            const invhrsB = metaVentas * avgHorasPlan;
+
+            // --- OPERACIÓN ---
+            const clientesDia = diasHab > 0 ? usrIniciales / diasHab : 0; 
+            const horasSetupDia = clientesDia * avgSetup; 
+            const horasSegDia = diasHab > 0 ? (usrIniciales * avgSoporte) / diasHab : 0; 
+            const ocupadasDia = horasSetupDia + horasSegDia;
+            const libresDia = diasHab > 0 ? (horasReales / diasHab) - ocupadasDia : 0;
+
+            // --- PUNTO DE EQUILIBRIO ---
+            let analisisPE_A = [], analisisPE_B = [];
+            for(let i=0; i<4; i++) {
+                let p_stp = state.pricingSetup[i];
+                let p_sop = state.pricingSoporte[i];
+
+                let pePlanA = ganA[i] !== 0 ? totalFijosMes / ganA[i] : 0;
+                let hrsPE_A = pePlanA * (p_stp + p_sop);
+                let verA = ganA[i] <= 0 ? "QUIEBRA MATEMÁTICA" : (hrsPE_A > horasReales ? "QUIEBRA OPERATIVA" : "VIABLE");
+                analisisPE_A.push({ plan: PLANES[i], pe: pePlanA, hrs: hrsPE_A, veredicto: verA });
+
+                let pePlanB = ganB[i] !== 0 ? totalFijosMes / ganB[i] : 0;
+                let hrsPE_B = pePlanB * (p_stp + p_sop);
+                let verB = ganB[i] <= 0 ? "QUIEBRA MATEMÁTICA" : (hrsPE_B > horasReales ? "QUIEBRA OPERATIVA" : "VIABLE");
+                analisisPE_B.push({ plan: PLANES[i], pe: pePlanB, hrs: hrsPE_B, veredicto: verB });
+            }
+
+            let hrsMixA = peClientesA * avgHorasPlan;
+            let verMixA = marA <= 0 ? "QUIEBRA MATEMÁTICA" : (hrsMixA > horasReales ? "QUIEBRA OPERATIVA" : "VIABLE");
+            let hrsMixB = peClientesB * avgHorasPlan;
+            let verMixB = marB <= 0 ? "QUIEBRA MATEMÁTICA" : (hrsMixB > horasReales ? "QUIEBRA OPERATIVA" : "VIABLE");
+
+            const activeAnalisisPE = escenario === 'A' ? analisisPE_A : analisisPE_B;
+            const peClientesActive = escenario === 'A' ? peClientesA : peClientesB;
+            const peValorActive = peClientesActive * activeTkt;
+
+            // --- PROYECCIÓN (12M) ---
+            let proy = { m:[], uIn:[], nue:[], can:[], uFin:[], mrr:[], cost:[], uti:[] };
+            let uAct = usrIniciales;
+            for(let m=1; m<=12; m++) {
+                let nue = uAct * crecimiento;
+                let can = uAct * churn;
+                let uF = uAct + nue - can;
+                let mrr = uF * activeTkt;
+                let util = mrr - totalFijosMes;
+
+                proy.m.push(m); proy.uIn.push(uAct); proy.nue.push(nue); proy.can.push(can); proy.uFin.push(uF);
+                proy.mrr.push(mrr); proy.cost.push(totalFijosMes); proy.uti.push(util);
+                uAct = uF;
+            }
+
+            // ================== RENDERIZADO DOM ==================
+
+            // 1. Resumen (Tarjetas + Calculadora)
+            document.getElementById('out-res-costo-op').textContent = money.format(totalFijosMes);
+            document.getElementById('out-res-val-hora').textContent = money.format(costoHora);
+            document.getElementById('out-res-horas-max').textContent = horasTotalesDisp;
+
+            document.getElementById('out-calc-ta').textContent = money.format(tktA);
+            document.getElementById('out-calc-tb').textContent = money.format(tktB);
+            
+            document.getElementById('out-calc-ma').className = `text-center font-bold flex justify-between md:table-cell py-1 md:py-2 px-2 ${getValClass(marA)}`;
+            document.getElementById('out-calc-ma').innerHTML = `<span class="md:hidden text-[10px] font-normal text-gray-500">Esc. A:</span> ${money.format(marA)}`;
+            
+            document.getElementById('out-calc-mb').className = `text-center font-bold md:bg-indigo-50/30 flex justify-between md:table-cell py-1 md:py-2 px-2 ${getValClass(marB)}`;
+            document.getElementById('out-calc-mb').innerHTML = `<span class="md:hidden text-[10px] font-normal text-gray-500">Esc. B:</span> ${money.format(marB)}`;
+
+            // AJUSTE: Usar num0 (sin decimales) para los clientes del Punto de Equilibrio en la calculadora
+            document.getElementById('out-calc-pe-a').textContent = num0.format(peClientesA);
+            document.getElementById('out-calc-pe-b').textContent = num0.format(peClientesB);
+            
+            // Sub-rows desgloses (PE & Meta)
+            for(let i=0; i<4; i++) {
+                // PE
+                let elPeA = document.getElementById(`out-calc-pe-${PLANES_ID[i]}-a`);
+                let elPeB = document.getElementById(`out-calc-pe-${PLANES_ID[i]}-b`);
+                // AJUSTE: Usar num0 (sin decimales)
+                if(elPeA) elPeA.textContent = num0.format(peClientesA * mix[i]);
+                if(elPeB) elPeB.textContent = num0.format(peClientesB * mix[i]);
+                
+                // Meta
+                let elMetA = document.getElementById(`out-calc-met-${PLANES_ID[i]}-a`);
+                let elMetB = document.getElementById(`out-calc-met-${PLANES_ID[i]}-b`);
+                // AJUSTE: Usar num0 (sin decimales) para la meta simulada
+                if(elMetA) elMetA.textContent = num0.format(metaVentas * mix[i]);
+                if(elMetB) elMetB.textContent = num0.format(metaVentas * mix[i]);
+            }
+
+            document.getElementById('out-calc-pehrs-a').textContent = num0.format(hrsA_totales);
+            document.getElementById('out-calc-pehrs-b').textContent = num0.format(hrsB_totales);
+
+            document.getElementById('out-calc-ing-a').textContent = money.format(ingA);
+            document.getElementById('out-calc-ing-b').textContent = money.format(ingB);
+            
+            document.getElementById('out-calc-uti-a').className = `text-center font-bold flex justify-between md:table-cell py-1 md:py-2 px-2 ${getValClass(utiA)}`;
+            document.getElementById('out-calc-uti-a').innerHTML = `<span class="md:hidden text-[10px] font-normal text-gray-500">Esc. A:</span> ${money.format(utiA)}`;
+            
+            document.getElementById('out-calc-uti-b').className = `text-center font-bold md:bg-indigo-50/30 flex justify-between md:table-cell py-1 md:py-2 px-2 ${getValClass(utiB)}`;
+            document.getElementById('out-calc-uti-b').innerHTML = `<span class="md:hidden text-[10px] font-normal text-gray-500">Esc. B:</span> ${money.format(utiB)}`;
+
+            document.getElementById('out-calc-invhrs-a').textContent = num0.format(invhrsA);
+            document.getElementById('out-calc-invhrs-b').textContent = num0.format(invhrsB);
+
+            // Tabla Análisis Rentabilidad
+            document.getElementById('lbl-rentabilidad-esc').textContent = escenario === 'A' ? 'Precios Iniciales' : 'Precios Calculados';
+            let htmlRent = '';
+            for(let i=0; i<4; i++) {
+                let val = activeGan[i];
+                htmlRent += `<tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="font-semibold text-gray-700 py-2 px-2">${PLANES[i]}</td>
+                    <td class="text-green-600 font-semibold text-right py-2 px-2">${val >= 0 ? money.format(val) : '0'}</td>
+                    <td class="text-red-600 font-semibold text-right py-2 px-2">${val < 0 ? money.format(val) : '0'}</td>
+                </tr>`;
+            }
+            document.getElementById('table-rentabilidad-body').innerHTML = htmlRent;
+
+            // Chart de Análisis de Rentabilidad
+            const ctxRent = document.getElementById('chartRentabilidad').getContext('2d');
+            if(chartRentObj) chartRentObj.destroy();
+            chartRentObj = new Chart(ctxRent, {
+                type: 'bar',
+                data: {
+                    labels: PLANES,
+                    datasets: [
+                        { label: 'Ganancia (+)', data: activeGan.map(v => v > 0 ? v : 0), backgroundColor: '#22c55e', borderRadius: 4 },
+                        { label: 'Pérdida (-)', data: activeGan.map(v => v < 0 ? v : 0), backgroundColor: '#ef4444', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, stacked: true }, x: { stacked: true } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // 2. Costos - Renderizado Inteligente para no perder el Foco del Input
+            if(isFirstRender) {
+                let htmlCostos = '';
+                state.itemsCostos.forEach((it, idx) => {
+                    let rowBg = it.tipo === 'VARIABLE' ? 'bg-orange-50/30' : '';
+                    htmlCostos += `<tr class="${rowBg}">
+                        <td class="font-medium text-gray-800">${it.nombre}</td>
+                        <td class="text-xs text-gray-500">${it.cat}</td>
+                        <td><span class="text-[10px] bg-gray-200 px-2 py-0.5 rounded font-bold">${it.tipo}</span></td>
+                        <td class="text-xs font-semibold text-gray-500">${it.moneda}</td>
+                        <td class="bg-indigo-50"><input type="number" id="in-costo-${idx}" value="${it.val}" class="input-field py-1 text-sm border-indigo-200" oninput="calculateModel()"></td>
+                        <td class="font-semibold text-gray-700" id="out-costo-cop-${idx}">${money.format(it.valCop)}</td>
+                        <td class="text-gray-500" id="out-costo-anual-${idx}">${money.format(it.valCop * 12)}</td>
+                    </tr>`;
+                });
+                document.getElementById('table-costos-body').innerHTML = htmlCostos;
+            } else {
+                state.itemsCostos.forEach((it, idx) => {
+                    document.getElementById(`out-costo-cop-${idx}`).textContent = money.format(it.valCop);
+                    document.getElementById(`out-costo-anual-${idx}`).textContent = money.format(it.valCop * 12);
+                });
+            }
+            
+            document.getElementById('out-costos-total-mes').textContent = money.format(totalFijosMes);
+            document.getElementById('out-costos-total-anio').textContent = money.format(totalFijosMes*12);
+
+            // 3. Valor Hora
+            document.getElementById('vh-sal1').textContent = money.format(sal1);
+            document.getElementById('vh-sal2').textContent = money.format(sal2);
+            document.getElementById('vh-saltotal').textContent = money.format(sal1+sal2);
+            document.getElementById('vh-htotal').textContent = horasTotalesDisp;
+            document.getElementById('vh-hreales').textContent = horasReales;
+            document.getElementById('vh-costohora').textContent = money.format(costoHora);
+            
+            document.getElementById('vh-avg-setup').textContent = num.format(avgSetup) + " h";
+            document.getElementById('vh-avg-sop').textContent = num.format(avgSoporte) + " h";
+            document.getElementById('vh-avg-total').textContent = num.format(avgHorasPlan) + " h";
+
+            // 4. Pricing Principal - Renderizado Inteligente
+            if(isFirstRender) {
+                let htmlPri = '';
+                for(let i=0; i<4; i++) {
+                    let c_local = costoOpPlanes[i];
+                    let mIni = state.preciosIniciales[i] - c_local;
+                    let mIniPct = state.preciosIniciales[i] > 0 ? (mIni / state.preciosIniciales[i]) * 100 : 0;
+                    
+                    htmlPri += `<tr>
+                        <td class="font-bold text-secondary">Plan ${PLANES[i]}</td>
+                        <td class="bg-blue-50/50"><input type="number" id="in-pri-setup-${i}" value="${state.pricingSetup[i]}" class="input-field py-1 text-sm w-16 text-center border-blue-200" oninput="calculateModel()"></td>
+                        <td class="bg-blue-50/50"><input type="number" id="in-pri-sop-${i}" value="${state.pricingSoporte[i]}" class="input-field py-1 text-sm w-16 text-center border-blue-200" oninput="calculateModel()"></td>
+                        <td class="font-semibold" id="out-pri-cop-${i}">${money.format(c_local)}</td>
+                        <td class="bg-red-50"><input type="number" id="in-pinc-${i}" value="${state.preciosIniciales[i]}" class="input-field py-1 text-sm border-red-200 text-red-900" oninput="calculateModel()"></td>
+                        <td id="out-pri-mini-${i}" class="bg-red-50 ${getValClass(mIni)} text-sm">${money.format(mIni)}</td>
+                        <td id="out-pri-minipct-${i}" class="bg-red-50 text-red-800 text-xs">${mIniPct.toFixed(2)}%</td>
+                        <td class="bg-green-50"><div class="relative"><input type="number" id="in-mobj-${i}" value="${state.margenesObjetivos[i]}" class="input-field py-1 text-sm w-20 border-green-200 text-green-900" oninput="calculateModel()"><span class="absolute right-2 top-1.5 text-green-700 text-xs">%</span></div></td>
+                        <td id="out-pri-pcalc-${i}" class="bg-green-50 font-bold text-green-900">${money.format(pCalc[i])}</td>
+                        <td id="out-pri-ganb-${i}" class="bg-green-50 text-green-800 font-semibold">${money.format(ganB[i])}</td>
+                    </tr>`;
+                }
+                document.getElementById('table-pricing-body').innerHTML = htmlPri;
+            } else {
+                for(let i=0; i<4; i++) {
+                    let c_local = costoOpPlanes[i];
+                    let mIni = state.preciosIniciales[i] - c_local;
+                    let mIniPct = state.preciosIniciales[i] > 0 ? (mIni / state.preciosIniciales[i]) * 100 : 0;
+
+                    document.getElementById(`out-pri-cop-${i}`).textContent = money.format(c_local);
+                    
+                    let elMini = document.getElementById(`out-pri-mini-${i}`);
+                    elMini.textContent = money.format(mIni);
+                    elMini.className = `bg-red-50 text-sm ${getValClass(mIni)}`;
+                    
+                    document.getElementById(`out-pri-minipct-${i}`).textContent = mIniPct.toFixed(2) + "%";
+                    document.getElementById(`out-pri-pcalc-${i}`).textContent = money.format(pCalc[i]);
+                    document.getElementById(`out-pri-ganb-${i}`).textContent = money.format(ganB[i]);
+                }
+            }
+
+            // Filas 10-18
+            let htmlLic = `
+                <tr><td class="font-semibold text-gray-700 py-2">Horas mensuales requeridas:</td>${arrHrsAnual.map(v => `<td class="text-center">${num.format(v)}</td>`).join('')}</tr>
+                <tr><td class="font-semibold text-gray-700 py-2">Costo Anual de Nuestro Tiempo:</td>${arrCostoAnual.map(v => `<td class="text-center text-red-600">${money.format(v)}</td>`).join('')}</tr>
+                <tr class="bg-slate-50"><td colspan="5" class="font-bold text-secondary py-2 px-2">▶ ESCENARIO A: PRECIOS INICIALES</td></tr>
+                <tr><td class="pl-6 text-sm py-2">Ingreso Anual x ${clientesSim} Clientes</td>${arrIngresoA.map(v => `<td class="text-center">${money.format(v)}</td>`).join('')}</tr>
+                <tr><td class="pl-6 text-sm font-semibold py-2">Ganancia/Pérdida Neta Anual</td>${arrGanA.map(v => `<td class="text-center font-bold ${getValClass(v)}">${money.format(v)}</td>`).join('')}</tr>
+                <tr class="bg-indigo-50"><td colspan="5" class="font-bold text-primary py-2 px-2">▶ ESCENARIO B: PRECIOS CALCULADOS</td></tr>
+                <tr><td class="pl-6 text-sm py-2">Ingreso Anual x ${clientesSim} Clientes</td>${arrIngresoB.map(v => `<td class="text-center">${money.format(v)}</td>`).join('')}</tr>
+                <tr><td class="pl-6 text-sm font-semibold py-2">Ganancia Neta Anual</td>${arrGanB.map(v => `<td class="text-center font-bold text-green-600">${money.format(v)}</td>`).join('')}</tr>
+            `;
+            document.getElementById('table-pricing-licencias').innerHTML = htmlLic;
+
+            // 5. Operación
+            document.getElementById('op-in-cac').value = cac.toFixed(2);
+            document.getElementById('op-in-setup').value = avgSetup.toFixed(2);
+            document.getElementById('op-in-soporte').value = avgSoporte.toFixed(2);
+
+            document.getElementById('out-clientes-dia').textContent = num.format(clientesDia);
+            document.getElementById('out-horas-setup-dia').textContent = num.format(horasSetupDia);
+            document.getElementById('out-horas-seg-dia').textContent = num.format(horasSegDia);
+            document.getElementById('out-horas-ocupadas-dia').textContent = num.format(ocupadasDia);
+            document.getElementById('out-horas-libres-dia').textContent = num.format(libresDia);
+
+            // 6. Punto de Equilibrio
+            document.getElementById('pe-costos').textContent = numFull.format(totalFijosMes);
+            document.getElementById('pe-precio').textContent = money.format(activeTkt);
+            document.getElementById('pe-margen').textContent = money.format(activeMar);
+            // AJUSTE: Usar num0 en la pestaña 6 también para consistencia
+            document.getElementById('pe-clientes').textContent = num0.format(peClientesActive);
+            document.getElementById('pe-valor').textContent = `${money.format(peValorActive)} (Ingresos)`;
+
+            let htmlPE = '';
+            for(let i=0; i<4; i++) {
+                let v = activeAnalisisPE[i];
+                htmlPE += `<tr>
+                    <td class="font-semibold text-gray-700">Solo vender ${v.plan.toUpperCase()}</td>
+                    <td class="font-bold ${getValClass(activeGan[i])}">${money.format(activeGan[i])}</td>
+                    <td>${num0.format(v.pe)}</td> <!-- AJUSTE: num0 -->
+                    <td>${num0.format(v.hrs)} h</td> <!-- AJUSTE: num0 -->
+                    <td>${getVeredictoBadge(v.veredicto)}</td>
+                </tr>`;
+            }
+            document.getElementById('table-pe-body').innerHTML = htmlPE;
+
+            // 7. Unit Economics
+            document.getElementById('lbl-escenario-unit').textContent = escenario === 'A' ? 'A' : 'B';
+            let ltvVals = activeGan.map(g => g * (1/churn));
+            let htmlUnit = `
+                <tr><td class="font-semibold">ARPU (Precio Mensual)</td>${activePrecios.map(v => `<td>${money.format(v)}</td>`).join('')}</tr>
+                <tr><td class="font-semibold">Margen Recurrente</td>${activeGan.map(v => `<td class="${getValClass(v)}">${money.format(v)}</td>`).join('')}</tr>
+                <tr><td class="font-semibold">Churn Rate</td><td colspan="4" class="text-center">${churn*100}%</td></tr>
+                <tr><td class="font-semibold">Vida Útil (Meses)</td><td colspan="4" class="text-center">${1/churn}</td></tr>
+                <tr class="bg-indigo-50 border-t border-primary"><td class="font-bold text-primary">LTV (Valor Vida)</td>${ltvVals.map(v => `<td class="font-bold text-primary">${money.format(v)}</td>`).join('')}</tr>
+            `;
+            document.getElementById('table-unit-body').innerHTML = htmlUnit;
+
+            // 8. Proyección
+            document.getElementById('lbl-escenario-proy').textContent = escenario === 'A' ? 'A' : 'B';
+            let ths = '<th class="text-left w-48">IDEA/CONCEPTO</th>';
+            for(let m=1; m<=12; m++) ths += `<th>MES ${m}</th>`;
+            document.getElementById('tr-proy-header').innerHTML = ths;
+            let htmlProy = `
+                <tr><td class="font-bold bg-gray-200">1. MÉTRICAS DE USUARIOS</td><td colspan="12" class="bg-gray-200"></td></tr>
+                <tr><td class="pl-4 font-semibold text-gray-600">Usuarios al Inicio</td>${proy.uIn.map(v => `<td>${num.format(v)}</td>`).join('')}</tr>
+                <tr class="text-green-700"><td class="pl-4">Usuarios Nuevos (+)</td>${proy.nue.map(v => `<td>${num.format(v)}</td>`).join('')}</tr>
+                <tr class="text-red-700"><td class="pl-4">Usuarios Cancelados (-)</td>${proy.can.map(v => `<td>${num.format(v)}</td>`).join('')}</tr>
+                <tr class="font-bold text-secondary bg-indigo-50/50"><td class="pl-4">USUARIOS AL FINAL</td>${proy.uFin.map(v => `<td>${num.format(v)}</td>`).join('')}</tr>
+                <tr><td class="font-bold bg-gray-200 mt-2">2. FINANCIERO</td><td colspan="12" class="bg-gray-200"></td></tr>
+                <tr class="text-primary font-semibold"><td class="pl-4">Ingresos MRR</td>${proy.mrr.map(v => `<td>${money.format(v)}</td>`).join('')}</tr>
+                <tr class="text-red-600"><td class="pl-4">Costos Op. Fijos</td>${proy.cost.map(v => `<td>${money.format(v)}</td>`).join('')}</tr>
+                <tr class="font-bold text-base"><td class="pl-4 text-gray-800">UTILIDAD NETA</td>${proy.uti.map(v => `<td class="${getValClass(v)}">${money.format(v)}</td>`).join('')}</tr>
+            `;
+            document.getElementById('table-proy-body').innerHTML = htmlProy;
+
+            // 9. DASHBOARD 
+            // AJUSTE: Usar num0 (sin decimales) para PE y Horas
+            let drawDashRow = (planName, pBase, gReal, peC, hrs, vdo) => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                    <td class="py-3 px-4 font-semibold text-gray-800">${planName}</td>
+                    <td class="py-3 px-4 text-gray-700">${money.format(pBase)}</td>
+                    <td class="py-3 px-4 font-bold ${getValClass(gReal)}">${money.format(gReal)}</td>
+                    <td class="py-3 px-4 text-center text-gray-700">${num0.format(peC)}</td> <!-- AJUSTE -->
+                    <td class="py-3 px-4 text-center text-gray-700">${num0.format(hrs)}</td> <!-- AJUSTE -->
+                    <td class="py-3 px-4">${getVeredictoBadge(vdo)}</td>
+                </tr>
+            `;
+            
+            let htmlDashA = '';
+            for(let i=0; i<4; i++) htmlDashA += drawDashRow(`Solo vender ${PLANES[i].toUpperCase()}`, state.preciosIniciales[i], ganA[i], analisisPE_A[i].pe, analisisPE_A[i].hrs, analisisPE_A[i].veredicto);
+            htmlDashA += drawDashRow(`E. VENDER LOS 4 (MIX)`, tktA, marA, peClientesA, hrsMixA, verMixA);
+            document.getElementById('dash-table-a').innerHTML = htmlDashA;
+
+            let htmlDashB = '';
+            for(let i=0; i<4; i++) htmlDashB += drawDashRow(`Solo vender ${PLANES[i].toUpperCase()}`, pCalc[i], ganB[i], analisisPE_B[i].pe, analisisPE_B[i].hrs, analisisPE_B[i].veredicto);
+            htmlDashB += drawDashRow(`E. VENDER LOS 4 (MIX)`, tktB, marB, peClientesB, hrsMixB, verMixB);
+            document.getElementById('dash-table-b').innerHTML = htmlDashB;
+
+            // Marcamos como finalizado el primer render para proteger los Inputs
+            isFirstRender = false;
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('active', 'bg-indigo-50', 'text-primary', 'font-semibold', 'border-r-4', 'border-primary');
+                el.classList.add('text-gray-600', 'hover:bg-gray-50');
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-gray-600', 'hover:bg-gray-50');
+            activeBtn.classList.add('active', 'bg-indigo-50', 'text-primary', 'font-semibold', 'border-r-4', 'border-primary');
+        }
+
+        window.onload = () => { calculateModel(); setTimeout(calculateModel, 100); };
+    </script>
+</body>
+</html>

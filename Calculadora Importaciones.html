@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Importación EMPIIU - Colombia 2026</title>
+    <style>
+        :root {
+            --brand-primary: #443784;    /* Morado Profundo */
+            --brand-secondary: #509bc3;  /* Azul Claro */
+            --brand-bg: #fcf5e3;         /* Crema/Beige */
+            --brand-accent: #ff7408;     /* Naranja */
+            --text-dark: #2d2d2d;
+            --text-light: #5f6368;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--brand-bg);
+            color: var(--text-dark);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .widget-container {
+            max-width: 950px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid rgba(68, 55, 132, 0.1);
+        }
+
+        /* Header con Marca EMPIIU */
+        .header {
+            background: var(--brand-primary);
+            color: var(--white);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            color: var(--brand-secondary);
+        }
+
+        .header h1 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        @media (min-width: 850px) {
+            .content-grid {
+                grid-template-columns: 380px 1fr;
+            }
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--brand-primary);
+            border-left: 4px solid var(--brand-accent);
+            padding-left: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        /* Info Tooltip */
+        .info-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            background: var(--brand-secondary);
+            color: white;
+            border-radius: 50%;
+            font-size: 10px;
+            cursor: help;
+            position: relative;
+        }
+
+        .info-icon:hover::after {
+            content: attr(data-info);
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-dark);
+            color: white;
+            padding: 8px;
+            border-radius: 4px;
+            width: 200px;
+            font-weight: 400;
+            font-size: 11px;
+            z-index: 10;
+            line-height: 1.3;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--brand-secondary);
+            outline: none;
+            background: #f0f7fb;
+        }
+
+        /* Resaltado de Margen Sugerido */
+        .suggested-margin-box {
+            background: var(--brand-accent);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 116, 8, 0.3);
+        }
+
+        .suggested-margin-box h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .suggested-margin-box .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        /* Botones */
+        .btn-calc {
+            background: var(--brand-primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-calc:hover {
+            background: #322864;
+            transform: translateY(-2px);
+        }
+
+        /* Tabla y Resultados */
+        #results-area {
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-bottom: 3px solid var(--brand-secondary);
+        }
+
+        .card span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            display: block;
+        }
+
+        .card strong {
+            font-size: 1.1rem;
+            color: var(--brand-primary);
+        }
+
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 15px;
+        }
+
+        .details-table th {
+            text-align: left;
+            padding: 10px;
+            background: var(--brand-bg);
+            color: var(--brand-primary);
+        }
+
+        .details-table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .footer {
+            background: #f4f4f4;
+            padding: 20px;
+            font-size: 0.7rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* Config Panel */
+        #config-panel {
+            display: none;
+            background: #fff;
+            padding: 20px;
+            border: 2px dashed var(--brand-secondary);
+            margin: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="widget-container">
+        <div class="header">
+            <div class="brand-name">EMPIIU</div>
+            <h1>Calculadora Pro de Importaciones</h1>
+        </div>
+
+        <div class="content-grid">
+            <!-- Formulario -->
+            <div class="input-side">
+                <h2 class="section-title">Parámetros de Entrada</h2>
+                
+                <div class="form-group">
+                    <label>
+                        Valor FOB Total (USD)
+                        <span class="info-icon" data-info="Free On Board: Valor de la mercancía puesta en el barco en China, sin flete ni seguros.">?</span>
+                    </label>
+                    <input type="number" id="val-fob" placeholder="Ej: 5000">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Costo de Flete (USD)
+                        <span class="info-icon" data-info="Costo del transporte internacional desde China hasta puerto/aeropuerto colombiano.">?</span>
+                    </label>
+                    <input type="number" id="val-flete" placeholder="Ej: 450">
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad de Unidades</label>
+                    <input type="number" id="val-qty" value="1" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label>Categoría de Producto</label>
+                    <select id="val-category" onchange="updateTariffHint()">
+                        <option value="10">General (Arancel 10%)</option>
+                        <option value="0">Tecnología / Laptops (0%)</option>
+                        <option value="5">Maquinaria (5%)</option>
+                        <option value="15">Hogar y Decoración (15%)</option>
+                        <option value="35">Confecciones / Calzado (35%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tasa de Cambio (TRM)</label>
+                    <input type="number" id="val-trm" value="4050">
+                </div>
+
+                <button class="btn-calc" onclick="calculate()">CALCULAR COSTOS</button>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="#" style="color: var(--brand-secondary); font-size: 0.8rem;" onclick="toggleConfig()">Ajustes Avanzados ⚙️</a>
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div class="output-side">
+                <div id="results-area">
+                    <h2 class="section-title">Análisis de Nacionalización</h2>
+                    
+                    <div class="summary-cards">
+                        <div class="card">
+                            <span>Inversión Total (USD)</span>
+                            <strong id="res-usd">$0</strong>
+                        </div>
+                        <div class="card">
+                            <span>Costo Unitario (COP)</span>
+                            <strong id="res-unit">$0</strong>
+                        </div>
+                    </div>
+
+                    <div class="suggested-margin-box">
+                        <h3>Precio Sugerido de Venta (Margen 30%)</h3>
+                        <div class="price" id="res-sale-price">$0</div>
+                        <p style="font-size: 0.7rem; opacity: 0.9; margin-top: 5px;">* Incluye costos de nacionalización y logística local estimada.</p>
+                    </div>
+
+                    <table class="details-table">
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>USD</th>
+                                <th>COP</th>
+                            </tr>
+                        </thead>
+                        <tbody id="details-body"></tbody>
+                    </table>
+                </div>
+
+                <div id="empty-state" style="height: 100%; display: flex; align-items: center; justify-content: center; color: #ccc; flex-direction: column;">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M12 20V10M18 20V4M6 20v-4" />
+                    </svg>
+                    <p>Ingresa los datos para ver el análisis</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Admin Oculto -->
+        <div id="config-panel">
+            <h3 style="font-size: 0.9rem; margin-bottom: 10px;">Configuración de Tasas EMPIIU</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label>IVA (%)</label>
+                    <input type="number" id="cfg-iva" value="19">
+                </div>
+                <div class="form-group">
+                    <label>Seguro (%)</label>
+                    <input type="number" id="cfg-insurance" value="0.5" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label>Gastos Puerto (USD)</label>
+                    <input type="number" id="cfg-port" value="550">
+                </div>
+                <div class="form-group">
+                    <label>Agencia (Mín USD)</label>
+                    <input type="number" id="cfg-agency" value="250">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>EMPIIU Logistics Solution</strong><br>
+            Este cálculo es un estimado educativo. No reemplaza una liquidación oficial de aduanas (Declaración de Importación). 
+            Los aranceles pueden variar según la subpartida arancelaria específica dictada por la DIAN.
+        </div>
+    </div>
+
+    <script>
+        function toggleConfig() {
+            const p = document.getElementById('config-panel');
+            p.style.display = p.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function format(val, cur) {
+            return new Intl.NumberFormat(cur === 'USD' ? 'en-US' : 'es-CO', {
+                style: 'currency',
+                currency: cur,
+                maximumFractionDigits: 0
+            }).format(val);
+        }
+
+        function calculate() {
+            // Inputs
+            const fob = parseFloat(document.getElementById('val-fob').value) || 0;
+            const flete = parseFloat(document.getElementById('val-flete').value) || 0;
+            const qty = parseInt(document.getElementById('val-qty').value) || 1;
+            const trm = parseFloat(document.getElementById('val-trm').value) || 4050;
+            const arancelPct = parseFloat(document.getElementById('val-category').value) / 100;
+
+            // Config
+            const ivaPct = parseFloat(document.getElementById('cfg-iva').value) / 100;
+            const insPct = parseFloat(document.getElementById('cfg-insurance').value) / 100;
+            const portUsd = parseFloat(document.getElementById('cfg-port').value) || 0;
+            const agencyMin = parseFloat(document.getElementById('cfg-agency').value) || 0;
+
+            if(fob <= 0) return;
+
+            // Lógica Aduanera
+            const seguro = fob * insPct;
+            const cif = fob + flete + seguro; // Cost, Insurance, Freight
+            const arancelVal = cif * arancelPct;
+            const baseIva = cif + arancelVal;
+            const ivaVal = baseIva * ivaPct;
+            
+            const agencyVal = Math.max(cif * 0.005, agencyMin); // 0.5% del CIF o mínimo
+            
+            const totalUsd = cif + arancelVal + ivaVal + portUsd + agencyVal;
+            const totalCop = totalUsd * trm;
+            const unitCost = totalCop / qty;
+            const salePrice = unitCost / 0.7; // Margen del 30% sobre el precio de venta
+
+            // UI Update
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('results-area').style.display = 'block';
+
+            document.getElementById('res-usd').innerText = format(totalUsd, 'USD');
+            document.getElementById('res-unit').innerText = format(unitCost, 'COP');
+            document.getElementById('res-sale-price').innerText = format(salePrice, 'COP');
+
+            const details = [
+                { n: "Valor FOB (Mercancía)", u: fob },
+                { n: "Flete Internacional", u: flete },
+                { n: "Seguro de Carga", u: seguro },
+                { n: "VALOR CIF (Base Aduana)", u: cif },
+                { n: `Arancel (${arancelPct*100}%)`, u: arancelVal },
+                { n: `IVA (${ivaPct*100}%)`, u: ivaVal },
+                { n: "Gastos Puerto / Agencia", u: portUsd + agencyVal }
+            ];
+
+            const tbody = document.getElementById('details-body');
+            tbody.innerHTML = '';
+            details.forEach(d => {
+                tbody.innerHTML += `<tr><td>${d.n}</td><td>${format(d.u, 'USD')}</td><td>${format(d.u*trm, 'COP')}</td></tr>`;
+            });
+
+            document.getElementById('results-area').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function updateTariffHint() {
+            // Placeholder para futuras expansiones de lógica por categoría
+        }
+    </script>
+</body>
+</html>

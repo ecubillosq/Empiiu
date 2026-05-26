@@ -1,0 +1,669 @@
+[
+    {
+        "id": 0,
+        "module": "INTRO",
+        "stage": 0,
+        "moduleTitle": "Introducción al PDA",
+        "color": "bg-purple-600",
+        "lightColor": "bg-purple-50",
+        "textColor": "text-purple-600",
+        "icon": "Zap",
+        "title": "Tu Ruta de Transformación",
+        "frontText": "Bienvenida a tu Plan de Acción: Automatización Híbrida.",
+        "backContent": {
+            "explanation": "Este plan está diseñado para que recuperes tu tiempo y energía automatizando el 70% de tus diagnósticos técnicos de Diseño Humano. Aprenderás a usar la IA como tu asistente experta sin perder tu esencia.",
+            "example": "Pasarás de ensamblar manualmente informes durante horas a generar borradores precisos en minutos. Imagina procesar tres veces más clientes sin el agotamiento mental que hoy sientes tras cada sesión individual.",
+            "tip": "La clave del éxito aquí no es la tecnología en sí, sino tu capacidad para estructurar tu conocimiento previo. Mantén la disciplina de completar cada pequeña acción diaria para ver resultados sistémicos.",
+            "action": "Lee este plan completo y comprométete a dedicar 30 minutos diarios a la ejecución. Escribe en un papel tu meta de tiempo libre recuperado: ¿qué harás con esas horas que hoy pierdes redactando?",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 1,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "Desglose Operativo",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "ClipboardList",
+        "title": "Anatomía del Diagnóstico",
+        "frontText": "Identifica los bloques de información en tus informes.",
+        "backContent": {
+            "explanation": "Para automatizar, primero debemos desglosar tu informe en 'piezas de Lego'. Diferencia claramente qué secciones son definiciones técnicas universales y cuáles son interpretaciones intuitivas tuyas.",
+            "example": "Toma un informe de un Generador Manifestante. Marca en azul la descripción técnica del tipo (automatizable) y en rojo tus consejos personalizados basados en la historia real de esa mujer específica.",
+            "tip": "No intentes automatizar tu intuición; automatiza el 'trabajo pesado' de redactar conceptos que se repiten en cada carta astral. Esto liberará tu mente para lo que realmente importa: la conexión humana.",
+            "action": "Elige un informe pasado y divide su contenido en tres columnas: 'Teoría General', 'Interpretación de Juliana' y 'Consejos Específicos'. Cuenta cuántas palabras pertenecen a la categoría de Teoría.",
+            "resources_links": [
+                {
+                    "title": "Mapeo de procesos para servicios",
+                    "url": "https://asana.com/es/resources/process-mapping"
+                }
+            ]
+        }
+    },
+    {
+        "id": 2,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "Desglose Operativo",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "Clock",
+        "title": "Cronometraje de la Tarea",
+        "frontText": "¿Cuánto tiempo te cuesta realmente cada bloque?",
+        "backContent": {
+            "explanation": "La operatividad falla cuando no medimos el esfuerzo real. Necesitamos saber cuántos minutos exactos te toma ensamblar la parte técnica de un informe de Diseño Humano antes de delegárselo a la IA.",
+            "example": "Si tardas 45 minutos buscando y pegando la descripción de los Centros Definidos, ese es tu 'cuello de botella' principal. Al identificarlo, la automatización tendrá un impacto financiero y emocional directo.",
+            "tip": "Usa un cronómetro simple en tu celular. No busques ser rápida todavía, solo busca ser honesta con el tiempo que inviertes en tareas que no requieren tu presencia creativa pero sí tu tiempo físico.",
+            "action": "En tu próximo diagnóstico, activa el cronómetro solo para la fase de redacción técnica. Anota el tiempo total en tu cuaderno y compáralo con el tiempo que pasas en la sesión en vivo con la mujer.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 3,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "Desglose Operativo",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "UserCheck",
+        "title": "Filtro de Energía",
+        "frontText": "Detecta qué tareas drenan tu vitalidad.",
+        "backContent": {
+            "explanation": "Como mencionaste, la carga energética te afecta al dormir. Identificar qué parte del proceso offline te drena más te permitirá priorizar qué automatizar para proteger tu sistema nervioso central.",
+            "example": "Quizás lo que más te agota no es hablar con la persona, sino la presión de que el PDF quede perfecto técnicamente. Si la IA hace ese borrador técnico, llegarás a la sesión mucho más ligera y fresca.",
+            "tip": "Aplica el concepto de 'Productividad Cíclica' aquí: automatiza lo que más energía requiere en tus días de baja vitalidad. La IA no se cansa ni se carga energéticamente de los problemas ajenos.",
+            "action": "Haz una lista de las 3 subtareas del diagnóstico que más te pesan mentalmente. Al lado de cada una, escribe 'IA' si crees que una máquina podría redactar una base técnica coherente sobre eso.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 4,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "Desglose Operativo",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "FileSearch",
+        "title": "Inventario de Recursos",
+        "frontText": "Reúne tus materiales base de consulta.",
+        "backContent": {
+            "explanation": "La IA necesita 'leerte' para imitarte. Debes reunir todos los PDFs, notas y libros de Diseño Humano que consultas habitualmente para crear tu propio repositorio de conocimiento estructurado.",
+            "example": "Si usas un manual específico para las Puertas y otro para los Canales, tenlos a mano. La IA se alimentará de esto para no inventar información genérica y mantenerse fiel a tu escuela de formación.",
+            "tip": "No te preocupes por el orden todavía. Solo asegúrate de tener acceso digital a las fuentes que consideras la 'verdad absoluta' en tu metodología de acompañamiento a mujeres en su transformación.",
+            "action": "Crea una carpeta en tu computadora llamada 'Cerebro de Diseño Humano'. Sube allí tus 3 archivos más importantes: tu manual de certificación, tus plantillas de Canva y un informe ejemplo que ames.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 5,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "Repositorio de Sabiduría",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "BookOpen",
+        "title": "El Diccionario de Juliana",
+        "frontText": "Traduce los tecnicismos a tu tono de voz.",
+        "backContent": {
+            "explanation": "El Diseño Humano tiene términos complejos. Para que el diagnóstico no sea frío, la IA debe conocer cómo TÚ explicas cada concepto. Esto creará una conexión real y amorosa con tus clientas.",
+            "example": "En lugar de la definición técnica de 'Proyector', escribe cómo lo dirías tú: 'Eres una guía natural, viniste a ver al otro'. Ese matiz es lo que hará que el informe se sienta 100% tuyo y no robótico.",
+            "tip": "Usa las transcripciones de tus sesiones grabadas para extraer tus frases más potentes. Si ya usas herramientas de transcripción, tienes oro puro en tus manos para entrenar a tu futura asistente IA.",
+            "action": "Escribe en un documento de Word tu propia definición de los 5 Tipos de Diseño Humano. No copies del libro; usa las palabras que usas en una sesión de café con una amiga que quiere conocerse más.",
+            "resources_links": [
+                {
+                    "title": "Cómo definir el tono de voz de marca",
+                    "url": "https://asana.com/es/resources/brand-voice"
+                }
+            ]
+        }
+    },
+    {
+        "id": 6,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "Repositorio de Sabiduría",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "Layers",
+        "title": "Estandarización de Centros",
+        "frontText": "Organiza la base de los 9 centros energéticos.",
+        "backContent": {
+            "explanation": "Los centros son la base del diagnóstico. Crear un repositorio con tu interpretación de cada centro (definido vs sin definir) permitirá que la IA ensamble el 50% del informe en segundos.",
+            "example": "Crea una tabla: Centro Raíz - Definido (Presión motorizada) - Sin definir (Presión externa). Añade una frase de Juliana para cada estado: 'Recuerda que tu presión es un motor, no una carga personal'.",
+            "tip": "Piensa en esto como un 'menú' de opciones. La IA simplemente elegirá el plato correcto basándose en los datos de la persona, pero la receta del plato siempre será la tuya, garantizando calidad.",
+            "action": "Redacta un párrafo corto (máximo 4 líneas) para cada uno de los 9 centros en su estado 'Definido'. Guárdalo en tu carpeta de 'Cerebro' como el archivo 'Interpretación de Centros por Juliana'.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 7,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "Repositorio de Sabiduría",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "MessageCircle",
+        "title": "Extracción de Sabiduría",
+        "frontText": "Usa tus transcripciones como base de datos.",
+        "backContent": {
+            "explanation": "Ya usas una IA que graba y transcribe. Esa es la fuente más rica de tu estilo. Al analizar esas transcripciones, identificamos patrones de acompañamiento que la IA puede replicar fielmente.",
+            "example": "Pide a una IA: 'Analiza estas 3 transcripciones de mis sesiones y extrae mis 10 consejos más frecuentes sobre el amor propio'. Verás que repites perlas de sabiduría que deben estar en tus informes.",
+            "tip": "Este ejercicio te validará como experta. Te darás cuenta de que tienes un método propio aunque sientas que es intuitivo. La estructura existe en tu lenguaje natural, solo hay que extraerla.",
+            "action": "Toma la transcripción de tu última sesión exitosa. Subraya las 5 frases donde sentiste que la clienta tuvo un 'click' emocional. Cópialas en un archivo llamado 'Frases Maestras de Juliana'.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 8,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "Repositorio de Sabiduría",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "ShieldCheck",
+        "title": "Curaduría del Método",
+        "frontText": "Define qué NO debe decir la IA nunca.",
+        "backContent": {
+            "explanation": "Para que la automatización sea segura, debemos establecer fronteras. Define los términos que no te gustan o el tono que quieres evitar para que el diagnóstico no se sienta genérico o frío.",
+            "example": "Si detestas la palabra 'predestinación' porque crees en el libre albedrío, ponla en tu lista negra. La IA aprenderá que tu enfoque es el empoderamiento y no el fatalismo de una carta rígida.",
+            "tip": "Ser específica en lo que NO quieres es tan importante como decir lo que SÍ quieres. Esto protege tu marca personal y asegura que el 'Manual de Diseño Humano' que entregas sea coherente contigo.",
+            "action": "Escribe una lista de 'Palabras Prohibidas' y otra de 'Palabras que Amo'. Incluye al menos 10 en cada una. Este será el filtro de calidad definitivo para tus futuros prompts maestros de IA.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 9,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Herramientas de Poder",
+        "color": "bg-emerald-600",
+        "lightColor": "bg-emerald-50",
+        "textColor": "text-emerald-600",
+        "icon": "Cpu",
+        "title": "Duelo de Gigantes: LLMs",
+        "frontText": "Compara Claude, ChatGPT y Gemini.",
+        "backContent": {
+            "explanation": "No todas las IAs procesan igual el lenguaje espiritual y técnico. Claude suele ser más literario y empático, mientras que ChatGPT es excelente estructurando datos técnicos y tablas complejas.",
+            "example": "Prueba el mismo comando en las tres: 'Explica el concepto de Estrategia en Diseño Humano'. Observa cuál se acerca más a tu calidez natural y cuál suena más como un manual de instrucciones frío.",
+            "tip": "Para tu negocio de Diseño Humano, Claude.ai suele ser el favorito por su capacidad de razonamiento profundo y su tono menos 'robótico'. No te quedes con una sola, experimenta con las tres.",
+            "action": "Crea una cuenta en Claude.ai y otra en Gemini de Google. Envía la misma pregunta sobre una 'Puerta' específica a ambas y anota cuál te dio una respuesta que te hizo sentir más identificada.",
+            "resources_links": [
+                {
+                    "title": "Guía básica de Claude para creadores",
+                    "url": "https://www.eesel.ai/es/blog/using-claude-to-create-content"
+                }
+            ]
+        }
+    },
+    {
+        "id": 10,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Herramientas de Poder",
+        "color": "bg-emerald-600",
+        "lightColor": "bg-emerald-50",
+        "textColor": "text-emerald-600",
+        "icon": "Zap",
+        "title": "La IA como Alquimista",
+        "frontText": "Entiende que la IA no busca, sino procesa.",
+        "backContent": {
+            "explanation": "Mencionaste que usas IA para resúmenes. El siguiente nivel es entenderla como una alquimista: ella toma el 'plomo' de los datos técnicos y lo convierte en el 'oro' de una interpretación fluida.",
+            "example": "En lugar de pedirle un resumen, pídele una transformación: 'Toma estos datos técnicos de una clienta y transfórmalos en una carta de bienvenida amorosa siguiendo mi estilo de mentoría'.",
+            "tip": "La IA no es un buscador de Google; es un motor de razonamiento. Si le das buenos ingredientes (tu repositorio), ella cocinará un banquete técnico que solo requerirá tu toque final de sal.",
+            "action": "Elige un dato técnico de una clienta (ej. Perfil 4/6). Pídele a la IA que redacte una analogía creativa para explicar ese perfil a alguien que nunca ha oído hablar de Diseño Humano.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 11,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Herramientas de Poder",
+        "color": "bg-emerald-600",
+        "lightColor": "bg-emerald-50",
+        "textColor": "text-emerald-600",
+        "icon": "Settings",
+        "title": "Configuración de Memoria",
+        "frontText": "Usa las instrucciones personalizadas.",
+        "backContent": {
+            "explanation": "ChatGPT y Claude permiten guardar 'quién eres'. Al configurar esto, no tendrás que explicarle tu metodología en cada chat. La IA siempre sabrá que eres Juliana, mentora de Diseño Humano.",
+            "example": "En la configuración, escribe: 'Soy Juliana, uso un tono cálido, enfoque femenino y cíclico. Mis informes deben ser transformadores, no informativos'. Esto se llama 'Custom Instructions'.",
+            "tip": "Configurar esto es como contratar a una asistente que nunca olvida tus reglas. Ahorrarás minutos valiosos de contexto en cada interacción y los resultados serán coherentes desde el inicio.",
+            "action": "Ve a la configuración de 'Instrucciones Personalizadas' en tu IA favorita. Pega allí tu resumen de tono de voz y metodología que definiste en el Módulo 2. Guarda los cambios y haz una prueba.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 12,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Herramientas de Poder",
+        "color": "bg-emerald-600",
+        "lightColor": "bg-emerald-50",
+        "textColor": "text-emerald-600",
+        "icon": "Lock",
+        "title": "Privacidad de la Clienta",
+        "frontText": "Protege los datos sensibles de tus mujeres.",
+        "backContent": {
+            "explanation": "Al trabajar con temas tan íntimos, la ética es primordial. Aprende a anonimizar los datos que subes a la IA para que la transformación sea segura y profesional, respetando la intimidad del ser.",
+            "example": "Nunca subas apellidos ni direcciones. Usa 'Clienta A' o solo el nombre de pila. La IA solo necesita la fecha, hora y lugar de nacimiento para calcular el diseño, no su identidad completa.",
+            "tip": "La confianza es la base de tu mentoría. Al ser transparente sobre cómo usas la tecnología para mejorar su informe mientras proteges su identidad, elevas el valor percibido de tu servicio.",
+            "action": "Revisa tu flujo actual de datos. Crea una norma interna: 'Antes de subir una transcripción a la IA, borraré cualquier mención a nombres de terceros o datos de contacto privados'.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 13,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Plantillas Inteligentes",
+        "color": "bg-emerald-600",
+        "lightColor": "bg-emerald-50",
+        "textColor": "text-emerald-600",
+        "icon": "Layout",
+        "title": "El Esqueleto del Manual",
+        "frontText": "Crea una estructura de salida fija.",
+        "backContent": {
+            "explanation": "Un informe profesional necesita orden. Diseña una plantilla donde la IA sepa exactamente dónde poner cada bloque: Esencia, Estrategia, Autoridad, Centros, Canales y Consejos de Juliana.",
+            "example": "Usa encabezados claros. La IA rellenará el contenido bajo cada título. Esto evita que el informe sea un bloque de texto ilegible y permite que la clienta encuentre rápido lo que busca.",
+            "tip": "Tu experiencia en diseño y arquitectura es una ventaja aquí. Piensa en la estructura del informe como el plano de una casa: cada habitación tiene una función y un orden lógico de recorrido.",
+            "action": "En un documento nuevo, crea los 7 encabezados principales de tu diagnóstico ideal. Debajo de cada uno, escribe una instrucción corta para la IA: 'Aquí describe el tipo de forma poética'.",
+            "resources_links": [
+                {
+                    "title": "Diseño de reportes en Canva",
+                    "url": "https://www.canva.com/es_co/crear/reportes/"
+                }
+            ]
+        }
+    },
+    {
+        "id": 14,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Plantillas Inteligentes",
+        "color": "bg-emerald-600",
+        "lightColor": "bg-emerald-50",
+        "textColor": "text-emerald-600",
+        "icon": "Type",
+        "title": "Variables Dinámicas",
+        "frontText": "Define qué datos técnicos pedirá tu prompt.",
+        "backContent": {
+            "explanation": "Para que la automatización funcione, debes listar qué variables necesita la IA de cada clienta. Esto hace que el proceso de entrada de datos sea ultra rápido y libre de errores manuales.",
+            "example": "Variables: [NOMBRE], [TIPO], [PERFIL], [AUTORIDAD], [CENTROS_DEFINIDOS]. Al dar estos datos en orden, la IA ensamblará el rompecabezas sin que tú tengas que buscar en manuales externos.",
+            "tip": "Si usas un software que genera el gráfico, solo necesitas copiar los datos técnicos que arroja. No necesitas subir la imagen, solo los conceptos que la imagen representa para que la IA los narre.",
+            "action": "Haz una lista de los 10 datos técnicos que SIEMPRE incluyes en tus sesiones. Estos serán los 'espacios en blanco' que la IA rellenará automáticamente en cada nuevo diagnóstico que realices.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 15,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Plantillas Inteligentes",
+        "color": "bg-emerald-600",
+        "lightColor": "bg-emerald-50",
+        "textColor": "text-emerald-600",
+        "icon": "Palette",
+        "title": "Consistencia Visual",
+        "frontText": "Vincula el texto con tu estética de marca.",
+        "backContent": {
+            "explanation": "La automatización no debe sacrificar la belleza. Asegúrate de que el formato de texto que entrega la IA (negritas, listas, párrafos) coincida con el diseño final que tienes en tus plantillas.",
+            "example": "Si en tu PDF usas listas con viñetas para las Puertas, pide a la IA que siempre entregue la información en ese formato exacto. Así, copiar y pegar será una tarea de segundos, no de edición.",
+            "tip": "Mencionaste que estás organizando tu parte visual con sesiones de fotos. Que el informe sea igual de profesional que tus fotos cerrará el círculo de confianza con tus mujeres de alto ticket.",
+            "action": "Abre tu plantilla de Canva actual. Identifica qué bloques de texto podrías reemplazar por el contenido que genere la IA. Ajusta el tamaño de las cajas de texto para que sean estándar.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 16,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Plantillas Inteligentes",
+        "color": "bg-emerald-600",
+        "lightColor": "bg-emerald-50",
+        "textColor": "text-emerald-600",
+        "icon": "FileText",
+        "title": "El Informe de Prueba",
+        "frontText": "Ensambla tu primera estructura vacía.",
+        "backContent": {
+            "explanation": "Antes de usar la IA, debes tener el recipiente listo. Una plantilla bien estructurada es el 50% de la automatización híbrida exitosa. Es tu guía para no olvidar ningún pilar de tu mentoría.",
+            "example": "Crea un 'Documento Maestro de Diagnóstico' que contenga tu logo, tu introducción estándar y los espacios vacíos listos para recibir el texto de la IA. Es tu línea de ensamblaje personal.",
+            "tip": "Tener esta plantilla te quitará la ansiedad de la 'hoja en blanco'. Ya no te preguntarás por dónde empezar, sino que simplemente seguirás el orden que tú misma diseñaste para tus clientas.",
+            "action": "Crea un documento de una sola página que resuma la estructura ideal de tu diagnóstico. Imprímelo o tenlo visible; esta es la 'arquitectura' de tu nuevo sistema operativo eficiente.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 17,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "El Prompt Maestro",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "Terminal",
+        "title": "Fórmula del Prompt Profesional",
+        "frontText": "Aprende la estructura: Rol + Contexto + Tarea.",
+        "backContent": {
+            "explanation": "Un prompt maestro no es una pregunta, es una instrucción de ingeniería. Debes asignar a la IA un rol de experta y darle el contexto de tu metodología para que el resultado sea profesional.",
+            "example": "'Actúa como experta en Diseño Humano (Rol). Usa el método de Juliana de transformación femenina (Contexto). Redacta el borrador técnico para una mujer Proyectora 5/1 (Tarea/Instrucción)'.",
+            "tip": "Cuanto más específica seas con las restricciones ('No uses palabras negativas', 'Mantén los párrafos cortos'), mejor será el borrador. Estás programando a tu asistente, no solo chateando.",
+            "action": "Escribe en tu cuaderno un prompt siguiendo la fórmula: Rol (quién es la IA), Contexto (qué archivos debe leer) y Tarea (qué diagnóstico debe hacer hoy). Esta es tu herramienta de poder.",
+            "resources_links": [
+                {
+                    "title": "Prompt Engineering para emprendedores",
+                    "url": "https://vilmanunez.com/ultra-prompts-metodologia-de-ingenieria-de-prompts-avanzada-para-lideres-emprendedores-y-duenos-de-negocio/"
+                }
+            ]
+        }
+    },
+    {
+        "id": 18,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "El Prompt Maestro",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "FileUp",
+        "title": "Inyección de Archivos",
+        "frontText": "Enseña a la IA a leer tu repositorio.",
+        "backContent": {
+            "explanation": "Las IAs modernas permiten subir archivos. Al subir tu 'Cerebro de Diseño Humano', el prompt se vuelve infinitamente más potente porque la IA ya no adivina, sino que consulta tu propia fuente.",
+            "example": "Prompt: 'Lee el archivo adjunto 'Metodología_Juliana.pdf' y úsalo como única fuente de verdad para explicar el Centro Sacral de esta clienta'. Esto garantiza fidelidad total a tu enseñanza.",
+            "tip": "Esta es la diferencia entre un diagnóstico genérico de internet y uno de Soyquilliar. Estás 'anclando' el conocimiento de la IA a tu propia certificación y experiencia de años de estudio.",
+            "action": "Sube tu archivo de repositorio a Claude.ai y pídele: 'Hazme un resumen de 5 puntos clave de mi propia metodología para verificar que la has comprendido correctamente'. Evalúa su respuesta.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 19,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "El Prompt Maestro",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "MessageSquare",
+        "title": "Iteración y Refinamiento",
+        "frontText": "Corrige a tu asistente en tiempo real.",
+        "backContent": {
+            "explanation": "La automatización híbrida requiere diálogo. Si la IA redacta algo que no te convence, no lo borres; dile por qué está mal para que aprenda y no vuelva a cometer el mismo error en el futuro.",
+            "example": "'Esto suena muy técnico, ponlo más sencillo' o 'Este párrafo es demasiado largo'. La IA ajustará el tono de inmediato. Es un proceso de entrenamiento mutuo que mejora con cada informe.",
+            "tip": "No busques la perfección en el primer prompt. La maestría viene de las correcciones. Con el tiempo, tus prompts serán tan precisos que el primer borrador será el definitivo en un 90%.",
+            "action": "Toma un texto generado por la IA y dale 3 instrucciones de mejora: 'Cambia el tono a uno más inspirador', 'Resume la segunda parte' y 'Añade una pregunta reflexiva al final'. Mira el cambio.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 20,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "El Prompt Maestro",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "Copy",
+        "title": "El Prompt de Salida Final",
+        "frontText": "Guarda tu fórmula ganadora para siempre.",
+        "backContent": {
+            "explanation": "Una vez que encuentras el prompt que genera el informe tal como te gusta, guárdalo. Se convertirá en el activo más valioso de tu operatividad, permitiéndote delegar esta tarea a futuro.",
+            "example": "Crea una nota en tu celular o una herramienta de gestión con tu 'Prompt Maestro de Diagnóstico de Diseño Humano'. Solo tendrás que cambiar los datos de la clienta en cada nueva sesión.",
+            "tip": "Tener este prompt guardado es como tener una imprenta propia. Te da la seguridad de que, sin importar tu nivel de energía del día, el informe mantendrá la excelencia técnica que tus clientas pagan.",
+            "action": "Copia y pega tu prompt más exitoso en un archivo llamado 'Mis Prompts Maestros'. Asegúrate de marcar con corchetes [ ] los datos que deben cambiarse para cada nueva clienta que atiendas.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 21,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "El Toque Humano",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "Heart",
+        "title": "Inyección de Intuición",
+        "frontText": "Añade el 30% que la IA nunca tendrá.",
+        "backContent": {
+            "explanation": "La IA ha hecho el trabajo pesado. Ahora es tu turno: entra al documento y añade esos matices que solo tú captaste en la energía de la mujer durante la entrevista o el primer contacto por audio.",
+            "example": "Si notaste que ella dudaba al hablar de su carrera, añade una nota manuscrita o digital: 'Siento que tu Centro de la Garganta está pidiendo permiso para brillar en tu trabajo actual'.",
+            "tip": "Este es el 'Factor Humano'. Es lo que hace que tus sesiones cuesten 222 o 1100 dólares. No es la información técnica, es tu mirada única y tu capacidad de contener el proceso del otro.",
+            "action": "Toma un borrador de la IA y dedica 10 minutos a reescribir 3 frases usando tu intuición del momento. Siente cómo el texto cobra vida y deja de ser solo información para ser transformación.",
+            "resources_links": [
+                {
+                    "title": "Humanizar contenidos generados por IA",
+                    "url": "https://www.zerogpt.com/es/ai-humanizer"
+                }
+            ]
+        }
+    },
+    {
+        "id": 22,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "El Toque Humano",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "Eye",
+        "title": "Validación de Coherencia",
+        "frontText": "Verifica que la IA no haya 'alucinado'.",
+        "backContent": {
+            "explanation": "A veces la IA puede inventar datos si el prompt no es claro. Como experta, tu labor de supervisora es vital. Revisa que los canales y puertas coincidan exactamente con el gráfico técnico real.",
+            "example": "Haz un chequeo rápido: ¿Dijo que tiene el bazo definido pero en el gráfico está blanco? Si es así, corrige el prompt. Tú eres la arquitecta jefa; la IA es solo tu operaria técnica de confianza.",
+            "tip": "Con el tiempo y un buen repositorio, estas alucinaciones desaparecerán, pero nunca dejes de revisar. Tu nombre y reputación están en ese PDF. La calidad final siempre es tu responsabilidad.",
+            "action": "Haz una revisión cruzada de un borrador de IA contra un gráfico real. Cronometra cuánto tardas en validar que todo es correcto. Verás que es muchísimo menos que redactarlo desde cero.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 23,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "El Toque Humano",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "Sparkles",
+        "title": "Personalización Basada en Dolores",
+        "frontText": "Conecta el diseño con el problema real.",
+        "backContent": {
+            "explanation": "Usa la información de la entrevista para aterrizar el Diseño Humano a la vida de la mujer. Si ella sufre de autoexigencia, enfoca la interpretación de sus centros abiertos hacia ese dolor.",
+            "example": "Prompt: 'Toma este borrador técnico y añade consejos prácticos para una mujer que sufre de perfeccionismo crónico, basándote en su Centro de la Raíz sin definir'. La IA lo hará por ti.",
+            "tip": "La personalización es lo que genera el 'Efecto WOW'. Cuando la clienta lee algo que parece escrito para su problema de ayer, la fidelización ocurre de inmediato y la recomendación llega sola.",
+            "action": "Elige un dolor común de tus clientas (ej. Síndrome del Impostor). Pide a la IA que redacte 3 afirmaciones de Diseño Humano específicas para ese dolor basándose en un tipo determinado.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 24,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "El Toque Humano",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "CheckCircle",
+        "title": "Cierre de Informe con Propósito",
+        "frontText": "Redacta conclusiones que inviten a la acción.",
+        "backContent": {
+            "explanation": "Un diagnóstico sin pasos a seguir es solo información. Usa la IA para generar 'tareas de integración' personalizadas para los próximos 15 días, preparando el camino hacia tu programa de 90 días.",
+            "example": "'Basado en tu Autoridad Emocional, tu tarea esta semana es no tomar decisiones importantes antes de dormir'. Esto genera un compromiso real y muestra el valor de tu acompañamiento continuo.",
+            "tip": "Este es el puente perfecto hacia tu Up-sell. Al dejar a la mujer con hambre de más y con herramientas prácticas, el paso hacia el programa de 1100 dólares se siente como la evolución natural.",
+            "action": "Escribe una lista de 5 ejercicios prácticos que sueles recomendar. Pide a la IA que elija el más adecuado para un perfil específico y que redacte cómo ejecutarlo en términos sencillos.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 25,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Sistematización Ágil",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Workflow",
+        "title": "El Flujo de Trabajo 'Click & Go'",
+        "frontText": "Organiza tu proceso de la A a la Z.",
+        "backContent": {
+            "explanation": "Ahora que tienes las piezas, arma el sistema: 1. Recibes datos. 2. Corres Prompt Maestro. 3. Curas el texto. 4. Pegas en Canva. 5. Envías. Este flujo debe ser sagrado para mantener la eficiencia.",
+            "example": "Imagina que el lunes recibes 3 clientas. Gracias al sistema, el martes a mediodía ya tienen sus informes listos sin que hayas sacrificado tu tarde de descanso o tu sueño por la carga mental.",
+            "tip": "La sistematización elimina la fricción. Cuando sabes exactamente qué paso sigue, dejas de procrastinar. La operatividad ágil es la base para que puedas vivir 100% de esto sin quemarte.",
+            "action": "Dibuja en una hoja el diagrama de tu nuevo flujo de trabajo automatizado. Ponlo en tu escritorio. Cada vez que hagas un informe, marca en qué paso estás para mantener el ritmo y el foco.",
+            "resources_links": [
+                {
+                    "title": "Técnica para mejorar la productividad",
+                    "url": "https://www.youtube.com/shorts/ZenvyoQw2rk"
+                }
+            ]
+        }
+    },
+    {
+        "id": 26,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Sistematización Ágil",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Mail",
+        "title": "Automatización de la Entrega",
+        "frontText": "Crea plantillas para tus correos de envío.",
+        "backContent": {
+            "explanation": "No redactes el mismo correo cada vez. Crea plantillas que acompañen el PDF, explicando cómo leerlo y recordando la fecha de la próxima sesión. Esto ahorra micro-decisiones que agotan tu energía.",
+            "example": "'Hola [Nombre], aquí tienes tu brújula. Prepárate para nuestra sesión donde profundizaremos en [Dolor]'. Tener esto listo te permite cerrar el proceso de un cliente en solo dos clics finales.",
+            "tip": "Usa campos personalizados para que el correo no parezca un robot. El contacto humano que valoras se mantiene si el contenido es relevante, aunque la estructura sea una plantilla pre-diseñada.",
+            "action": "Escribe 3 modelos de correos de entrega: uno para la sesión 1, otro para la 2 y otro de cierre. Guárdalos en la sección de 'Plantillas' de tu gestor de correo electrónico para uso inmediato.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 27,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Sistematización Ágil",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "FolderLock",
+        "title": "Gestión de Archivos Inteligente",
+        "frontText": "Nombra y guarda para escalar después.",
+        "backContent": {
+            "explanation": "Un negocio que crece necesita orden en sus cimientos. Crea una estructura de carpetas por año y por tipo de programa. Esto te servirá para crear un historial de casos que la IA pueda analizar luego.",
+            "example": "Carpeta: 2024 > Mentoría_222 > [Nombre_Clienta]. Dentro, guarda el gráfico original, el borrador de IA y el PDF final entregado. Es tu biblioteca privada de transformación de mujeres.",
+            "tip": "Este archivo es tu activo más valioso. Si en 3 años quieres hacer un libro u oráculo como mencionaste, ya tendrás cientos de casos analizados y estructurados para extraer sabiduría real.",
+            "action": "Organiza tus últimos 5 clientes siguiendo esta nueva estructura de carpetas. Asegúrate de que los nombres de los archivos sean claros y fáciles de encontrar con una búsqueda rápida en tu PC.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 28,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Sistematización Ágil",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "BarChart",
+        "title": "Medición del Ahorro",
+        "frontText": "Verifica tu nueva capacidad instalada.",
+        "backContent": {
+            "explanation": "Mide cuánto tiempo tardas ahora en hacer un diagnóstico completo. Esta métrica es tu 'Libertad Ganada'. Te permitirá saber cuántas mentorías más puedes vender sin poner en riesgo tu salud.",
+            "example": "Si antes hacías 1 informe en 3 horas y ahora haces 3 informes en el mismo tiempo, tu capacidad de facturación se ha triplicado sin aumentar tu jornada laboral. Eso es negocio inteligente.",
+            "tip": "Celebra cada minuto ganado. Ese tiempo no es para trabajar más, sino para trabajar mejor, descansar o crear ese podcast que tanto deseas. La automatización es el motor de tu libertad.",
+            "action": "En tu próximo diagnóstico 'híbrido', anota la hora de inicio y de fin. Resta ese tiempo al promedio anterior que anotaste en el Módulo 1. Escribe el resultado en grande: 'Hoy gané [X] minutos'.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 29,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Escala y Futuro",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "TrendingUp",
+        "title": "De Mentora a Estratega",
+        "frontText": "Analiza patrones en tu base de datos.",
+        "backContent": {
+            "explanation": "Con 50 informes automatizados, puedes pedirle a la IA que identifique el dolor más común de tus clientas. Esto te dará el tema exacto para tu próximo Workshop o para el guion de tu Podcast.",
+            "example": "Pide a la IA: 'Basado en estos 20 diagnósticos, ¿cuál es el centro abierto que más causa sufrimiento a mis clientas?'. La respuesta es tu próxima estrategia de marketing ganadora y orgánica.",
+            "tip": "Estás dejando de ser solo una consultora de tiempo por dinero para convertirte en una líder de pensamiento basada en datos reales de transformación. La IA te da esa visión macro que hoy te falta.",
+            "action": "Reúne los resúmenes de tus últimos 5 informes y pídele a la IA que identifique 3 temas recurrentes que podrías tratar en un carrusel de Instagram para atraer a más mujeres similares.",
+            "resources_links": [
+                {
+                    "title": "Cómo escalar una empresa de servicios",
+                    "url": "https://www.youtube.com/watch?v=8703v_jHXCQ"
+                }
+            ]
+        }
+    },
+    {
+        "id": 30,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Escala y Futuro",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Repeat",
+        "title": "Iteración del Repositorio",
+        "frontText": "Mantén tu 'Cerebro' actualizado.",
+        "backContent": {
+            "explanation": "El Diseño Humano es un estudio de por vida. Cada vez que aprendas algo nuevo o cambies de opinión sobre un concepto, actualiza tu repositorio de IA. Tu sistema debe evolucionar junto contigo.",
+            "example": "Si descubres una nueva forma de explicar la 'Autoridad Lunar', agrégala a tu archivo de 'Cerebro'. Así, el próximo diagnóstico que haga la IA ya incluirá tu sabiduría más reciente y fresca.",
+            "tip": "No permitas que tu sistema se vuelva rígido. La agilidad operativa significa que puedes cambiar tu metodología hoy y verla aplicada en tus informes mañana mismo sin esfuerzo manual extra.",
+            "action": "Agenda una revisión trimestral de 30 minutos en tu calendario titulada 'Actualizar Cerebro de IA'. Es el mantenimiento preventivo para que tu negocio siga siendo innovador y único.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 31,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Escala y Futuro",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Mic",
+        "title": "Hacia el Podcast y el Oráculo",
+        "frontText": "Usa la IA para crear nuevos productos.",
+        "backContent": {
+            "explanation": "Tu meta es ser referente. Usa tu repositorio de diagnósticos y la IA para redactar la estructura de tu oráculo o los guiones de tu podcast. La automatización técnica financia tu expansión creativa.",
+            "example": "'IA, basada en mis interpretaciones de las 64 puertas, ayúdame a crear una frase de afirmación para cada carta de mi nuevo oráculo'. Lo que te tomaría meses, ahora te tomará una tarde creativa.",
+            "tip": "No veas la IA solo como una forma de ahorrar tiempo, sino como una socia creativa que te ayuda a materializar tus sueños más grandes. Tienes la estructura; ahora tienes el motor de escala.",
+            "action": "Elige 3 puertas de Diseño Humano y pide a la IA que proponga 3 nombres creativos para episodios de podcast basados en esas energías. Elige uno y escribe el primer párrafo del guion.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 32,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Escala y Futuro",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Star",
+        "title": "Dueña de tu Tiempo y Magia",
+        "frontText": "Consolida tu vida bajo tus propios términos.",
+        "backContent": {
+            "explanation": "Has completado el ciclo. Tienes un negocio que respeta tu energía, protege tu sueño y entrega valor de alto nivel. Eres una emprendedora híbrida que domina la técnica y honra lo humano.",
+            "example": "Ahora puedes ir a recoger a tu hijo al colegio sabiendo que la tecnología está trabajando por ti en segundo plano. Has pasado del agotamiento a la soberanía total de tu tiempo y de tu marca.",
+            "tip": "La verdadera maestría es saber cuándo usar la máquina y cuándo estar presente. Mantén este equilibrio y Soyquilliar será un referente imparable de transformación femenina en toda Latinoamérica.",
+            "action": "Escribe una carta a tu 'yo' del pasado describiendo cómo se siente hoy tener el control operativo de tu negocio. Guárdala como recordatorio de por qué elegiste el camino de la eficiencia.",
+            "resources_links": []
+        }
+    }
+]

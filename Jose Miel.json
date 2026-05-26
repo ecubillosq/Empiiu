@@ -1,0 +1,654 @@
+[
+  {
+    "id": 0,
+    "module": "INTRO",
+    "stage": 0,
+    "moduleTitle": "Plan de Acción Digital",
+    "color": "bg-slate-800",
+    "lightColor": "bg-slate-100",
+    "textColor": "text-slate-800",
+    "icon": "<Icons.Flag />",
+    "title": "Tu Nuevo Ecosistema Digital",
+    "frontText": "Domina tus ventas y legado paso a paso.",
+    "backContent": {
+      "explanation": "Este Plan de Acción (PDA) te enseñará a centralizar ventas por WhatsApp y crear contenido educativo con tu hijo. Aprenderás a usar herramientas digitales para multiplicar tu alcance.",
+      "example": "Pasarás de tomar pedidos manuales a tener un catálogo digital. De no estar en redes a publicar videos semanales resolviendo dudas de clientes sobre la miel pura.",
+      "tip": "La constancia supera a la perfección. Completa cada acción antes de avanzar; el progreso se construye con pequeños pasos firmes y delegación inteligente en equipo.",
+      "action": "Reúnete con tu hijo 15 minutos, lean juntos esta tarjeta y comprométanse a ejecutar los 8 módulos con disciplina, asignando desde hoy responsabilidades compartidas.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 1,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "WhatsApp Business: La Vitrina",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "<Icons.MessageSquare />",
+    "title": "Migración a Business",
+    "frontText": "El primer paso para centralizar tu negocio.",
+    "backContent": {
+      "explanation": "WhatsApp Business separa tu vida personal del negocio y ofrece herramientas de automatización. Permite que tu hijo gestione respuestas rápidas sin usar tu número personal.",
+      "example": "Un cliente escribe el domingo preguntando precios. WhatsApp responde automáticamente con un saludo y el catálogo, asegurando que nadie espere más de 10 minutos.",
+      "tip": "Haz una copia de seguridad de tus chats antes de hacer la migración para no perder el historial de tus clientes actuales que ya confían en tu marca.",
+      "action": "Descarga WhatsApp Business en el celular destinado al negocio, realiza la migración de la cuenta y configura el perfil de empresa con el logo de José Miel.",
+      "resources_links": [
+        {
+          "title": "Guía Oficial de WhatsApp Business",
+          "url": "https://business.whatsapp.com/resources/resource-library/step-by-step-guide-to-the-whatsapp-business-app?lang=es_LA"
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "WhatsApp Business: La Vitrina",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "<Icons.Clock />",
+    "title": "Mensajes de Ausencia y Bienvenida",
+    "frontText": "Atención al cliente 24/7 sin esfuerzo.",
+    "backContent": {
+      "explanation": "Los mensajes automáticos aseguran que cada persona que te escriba reciba atención inmediata. Tu hijo puede configurar esto para estandarizar la comunicación del negocio.",
+      "example": "Mensaje: '¡Hola! Gracias por contactar a José Miel. En un momento te atenderemos. Mientras tanto, conoce nuestros productos aquí: [Enlace del catálogo]'.",
+      "tip": "Mantén un tono cálido y familiar, tal como hablas con tus clientes en persona. La tecnología no debe borrar la esencia artesanal de tu marca de miel.",
+      "action": "Escribe y activa un mensaje de bienvenida y uno de ausencia en los ajustes de WhatsApp Business, asegurando que ambos reflejen la identidad de tu negocio.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 3,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "WhatsApp Business: La Vitrina",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "<Icons.Zap />",
+    "title": "Respuestas Rápidas",
+    "frontText": "Ahorra tiempo en preguntas frecuentes.",
+    "backContent": {
+      "explanation": "Las respuestas rápidas (atajos con '/') permiten contestar dudas repetitivas en segundos. Esto facilita que cualquier persona, como tu hijo, atienda con tu misma precisión.",
+      "example": "Si alguien pregunta '¿Cómo sé que es pura?', escribes '/pura' y se envía un párrafo explicando tu proceso natural sin aditivos y los beneficios de tu miel.",
+      "tip": "Identifica las 3 preguntas que más te hacen a diario y conviértelas en respuestas rápidas. La agilidad en responder aumenta significativamente las ventas.",
+      "action": "Crea 3 respuestas rápidas en WhatsApp Business para: confirmación de pedido, explicación de pureza de la miel y tiempos de entrega en Zipaquirá y alrededores.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 4,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "WhatsApp Business: La Vitrina",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "<Icons.Users />",
+    "title": "Etiquetas de Clientes",
+    "frontText": "Organiza tus pedidos y seguimientos.",
+    "backContent": {
+      "explanation": "Las etiquetas clasifican los chats por estado ('Nuevo pedido', 'Pago pendiente', 'Entregado'). Esto centraliza el flujo de ventas y evita que un pedido se quede en el olvido.",
+      "example": "Etiquetas a un cliente en Sopó como 'Pedido Jueves'. Cuando llegue el jueves, filtras por esa etiqueta y sabes exactamente a quién debes despacharle producto.",
+      "tip": "Usa colores lógicos: Verde para 'Pagado', Amarillo para 'Pendiente', Rojo para 'Problema'. Simplifica la gestión visual para ti y para tu equipo de trabajo.",
+      "action": "Crea 4 etiquetas básicas en la aplicación y clasifica a tus últimos 10 contactos según su estado de compra actual para probar el nuevo sistema de control.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 5,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "Catálogo y Pedidos Centralizados",
+    "color": "bg-emerald-600",
+    "lightColor": "bg-emerald-50",
+    "textColor": "text-emerald-600",
+    "icon": "<Icons.ShoppingBag />",
+    "title": "Creación del Catálogo Digital",
+    "frontText": "Muestra tus productos 24/7 de forma visual.",
+    "backContent": {
+      "explanation": "Un catálogo digital en WhatsApp elimina la necesidad de enviar fotos y precios manualmente. Tu cliente puede ver los tamaños de miel, polen y agregar al carrito directamente.",
+      "example": "Subes la foto del frasco de 660g con su precio y descripción. El cliente lo ve en tu perfil y te envía un carrito con su pedido listo para ser confirmado y despachado.",
+      "tip": "Las fotos deben tener buena iluminación natural. Muestra la textura de la miel, esto genera confianza y deseo de compra en los nuevos consumidores digitales.",
+      "action": "Sube tus 3 tamaños de miel (260g, 460g, 660g) y el polen al catálogo de WhatsApp Business, incluyendo precio real y una descripción clara de sus beneficios.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 6,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "Catálogo y Pedidos Centralizados",
+    "color": "bg-emerald-600",
+    "lightColor": "bg-emerald-50",
+    "textColor": "text-emerald-600",
+    "icon": "<Icons.List />",
+    "title": "Sistematización de Pedidos",
+    "frontText": "Unifica el formato de toma de pedidos.",
+    "backContent": {
+      "explanation": "Centralizar pedidos significa que todo cliente debe enviar la misma información para ser procesado. Esto evita errores de despacho, direcciones incompletas o confusiones en pagos.",
+      "example": "Configuras una respuesta rápida: 'Para tomar tu pedido, confírmanos: Nombre, Producto, Dirección, Ciudad y Medio de Pago'. Así estandarizas el flujo de datos.",
+      "tip": "Educa a tus clientes a usar el carrito de WhatsApp. Cuando te pidan por chat, respóndeles amablemente enseñándoles cómo agregar desde el catálogo digital.",
+      "action": "Redacta el formato estándar de toma de pedidos y guárdalo como respuesta rápida (/pedido). Úsalo con la próxima persona que te escriba solicitando un producto.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 7,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "Catálogo y Pedidos Centralizados",
+    "color": "bg-emerald-600",
+    "lightColor": "bg-emerald-50",
+    "textColor": "text-emerald-600",
+    "icon": "<Icons.Link />",
+    "title": "El Enlace de Ventas",
+    "frontText": "Conecta tus redes con tu WhatsApp.",
+    "backContent": {
+      "explanation": "Un enlace directo a tu WhatsApp es el puente entre tus videos de TikTok o Facebook y la venta final. Es el destino donde todo esfuerzo digital se convierte en ingresos reales.",
+      "example": "En lugar de decir 'escríbanme a este número', pones un enlace en tu perfil de TikTok. Al tocarlo, se abre un chat con el mensaje preescrito: 'Quiero comprar miel'.",
+      "tip": "Usa herramientas gratuitas como wa.link para crear tu enlace personalizado y medir cuántas personas hacen clic desde tus publicaciones en diferentes redes sociales.",
+      "action": "Genera tu enlace directo en wa.link con un mensaje predeterminado y ponlo en la biografía de tu perfil de Facebook y TikTok para recibir consultas de clientes.",
+      "resources_links": [
+        {
+          "title": "Crear Enlace de WhatsApp",
+          "url": "https://faq.whatsapp.com/425247423114725/?locale=es_LA&cms_platform=iphone"
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "Catálogo y Pedidos Centralizados",
+    "color": "bg-emerald-600",
+    "lightColor": "bg-emerald-50",
+    "textColor": "text-emerald-600",
+    "icon": "<Icons.Database />",
+    "title": "Base de Datos Sencilla",
+    "frontText": "Controla a tus clientes desde una planilla.",
+    "backContent": {
+      "explanation": "Más allá de WhatsApp, necesitas registrar quién te compra y cada cuánto. Esto es sistematizar: tener un registro histórico para predecir cuándo ofrecer recargas de miel.",
+      "example": "Si sabes que la familia Pérez consume 660g cada mes, anotas en tu planilla contactarlos en 25 días. Así generas ventas recurrentes sin esperar a que te busquen.",
+      "tip": "No necesitas software complejo. Un cuaderno ordenado o un archivo de Google Sheets compartido con tu hijo es suficiente para iniciar este control estratégico.",
+      "action": "Crea una tabla con: Nombre, Teléfono, Última Compra y Frecuencia. Registra a tus últimos 5 clientes y programa un recordatorio para ofrecerles miel en 20 días.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 9,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Calendario Educativo y Estrategia",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "<Icons.Calendar />",
+    "title": "La Misión Educativa",
+    "frontText": "Educar para vender más y generar confianza.",
+    "backContent": {
+      "explanation": "Tus clientes tienen dudas: ¿Por qué la miel se cristaliza? ¿Es pura? Al responder estas preguntas en video, te posicionas como el experto técnico y aumentas el valor de tu marca.",
+      "example": "Un video explicando que la cristalización es garantía de pureza evita quejas y educa al cliente. Tu hijo produce el video, tú aportas el conocimiento apícola.",
+      "tip": "El contenido no es solo publicidad; es servicio. Entre más valor gratuito entregues, más clientes fieles comprarán tus productos sin regatear precios.",
+      "action": "Reúnete con tu hijo y hagan una lluvia de ideas: escriban las 10 preguntas más frecuentes que les hacen los clientes en supermercados y ferias sobre la miel.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 10,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Calendario Educativo y Estrategia",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "<Icons.Layout />",
+    "title": "El Calendario Semanal",
+    "frontText": "Organización para publicar 3 veces por semana.",
+    "backContent": {
+      "explanation": "Sin un calendario, la creación de contenido es caótica. Definir qué días publicas y de qué temas hablarás garantiza la constancia que exigen los algoritmos de redes sociales.",
+      "example": "Lunes: Video sobre cómo diferenciar miel pura. Miércoles: Video mostrando el apiario. Viernes: Video sobre cómo hacer un pedido con envío a Bogotá o Chía.",
+      "tip": "Agrupen la grabación. Dediquen un sábado al mes para grabar 12 videos cortos; así tu hijo tendrá material para editar y publicar durante todo el mes sin estrés.",
+      "action": "Diseña un calendario en papel para las próximas 2 semanas, asignando 3 días de publicación por semana y el tema específico de cada uno de esos 6 videos.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 11,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Calendario Educativo y Estrategia",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "<Icons.Users />",
+    "title": "Definición de Roles",
+    "frontText": "El experto y el productor en sincronía.",
+    "backContent": {
+      "explanation": "Delegar es clave. Tú eres la cara y el conocimiento de José Miel; tu hijo es el estratega digital. Entender esta separación evita frustraciones y acelera el trabajo.",
+      "example": "Tú no necesitas aprender a editar en TikTok. Tu trabajo es hablar a la cámara con naturalidad. Tu hijo se encarga de grabar, cortar, poner textos y publicar.",
+      "tip": "Confía en el criterio digital de tu hijo para las tendencias, pero mantén la autenticidad de tu voz. La combinación de experiencia y juventud es muy potente.",
+      "action": "Escriban en un documento los roles de cada uno: Don José (Vocero, experto apícola) y su hijo (Guionista, editor, gestor de redes). Firme el compromiso.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 12,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Calendario Educativo y Estrategia",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "<Icons.Target />",
+    "title": "Estructura del Video Corto",
+    "frontText": "Gancho, Valor y Llamado a la Acción.",
+    "backContent": {
+      "explanation": "Los videos de redes necesitan estructura para retener al usuario. Deben iniciar con una pregunta fuerte, seguir con la explicación técnica y terminar invitando a interactuar.",
+      "example": "Gancho: '¿Tu miel se puso dura? ¡No la botes!'. Valor: 'Esto significa que es 100% pura y cruda'. Llamado: 'Haz clic en el enlace de mi perfil para pedir la tuya'.",
+      "tip": "Los primeros 3 segundos son vitales. No saludes con 'Hola, soy José'. Empieza directamente con la pregunta o el dato curioso para atrapar la atención del público.",
+      "action": "Toma el tema del primer video de tu calendario y escribe su estructura: cuál será el gancho inicial, el cuerpo explicativo y el llamado a la acción final.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 13,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Creación de Textos e Inteligencia Artificial",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "<Icons.Cpu />",
+    "title": "Introducción a la IA (ChatGPT)",
+    "frontText": "Tu asistente digital para crear ideas.",
+    "backContent": {
+      "explanation": "Los Modelos de Lenguaje (LLM) como ChatGPT ayudan a superar bloqueos creativos. Tu hijo puede usarlos para generar títulos, guiones y descripciones en segundos.",
+      "example": "Le pides a ChatGPT: 'Dame 5 ideas de videos cortos para Tiktok sobre los beneficios del polen'. En segundos tendrás opciones estructuradas para grabar.",
+      "tip": "La IA no te reemplaza, te asiste. Lee lo que genera y ajústalo para que suene como tú, con el tono cercano y campesino que caracteriza a tu marca José Miel.",
+      "action": "Abre ChatGPT (o similar) con tu hijo y pídanle: 'Actúa como experto en miel y dame 3 ideas de contenido educativo para atraer clientes'. Lean los resultados.",
+      "resources_links": [
+        {
+          "title": "ChatGPT para emprendedores",
+          "url": "https://www.tiktok.com/@portalmayoristaok/video/7516267842048658694"
+        }
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Creación de Textos e Inteligencia Artificial",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "<Icons.PenTool />",
+    "title": "Generación de Guiones con IA",
+    "frontText": "De la idea al texto que vas a hablar.",
+    "backContent": {
+      "explanation": "Una vez tienes la idea, la IA te redacta el guion. Debes darle contexto claro: quién eres, qué vendes y a quién le hablas, para que el resultado sea preciso y útil.",
+      "example": "Prompt (Instrucción): 'Escribe un guion de 30 segundos para TikTok. Soy apicultor en Zipaquirá. Explica por qué la miel ayuda a subir las defensas. Tono amable.'",
+      "tip": "Pide a la IA que incluya 'Ganchos visuales' en el guion, como sugerencias de qué mostrar en pantalla mientras hablas (ej. 'Muestra un panal goteando miel').",
+      "action": "Usa la IA para redactar el guion de tu primer video programado. Imprímelo o ponlo en el celular para repasarlo en voz alta antes de la próxima sesión de grabación.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 15,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Creación de Textos e Inteligencia Artificial",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "<Icons.Type />",
+    "title": "Textos (Copys) para Redes",
+    "frontText": "Lo que escribes acompaña lo que muestras.",
+    "backContent": {
+      "explanation": "El texto que acompaña el video en Facebook o Instagram (el copy) ayuda a que los buscadores te encuentren. Debe ser corto, incluir hashtags y un enlace a WhatsApp.",
+      "example": "Copy generado: 'Protege a tu familia de las gripas con miel 100% cruda de la Sabana 🍯. Pide tu frasco aquí: [Enlace]. #MielPura #Apicultura #Zipaquira'",
+      "tip": "Usa emojis para dar descanso visual al texto y asegúrate de que el llamado a la acción sea muy claro. La gente debe saber exactamente qué hacer luego de leer.",
+      "action": "Pide a la IA que redacte 3 copys diferentes para el mismo video, escoge el que suene más natural y guárdalo en un archivo de notas para usarlo al publicar.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 16,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Creación de Textos e Inteligencia Artificial",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "<Icons.MessageCircle />",
+    "title": "Textos para el Catálogo",
+    "frontText": "Descripciones que cierran ventas.",
+    "backContent": {
+      "explanation": "La IA también sirve para mejorar los textos de tu vitrina virtual. Las descripciones de tu catálogo de WhatsApp deben resaltar beneficios, no solo características.",
+      "example": "En lugar de 'Miel 660g', usas: 'Miel Pura de 660g: El tamaño ideal para toda la familia. Cosechada artesanalmente en Zipaquirá. No cristalizada artificialmente'.",
+      "tip": "Menciona el origen local; a los clientes les encanta apoyar lo artesanal y regional. Destaca que es un producto del bosque, libre de procesos industriales.",
+      "action": "Reescribe con ayuda de IA las descripciones de los 3 tamaños de miel que configuraste en WhatsApp, destacando un beneficio único de salud en cada uno de ellos.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 17,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Producción y Grabación Visual",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "<Icons.Camera />",
+    "title": "El Setup de Grabación",
+    "frontText": "Luz, cámara y autenticidad apícola.",
+    "backContent": {
+      "explanation": "No necesitas cámaras profesionales. Un celular estable, buena iluminación natural y tu entorno real de trabajo (apiarios o zona de envasado) son tu mejor estudio.",
+      "example": "Tu hijo te graba cerca de una ventana iluminada mientras empacas un frasco. La luz debe dar en tu rostro, nunca a tus espaldas (para evitar quedar oscuro).",
+      "tip": "Limpia siempre el lente de la cámara del celular antes de grabar. Ese pequeño detalle mejora la nitidez de la imagen en un 50% de forma inmediata.",
+      "action": "Busquen en la casa o zona de trabajo el rincón con mejor luz natural. Hagan una prueba de video de 10 segundos y revisen cómo se ve la iluminación en pantalla.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 18,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Producción y Grabación Visual",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "<Icons.Mic />",
+    "title": "El Audio es Vital",
+    "frontText": "Si no te escuchan, no te prestan atención.",
+    "backContent": {
+      "explanation": "En redes sociales, la gente perdona un video borroso, pero desliza rápido si el audio es malo. Evita grabar con viento fuerte de fondo o ruidos de la calle.",
+      "example": "Si grabas en el campo, el viento puede arruinar el sonido. Usa audífonos con micrófono o invierte en un micrófono de solapa económico para el celular.",
+      "tip": "Proyecta la voz con energía. Habla un 20% más fuerte y entusiasta de lo que lo harías en persona. Esa energía traspasa la pantalla y genera mayor conexión.",
+      "action": "Graben una prueba de audio en el lugar seleccionado usando solo el micrófono del celular. Si se escucha eco o ruido exterior, busquen un lugar más aislado.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 19,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Producción y Grabación Visual",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "<Icons.PlayCircle />",
+    "title": "Grabación en Bloques",
+    "frontText": "Optimiza tu tiempo de producción.",
+    "backContent": {
+      "explanation": "No grabes un video diario. Usa la técnica de 'Batching' o grabación en bloques. Prepárate una vez, graba varios videos de corrido y deja el material listo.",
+      "example": "El sábado en la mañana, tu hijo prepara el espacio y tú te pones tu indumentaria. En 2 horas graban los 6 guiones de las próximas dos semanas sin interrupciones.",
+      "tip": "Cámbiate de camisa o chaqueta entre videos para que al publicarlos no parezcan grabados el mismo día. Esto da sensación de frescura en el contenido semanal.",
+      "action": "Ejecuten su primera sesión de grabación en bloque. Filmen al menos 3 videos seguidos usando los guiones que prepararon en el módulo anterior.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 20,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Producción y Grabación Visual",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "<Icons.Video />",
+    "title": "B-Roll: Imágenes de Apoyo",
+    "frontText": "Muestra mientras hablas.",
+    "backContent": {
+      "explanation": "El B-Roll son tomas donde no estás hablando, solo mostrando procesos: la miel cayendo, las abejas, las etiquetas. Esto se usa en edición para hacer el video dinámico.",
+      "example": "Mientras se escucha tu voz diciendo 'así envasamos', el video muestra un primer plano del frasco llenándose de miel dorada. Eso captura la atención del cliente.",
+      "tip": "Tu hijo puede grabar tomas de 5 a 10 segundos de todo el proceso de trabajo sin que tú hables. Estos clips salvarán cualquier corte durante la edición posterior.",
+      "action": "Graben 5 tomas de apoyo (B-roll): sirviendo miel, sellando un frasco, mostrando el polen, pegando una etiqueta y tomando un panal. Guárdenlas en una carpeta.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 21,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Edición y Diseño (CapCut y Canva)",
+    "color": "bg-rose-600",
+    "lightColor": "bg-rose-50",
+    "textColor": "text-rose-600",
+    "icon": "<Icons.Scissors />",
+    "title": "Cortes y Dinamismo en CapCut",
+    "frontText": "Elimina los silencios para retener la atención.",
+    "backContent": {
+      "explanation": "CapCut es la herramienta ideal para celular. Tu hijo debe aprender a cortar silencios o errores para que el video tenga un ritmo ágil y el usuario no se aburra.",
+      "example": "Si en la grabación tomaste aire o te equivocaste de palabra, cortan esa fracción y unen las partes buenas. El video pasa de 45 segundos lentos a 30 segundos ágiles.",
+      "tip": "Mantengan el ritmo. En TikTok y Reels cada segundo cuenta. Si un silencio dura más de 1 segundo, córtenlo. La velocidad es clave en el formato de video corto.",
+      "action": "Tu hijo puede descargar CapCut en el celular, importar el primer video grabado y realizar cortes para eliminar pausas respiratorias y errores de grabación.",
+      "resources_links": [
+        {
+          "title": "Tutorial Básico de CapCut",
+          "url": "https://www.capcut.com/es-es/resource/capcut-tutorial-for-beginners"
+        }
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Edición y Diseño (CapCut y Canva)",
+    "color": "bg-rose-600",
+    "lightColor": "bg-rose-50",
+    "textColor": "text-rose-600",
+    "icon": "<Icons.Type />",
+    "title": "Subtítulos Automáticos",
+    "frontText": "Haz tu video accesible sin sonido.",
+    "backContent": {
+      "explanation": "Mucha gente ve redes sin volumen en el transporte o trabajo. Agregar subtítulos asegura que tu mensaje educativo llegue aunque el usuario no te pueda escuchar.",
+      "example": "En CapCut, existe una función de 'Subtítulos Automáticos' que transcribe tu voz en un clic. Solo deben revisar la ortografía y ponerles un color llamativo.",
+      "tip": "Coloca los subtítulos en el centro de la pantalla. Si los pones muy abajo, la descripción y botones de TikTok o Instagram los taparán y no se podrán leer.",
+      "action": "Aplica la función de subtítulos automáticos en CapCut al video que están editando. Cambien la fuente a una letra gruesa, legible y con contorno negro.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 23,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Edición y Diseño (CapCut y Canva)",
+    "color": "bg-rose-600",
+    "lightColor": "bg-rose-50",
+    "textColor": "text-rose-600",
+    "icon": "<Icons.Image />",
+    "title": "Diseño Visual en Canva",
+    "frontText": "Profesionaliza las portadas y el catálogo.",
+    "backContent": {
+      "explanation": "Canva permite crear imágenes atractivas sin ser diseñador. Es útil para hacer la foto de perfil del negocio, portadas de videos y placas visuales de los productos.",
+      "example": "Tu hijo usa una plantilla gratuita en Canva, pone la foto del frasco de miel y le agrega un texto bonito que dice: 'Miel Pura de Zipaquirá - 660g'.",
+      "tip": "Mantén la identidad de marca: usen siempre los mismos 2 colores (ej. amarillo miel y negro) y la misma letra en todas sus imágenes para verse profesionales.",
+      "action": "Abran Canva, seleccionen una plantilla cuadrada para redes, suban el logo de José Miel y diseñen una imagen promocional para usarla en el catálogo de WhatsApp.",
+      "resources_links": [
+        {
+          "title": "Tutoriales de canva ",
+          "url": "https://www.youtube.com/playlist?list=PLXf7oLg89Eli-DL2ItxpqayGrzh28vdkC"
+        }
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Edición y Diseño (CapCut y Canva)",
+    "color": "bg-rose-600",
+    "lightColor": "bg-rose-50",
+    "textColor": "text-rose-600",
+    "icon": "<Icons.CheckCircle />",
+    "title": "Revisión Final y Exportación",
+    "frontText": "El último filtro antes de publicar.",
+    "backContent": {
+      "explanation": "Antes de sacar el contenido al público, deben revisarlo juntos. Validar que la información técnica sea correcta y que la calidad visual y auditiva sea impecable.",
+      "example": "Tú revisas que no hayas dicho algo incorrecto sobre las abejas. Tu hijo verifica que los textos estén legibles y que el video termine con un llamado a la acción.",
+      "tip": "Exporten siempre en formato 1080p (alta definición) desde la aplicación de edición para asegurar que la compresión de redes sociales no arruine la calidad visual.",
+      "action": "Realicen la revisión conjunta del primer video editado. Si cumple los estándares, expórtenlo a la galería del celular, listo para ser publicado en las redes.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 25,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Distribución en TikTok y Redes",
+    "color": "bg-fuchsia-600",
+    "lightColor": "bg-fuchsia-50",
+    "textColor": "text-fuchsia-600",
+    "icon": "<Icons.Share2 />",
+    "title": "Configuración del Perfil Empresa",
+    "frontText": "Tu carta de presentación al mundo digital.",
+    "backContent": {
+      "explanation": "Para generar confianza, tu perfil de TikTok, Facebook e IG debe verse profesional. Debe tener tu logo, una descripción clara de lo que haces y el link a WhatsApp.",
+      "example": "Biografía: 'José Miel 🍯. Apicultura responsable en Zipaquirá. Aprende sobre el mundo de las abejas y pide miel 100% cruda aquí 👇 [Link de WhatsApp]'.",
+      "tip": "Cambien las cuentas a 'Perfil de Creador' o 'Empresa'. Esto les dará acceso a estadísticas avanzadas para medir qué videos funcionan mejor y a qué hora publicarlos.",
+      "action": "Actualiza la biografía de TikTok y Facebook con un texto claro, el logo de la empresa y asegúrate de que el enlace de wa.link esté funcionando correctamente.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 26,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Distribución en TikTok y Redes",
+    "color": "bg-fuchsia-600",
+    "lightColor": "bg-fuchsia-50",
+    "textColor": "text-fuchsia-600",
+    "icon": "<Icons.Upload />",
+    "title": "El Ritual de Publicación",
+    "frontText": "Publica estratégicamente, no al azar.",
+    "backContent": {
+      "explanation": "La forma en que publicas influye en cuánta gente lo ve. Debes usar música en tendencia (a volumen bajo), usar hashtags relevantes y escribir un título atractivo.",
+      "example": "Al subir el video, tu hijo escoge una canción viral, le baja el volumen al 5% para que tu voz se escuche clara, y pone hashtags como #MielPura #ApiculturaColombia.",
+      "tip": "Publiquen en horarios pico. Generalmente, entre 6:00 pm y 8:00 pm las personas están descansando en casa y hay mayor probabilidad de que vean contenido educativo.",
+      "action": "Sube el primer video editado a TikTok siguiendo estas reglas: añade el copy, hashtags relevantes y ubica una música de fondo discreta antes de darle a publicar.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 27,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Distribución en TikTok y Redes",
+    "color": "bg-fuchsia-600",
+    "lightColor": "bg-fuchsia-50",
+    "textColor": "text-fuchsia-600",
+    "icon": "<Icons.MessageCircle />",
+    "title": "Interacción con la Audiencia",
+    "frontText": "Las redes son para socializar, no solo vender.",
+    "backContent": {
+      "explanation": "El algoritmo premia los videos que generan comentarios. Si respondes rápidamente a los comentarios en tus videos, incentivas a que el video siga mostrándose.",
+      "example": "Un usuario comenta: '¿Hacen envíos a Bogotá?'. Tu hijo responde: '¡Sí! Toda la sabana. Escríbenos al enlace de nuestro perfil y te damos detalles del envío'.",
+      "tip": "Invita a la interacción. Siembra dudas en tus videos o pide opiniones. Por ejemplo: 'Y tú, ¿cómo consumes la miel en casa? Déjamelo en los comentarios'.",
+      "action": "Dedica 10 minutos junto a tu hijo a revisar y responder los comentarios del último video publicado en Facebook o TikTok. Dale 'me gusta' a cada comentario.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 28,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Distribución en TikTok y Redes",
+    "color": "bg-fuchsia-600",
+    "lightColor": "bg-fuchsia-50",
+    "textColor": "text-fuchsia-600",
+    "icon": "<Icons.Repeat />",
+    "title": "Reciclaje de Contenido",
+    "frontText": "Trabaja inteligente: publica en múltiples redes.",
+    "backContent": {
+      "explanation": "El video que editas para TikTok también funciona como Reel en Instagram, como Short en YouTube y en tus Estados de WhatsApp. Maximiza el alcance de un solo esfuerzo.",
+      "example": "Tu hijo exporta el video final y, en lugar de subirlo a una sola app, lo publica en tres plataformas diferentes usando los mismos copys y la misma estructura visual.",
+      "tip": "Recuerda quitar la marca de agua de TikTok antes de subirlo a Instagram (puedes usar webs como SnapTik), ya que Instagram reduce el alcance de videos con logos ajenos.",
+      "action": "Toma el video publicado en TikTok, descarga la versión limpia (sin marca de agua) y súbelo a tus estados de WhatsApp Business y a los Reels de Facebook/Instagram.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 29,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Medición y Sistematización Final",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "<Icons.Activity />",
+    "title": "Medición de Consultas",
+    "frontText": "Lo que no se mide, no se puede mejorar.",
+    "backContent": {
+      "explanation": "El objetivo de los videos no son los 'likes', son las consultas en WhatsApp. Debes evaluar si la estrategia de publicar 3 veces por semana está trayendo clientes reales.",
+      "example": "El viernes cuentas cuántos chats nuevos llegaron con el mensaje automático 'Quiero comprar miel' desde tu enlace. Si llegaron 5, sabes que el sistema está funcionando.",
+      "tip": "Mide semanalmente. No te frustres si los primeros videos no traen ventas masivas; el ecosistema digital toma tiempo en ganar confianza y autoridad frente a la audiencia.",
+      "action": "Crea una columna en tu tabla de clientes de Google Sheets para registrar el 'Origen' de las ventas semanales: boca a boca, supermercado, o de redes sociales.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 30,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Medición y Sistematización Final",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "<Icons.Eye />",
+    "title": "Análisis de Contenido Exitoso",
+    "frontText": "Aprende qué le gusta a tu cliente.",
+    "backContent": {
+      "explanation": "Revisa junto a tu hijo cuáles videos tuvieron más vistas y comentarios. Esto les dará pistas sobre qué temas educativos interesan más y cuáles deben replicar a futuro.",
+      "example": "Notan que el video sobre 'Cómo saber si la miel es pura' tuvo 1000 vistas, pero el del polen solo 50. Concluyen que deben hacer más contenido sobre pureza de la miel.",
+      "tip": "Mira las métricas de retención en TikTok. Si ves que todos abandonan el video en el segundo 3, significa que tu 'Gancho' inicial debe ser más fuerte e impactante.",
+      "action": "Revisen las estadísticas de los primeros 6 videos publicados. Anoten en un cuaderno cuál fue el mejor en vistas y definan la temática del próximo calendario base.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 31,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Medición y Sistematización Final",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "<Icons.CheckSquare />",
+    "title": "Auditoría de WhatsApp",
+    "frontText": "Asegura la calidad del cierre de ventas.",
+    "backContent": {
+      "explanation": "Atraer clientes con videos no sirve si fallas en WhatsApp. Debes evaluar periódicamente si las respuestas rápidas y las etiquetas están siendo usadas correctamente.",
+      "example": "Revisas el chat de un cliente que no compró y notas que se demoraron 3 horas en contestarle. Así ajustas las reglas internas con tu hijo sobre los tiempos de respuesta.",
+      "tip": "Fija la regla de los '10 minutos'. El compromiso del equipo debe ser que ningún cliente espere más de ese tiempo por una primera respuesta u orientación inicial.",
+      "action": "Realiza una auditoría rápida de 5 conversaciones recientes en WhatsApp. Evalúa el tiempo de respuesta y si se usaron correctamente las respuestas rápidas y etiquetas.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 32,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Medición y Sistematización Final",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "<Icons.Award />",
+    "title": "Hábitos de Crecimiento Sostenible",
+    "frontText": "La disciplina de mantener el ecosistema.",
+    "backContent": {
+      "explanation": "La sistematización se logra cuando la grabación, edición y centralización de pedidos se vuelve un hábito. Este módulo marca el inicio de una mejora continua sin fin.",
+      "example": "Grabar un sábado al mes y que tu hijo responda WhatsApp a diario ya no es un esfuerzo extraordinario, sino un proceso natural del negocio establecido con orden.",
+      "tip": "Celebra los pequeños logros con tu hijo. La primera venta que llegue 100% de TikTok es la confirmación de que el trabajo conjunto está construyendo el legado.",
+      "action": "Programa una reunión mensual recurrente en tu calendario con tu hijo para planear los contenidos, revisar ventas digitales y ajustar las estrategias del negocio.",
+      "resources_links": []
+    }
+  }
+] 

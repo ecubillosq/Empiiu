@@ -1,0 +1,664 @@
+[
+    {
+        "id": 0,
+        "module": "INTRO",
+        "stage": 0,
+        "moduleTitle": "Bienvenida al Plan",
+        "color": "bg-purple-600",
+        "lightColor": "bg-purple-50",
+        "textColor": "text-purple-600",
+        "icon": "Rocket",
+        "title": "Inicia tu camino al control",
+        "frontText": "De la intuición a la estructura empresarial real.",
+        "backContent": {
+            "explanation": "Este Plan de Acción está diseñado para transformar tu talento en la cocina en un negocio rentable y organizado. Aprenderás a dominar tus números, definir tu cliente y validar tus productos hoy.",
+            "example": "Imagina que cada desayuno que entregas en Rozo no solo es bonito, sino que te deja una ganancia exacta y calculada para comprar el horno que sueñas sin tocar dinero de tus gastos personales.",
+            "tip": "La disciplina de completar cada pequeña acción es lo que diferencia un pasatiempo de una empresa. Involucra a tu hija en los ejercicios para que ambas tengan la misma visión sobre el negocio.",
+            "action": "Consigue un cuaderno nuevo que será tu 'Bitácora de Sentimientos'. Lee este plan completo y define un horario de 30 minutos al día para ejecutar una sola tarjeta de forma constante y real.",
+            "resources_links": [
+                {
+                    "title": "Mentalidad Emprendedora",
+                    "url": "https://www.youtube.com/watch?v=qr3gePzYzII"
+                }
+            ]
+        }
+    },
+    {
+        "id": 1,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "Diagnóstico de Realidad",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Activity",
+        "title": "El termómetro del negocio",
+        "frontText": "Identifica las fugas de dinero en tu proceso actual.",
+        "backContent": {
+            "explanation": "Identificar dónde se pierde el dinero hoy es vital. Muchas veces vendes sin saber que los insumos subieron de precio, lo que reduce tu ganancia real y te impide crecer de forma segura hoy.",
+            "example": "Si compras harina a cinco mil y mañana cuesta seis mil, pero mantienes el precio del postre igual, estás perdiendo mil pesos de tu bolsillo sin darte cuenta en cada venta que realizas ahora.",
+            "tip": "Guarda todas las facturas de compra en una carpeta física por pequeña que sea la compra. Esto te permitirá comparar precios cada mes y ajustar tus costos de forma rápida para proteger capital.",
+            "action": "Busca las tres últimas facturas de tus compras de insumos. Anota en tu cuaderno el precio unitario de cada ingrediente principal para compararlos con los precios que tenías en tu mente hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 2,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "Diagnóstico de Realidad",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Clock",
+        "title": "Tu tiempo tiene un precio",
+        "frontText": "Calcula cuánto vale una hora de tu trabajo creativo.",
+        "backContent": {
+            "explanation": "Como madre y emprendedora, tu tiempo es el recurso más valioso. Si no incluyes el costo de tu mano de obra en el producto, en realidad estás trabajando gratis y el negocio no será sostenible.",
+            "example": "Si tardas tres horas decorando un desayuno y no cobras por ese tiempo, estás regalando tu talento. Debes definir un valor por hora que sea justo para ti y para el mercado local de tu ciudad.",
+            "tip": "Usa un cronómetro la próxima vez que prepares un pedido. Anota cuánto tardas desde que compras los insumos hasta que entregas el detalle. Te sorprenderá ver el tiempo real que inviertes hoy.",
+            "action": "Define un sueldo mensual básico que te gustaría ganar. Divide ese valor por 160 horas al mes para obtener tu valor por hora. Anota ese número en tu cuaderno para usarlo en tus futuros costos.",
+            "resources_links": [
+                {
+                    "title": "Calculadora de horas EMPIIU",
+                    "url": "https://www.empiiu.com/herramienta-horas-empiiu"
+                }
+            ]
+        }
+    },
+    {
+        "id": 3,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "Diagnóstico de Realidad",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "PackageSearch",
+        "title": "Inventario de herramientas",
+        "frontText": "Mapea con qué recursos cuentas para empezar ahora.",
+        "backContent": {
+            "explanation": "Antes de comprar máquinas nuevas, debemos saber qué tienes disponible en casa. Muchas veces tenemos herramientas que pueden adaptarse para iniciar sin necesidad de invertir más capital.",
+            "example": "Esa batidora manual o el horno de tu estufa son tus primeros activos. Listarlos te permite ver la capacidad de producción que tienes hoy mismo sin tener que endeudarte en equipos industriales.",
+            "tip": "No te detengas por lo que te falta. Muchos grandes negocios de repostería iniciaron con un horno casero. La clave es la calidad del producto y no la complejidad de la máquina al principio.",
+            "action": "Haz una lista de todos los implementos de cocina que ya tienes. Al lado de cada uno, pon un estado: 'Excelente', 'Regular' o 'Necesita Cambio'. Así sabrás qué prioridad tiene tu inversión futura.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 4,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "Diagnóstico de Realidad",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Target",
+        "title": "Análisis de ventas pasadas",
+        "frontText": "¿Qué es lo que más te han pedido hasta ahora?",
+        "backContent": {
+            "explanation": "Revisar qué productos han tenido éxito te da pistas sobre lo que el mercado de Rozo y Palmira prefiere. No adivines qué vender, deja que los pedidos anteriores te guíen hacia lo rentable.",
+            "example": "Si de cada diez pedidos, siete son desayunos sorpresa y tres son postres, tu mayor oportunidad está en los desayunos. Es ahí donde debes enfocar tu estructura inicial para ganar más dinero.",
+            "tip": "Mira tus fotos de WhatsApp y haz memoria. ¿Cuál fue el producto por el que más clientes te preguntaron? Esa es la voz de tu mercado diciéndote qué es lo que realmente valoran de tu talento.",
+            "action": "Revisa tus chats de los últimos tres meses. Cuenta cuántas personas te preguntaron por desayunos y cuántas por tortas. Anota el resultado para identificar tu producto con mayor demanda real.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 5,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "El Corazón del Negocio",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Heart",
+        "title": "Tu propuesta de valor",
+        "frontText": "¿Qué te hace diferente a cualquier otra panadería?",
+        "backContent": {
+            "explanation": "La propuesta de valor es la razón por la que un cliente te elige a ti y no a la competencia. En tu caso, no solo vendes comida, vendes sentimientos y detalles decorados con mucho amor y cuidado.",
+            "example": "Mientras otros entregan un sándwich en bolsa, tú entregas una experiencia decorada que emociona a quien la recibe. Eso es lo que el cliente paga: la emoción y la personalización del detalle.",
+            "tip": "Pregúntale a un cliente fiel por qué te compra a ti. Sus respuestas son tu verdadera propuesta de valor. Usa esas mismas palabras para promocionar tus servicios en el futuro cercano y real.",
+            "action": "Escribe en una frase corta qué es lo que tus clientes sienten cuando reciben uno de tus productos. Esa frase será el alma de tu marca y la base de toda tu comunicación de ventas de ahora.",
+            "resources_links": [
+                {
+                    "title": "Qué es la propuesta de valor",
+                    "url": "https://www.youtube.com/watch?v=46xFqJTJZLM"
+                }
+            ]
+        }
+    },
+    {
+        "id": 6,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "El Corazón del Negocio",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Users",
+        "title": "Segmentación de clientes",
+        "frontText": "¿A quién le resuelves la vida con tus detalles?",
+        "backContent": {
+            "explanation": "No todos son tus clientes. Debes enfocarte en personas que valoran el detalle y tienen la capacidad de pago. Tratar de venderle a todo el mundo hará que termines bajando tus precios siempre.",
+            "example": "Un cliente ideal es alguien que trabaja lejos de su familia y quiere enviar un regalo especial a Rozo. Esa persona valora la confianza y la puntualidad más que el precio más bajo del mercado.",
+            "tip": "Describe a tu mejor cliente: ¿Dónde vive? ¿Qué edad tiene? ¿Por qué compra detalles? Al entenderlo, podrás crear promociones que realmente le interesen y le motiven a comprarte mucho más.",
+            "action": "Dibuja un círculo y ponle el nombre de tu cliente ideal. Alrededor escribe tres problemas que esa persona tiene (ejemplo: falta de tiempo) y cómo tu negocio le soluciona esos problemas hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 7,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "El Corazón del Negocio",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Truck",
+        "title": "Canales de entrega y relación",
+        "frontText": "¿Cómo llega tu producto y tu mensaje al cliente?",
+        "backContent": {
+            "explanation": "Los canales son los puentes entre tú y el cliente. Debes definir cómo te encuentran, cómo te piden y cómo reciben el producto para que la experiencia sea perfecta de principio a fin ahora.",
+            "example": "Si el cliente te contacta por WhatsApp pero el domicilio llega tarde o el empaque se daña, el canal falló. Necesitamos canales seguros que protejan la calidad de tu trabajo artístico y manual.",
+            "tip": "Prueba la ruta de entrega tú misma. ¿El producto llega estable? ¿El empaque resiste el calor de la zona? Ajustar el canal de entrega es tan importante como la receta misma del postre o pan.",
+            "action": "Haz una lista de los pasos que sigue un cliente desde que ve tu foto hasta que se come el postre. Identifica en qué paso podrías mejorar la comunicación para que sea más rápida y profesional.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 8,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "El Corazón del Negocio",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "Handshake",
+        "title": "Alianzas y recursos clave",
+        "frontText": "¿Quiénes son tus aliados estratégicos en la zona?",
+        "backContent": {
+            "explanation": "Un negocio no crece solo. Necesitas proveedores confiables y aliados que te ayuden a llegar a más personas. Identificar quién te rodea en Rozo es el primer paso para fortalecer tu estructura.",
+            "example": "El señor que vende frutas frescas o la tienda de empaques son tus aliados. Tener una buena relación con ellos te garantiza mejores precios y prioridad cuando necesites insumos de urgencia hoy.",
+            "tip": "Busca negocios que no sean competencia pero tengan tus mismos clientes, como una floristería. Podrían recomendarse mutuamente y así ambos crecen sin gastar dinero extra en publicidad digital.",
+            "action": "Anota los nombres de tres negocios locales con los que podrías hacer una alianza sencilla. Visítalos esta semana y preséntate como la dueña de 'Sentimientos' para iniciar una relación comercial.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 9,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Diseño del MVP",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "Star",
+        "title": "Selección del producto estrella",
+        "frontText": "Elige un solo modelo para validar tu nuevo negocio.",
+        "backContent": {
+            "explanation": "El Producto Mínimo Viable (MVP) es la versión más simple de tu oferta que te permite probar si es negocio. No intentes lanzar todo un catálogo; enfócate en un solo producto que sea excelente.",
+            "example": "Si eliges el 'Desayuno Clásico', ese será tu MVP. No ofrecerás variaciones locas todavía. El objetivo es que ese modelo específico sea perfecto en sabor, costo y tiempo de preparación hoy.",
+            "tip": "Elige el producto que más te guste hacer y que use ingredientes fáciles de conseguir. Esto reduce tu estrés inicial y te permite enfocarte en aprender a gestionar el negocio y no solo la cocina.",
+            "action": "Escribe en tu cuaderno el nombre del producto que será tu MVP. Describe qué incluye exactamente (ejemplo: jugo, sándwich, fruta y caja decorada). Este será tu único foco por los próximos días.",
+            "resources_links": [
+                {
+                    "title": "Qué es un MVP y para qué sirve",
+                    "url": "https://www.youtube.com/shorts/854fabkeI8Y"
+                }
+            ]
+        }
+    },
+    {
+        "id": 10,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Diseño del MVP",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "ClipboardList",
+        "title": "La receta estándar",
+        "frontText": "Estandariza los ingredientes de tu producto MVP.",
+        "backContent": {
+            "explanation": "Para que el negocio sea rentable, el producto debe saber igual siempre. Estandarizar significa que siempre usas la misma cantidad de cada ingrediente, evitando desperdicios y costos variables.",
+            "example": "Si un día pones dos tajadas de queso y otro día tres, tu costo cambia y tu ganancia desaparece. Una receta estándar te asegura que siempre ganes lo mismo en cada venta que realices ahora.",
+            "tip": "Usa una gramera o tazas medidoras. Cocinar 'al ojo' es el enemigo de las finanzas sanas. La precisión en la cocina es la que garantiza la precisión en tu billetera y en el sabor de tu marca.",
+            "action": "Prepara tu producto MVP y pesa cada ingrediente que uses. Anota las cantidades exactas en gramos o unidades en tu bitácora. Esta será tu ficha técnica oficial para producir siempre igual.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 11,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Diseño del MVP",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "Box",
+        "title": "Empaque y presentación",
+        "frontText": "Viste tu producto para enamorar a primera vista.",
+        "backContent": {
+            "explanation": "En los detalles sorpresa, el empaque es el 50% del valor percibido. Un buen empaque protege el producto y comunica que eres una profesional, permitiéndote cobrar un precio más alto con orgullo.",
+            "example": "Una caja de cartón limpia con un lazo bien puesto y una nota escrita a mano eleva el valor de un simple sándwich. El cliente siente que está pagando por algo exclusivo y hecho con dedicación.",
+            "tip": "Busca empaques que sean económicos pero bonitos. A veces un papel seda de color o una cinta diferente hacen que todo se vea más lujoso sin gastar mucho dinero extra en materiales costosos.",
+            "action": "Toma una foto de tu producto MVP con el empaque que tienes hoy. Identifica un solo detalle que podrías agregar para que se vea más profesional (ejemplo: una tarjeta con tu logo escrito).",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 12,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Diseño del MVP",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "SearchCheck",
+        "title": "Pruebas de sabor y calidad",
+        "frontText": "Valida tu MVP con personas reales de tu entorno.",
+        "backContent": {
+            "explanation": "Antes de vender, necesitamos opiniones honestas. Probar el producto con otros te ayuda a ajustar el sabor o la presentación antes de lanzarlo al mercado y arriesgar tu reputación como chef hoy.",
+            "example": "Dale a probar tu postre o desayuno a un vecino y pídele que sea sincero. ¿Está muy dulce? ¿Llegó frío? Esas críticas son regalos que te permiten mejorar antes de que un cliente real las note.",
+            "tip": "No te ofendas por los comentarios negativos. Úsalos para pulir tu diamante. Es mejor corregir un error con un amigo que con un cliente que pagó y podría darte una mala fama en todo Rozo.",
+            "action": "Entrega una muestra de tu MVP a una persona que no sea de tu familia. Pídele que califique del 1 al 10 el sabor y la presentación. Anota sus sugerencias y haz un ajuste inmediato al producto.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 13,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Arquitectura de Costos",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "Calculator",
+        "title": "Costos directos de insumos",
+        "frontText": "Suma hasta el último peso que gastas en comida.",
+        "backContent": {
+            "explanation": "Los costos directos son todo lo que se 'va' en el producto: pan, huevos, frutas, empaques. Debes saber exactamente cuánto cuesta producir una sola unidad de tu MVP para no perder dinero hoy.",
+            "example": "Si el paquete de pan trae 10 tajadas y cuesta 5.000, cada tajada cuesta 500 pesos. Debes sumar el costo de cada tajada que pongas en el desayuno para tener un valor real y no una suposición.",
+            "tip": "Usa una calculadora siempre. No confíes en las cuentas mentales porque solemos olvidar los pequeños gastos que, sumados, son los que se comen toda la ganancia del negocio al final del mes.",
+            "action": "Calcula el costo total de los insumos de tu MVP usando tu receta estándar. Suma el valor de cada ingrediente y material de empaque. Anota el valor total que te cuesta producir una unidad.",
+            "resources_links": [
+                {
+                    "title": "Cómo costear tus recetas",
+                    "url": "https://www.youtube.com/watch?v=rM3yPnR17no"
+                }
+            ]
+        }
+    },
+    {
+        "id": 14,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Arquitectura de Costos",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "Droplets",
+        "title": "Costos indirectos (Gas/Luz)",
+        "frontText": "No olvides los gastos que no se ven a simple vista.",
+        "backContent": {
+            "explanation": "Cocinar consume gas, agua y luz. Aunque uses los de tu casa, el negocio debe pagar su parte. Si no los incluyes, tu casa estará subsidiando al negocio y nunca verás dinero real para crecer.",
+            "example": "Aunque es difícil medir exactamente el gas de un postre, puedes asignar un valor fijo por cada vez que uses el horno. Por ejemplo, mil pesos por horneada para cubrir el gasto de energía y gas.",
+            "tip": "Asignar un 10% adicional al costo de insumos para cubrir estos gastos es una forma fácil de empezar si no tienes medidores. Lo importante es que ese dinero se guarde para pagar los servicios.",
+            "action": "Suma un valor estimado de mil quinientos pesos a tu costo por unidad para cubrir gas y servicios. Ajusta este valor según cuánto tiempo uses la estufa u horno para preparar tu producto MVP.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 15,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Arquitectura de Costos",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "Coins",
+        "title": "Tu sueldo y mano de obra",
+        "frontText": "Págate a ti misma por el trabajo realizado.",
+        "backContent": {
+            "explanation": "El error más grande es pensar que la ganancia es tu sueldo. Debes cobrar por el tiempo que pasas cocinando y decorando. Si el negocio no puede pagar tu tiempo, entonces no es un negocio real.",
+            "example": "Si preparar un MVP te toma dos horas y tu valor hora es de cinco mil pesos, debes sumar diez mil pesos al costo del producto. Ese es tu pago por trabajar, independiente de la ganancia final.",
+            "tip": "Separar tu sueldo de la utilidad del negocio te permitirá tener dinero para tus gastos personales sin descapitalizar la empresa. Esto te dará mucha paz mental y orden financiero de ahora en más.",
+            "action": "Multiplica el tiempo que tardas haciendo un MVP por tu valor hora definido en el módulo 1. Suma ese resultado al costo total del producto. Ahora ya tienes el costo real de producción completo.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 16,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Arquitectura de Costos",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "Tag",
+        "title": "Definición del precio final",
+        "frontText": "¿A cuánto debes vender para ganar dinero real?",
+        "backContent": {
+            "explanation": "El precio de venta es el costo total más el margen de utilidad. La utilidad es lo que le queda al negocio para crecer, comprar máquinas y ahorrar. Nunca vendas por debajo de tu costo total.",
+            "example": "Si producir tu MVP cuesta treinta mil pesos (incluyendo tu sueldo) y quieres ganar el 30% para el negocio, debes venderlo a cuarenta mil. Así el negocio crece y tú ya recibiste tu sueldo justo.",
+            "tip": "Compara tu precio final con la competencia en Palmira. Si estás muy por encima, revisa tus costos. Si estás muy por debajo, sube el precio con confianza resaltando tu valor y calidad artística.",
+            "action": "Toma el costo real del MVP y súmale un 30% de utilidad. Ese será tu nuevo precio de venta. Escríbelo en grande en tu cuaderno y comprométete a no venderlo por menos de ese valor desde hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 17,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "Sistemas de Control",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "Table",
+        "title": "Inventario de insumos",
+        "frontText": "Controla lo que entra y sale de tu alacena.",
+        "backContent": {
+            "explanation": "El inventario es dinero en forma de comida. Si no controlas cuánto tienes, terminarás comprando de más o perdiendo ventas por falta de ingredientes. El orden en la despensa es orden en la caja.",
+            "example": "Saber que tienes exactamente tres cajas para desayunos te permite aceptar solo tres pedidos más. Si no lo sabes y vendes cuatro, quedarás mal con un cliente y dañarás tu reputación en la zona.",
+            "tip": "Separa los ingredientes del negocio de los de tu casa. No uses la leche de los niños para los postres del negocio. Tener estantes separados ayuda a que las cuentas siempre cuadren al final.",
+            "action": "Cuenta cuántas unidades de empaques y productos no perecederos tienes hoy. Anótalos en una lista simple. Cada vez que uses uno, táchalo para saber siempre qué te hace falta comprar pronto.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 18,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "Sistemas de Control",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "ArrowUpCircle",
+        "title": "Registro diario de ingresos",
+        "frontText": "Anota cada peso que entra al negocio hoy.",
+        "backContent": {
+            "explanation": "Sin un registro de ingresos, no sabes cuánto vendes realmente al mes. Anotar cada venta te permite ver el crecimiento del negocio y te motiva al ver que tu esfuerzo se traduce en dinero real.",
+            "example": "Incluso si te pagan por Nequi o en efectivo, anótalo. Al final de la semana podrás ver cuál fue tu mejor día de ventas y entender el comportamiento de tus clientes en Rozo y sus alrededores.",
+            "tip": "Usa una libreta pequeña o una hoja pegada en la nevera. Lo importante no es la tecnología, sino la constancia de anotar cada ingreso apenas ocurra para que no se te olvide ningún detalle hoy.",
+            "action": "Dibuja una tabla con tres columnas: 'Fecha', 'Producto' y 'Valor'. Desde hoy, anota cada venta que realices. No importa si es pequeña, cada peso cuenta para tu meta final de tener tu local.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 19,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "Sistemas de Control",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "ArrowDownCircle",
+        "title": "Registro de egresos y gastos",
+        "frontText": "Lleva la cuenta de todo lo que sale de tu caja.",
+        "backContent": {
+            "explanation": "Anotar los gastos es la única forma de no 'comerse' el capital. Si sacas dinero del negocio para comprar pan para la casa sin anotarlo, el negocio nunca tendrá para reinvertir en el nuevo horno.",
+            "example": "Si compraste una cinta de tres mil pesos, anótalo como egreso. Al final del mes, restarás todos estos gastos de tus ingresos para conocer tu utilidad real y saber cuánto dinero te queda limpio.",
+            "tip": "Pide siempre recibos, aunque sean de la tienda de la esquina. Si no te dan, anota tú misma el valor en un papel. El control de los gastos pequeños es lo que construye las grandes empresas hoy.",
+            "action": "En otra hoja de tu cuaderno, crea la tabla de 'Egresos'. Anota cualquier compra que hagas para el negocio hoy, por pequeña que sea. Mantén este hábito diariamente para tener claridad financiera.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 20,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "Sistemas de Control",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "Scale",
+        "title": "El balance semanal",
+        "frontText": "Revisa tus números para tomar mejores decisiones.",
+        "backContent": {
+            "explanation": "Una vez por semana debes sentarte a ver si ganaste o perdiste. El balance te dice si tus precios están bien o si estás gastando demasiado en insumos. Es el momento de la verdad del negocio.",
+            "example": "Ingresos (100.000) menos Egresos (60.000) igual a Saldo (40.000). Si el saldo es positivo, vas por buen camino. Si es negativo, algo está fallando en tu estructura y debemos ajustarlo de inmediato.",
+            "tip": "Haz el balance los domingos por la tarde con tu hija. Es un excelente ejercicio para que ella aprenda el valor del dinero y tú tengas claridad antes de empezar una nueva semana de producción real.",
+            "action": "Suma tus ingresos y resta tus egresos de esta semana. ¿Cuánto dinero te quedó? Anota ese valor y compáralo con tu meta de ahorro mensual. La claridad te dará el impulso para seguir creciendo.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 21,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "Digitalización y Pedidos",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "MessageSquare",
+        "title": "Perfil de WhatsApp Business",
+        "frontText": "Transforma tu chat en una vitrina profesional.",
+        "backContent": {
+            "explanation": "WhatsApp Business es la herramienta gratuita perfecta para emprendedoras. Te permite separar tus chats personales de los del negocio y dar una imagen de confianza y seriedad a tus clientes hoy.",
+            "example": "Al poner tu horario de atención y ubicación en el perfil, el cliente sabe cuándo esperar una respuesta. Esto evita que te sientas abrumada contestando mensajes a medianoche en tu tiempo libre.",
+            "tip": "Usa una foto de perfil donde se vea tu mejor producto o un logo sencillo. Evita fotos personales para el número del negocio; esto ayuda a que te vean como una empresa seria y no solo un favor.",
+            "action": "Descarga WhatsApp Business y configura tu perfil con el nombre 'Sentimientos'. Añade tu horario de atención y una descripción corta que incluya tu propuesta de valor definida en el módulo 2.",
+            "resources_links": [
+                {
+                    "title": "Configura tu WhatsApp Business",
+                    "url": "https://www.youtube.com/watch?v=m3R-tncB28Y"
+                }
+            ]
+        }
+    },
+    {
+        "id": 22,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "Digitalización y Pedidos",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "Layout",
+        "title": "Catálogo de productos",
+        "frontText": "Muestra tus creaciones con orden y claridad.",
+        "backContent": {
+            "explanation": "Un catálogo digital ahorra tiempo. En lugar de explicar mil veces qué vendes y a qué precio, solo envías el catálogo. El cliente puede ver las fotos y elegir lo que desea de forma independiente.",
+            "example": "Sube la foto de tu MVP con su descripción y el precio que calculamos. Así, cuando alguien pregunte '¿qué vendes?', con un solo clic el cliente tendrá toda la información necesaria para comprarte.",
+            "tip": "Toma las fotos con luz natural, cerca de una ventana. No necesitas una cámara profesional, solo que el producto se vea limpio y provocativo. La buena luz hace que cualquier comida se vea mejor.",
+            "action": "Sube al menos tres productos a tu catálogo de WhatsApp Business. Incluye una descripción clara y el precio de venta final. Pide a un amigo que revise si se entiende bien la información hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 23,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "Digitalización y Pedidos",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "Zap",
+        "title": "Mensajes y respuestas rápidas",
+        "frontText": "Atiende a tus clientes en segundos sin estrés.",
+        "backContent": {
+            "explanation": "Las respuestas rápidas son textos guardados para preguntas frecuentes. Esto te permite ser profesional y ágil incluso si estás con las manos en la masa o decorando un pedido urgente en la cocina.",
+            "example": "Crea una respuesta rápida para '¿Cómo hago el pago?' que incluya tus datos de Nequi o cuenta bancaria. Con solo escribir una palabra clave, el mensaje se envía completo y sin errores de dedos.",
+            "tip": "Sé amable pero directa en tus mensajes. Un saludo cordial y la información clara generan mucha confianza. El cliente siente que está tratando con alguien que sabe lo que hace y es organizada.",
+            "action": "Configura un 'Mensaje de Bienvenida' automático en WhatsApp Business. Debe saludar al cliente y decirle que pronto le atenderás. Esto reduce la ansiedad del cliente mientras tú terminas tu labor.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 24,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "Digitalización y Pedidos",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "FileText",
+        "title": "Formato de toma de pedido",
+        "frontText": "Evita errores anotando toda la información vital.",
+        "backContent": {
+            "explanation": "Olvidar una dirección o un mensaje de tarjeta daña la experiencia del cliente. Tener un formato estándar para tomar pedidos asegura que no se te escape ningún detalle importante para la entrega.",
+            "example": "Pide siempre: Nombre de quien recibe, dirección exacta, fecha y hora de entrega, y el mensaje para la tarjeta. Tener esto por escrito te permite revisar antes de salir y evitar vueltas innecesarias.",
+            "tip": "Copia este formato en un mensaje guardado y envíalo cada vez que un cliente diga 'quiero comprar'. Así el cliente llena los datos y tú solo tienes que guardarlos y empezar a producir tranquila.",
+            "action": "Escribe en tu cuaderno el formato ideal de pedido. Pásalo a una respuesta rápida de WhatsApp para que cada vez que cierres una venta, el cliente te dé la información completa y organizada hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 25,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Identidad de Marca",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "Type",
+        "title": "El nombre: Sentimientos",
+        "frontText": "Dale personalidad y coherencia a tu marca hoy.",
+        "backContent": {
+            "explanation": "Un nombre no es solo una palabra, es la promesa de lo que el cliente va a sentir. 'Sentimientos' es un nombre poderoso porque conecta con la emoción de dar un regalo especial y hecho a mano.",
+            "example": "Usa el nombre siempre igual: 'Sentimientos, lo hace por ti'. La repetición hace que la gente de Rozo te reconozca y te recomiende por tu nombre comercial y no solo como 'la señora que cocina'.",
+            "tip": "Asegúrate de que el nombre sea fácil de leer en tus empaques. No uses letras muy complicadas. La claridad ayuda a que tu marca se grabe en la mente de tus clientes de forma natural y rápida.",
+            "action": "Escribe tu nombre de marca en una hoja con la letra que más te guste. Ese será el estilo que usaremos para tus etiquetas. Define si quieres usar un color especial que represente tu estilo hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 26,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Identidad de Marca",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "Palette",
+        "title": "Creación del logo básico",
+        "frontText": "Diseña una imagen que represente tu calidad hoy.",
+        "backContent": {
+            "explanation": "Un logo sencillo te hace ver profesional. No necesitas ser diseñadora para tener una imagen bonita. Hoy existen herramientas gratuitas que te permiten crear algo elegante en pocos minutos ahora.",
+            "example": "Un logo puede ser simplemente el nombre 'Sentimientos' con un icono de un corazón o un batidor. Lo importante es que lo uses en todas partes para generar una imagen uniforme y profesional siempre.",
+            "tip": "Pide ayuda a Mayra para usar Canva. Es muy fácil y tienen plantillas listas para repostería. Elijan una que se vea limpia y que les guste a ambas para que represente la esencia de su trabajo hoy.",
+            "action": "Entra a Canva y busca 'Logo Bakery'. Elige una plantilla, cámbiale el nombre a 'Sentimientos' y guarda la imagen en tu celular. Úsala como foto de perfil en tu WhatsApp Business desde hoy mismo.",
+            "resources_links": [
+                {
+                    "title": "Diseña tu logo en Canva",
+                    "url": "https://www.youtube.com/watch?v=5Onr532nASc"
+                }
+            ]
+        }
+    },
+    {
+        "id": 27,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Identidad de Marca",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "Printer",
+        "title": "Etiquetas personalizadas",
+        "frontText": "Ponle tu firma a cada producto que entregues.",
+        "backContent": {
+            "explanation": "Las etiquetas son tu vendedor silencioso. Cuando alguien ve tu producto en una fiesta o en una casa, la etiqueta le dice quién lo hizo y cómo contactarte para pedir el suyo. Es publicidad gratuita.",
+            "example": "Una pequeña tarjeta colgada con una cabuya o un sticker en la tapa del postre hace que todo se vea más costoso y cuidado. Es el toque final que cierra la experiencia de marca con mucha elegancia.",
+            "tip": "Puedes imprimir tus propios stickers en una papelería local o incluso escribirlos a mano con buena letra al principio. Lo que importa es que tu nombre esté presente en cada entrega que realices.",
+            "action": "Dibuja cómo se vería tu etiqueta ideal. Incluye tu logo y tu número de WhatsApp. Esta semana, intenta poner una etiqueta hecha por ti en cada pedido que entregues para probar la reacción.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 28,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Identidad de Marca",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "Speech",
+        "title": "Storytelling de la marca",
+        "frontText": "Cuenta tu historia para conectar con el cliente.",
+        "backContent": {
+            "explanation": "A la gente le encanta comprarle a personas reales con historias reales. Contar que eres una madre emprendedora que cocina con amor crea una conexión emocional que ninguna cadena grande puede igualar.",
+            "example": "En tus estados de WhatsApp, muestra un poco del proceso, de cómo decoras o de tu hija ayudándote. Eso humaniza la marca y hace que los clientes quieran apoyarte y comprarte con mucho más gusto.",
+            "tip": "No tengas miedo de mostrarte. Tu esfuerzo es tu mayor valor. Ser auténtica es la mejor estrategia de marketing que puedes usar para ganar la confianza de tus vecinos en Rozo y Palmira ahora.",
+            "action": "Escribe una breve historia de 3 frases sobre por qué iniciaste 'Sentimientos'. Publica esta historia en tus estados de WhatsApp hoy junto con una foto de tu producto favorito para conectar.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 29,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Plan de Crecimiento Seguro",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "PiggyBank",
+        "title": "Meta de ahorro para equipo",
+        "frontText": "Ahorra con propósito para comprar tu nuevo horno.",
+        "backContent": {
+            "explanation": "El local y las máquinas se compran con la utilidad del negocio, no con deudas peligrosas. Tener una meta clara te permite ahorrar moneda a moneda de cada venta para alcanzar tus sueños reales.",
+            "example": "Si el horno que quieres cuesta un millón de pesos y ahorras diez mil por cada pedido, en cien pedidos lo habrás logrado. Tener esta claridad te quita la ansiedad de no saber cuándo lo comprarás.",
+            "tip": "Usa una alcancía o una cuenta aparte solo para este ahorro. No toques ese dinero por nada del mundo. Ver cómo crece ese ahorro te dará la fuerza para seguir adelante en los días más difíciles.",
+            "action": "Averigua hoy el precio exacto del horno o la batidora que más necesitas. Anótalo en tu cuaderno y calcula cuántas ventas de tu MVP necesitas realizar para poder comprarlo con tus ahorros propios.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 30,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Plan de Crecimiento Seguro",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "RotateCw",
+        "title": "Reinversión de utilidades",
+        "frontText": "Haz que tu dinero trabaje para hacer crecer el negocio.",
+        "backContent": {
+            "explanation": "La utilidad es el alimento del negocio. Si te gastas toda la utilidad en gastos de la casa, el negocio se estancará. Debes definir qué porcentaje se queda en la empresa para comprar más insumos hoy.",
+            "example": "Si ganaste cien mil pesos, deja treinta mil para comprar mejores empaques o probar una receta nueva. Reinvertir pequeñas sumas de forma constante es lo que hace que un negocio pequeño se vuelva grande.",
+            "tip": "Trata al negocio como una persona aparte. Él necesita comer para crecer, y su comida es el dinero de la utilidad. Si lo cuidas hoy, en el futuro él cuidará de ti y de tu familia con creces.",
+            "action": "Define que el 20% de tu utilidad semanal se quedará siempre en el negocio para reinversión. Empieza hoy mismo guardando ese porcentaje de tu última venta en un sobre exclusivo para la empresa.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 31,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Plan de Crecimiento Seguro",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "FileCheck",
+        "title": "Formalización paso a paso",
+        "frontText": "Prepárate para ser una empresa legal y formal.",
+        "backContent": {
+            "explanation": "La formalización te abre puertas a mejores clientes y préstamos bancarios. No tienes que hacerlo todo hoy, pero sí conocer los pasos para que en el futuro tu marca esté registrada y protegida.",
+            "example": "Tener el RUT o registrar tu nombre en Cámara de Comercio te da una identidad legal. Esto te permite venderle a empresas grandes que necesitan factura, ampliando mucho tu mercado potencial ahora.",
+            "tip": "Busca asesoría gratuita en la Cámara de Comercio de tu ciudad. Tienen programas para emprendedoras como tú que te guiarán sin costo. La información es poder para crecer de forma segura y legal.",
+            "action": "Investiga qué documentos necesitas para sacar el RUT como persona natural. Es un trámite gratuito y es el primer paso para que 'Sentimientos' sea reconocida legalmente en todo el país pronto.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 32,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Plan de Crecimiento Seguro",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "Flag",
+        "title": "Visión a 12 meses",
+        "frontText": "Dibuja el futuro de Sentimientos con claridad.",
+        "backContent": {
+            "explanation": "Tener una visión a largo plazo te ayuda a no rendirte ante los problemas diarios. ¿Dónde quieres que esté tu negocio en un año? Dibujar ese futuro te da la dirección necesaria para cada paso hoy.",
+            "example": "En un año, podrías tener tu propio punto físico en Rozo, ser la proveedora líder de postres en Palmira y haber terminado tu curso de pastelería profesional. Todo inicia con la visión de hoy.",
+            "tip": "Escribe tus metas en presente, como si ya estuvieran pasando. Esto programa tu mente para buscar las oportunidades necesarias para hacerlas realidad. Cree en tu talento porque es real y valioso.",
+            "action": "Escribe una carta a ti misma fechada en un año. Describe cómo es tu negocio, cuántos clientes tienes y qué equipos has comprado. Lee esta carta cada vez que necesites recordar tu propósito hoy.",
+            "resources_links": []
+     }
+    }
+]

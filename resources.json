@@ -1,0 +1,355 @@
+[
+    {
+        "title": "Mapa de procesos",
+        "description": "El mapa de procesos es una técnica utilizada para planificar visualmente los flujos de trabajo y procesos",
+        "url": "https://asana.com/es/resources/process-mapping",
+        "categories": ["marketing", "gestión de proyectos", "planeación y organziación"],
+        "type": "artículo"
+    },
+    {
+        "title": "Qué es la voz de marca y 7 consejos para desarrollarla",
+        "description": "La voz de la marca es la manera distintiva en que tu marca se comunica y se presenta públicamente",
+        "url": "https://asana.com/es/resources/brand-voice",
+        "categories": ["marketing", "creación de marca"],
+        "type": "artículo"
+    },
+    {
+        "title": "Una guía práctica para usar Claude para crear contenido en 2025",
+        "description": "Calude, es una herramienta muy útil para escribir, buscar información e incluso programar, por lo que muchos profesionales de contenidos la tienen en su arsenal.",
+        "url": "https://www.eesel.ai/es/blog/using-claude-to-create-content",
+        "categories": ["marketing", "IA", "automatización"],
+        "type": "artículo"
+    },
+    {
+        "title": "Diseño de reportes en Canva",
+        "description": "La clave para crear un reporte atractivo es presentar la información de forma clara y concisa.",
+        "url": "https://www.canva.com/es_co/crear/reportes/",
+        "categories": ["marketing", "diseño", "analísis"],
+        "type": "artículo"
+    },
+  {
+        "title": "Metodología de ingeniería de prompts avanzada para líderes, emprendedores y dueños de negocio",
+        "description": "La ingeniería de prompts avanzada es la diferencia entre usar ChatGPT como un buscador genérico o dirigirlo con la precisión de quien entiende exactamente qué necesita de la inteligencia artificial. ",
+        "url": "https://vilmanunez.com/ultra-prompts-metodologia-de-ingenieria-de-prompts-avanzada-para-lideres-emprendedores-y-duenos-de-negocio/",
+        "categories": ["IA", "marketing", "prompts"],
+        "type": "artículo"
+    },
+    {
+        "title": "Humanizar contenidos generados por IA",
+        "description": "Humaniza texto generado por IA fácilmente con nuestro humanizador gratuito, logrando resultados naturales y auténticos.",
+        "url": "https://www.zerogpt.com/es/ai-humanizer",
+        "categories": ["IA", "marketing", "prompts"],
+        "type": "herramienta"
+    },
+    {
+        "title": "Técnica para mejorar la productividad",
+        "description": "La idea es identificar todas las tareas que tienes que hacer, y luego ir planificando cada semana aquello que quieres completar, y cada día tomas una tarea que será completada.",
+        "url": "https://www.youtube.com/shorts/ZenvyoQw2rk",
+        "categories": ["kanban", "gestión de proyectos", "agile"],
+        "type": "video"
+    },
+    {
+        "title": "Cómo escalar una empresa de servicios",
+        "description": "Identicar 5 factores que pueden que una empresa de servicios escale",
+        "url": "https://www.youtube.com/watch?v=8703v_jHXCQ",
+        "categories": ["escalabilidad", "gestión de proyectos", "emprendimiento"],
+        "type": "video"
+        },
+        {
+        "title": "Añadir varias rutas a Google Maps",
+        "description": "Como hacer una ruta con varios puntos",
+        "url": "https://www.youtube.com/shorts/ypxBuWwPwqg",
+        "categories": ["marketing", "gestión de proyectos", "rutas y mapas"],
+        "type": "video"
+        },
+        {
+        "title": "Calcular precio de venta de un producto",
+        "description": "Como calcular los precios de venta",
+        "url": "https://www.youtube.com/watch?v=9baGsfK1T2w",
+        "categories": ["marketing", "finanzas", "ventas"],
+        "type": "video"
+        },
+        {
+        "title": "Whatsapp Business para un negocio",
+        "description": "Como usar Whatsapp Business en tu negocio",
+        "url": "https://www.youtube.com/watch?v=el4-NbSwhhs",
+        "categories": ["marketing", "finanzas", "ventas"],
+        "type": "video"
+        }, 
+        {
+        "title": "Tutorial Google Forms",
+        "description": "Uso de Google forms",
+        "url": "https://www.youtube.com/watch?v=LeGf66M-r60",
+        "categories": ["marketing", "finanzas", "ventas"],
+        "type": "video"
+        },
+        {
+        "title": "Mentalidad emprendedora",
+        "description": "Mentalidad emprendedora",
+        "url": "https://www.youtube.com/watch?v=qr3gePzYzII",
+        "categories": ["marketing", "finanzas", "ventas"],
+        "type": "video"
+        },
+        {
+        "title": "Calculadora de horas",
+        "description": "Aprender a calcular la hora de trabajo si eres independiente o freelancer",
+        "url": "https://www.empiiu.com/herramienta-horas-empiiu",
+        "categories": ["marketing", "finanzas", "ventas"],
+        "type": "Herramienta"
+        },
+        {
+        "title": "Propuesta de valor",
+        "description": "Esto debes saber de la propuesta de valor",
+        "url": "https://www.instagram.com/p/DVgjhf_EpAc/",
+        "categories": ["marketing", "publicidad", "metodologías"],
+        "type": "video"
+        },
+        {
+        "title": "Qué es la propuesta de valor",
+        "description": "Qué es la propuesta de valor",
+        "url": "https://www.youtube.com/watch?v=46xFqJTJZLM",
+        "categories": ["marketing", "publicidad", "metodologías"],
+        "type": "video"
+        },
+        {
+        "title": "Qué es un MVP",
+        "description": "Qué es y por qué es importante un MVP - Producto mínimo viable",
+        "url": "https://www.youtube.com/shorts/854fabkeI8Y",
+        "categories": ["marketing", "publicidad", "metodologías"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo costear recetas",
+        "description": "Formulación y explicación para sacar costos a recetas",
+        "url": "https://www.youtube.com/watch?v=rM3yPnR17no",
+        "categories": ["marketing", "publicidad", "ventas", "finanzas"],
+        "type": "video"
+        },
+        {
+        "title": "Configurar Whatsapp Business",
+        "description": "Tutorial de como configurar whatsapp business",
+        "url": "https://www.youtube.com/watch?v=m3R-tncB28Y",
+        "categories": ["marketing", "publicidad", "ventas", "whatsapp"],
+        "type": "video"
+        },
+        {
+        "title": "Tutorial diseño de logo en Canva",
+        "description": "Tutorial cómo diseñar un logo con IA en canva",
+        "url": "https://www.youtube.com/watch?v=5Onr532nASc",
+        "categories": ["marketing", "publicidad", "canva", "diseño"],
+        "type": "video"
+        },
+        {
+        "title": "Todos necesitan un código de honor",
+        "description": "Ante la falta de reglas, cada persona crea las suyas. Desarrolle una lista ética de reglas para asegurar el éxito.",
+        "url": "https://www.entrepreneur.com/growing-a-business/every-team-needs-a-code-of-honor/311403",
+        "categories": ["marketing", "empresa", "emprender"],
+        "type": "artículo"
+        },
+        {
+        "title": "Cómo hacer un PLAN DE CARRERA",
+        "description": "Haz que tus trabajadores quieran trabajar en tu empresa",
+        "url": "https://www.youtube.com/watch?v=NPFI1gh3bjI",
+        "categories": ["marketing", "empresa", "emprender"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo delegar eficazmente",
+        "description": "Cómo delegar eficazmente: 10 consejos para gerentes",
+        "url": "https://asana.com/es/resources/how-to-delegate",
+        "categories": ["marketing", "empresa", "emprender"],
+        "type": "video"
+        },
+        {
+        "title": "Crea tu propio avatar con inteligencia artificial - HeyGen tutorial",
+        "description": "Crea tu propio avatar con inteligencia artificial",
+        "url": "https://www.google.com/search?q=Tutorial%3A+C%C3%B3mo+usar+HeyGen+para+tu+marca&oq=Tutorial%3A+C%C3%B3mo+usar+HeyGen+para+tu+marca&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQRRg60gEHNDgyajBqOagCBrACAfEFnCfiiWXtAFc&sourceid=chrome&ie=UTF-8#fpstate=ive&vld=cid:16d15694,vid:gVJmq8gAtOE,st:0",
+        "categories": ["marketing", "IA", "contenido"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo escalar un negocio de comida",
+        "description": "Cómo escalar un negocio de comida",
+        "url": "https://www.tiktok.com/@menthaculinary/video/7530426978579549445",
+        "categories": ["marketing", "escalabilidad", "empresa"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo escalar un negocio de comida",
+        "description": "Cómo escalar un negocio de comida",
+        "url": "https://www.tiktok.com/@menthaculinary/video/7530426978579549445",
+        "categories": ["marketing", "escalabilidad", "empresa"],
+        "type": "video"
+        },
+        {
+        "title": "Qué es un plan de acción",
+        "description": "Cómo crear un plan de acción eficaz",
+        "url": "https://asana.com/es/resources/action-plan",
+        "categories": ["marketing", "negocios", "empresa"],
+        "type": "artículo"
+        },
+        {
+        "title": "Cómo hacer un inventario en el negocio",
+        "description": "Cómo Hacer un SISTEMA de INVENTARIO de entradas salidas y control de stock",
+        "url": "https://www.youtube.com/watch?v=E91nhVsCv3c",
+        "categories": ["marketing", "negocios", "finanzas", "ventas"],
+        "type": "video"
+        },
+        {
+        "title": "La importancia de delegar para el crecimiento empresarial",
+        "description": "La importancia de delegar para el crecimiento empresarial",
+        "url": "https://anatrenza.com/importancia-delegar-crecimiento-empresarial/",
+        "categories": ["marketing", "negocios", "emprender", "ventas"],
+        "type": "artículo"
+        },
+        {
+        "title": "La identidad se forma de relatos y hoy también de publicidad",
+        "description": "La identidad se forma de relatos y hoy también de publicidad",
+        "url": "https://www.youtube.com/watch?v=LE_OewPOxvE",
+        "categories": ["marketing", "negocios", "emprender", "marca"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo calcular y mejorar la productividad de un emprendedor",
+        "description": "Cómo calcular y mejorar la productividad de un emprendedor",
+        "url": "https://www.iebschool.com/hub/mejorar-productividad-emprendedor-creacion-empresas/",
+        "categories": ["marketing", "negocios", "emprender", "marca"],
+        "type": "artículo"
+        },
+        {
+        "title": "Calcular costos en marroquineria",
+        "description": "Antes de poner precio a tu cartera mira este video ",
+        "url": "https://www.google.com/search?newwindow=1&sca_esv=57ab64e06544be1e&sxsrf=ANbL-n60NBqGgUYiDEb-nVhYxI5Y01hppQ:1772833512061&udm=7&fbs=ADc_l-bpk8W4E-qsVlOvbGJcDwpnOBVJztdmfPUwciK9aMW8m4JpibKX1EDcNMK6yt5lPZcncEMf0VNnk2CQqnSZY8q8ZQ0VU-jKLPs-2RMvgHyNuN1bvSw5jjcQcwhNq_ECAGZjzRSqO1UPO6vyt6RIAGXSai2vr9kh38osZqPBtD072JSpOB3PCFhqr06VwgYmQahbOa2kTcbckyWPFaNylcITFm4FBaVhUH6Mm20RyY_v51KM69E&q=calcular+los+costos+de+los+materiales+en+marroquineria&sa=X&ved=2ahUKEwirzu29n4yTAxWEaDABHcCmHs4QtKgLegQIGhAB&biw=1440&bih=645&dpr=2#fpstate=ive&vld=cid:e974c312,vid:UxoL9JsxNqQ,st:0",
+        "categories": ["marketing", "negocios", "emprender", "marca"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo ponerle precio a tu mano de obra",
+        "description": "Cómo ponerle precio a tu mano de obra",
+        "url": "https://www.google.com/search?newwindow=1&sa=X&sca_esv=57ab64e06544be1e&sxsrf=ANbL-n7vOkRPVPYJd_qJnt4VX8Ap98mGQw:1772833717573&udm=7&fbs=ADc_l-bpk8W4E-qsVlOvbGJcDwpn60DczFdcvPnuv8WQohHLTaMb_WtLz8zQ41bNqiqMK_04Ozv42qQXGXRTVAFht9zrxKRrC957s7UePa8UGAP5emsJINUukcK1IFL3ND2_x73iSq1CzFQe_Jak9E6E7is2JiGkz3piUHTOC2-QIkzUMPX66UF3UWc1wwIernwtJxMP5eDr6XDbWEPGBNIXtVlfBx2ifnPGYqpr4niFLR7KDUcgso0&q=poner+precio+a+la+mano+de+obra&ved=2ahUKEwjjh-2foIyTAxUoTjABHeb8MPkQtKgLegQIDBAB&biw=1440&bih=645&dpr=2#fpstate=ive&vld=cid:45345821,vid:gq_SS24IQdY,st:0",
+        "categories": ["marketing", "negocios", "emprender", "marca"],
+        "type": "artículo"
+        },
+        {
+        "title": "Cómo Controlar tus Ingresos y Gastos con Excel",
+        "description": "Cómo Controlar tus Ingresos y Gastos con Excel",
+        "url": "https://www.google.com/search?newwindow=1&sca_esv=57ab64e06544be1e&sxsrf=ANbL-n6Xa1w6MJz8kKKj-_Q7ziwRMxVzkw:1772833859367&udm=7&fbs=ADc_l-bpk8W4E-qsVlOvbGJcDwpn60DczFdcvPnuv8WQohHLTaMb_WtLz8zQ41bNqiqMK_2tAHCL8fGF2xU6_n5bwc1VQnfR-2i3m-Hxw8AVipIz45kzFjjDCxYaze00BT7L6r9jskn6XEYEdpuNPF3Q09fLgLbNQMsSCb7Clb7u6z4_SxS5TH1Cjo4yXOSLe7ZEfuKq-ee1NA2ljk7_iLjEEAgh_ElWAdmg2Xv_Kl0Ec9Sdf_a98Xc&q=plantilla+de+costos+en+excel+gratis&sa=X&ved=2ahUKEwjXuLvjoIyTAxXYQTABHcOqLlYQtKgLegQIGBAB&biw=1440&bih=645&dpr=2#fpstate=ive&vld=cid:4b2c0191,vid:0jnXnsPHJGk,st:0",
+        "categories": ["marketing", "negocios", "emprender", "marca"],
+        "type": "video"
+        },
+        {
+        "title": "10 recomendaciones para principiantes de patchwork",
+        "description": "10 recomendaciones para principiantes de patchwork",
+        "url": "https://www.google.com/search?newwindow=1&sca_esv=57ab64e06544be1e&sxsrf=ANbL-n6cUc-XAu0qtTL19OdHM4PfXMLjOg:1772833985027&udm=7&fbs=ADc_l-bpk8W4E-qsVlOvbGJcDwpn60DczFdcvPnuv8WQohHLTaMb_WtLz8zQ41bNqiqMK_0GCDA2eBSrpJajLJh54y7KaCHLPvoYcuFrrCOzk_nugrV4iIWfPa091uWzhe1c92-JzF-rN68BLKtfLAyu3BJu7h4s0gVaklPerkyVM83e84uGwH1ulfguqBOOfRuJJCY4EsZdnbfBWJGjulqj5odSFoSEQKGQl6CTwdYSr-gxd-x2on4&q=que+es+Patchwork:+Combinar+telas&sa=X&ved=2ahUKEwjhk7GfoYyTAxWEQjABHf86I2EQtKgLegQIFxAB&biw=1440&bih=645&dpr=2#fpstate=ive&vld=cid:b544201c,vid:jPA6akdPWGU,st:0",
+        "categories": ["costuras", "negocios", "emprender", "marca"],
+        "type": "video"
+        },
+        {
+        "title": "Bolsa de tela forrada ",
+        "description": "Bolsa de tela forrada ",
+        "url": "https://www.youtube.com/watch?v=mhWtxyHVWCw",
+        "categories": ["costuras", "negocios", "emprender", "marca"],
+        "type": "video"
+        },
+        {
+        "title": "CANVA TUTORIAL COMPLETO PARA PRINCIPIANTES 2026",
+        "description": "CANVA TUTORIAL COMPLETO PARA PRINCIPIANTES 2026",
+        "url": "https://www.youtube.com/watch?v=pIl-JKvHj3A",
+        "categories": ["costuras", "negocios", "emprender", "marca"],
+        "type": "video"
+        },
+        {
+        "title": "CANVA TUTORIAL COMPLETO PARA PRINCIPIANTES 2026",
+        "description": "CANVA TUTORIAL COMPLETO PARA PRINCIPIANTES 2026",
+        "url": "https://www.youtube.com/watch?v=pIl-JKvHj3A",
+        "categories": ["diseño", "negocios", "emprender", "marca"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo calcular el margen de ganancia",
+        "description": "Cómo calcular el margen de ganancia",
+        "url": "https://www.tiktok.com/@timoteo_garcia/video/7470158118891031863",
+        "categories": ["ganancias", "negocios", "emprender", "finanzas"],
+        "type": "video"
+        },
+        {
+        "title": "Calculadora punto de equilibrio",
+        "description": "Calculadora punto de equilibrio",
+        "url": "https://www.pymesfuturo.com/puntodequilibrio.php",
+        "categories": ["ganancias", "negocios", "emprender", "finanzas"],
+        "type": "herramienta"
+        },
+        {
+        "title": "¿Cómo validar las ideas de negocio?",
+        "description": "¿Cómo validar las ideas de negocio?",
+        "url": "https://kaizen.com/es/insights-es/validar-ideas-negocio/",
+        "categories": ["validación", "negocios", "emprender", "finanzas"],
+        "type": "artículo"
+        },
+        {
+        "title": "Como tomar FOTOS DE PRODUCTO con CELULAR y LUZ NATURAL desde casa",
+        "description": "¿Como tomar FOTOS DE PRODUCTO con CELULAR y LUZ NATURAL desde casa",
+        "url": "https://www.youtube.com/watch?v=dJfroXxjSBw",
+        "categories": ["fotografía", "marketing", "emprender", "diseño"],
+        "type": "video"
+        },
+        {
+        "title": "50 prompts de IA para potenciar tus ventas y cerrar más negocios",
+        "description": "50 prompts de IA para potenciar tus ventas y cerrar más negocios",
+        "url": "https://blog.hubspot.es/sales/prompt-ia-ventas",
+        "categories": ["IA", "prompts", "emprender", "marketing", "ventas"],
+        "type": "artículo"
+        },
+        {
+        "title": "Capital semilla",
+        "description": "Capital semilla",
+        "url": "https://www.creame.com.co/capital-semilla",
+        "categories": ["emprender", "negocios", "marketing", "ventas"],
+        "type": "artículo"
+        },
+        {
+        "title": "Conoce Impulso Capital: formación y capitalización para emprendedores en Bogotá",
+        "description": "Conoce Impulso Capital: formación y capitalización para emprendedores en Bogotá",
+        "url": "https://bogota.gov.co/mi-ciudad/desarrollo-economico/impulso-capital-bogota-formacion-y-capitalizacion-para-emprendedores",
+        "categories": ["IA", "prompts", "emprender", "marketing", "ventas"],
+        "type": "artículo"
+        },
+        {
+        "title": "La verdad de emprender: Mentalidad y cultura ",
+        "description": "La verdad de emprender: Mentalidad y cultura",
+        "url": "https://www.youtube.com/watch?v=BXrbQiZ7aaU",
+        "categories": ["negocios", "prompts", "emprender", "marketing", "ventas"],
+        "type": "video"
+        },
+        {
+        "title": "Errores comunes en finanzas ",
+        "description": "Errores comunes en finanzas ",
+        "url": "https://www.instagram.com/reels/DVKTUpBgtMg/",
+        "categories": ["negocios", "prompts", "emprender", "marketing", "ventas"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo CALCULAR el COSTO de ENVÍO de un producto",
+        "description": "Cómo CALCULAR el COSTO de ENVÍO de un producto",
+        "url": "https://www.youtube.com/watch?v=BwLiB31PzDI",
+        "categories": ["negocios", "costos", "emprender", "marketing", "ventas"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo CALCULAR el COSTO de ENVÍO de un producto",
+        "description": "Cómo CALCULAR el COSTO de ENVÍO de un producto",
+        "url": "https://www.youtube.com/watch?v=BwLiB31PzDI",
+        "categories": ["negocios", "costos", "emprender", "marketing", "ventas"],
+        "type": "video"
+        },
+        {
+        "title": "Cómo calcular el margen de utilidad",
+        "description": "CCómo calcular el margen de utilidad",
+        "url": "https://www.youtube.com/watch?v=Tu76SZILjss",
+        "categories": ["negocios", "costos", "emprender", "marketing", "ventas"],
+        "type": "video"
+        },
+        
+        
+]
+

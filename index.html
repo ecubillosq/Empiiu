@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta Saneamiento y Estructura Financiera - MontañaMía</title>
+    
+    <!-- React y ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel para traducir JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        @keyframes bounce-short {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-bounce-short { animation: bounce-short 1s infinite; }
+        
+        /* Estilos para enlaces dentro de las tarjetas */
+        .card-link {
+            color: #2563eb;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+        .card-link:hover {
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+
+        // --- ÍCONOS SVG ---
+        const Icons = {
+            Wallet: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>,
+            User: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
+            Tag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>,
+            Home: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
+            Package: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.27 6.96 8.73 5.05 8.73-5.05"/><path d="M12 22.08V12"/></svg>,
+            ClipboardList: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>,
+            AlertTriangle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>,
+            Trash2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>,
+            Calculator: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>,
+            FileText: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>,
+            TrendingUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>,
+            BarChart3: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>,
+            BookOpen: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>,
+            ArrowDownUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>,
+            Calendar: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>,
+            Smartphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><line x1="12" x2="12" y1="18" y2="18"/></svg>,
+            Map: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>,
+            Zap: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
+            MessageCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>,
+            ShieldCheck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>,
+            Timer: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>,
+            LineChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>,
+            Megaphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>,
+            PiggyBank: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M7 11h.01"/><path d="M11 7.5h4"/></svg>,
+            Star: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
+            Scissors: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" x2="8.12" y1="4" y2="15.88"/><line x1="14.47" x2="20" y1="14.48" y2="20"/><line x1="8.12" x2="12" y1="8.12" y2="12"/></svg>,
+            Users: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
+            Trophy: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>,
+            Target: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>,
+            Shield: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
+            Coins: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>,
+            Layout: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="9" x2="9" y1="21" y2="9"/></svg>,
+            // -- ICONOS INTERFAZ --
+            Lock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>,
+            RotateCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>,
+            WhatsApp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>,
+            CheckCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>,
+            ChevronLeft: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>,
+            ChevronRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>,
+        };
+
+        // --- DATOS DEL CURSO ---
+        const cardsData = [
+{
+"id": 0,
+"module": "Introducción",
+"stage": 0,
+"moduleTitle": "Bienvenida a Klinia",
+"color": "#4F46E5",
+"lightColor": "#EEF2FF",
+"textColor": "#FFFFFF",
+"icon": "<Icons.Home />",
+"title": "Tu Mapa Hacia la Rentabilidad",
+"frontText": "Bienvenida Beatriz. Estás por iniciar la ruta financiera de Klinia.",
+"status": "unlocked",
+"systemMode": "progressive_unlock",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Escribe 'Acepto el reto' para comenzar.",
+"instructions": "Este sistema es interactivo. La disciplina desbloqueará tu éxito."
+},
+"validation": {
+"type": "keyword",
+"criteria": "Acepto el reto",
+"successMessage": "¡Excelente! Iniciamos el viaje.",
+"errorMessage": "Debes escribir 'Acepto el reto' exactamente."
+},
+"mission": "Comprometerte con el proceso de estructuración financiera de Klinia para asegurar su sostenibilidad.",
+"backContent": {
+"explanation": "Este PDA es un sistema interactivo diseñado para que Klinia pase de ser un MVP a una empresa rentable. Cada paso requiere tu acción directa y no podrás avanzar sin completar las tareas.",
+"example": "Imagina que cada tarjeta es un ladrillo en la base de tu clínica digital. Si un ladrillo está flojo, la estructura cae. Aquí validaremos tu modelo de comisión del 20% con datos reales.",
+"tip": "No busques la perfección, busca la claridad. El objetivo es que entiendas tus números tan bien como entiendes tus protocolos de enfermería. La data es tu mejor aliada en este camino.",
+"action": "Lee detenidamente estas instrucciones y prepárate para analizar tus costos de Amazon, APIs y pasarelas de pago. Ten a mano tus facturas y proyecciones de gastos de los últimos meses.",
+"resources_links": [
+{
+"title": "Startup Finance Basics",
+"url": "https://www.ycombinator.com/library/43-startup-finance-basics"
+}
+]
+}
+},
+{
+"id": 1,
+"module": "Confusión",
+"stage": 1,
+"moduleTitle": "Diagnóstico de Realidad",
+"color": "#EF4444",
+"lightColor": "#FEF2F2",
+"textColor": "#FFFFFF",
+"icon": "<Icons.AlertCircle />",
+"title": "La Niebla Financiera",
+"frontText": "¿Sabes cuánto te cuesta hoy mantener Klinia encendida?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Enumera 3 gastos actuales.",
+"instructions": "Identifica los costos fijos que pagas mensualmente."
+},
+"validation": {
+"type": "structure",
+"criteria": "list",
+"successMessage": "Costos identificados. Vamos a profundizarlos.",
+"errorMessage": "Por favor, lista al menos 3 gastos separados por comas."
+},
+"mission": "Identificar los tres gastos operativos más críticos que Klinia enfrenta en su fase de piloto actual.",
+"backContent": {
+"explanation": "En la etapa de confusión, el mayor peligro es no saber cuánto dinero estás 'quemando' por mes. Para Klinia, esto incluye servidores de Amazon y el pago recurrente a tu desarrolladora.",
+"example": "Por ejemplo, si pagas 100 USD a Amazon y 500 USD a la desarrolladora, tu costo base es 600 USD. ¿Cuántas comisiones de 20% necesitas para cubrir eso? Esa es la pregunta que responderemos.",
+"tip": "Separa tus gastos personales de los de Klinia desde el día uno. Incluso si el dinero sale de tu bolsillo de enfermera, regístralo como un préstamo al emprendimiento para medir salud.",
+"action": "Escribe una lista clara de tus gastos de Amazon AWS, la API de videollamadas y el salario del freelancer. No omitas los costos de registro de marca ante la SIC que ya realizaste.",
+"resources_links": [
+{
+"title": "Control de Gastos para Startups",
+"url": "https://www.score.org/resource/article/startup-financial-statements-financial-plan"
+}
+]
+}
+},
+{
+"id": 2,
+"module": "Confusión",
+"stage": 1,
+"moduleTitle": "Diagnóstico de Realidad",
+"color": "#EF4444",
+"lightColor": "#FEF2F2",
+"textColor": "#FFFFFF",
+"icon": "<Icons.Cpu />",
+"title": "Costos Tecnológicos Ocultos",
+"frontText": "Las APIs y servidores no son gratis. Mapeemos el consumo.",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "¿Cuánto pagas por minuto de videollamada?",
+"instructions": "Busca el costo de la API de telemedicina que integraste."
+},
+"validation": {
+"type": "semantic",
+"criteria": "costo o valor numerico",
+"successMessage": "Entender el costo por uso es vital para tu margen.",
+"errorMessage": "Ingresa una estimación o el valor que te dio la desarrolladora."
+},
+"mission": "Calcular el costo unitario de una sesión de telemedicina dentro de la infraestructura de Klinia.",
+"backContent": {
+"explanation": "Mencionaste que al integrar la API de telemedicina se movieron cosas. Cada minuto de conexión tiene un costo. Si tu comisión es fija, pero el costo de la API varía, tu margen peligra.",
+"example": "Si la API cuesta $0.50 el minuto y una consulta dura 20 minutos, gastas $10 solo en conexión. Si tu comisión de 20% sobre la cita es de $15, solo te quedan $5 para otros gastos fijos.",
+"tip": "Verifica si tu proveedor de API tiene paquetes por volumen. A veces es más barato pagar una mensualidad que pagar por minuto si planeas tener muchos pacientes pronto en Medellín.",
+"action": "Solicita a tu desarrolladora el cuadro de costos de Amazon AWS y de la API de videollamadas. Anota el costo base mensual y el costo variable por cada nuevo usuario que se registre.",
+"resources_links": []
+}
+},
+{
+"id": 3,
+"module": "Confusión",
+"stage": 1,
+"moduleTitle": "Diagnóstico de Realidad",
+"color": "#EF4444",
+"lightColor": "#FEF2F2",
+"textColor": "#FFFFFF",
+"icon": "<Icons.CreditCard />",
+"title": "El Peaje de Wompi",
+"frontText": "La pasarela de pago se queda con un trozo de tu 20%.",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Escribe la comisión de Wompi (ej: 2.85% + $900).",
+"instructions": "Revisa los términos y condiciones de Wompi Colombia."
+},
+"validation": {
+"type": "structure",
+"criteria": "percentage",
+"successMessage": "Ese porcentaje sale de tu ingreso bruto. ¡Ojo!",
+"errorMessage": "Formato incorrecto. Ejemplo: 2.85% + 900 pesos."
+},
+"mission": "Definir exactamente cuánto dinero neto recibe Klinia después de que la pasarela de pago cobra su tarifa.",
+"backContent": {
+"explanation": "Wompi cobra por cada transacción. Si un paciente paga $100,000, Wompi descuenta su comisión antes de que el dinero llegue a ti. Tu 20% no es neto, es un ingreso bruto sujeto a descuentos.",
+"example": "En una cita de $100k, tu 20% son $20k. Si Wompi cobra $3,500, a Klinia le quedan $16,500. De ahí debes pagar servidores y a la desarrolladora. El margen real es menor al que proyectaste.",
+"tip": "Considera si es viable trasladar el costo de la transacción al paciente o al profesional. En modelos de economía colaborativa, la transparencia en los cargos de gestión genera confianza.",
+"action": "Simula una transacción de $50,000 en la calculadora de Wompi. Resta ese valor a tu comisión del 20% y anota cuánto dinero queda disponible para los gastos operativos de la empresa.",
+"resources_links": []
+}
+},
+{
+"id": 4,
+"module": "Confusión",
+"stage": 1,
+"moduleTitle": "Diagnóstico de Realidad",
+"color": "#EF4444",
+"lightColor": "#FEF2F2",
+"textColor": "#FFFFFF",
+"icon": "<Icons.UserCheck />",
+"title": "El Valor de tu Tiempo",
+"frontText": "Beatriz, ¿cuánto vale una hora de tu trabajo como CEO?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Valor hora en pesos.",
+"instructions": "Calcula cuánto ganas hoy como enfermera por hora."
+},
+"validation": {
+"type": "structure",
+"criteria": "number",
+"successMessage": "Tu tiempo es el recurso más caro de Klinia.",
+"errorMessage": "Ingresa un valor numérico sin puntos ni comas."
+},
+"mission": "Asignar un valor monetario a tu gestión administrativa para incluirlo en el modelo de costos operativos.",
+"backContent": {
+"explanation": "Muchos emprendedores no cuentan su propio tiempo como un costo. Si dedicas 20 horas semanales a Klinia, ese tiempo tiene un costo de oportunidad que el negocio debe ser capaz de pagar.",
+"example": "Si tu hora vale $40,000 y dedicas 10 horas a gestionar la base de datos de los 21 profesionales, Klinia 'te debe' $400,000. Si no lo cuentas, estás subsidiando el negocio con tu esfuerzo.",
+"tip": "Al principio no te pagarás ese sueldo, pero debe figurar en tu cuadro de Excel como un costo proyectado. Esto te permitirá saber cuándo Klinia es realmente autosuficiente y rentable.",
+"action": "Multiplica tu valor hora por la cantidad de horas que dedicas a Klinia a la semana. Registra este valor como 'Gasto Administrativo' en tu nueva hoja de control financiero que crearemos.",
+"resources_links": []
+}
+},
+{
+"id": 5,
+"module": "Estructura",
+"stage": 2,
+"moduleTitle": "Modelado de Ingresos",
+"color": "#F59E0B",
+"lightColor": "#FFFBEB",
+"textColor": "#FFFFFF",
+"icon": "<Icons.Layers />",
+"title": "Más allá del 20%",
+"frontText": "¿Qué otros servicios puede cobrar Klinia a futuro?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Escribe una idea de ingreso adicional.",
+"instructions": "Piensa en las alianzas con farmacias que mencionaste."
+},
+"validation": {
+"type": "semantic",
+"criteria": "propuesta de monetización adicional",
+"successMessage": "Diversificar ingresos es la clave de la escala.",
+"errorMessage": "Intenta con: 'Venta de insumos' o 'Publicidad de laboratorios'."
+},
+"mission": "Identificar al menos una vía de ingresos que no dependa exclusivamente de la comisión por consulta médica.",
+"backContent": {
+"explanation": "Depender solo de una comisión del 20% es arriesgado. El modelo de estructura busca diversificar. Mencionaste insumos, farmacias y ambulancias. Estos son 'afiliados' que pagan por tráfico.",
+"example": "Si un enfermero hace una curación y usa insumos comprados a través de Klinia, podrías ganar una comisión del 5-10% sobre el producto, además del 20% por la intermediación del servicio.",
+"tip": "No intentes implementar todo a la vez. El 20% es tu ingreso principal (Core), los insumos son adicionales (Upsell). Enfócate en validar el Core antes de activar las alianzas comerciales.",
+"action": "Haz una lista de 3 laboratorios o farmacias en Medellín que podrían estar interesados en aparecer en Klinia. Investiga si tienen programas de referidos o comisiones por ventas digitales.",
+"resources_links": []
+}
+},
+{
+"id": 6,
+"module": "Estructura",
+"stage": 2,
+"moduleTitle": "Modelado de Ingresos",
+"color": "#F59E0B",
+"lightColor": "#FFFBEB",
+"textColor": "#FFFFFF",
+"icon": "<Icons.Target />",
+"title": "Segmentación por Valor",
+"frontText": "¿Todos los profesionales deben pagar el mismo 20%?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Propón un porcentaje para especialistas.",
+"instructions": "Los especialistas cobran más, su 20% es más alto."
+},
+"validation": {
+"type": "structure",
+"criteria": "percentage",
+"successMessage": "Diferenciar por valor ayuda a atraer más perfiles.",
+"errorMessage": "Ingresa un porcentaje válido, por ejemplo: 15% o 25%."
+},
+"mission": "Determinar si una tarifa plana del 20% es justa para todas las categorías (médicos, enfermeras, psicólogos).",
+"backContent": {
+"explanation": "En salud, los márgenes varían. Un psicólogo tiene pocos costos de insumos, pero un enfermero que hace curaciones gasta en materiales. La estructura debe ser flexible para ser atractiva.",
+"example": "Para medicina general podrías mantener el 20%, pero para especialistas con consultas de alto valor, un 15% podría ser más competitivo y atraer a los mejores profesionales de la ciudad.",
+"tip": "Realiza encuestas breves a tus 21 profesionales actuales. Pregúntales qué porcentaje estarían dispuestos a ceder a cambio de que tú gestiones el marketing, el pago y la agenda completa.",
+"action": "Crea una tabla comparativa con tres columnas: Profesión, Precio Promedio Consulta y Comisión Sugerida. Observa si el valor absoluto de la comisión cubre tus costos en cada caso.",
+"resources_links": [
+{
+"title": "Pricing Strategies",
+"url": "https://hbr.org/2016/09/a-refresher-on-breakeven-quantity"
+}
+]
+}
+},
+{
+"id": 7,
+"module": "Estructura",
+"stage": 2,
+"moduleTitle": "Modelado de Ingresos",
+"color": "#F59E0B",
+"lightColor": "#FFFBEB",
+"textColor": "#FFFFFF",
+"icon": "<Icons.ShieldCheck />",
+"title": "El Costo de la Confianza",
+"frontText": "Verificar el RETUS tiene un costo operativo. ¿Quién lo paga?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "¿Cobrarías por validación de perfil?",
+"instructions": "Responde 'Sí' o 'No' y justifica brevemente."
+},
+"validation": {
+"type": "semantic",
+"criteria": "justificación de cobro por validación",
+"successMessage": "Es un punto crítico de seguridad y negocio.",
+"errorMessage": "Responde si cobrarías una tarifa única de entrada."
+},
+"mission": "Evaluar la viabilidad de un 'Fee de Activación' para cubrir los costos de auditoría de documentos legales.",
+"backContent": {
+"explanation": "Validar diplomas, actas y RETUS toma tiempo (tu tiempo o el de alguien más). Si un profesional se registra y nunca atiende, Klinia perdió dinero en la validación de ese perfil inactivo.",
+"example": "Podrías cobrar un pago único de $50,000 por 'Verificación de Identidad y Títulos'. Esto asegura que solo entren profesionales serios y cubre el costo administrativo del registro inicial.",
+"tip": "Mencionaste que no quieres cobrar por estar, pero la verificación es un servicio de seguridad para el paciente. Podrías ofrecerlo gratis a los primeros 50 y luego empezar a cobrarlo.",
+"action": "Calcula cuánto tiempo te toma verificar manualmente a un profesional. Si te toma 30 minutos, usa tu valor hora para saber cuánto le cuesta a Klinia activar a cada nuevo especialista.",
+"resources_links": []
+}
+},
+{
+"id": 8,
+"module": "Estructura",
+"stage": 2,
+"moduleTitle": "Modelado de Ingresos",
+"color": "#F59E0B",
+"lightColor": "#FFFBEB",
+"textColor": "#FFFFFF",
+"icon": "<Icons.MapPin />",
+"title": "Logística y Domicilios",
+"frontText": "¿El 20% aplica también al costo del desplazamiento?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Define quién paga el transporte.",
+"instructions": "Piensa en el modelo de Uber o Rappi."
+},
+"validation": {
+"type": "keyword",
+"criteria": "paciente o profesional",
+"successMessage": "Claridad logística evita reclamos futuros.",
+"errorMessage": "Indica si el transporte lo asume el paciente o está incluido."
+},
+"mission": "Establecer la política de cobro por desplazamientos domiciliarios para enfermería y fisioterapia.",
+"backContent": {
+"explanation": "Si una enfermera va a una casa, gasta en transporte. Si tú cobras el 20% sobre el total (servicio + transporte), le estás quitando dinero de su pasaje. Eso desmotiva al profesional.",
+"example": "Lo ideal es separar el 'Costo del Servicio' (sujeto a 20% de comisión) del 'Costo de Desplazamiento' (100% para el profesional). Así Klinia gana por la gestión y el profesional no pierde.",
+"tip": "Usa zonas de cobertura en Medellín. Define tarifas estándar de transporte por sectores para que el paciente sepa exactamente qué está pagando y evitar negociaciones incómodas en la puerta.",
+"action": "Define en tus términos y condiciones que la comisión de Klinia solo aplica sobre el valor del acto médico y no sobre rubros de transporte o materiales de curación adicionales.",
+"resources_links": []
+}
+},
+{
+"id": 9,
+"module": "Control",
+"stage": 3,
+"moduleTitle": "Métricas de Supervivencia",
+"color": "#10B981",
+"lightColor": "#ECFDF5",
+"textColor": "#FFFFFF",
+"icon": "<Icons.BarChart3 />",
+"title": "Unit Economics",
+"frontText": "¿Cuánto ganas netamente por cada cita realizada?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Margen neto esperado (ej: 12%).",
+"instructions": "Resta Wompi y APIs de tu comisión del 20%."
+},
+"validation": {
+"type": "structure",
+"criteria": "percentage",
+"successMessage": "Ese es tu margen real. Cuídalo mucho.",
+"errorMessage": "Ingresa un porcentaje estimado de ganancia final."
+},
+"mission": "Calcular la rentabilidad neta de Klinia por cada transacción individual procesada en la plataforma.",
+"backContent": {
+"explanation": "El control financiero se basa en los 'Unit Economics'. Es decir, cuánto dinero queda en tu bolsillo después de pagar todos los costos variables asociados a una sola venta de servicio.",
+"example": "Comisión: $20,000. Wompi: -$3,500. API Video: -$1,000. Margen Neto: $15,500. Tu margen real no es el 20%, es el 15.5%. Con esos $15,500 debes pagar el arriendo de la nube y tu tiempo.",
+"tip": "Si el margen neto es menor al 10%, estás en la zona de peligro. Cualquier error o devolución de dinero (como mencionaste que haces) te hará perder dinero en lugar de ganarlo.",
+"action": "Crea una fórmula en Excel: (Comisión Bruta) - (Costo Transaccional) - (Costo Tecnológico) = Margen Neto. Úsala para evaluar si el 20% es suficiente para cubrir los gastos de Klinia.",
+"resources_links": [
+{
+"title": "Understanding Unit Economics",
+"url": "https://www.investopedia.com/terms/u/unit-economics.asp"
+}
+]
+}
+},
+{
+"id": 10,
+"module": "Control",
+"stage": 3,
+"moduleTitle": "Métricas de Supervivencia",
+"color": "#10B981",
+"lightColor": "#ECFDF5",
+"textColor": "#FFFFFF",
+"icon": "<Icons.TrendingUp />",
+"title": "Punto de Equilibrio",
+"frontText": "¿Cuántas citas necesitas al mes para no perder dinero?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Número de citas mensuales.",
+"instructions": "Divide tus costos fijos por tu margen neto."
+},
+"validation": {
+"type": "structure",
+"criteria": "number",
+"successMessage": "Esa es tu meta de ventas mínima mensual.",
+"errorMessage": "Ingresa un número entero de citas."
+},
+"mission": "Definir el volumen de servicios necesarios para cubrir la totalidad de los costos fijos de Klinia.",
+"backContent": {
+"explanation": "El punto de equilibrio es el momento donde tus ingresos igualan a tus gastos. Si tus costos fijos son $1,000,000 y ganas $10,000 netos por cita, necesitas 100 citas al mes para no quebrar.",
+"example": "Gastos: $2,000,000 (Freelancer + Amazon). Margen neto por cita: $20,000. Punto de equilibrio: 100 citas/mes. Menos de eso, Klinia pierde dinero. Más de eso, Klinia empieza a generar utilidad.",
+"tip": "No te asustes si el número es alto. Esto te ayuda a decidir si debes subir la comisión, bajar los costos del freelancer o buscar modelos de suscripción para los profesionales de la salud.",
+"action": "Suma todos tus gastos fijos mensuales. Divídelos por la ganancia neta que calculaste en la tarjeta anterior. Ese resultado es tu 'Número Mágico' que debes alcanzar cada mes.",
+"resources_links": []
+}
+},
+{
+"id": 11,
+"module": "Control",
+"stage": 3,
+"moduleTitle": "Métricas de Supervivencia",
+"color": "#10B981",
+"lightColor": "#ECFDF5",
+"textColor": "#FFFFFF",
+"icon": "<Icons.UserMinus />",
+"title": "Costo de Adquisición (CAC)",
+"frontText": "¿Cuánto te cuesta atraer a un nuevo paciente?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Presupuesto de marketing mensual.",
+"instructions": "Anota cuánto piensas invertir en anuncios o volantes."
+},
+"validation": {
+"type": "structure",
+"criteria": "number",
+"successMessage": "El marketing debe ser una inversión, no un gasto.",
+"errorMessage": "Ingresa un valor numérico para tu presupuesto inicial."
+},
+"mission": "Establecer un presupuesto inicial para marketing y calcular cuánto se puede pagar por cada cliente nuevo.",
+"backContent": {
+"explanation": "Si gastas $500,000 en publicidad de Instagram y consigues 10 pacientes, tu CAC es de $50,000. Si tu ganancia neta por paciente es de $15,000, estás perdiendo $35,000 por cada cliente nuevo.",
+"example": "Un negocio sano tiene un CAC que es al menos 3 veces menor que lo que el cliente te deja de ganancia. Si un paciente usa Klinia 4 veces al año, el negocio se vuelve muy rentable a largo plazo.",
+"tip": "Usa el 'voz a voz' en los hospitales donde trabajas. El costo de adquisición orgánico es cero, lo que te permite validar el modelo sin quemar dinero en publicidad digital al principio.",
+"action": "Divide tu presupuesto de marketing por el número de pacientes que esperas atraer. Si el CAC es mayor a tu comisión neta, debes ajustar tu estrategia de comunicación o precios.",
+"resources_links": []
+}
+},
+{
+"id": 12,
+"module": "Control",
+"stage": 3,
+"moduleTitle": "Métricas de Supervivencia",
+"color": "#10B981",
+"lightColor": "#ECFDF5",
+"textColor": "#FFFFFF",
+"icon": "<Icons.Clock />",
+"title": "El Runway de Klinia",
+"frontText": "¿Cuántos meses puede vivir Klinia sin ventas?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Meses de vida (ej: 6 meses).",
+"instructions": "Divide tus ahorros para Klinia entre el gasto mensual."
+},
+"validation": {
+"type": "semantic",
+"criteria": "tiempo en meses",
+"successMessage": "Ese es tu tiempo para hacer que el negocio funcione.",
+"errorMessage": "Responde con un número de meses aproximado."
+},
+"mission": "Calcular el tiempo de vida restante del proyecto con el capital actual disponible antes de necesitar ingresos.",
+"backContent": {
+"explanation": "El 'Runway' es la pista de aterrizaje. Es el tiempo que tienes para que Klinia despegue antes de que se acabe el dinero. Como enfermera independiente, este dinero sale de tus ahorros.",
+"example": "Si tienes 5 millones de pesos ahorrados para Klinia y gastas 1 millón al mes entre desarrolladora y Amazon, tu runway es de 5 meses. Tienes 5 meses para llegar al punto de equilibrio.",
+"tip": "No esperes al último mes para buscar ventas. Si el runway es menor a 3 meses, es momento de lanzar el MVP 'como esté' para empezar a recibir feedback real y, sobre todo, ingresos reales.",
+"action": "Calcula tu gasto mensual total (Burn Rate). Divide tus ahorros actuales por ese gasto. Anota la fecha exacta en la que Klinia se quedaría sin fondos si no genera ninguna venta.",
+"resources_links": []
+}
+},
+{
+"id": 13,
+"module": "Sostenibilidad",
+"stage": 4,
+"moduleTitle": "Escala y Futuro",
+"color": "#8B5CF6",
+"lightColor": "#F5F3FF",
+"textColor": "#FFFFFF",
+"icon": "<Icons.Rocket />",
+"title": "Modelo de Suscripción",
+"frontText": "¿Podría Klinia cobrar una mensualidad a los médicos?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Precio sugerido suscripción mensual.",
+"instructions": "A cambio de agenda premium y mayor visibilidad."
+},
+"validation": {
+"type": "structure",
+"criteria": "number",
+"successMessage": "La suscripción da ingresos recurrentes y estables.",
+"errorMessage": "Ingresa un valor mensual tentativo en pesos."
+},
+"mission": "Diseñar un modelo de ingresos recurrentes (SaaS) para los profesionales de la salud con mayor volumen de pacientes.",
+"backContent": {
+"explanation": "Las comisiones son variables. Una suscripción mensual (SaaS) te da ingresos fijos que facilitan la planeación. Puedes ofrecer un plan gratuito con 20% de comisión y uno pago con 5%.",
+"example": "Plan Premium: $100k al mes. Beneficios: Aparecer primero en el mapa, comisión de solo 5%, chat ilimitado con pacientes. Si tienes 20 médicos en este plan, ya tienes $2M fijos al mes.",
+"tip": "Este modelo es ideal para profesionales que ya tienen su propia base de pacientes y solo quieren usar tu plataforma como herramienta de gestión, cobro y telemedicina profesional.",
+"action": "Escribe tres beneficios exclusivos que darías a un médico que pague una mensualidad en Klinia. Asegúrate de que esos beneficios no te generen un costo operativo mayor al cobro.",
+"resources_links": []
+}
+},
+{
+"id": 14,
+"module": "Sostenibilidad",
+"stage": 4,
+"moduleTitle": "Escala y Futuro",
+"color": "#8B5CF6",
+"lightColor": "#F5F3FF",
+"textColor": "#FFFFFF",
+"icon": "<Icons.Briefcase />",
+"title": "Alianzas B2B",
+"frontText": "¿Vender Klinia a empresas de seguros o IPS?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Escribe un posible aliado corporativo.",
+"instructions": "Piensa en quién se beneficia de descongestionar urgencias."
+},
+"validation": {
+"type": "semantic",
+"criteria": "nombre de entidad o tipo de empresa",
+"successMessage": "El mercado corporativo es donde está el gran capital.",
+"errorMessage": "Ejemplo: Sura, Colsanitas, Empresas con muchos empleados."
+},
+"mission": "Identificar oportunidades de negocio corporativo donde Klinia actúe como proveedor de servicios de salud prioritaria.",
+"backContent": {
+"explanation": "El modelo B2B (Business to Business) consiste en que una empresa le pague a Klinia para que sus empleados tengan acceso a salud domiciliaria rápida. Esto reduce el ausentismo laboral.",
+"example": "Un call center en Medellín contrata Klinia por un valor fijo mensual. Si un empleado se siente mal, pide una telemedicina por la app. La empresa ahorra en horas perdidas y tú ganas volumen.",
+"tip": "Para llegar a este nivel necesitas métricas de satisfacción y tiempos de respuesta impecables. Enfócate primero en el mercado particular para construir el historial que las empresas pedirán.",
+"action": "Redacta un párrafo de 3 líneas donde expliques cómo Klinia ayuda a una empresa a ahorrar dinero mediante la atención de salud prioritaria. Este será tu primer argumento de venta B2B.",
+"resources_links": []
+}
+},
+{
+"id": 15,
+"module": "Sostenibilidad",
+"stage": 4,
+"moduleTitle": "Escala y Futuro",
+"color": "#8B5CF6",
+"lightColor": "#F5F3FF",
+"textColor": "#FFFFFF",
+"icon": "<Icons.Globe />",
+"title": "Visión a 3 Años",
+"frontText": "Beatriz, define tu meta de ingresos para el año 3.",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "Ingreso mensual deseado en el año 3.",
+"instructions": "Sé ambiciosa pero basada en el crecimiento progresivo."
+},
+"validation": {
+"type": "structure",
+"criteria": "number",
+"successMessage": "Una visión clara guía todas tus decisiones financieras.",
+"errorMessage": "Ingresa un valor numérico alto pero realista."
+},
+"mission": "Proyectar el estado financiero ideal de Klinia para el final del tercer año de operación nacional.",
+"backContent": {
+"explanation": "Tener una meta financiera a largo plazo te ayuda a decidir si aceptas socios, pides préstamos o reinviertes todas las utilidades. En 3 años Klinia debería estar fuera de Medellín.",
+"example": "Año 3: 5,000 citas mensuales en 3 ciudades. Ingreso bruto: $1,000M. Utilidad neta: $150M. Con este nivel de ingresos puedes automatizar todo con la IA que sueñas y dejar tu trabajo actual.",
+"tip": "Para llegar allá, cada mes debes crecer al menos un 10-15%. No te enfoques solo en el dinero, sino en el número de vidas atendidas; el dinero será la consecuencia de un servicio excelente.",
+"action": "Escribe en un papel tu meta de ingresos del año 3 y pégala cerca de tu computador. Cada decisión que tomes hoy sobre el 20% de comisión debe acercarte a ese número final de sostenibilidad.",
+"resources_links": []
+}
+},
+{
+"id": 16,
+"module": "Sostenibilidad",
+"stage": 4,
+"moduleTitle": "Escala y Futuro",
+"color": "#8B5CF6",
+"lightColor": "#F5F3FF",
+"textColor": "#FFFFFF",
+"icon": "<Icons.CheckCircle />",
+"title": "Compromiso de Lanzamiento",
+"frontText": "¿Cuál es la fecha final para salir al mercado?",
+"status": "locked",
+"uiComponent": {
+"type": "card",
+"layout": "vertical",
+"progressBar": true,
+"unlockAnimation": "fade-in",
+"completionAnimation": "checkmark"
+},
+"input": {
+"type": "text",
+"placeholder": "DD/MM/AAAA",
+"instructions": "Mencionaste mayo. Ponle una fecha exacta ahora."
+},
+"validation": {
+"type": "structure",
+"criteria": "date",
+"successMessage": "¡Fecha fijada! El mercado espera a Klinia.",
+"errorMessage": "Ingresa una fecha válida en formato día/mes/año."
+},
+"mission": "Establecer el compromiso inamovible de lanzamiento comercial del MVP para iniciar la captación de ingresos.",
+"backContent": {
+"explanation": "Has pasado por incubación, registro de marca y mentorías. El paso más importante para tus finanzas es vender. No esperes a que la app sea perfecta; espera a que sea funcional y segura.",
+"example": "Si lanzas el 15 de mayo, desde el 16 de mayo Klinia deja de ser solo un gasto y se convierte en un activo. Cada día que pasa sin lanzar es dinero que pierdes en costos fijos y oportunidad.",
+"tip": "Tu primera venta validará si el 20% es aceptado por el mercado. Si el paciente paga y el médico recibe su dinero sin fricciones, habrás ganado la batalla más difícil del emprendedor.",
+"action": "Envía un mensaje a tus 21 profesionales con la fecha de lanzamiento. Invítalos a completar su perfil antes de ese día. El éxito financiero de Klinia empieza con tu valentía de salir.",
+"resources_links": [
+{
+"title": "The Lean Startup Principles",
+"url": "https://www.investopedia.com/terms/l/lean-startup.asp"
+}
+]
+}
+}
+]
+
+        function SEOFlashCards() {
+            // Obtenemos los módulos únicos, pero NO añadimos "Todos" al principio
+            const modules = useMemo(() => [...new Set(cardsData.map(c => c.module))], []);
+
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [isFlipped, setIsFlipped] = useState(false);
+            const [filter, setFilter] = useState(modules[0]); // Iniciar en Módulo 1
+            
+            // ESTADO DE DESBLOQUEO (Inicia en 1)
+            const [unlockedStage, setUnlockedStage] = useState(1); 
+            
+            const [showUnlockModal, setShowUnlockModal] = useState(false);
+            const [showFinalModal, setShowFinalModal] = useState(false);
+            const [unlockCodeInput, setUnlockCodeInput] = useState("");
+            const [unlockError, setUnlockError] = useState("");
+
+            // Filtrado
+            const filteredCards = filter === "Todos" 
+                ? cardsData 
+                : cardsData.filter(card => card.module === filter);
+
+            const currentCard = filteredCards[currentIndex];
+
+            // Lógica de Bloqueo
+            const isCardLocked = currentCard.stage > unlockedStage;
+
+            // Manejador de Cambio de Módulo
+            const handleFilterChange = (newFilter) => {
+                const sampleCard = cardsData.find(c => c.module === newFilter);
+                if (sampleCard && sampleCard.stage > unlockedStage) {
+                    setShowUnlockModal(true);
+                    return;
+                }
+                setFilter(newFilter);
+                setCurrentIndex(0);
+                setIsFlipped(false);
+            };
+
+            // Navegación Siguiente
+            const nextCard = (e) => {
+                // Detiene propagación para evitar conflictos con el giro de la tarjeta
+                if (e) {
+                    e.stopPropagation();
+                    e.nativeEvent.stopImmediatePropagation();
+                }
+                
+                // Si estamos en la última tarjeta del filtro actual
+                if (currentIndex === filteredCards.length - 1) {
+                    // Modal final del curso
+                    if (currentCard.backContent.unlockFinal) {
+                        setShowFinalModal(true);
+                        return;
+                    }
+                    
+                    // Si el filtro actual es "Todos" (ya no se usa pero por seguridad) o en un módulo
+                    // Verificar si el siguiente módulo está bloqueado
+                    // En este caso, si estamos al final del módulo y no es el final del curso, probablemente debamos
+                    // cambiar de módulo o mostrar el modal si el siguiente está bloqueado.
+                    // Pero como filtramos por módulo, "filteredCards.length - 1" es el final del módulo visualizado.
+                    
+                    // Lógica para avanzar al siguiente módulo automáticamente o mostrar modal
+                    const currentModuleIndex = modules.indexOf(filter);
+                    if (currentModuleIndex < modules.length - 1) {
+                         const nextModule = modules[currentModuleIndex + 1];
+                         const nextModuleSample = cardsData.find(c => c.module === nextModule);
+                         
+                         if (nextModuleSample.stage > unlockedStage) {
+                             setShowUnlockModal(true);
+                             return;
+                         } else {
+                             // Si está desbloqueado, cambiamos de filtro al siguiente módulo
+                             setFilter(nextModule);
+                             setCurrentIndex(0);
+                             setIsFlipped(false);
+                             return;
+                         }
+                    }
+                }
+                
+                // Voltea la tarjeta al frente para la transición
+                setIsFlipped(false);
+                
+                // Espera la mitad de la animación (250ms) para cambiar el contenido
+                setTimeout(() => {
+                    const nextIndex = (currentIndex + 1) % filteredCards.length;
+                    
+                    // Doble verificación de seguridad
+                    if (filteredCards[nextIndex].stage > unlockedStage) {
+                         setShowUnlockModal(true);
+                    } else {
+                        setCurrentIndex(nextIndex);
+                    }
+                }, 250);
+            };
+
+            const prevCard = (e) => {
+                if (e) e.stopPropagation();
+                setIsFlipped(false);
+                setTimeout(() => {
+                    setCurrentIndex((prev) => (prev - 1 + filteredCards.length) % filteredCards.length);
+                }, 250);
+            };
+
+            const handleFlip = () => {
+                if (!isCardLocked) {
+                    setIsFlipped(!isFlipped);
+                } else {
+                    setShowUnlockModal(true);
+                }
+            };
+
+            const handleUnlockSubmit = (e) => {
+                e.preventDefault();
+                
+                // CÓDIGOS ACTUALIZADOS
+                const validCodes = {
+                    1: "COSTOS_Y_REGISTROS", // Pasa a Nivel 2
+                    2: "PROVEEDORES_Y_CAJA",   // Pasa a Nivel 3
+                    3: "ANALISIS_Y_PLANIFICACION",        // Pasa a Nivel 4
+                };
+
+                const inputClean = unlockCodeInput.trim().toUpperCase();
+                const expectedCode = validCodes[unlockedStage];
+
+                if (inputClean === expectedCode) {
+                    setUnlockedStage(prev => Math.min(prev + 1, 4));
+                    setShowUnlockModal(false);
+                    setUnlockCodeInput("");
+                    setUnlockError("");
+                } else {
+                    setUnlockError("Código incorrecto. Pídelo por WhatsApp.");
+                }
+            };
+
+            const openWhatsApp = (msg) => {
+                const phone = "573014619330";
+                const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+                window.open(url, '_blank');
+            };
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
+                {/* Header */}
+                <header className="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+                    <div className="px-6 py-4 flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden">
+                                <img src="Empii (1).png" alt="Empiiu Robot" className="w-full h-full object-cover" onError={(e) => {e.target.style.display='none'; e.target.parentElement.innerHTML='🤖'}} />
+                            </div>
+                            <div>
+                                <h1 className="text-lg font-bold tracking-tight text-slate-800 leading-none">Ruta Saneamiento y Estructura Financiera</h1>
+                                <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-0.5">MontañaMía</p>
+                            </div>
+                        </div>
+                        <div className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                            Nivel {unlockedStage}/4
+                        </div>
+                    </div>
+                </header>
+
+                <main className="flex-1 max-w-5xl mx-auto w-full p-4 flex flex-col items-center justify-start gap-4 pb-12">
+                    
+                    {/* Intro Box */}
+                    <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-left relative overflow-hidden w-full max-w-3xl">
+                         <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+                         <h2 className="text-lg font-bold text-slate-800 mb-2">Ruta de Aprendizaje y Accionables: Saneamiento y Estructura Financiera</h2>
+                         <p className="text-slate-600 text-sm leading-relaxed mb-3">
+                            Esta ruta práctica de 4 semanas está diseñada para organizar las finanzas de tu negocio. Sin teoría infinita, solo acciones reales para <strong>MontañaMía</strong>.
+                         </p>
+                         <p className="text-xs text-slate-500 italic">
+                            💡 Avanza con calma: 2 módulos por semana. Haz los ejercicios.
+                         </p>
+                    </div>
+
+                    {/* Module Filter - AJUSTADO: Ahora usa flex-wrap para verse completo en mobile */}
+                    <div className="w-full py-1 flex flex-wrap justify-center gap-2 px-2">
+                        {modules.map((mod) => {
+                            const modSample = cardsData.find(c => c.module === mod);
+                            const isLocked = modSample && modSample.stage > unlockedStage;
+
+                            return (
+                                <button
+                                key={mod}
+                                onClick={() => handleFilterChange(mod)}
+                                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide transition-all whitespace-nowrap border flex items-center gap-2 mb-1 ${
+                                    filter === mod
+                                    ? "bg-slate-800 text-white border-slate-800 shadow-md"
+                                    : isLocked 
+                                        ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed" 
+                                        : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"
+                                }`}
+                                >
+                                {isLocked && <div className="w-3 h-3"><Icons.Lock /></div>}
+                                {mod.replace("MÓDULO ", "M")}
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* Card Container: ALTURA AUMENTADA A 570px EN MÓVIL */}
+                    <div className="relative w-full max-w-2xl h-[570px] md:h-[500px] perspective-1000 group">
+                    {filteredCards.length > 0 ? (
+                        <div
+                        onClick={handleFlip}
+                        className={`relative w-full h-full duration-500 transform-style-3d cursor-pointer transition-transform ${
+                            isFlipped ? "rotate-y-180" : ""
+                        }`}
+                        >
+                        {/* FRENTE */}
+                        <div 
+                            className={`absolute w-full h-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col backface-hidden overflow-hidden`}
+                        >
+                            {/* Overlay de Bloqueo Visual */}
+                            {isCardLocked && (
+                                <div className="absolute inset-0 bg-slate-100/95 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-8">
+                                    <div className="bg-white p-4 rounded-full shadow-lg mb-4 text-slate-400">
+                                        <Icons.Lock />
+                                    </div>
+                                    <h3 className="text-xl font-bold text-slate-700 mb-2">Contenido Bloqueado</h3>
+                                    <p className="text-sm text-slate-500 mb-6">Debes completar los módulos anteriores e ingresar tu código.</p>
+                                    <button 
+                                        onClick={(e) => { e.stopPropagation(); setShowUnlockModal(true); }}
+                                        className="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-bold shadow-lg hover:bg-slate-700 transition-colors"
+                                    >
+                                        Desbloquear Nivel
+                                    </button>
+                                </div>
+                            )}
+
+                            {/* Contenido Frontal */}
+                            <div className="w-full flex-1 flex flex-col items-center justify-center px-4 md:px-8 pb-12 pt-6 text-center">
+                                <div className={`mb-4 p-3 rounded-2xl shadow-sm ${currentCard.lightColor} ${currentCard.textColor}`}>
+                                    {currentCard.icon}
+                                </div>
+                                <div className={`text-[10px] font-black uppercase tracking-widest mb-1 ${currentCard.textColor}`}>
+                                    {currentCard.module}
+                                </div>
+                                <div className="text-xs font-medium text-slate-400 mb-2">
+                                    {currentCard.moduleTitle}
+                                </div>
+                                <h3 className="text-xl md:text-2xl font-bold text-slate-800 mb-3 leading-tight">
+                                    {currentCard.title}
+                                </h3>
+                                <p className="text-slate-600 text-base md:text-lg font-medium leading-relaxed max-w-md mx-auto">
+                                    {currentCard.frontText}
+                                </p>
+                            </div>
+                            
+                            {/* Footer Absoluto Frontal - FONDO BLANCO SÓLIDO */}
+                            <div className="absolute bottom-0 left-0 w-full p-4 border-t border-slate-50 flex items-center justify-center gap-2 text-slate-400 text-sm bg-white z-10">
+                                <Icons.RotateCw />
+                                <span className="uppercase font-bold text-xs tracking-wide">Voltear tarjeta</span>
+                            </div>
+                        </div>
+
+                        {/* REVERSO */}
+                        <div 
+                            className="absolute w-full h-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col overflow-hidden backface-hidden rotate-y-180"
+                        >
+                            {/* Header Absoluto Trasero */}
+                            <div className={`shrink-0 px-6 py-3 border-b border-slate-100 flex items-center gap-3 bg-white ${currentCard.textColor}`}>
+                                <div className="scale-75 origin-left">{currentCard.icon}</div>
+                                <span className="font-bold text-xs uppercase tracking-wide truncate max-w-[300px]">{currentCard.title}</span>
+                            </div>
+
+                            {/* Contenido Scrollable */}
+                            <div className="flex-1 overflow-y-auto p-5 md:p-8 space-y-3 md:space-y-5 no-scrollbar text-left relative pb-20">
+                                {currentCard.backContent.explanation && (
+                                    <div>
+                                        <h4 className="font-bold text-slate-900 text-sm mb-1 flex items-center gap-2">
+                                            💡 Explicación
+                                        </h4>
+                                        <p className="text-slate-600 text-sm leading-relaxed">
+                                            {currentCard.backContent.explanation}
+                                        </p>
+                                    </div>
+                                )}
+
+                                {currentCard.backContent.example && (
+                                    <div className="pl-4 border-l-4 border-slate-200 py-1 bg-slate-50 p-3 rounded-r-lg">
+                                        <h4 className="font-bold text-slate-700 text-xs mb-1">EJEMPLO MONTAÑAMÍA</h4>
+                                        <p className="text-slate-500 text-sm italic">"{currentCard.backContent.example}"</p>
+                                    </div>
+                                )}
+
+                                {currentCard.backContent.action && (
+                                    <>
+                                        {currentCard.hasWhatsAppAction ? (
+                                            /* BOTÓN WHATSAPP SÓLIDO */
+                                            <button 
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    openWhatsApp(`Hola, quiero el código para desbloquear el nivel: ${currentCard.backContent.action.replace("Solicita el código para ", "")}`);
+                                                }}
+                                                className="w-full flex gap-3 items-center bg-green-500 p-4 rounded-xl shadow-md hover:bg-green-600 transition-colors text-left group/btn text-white"
+                                            >
+                                                <div className="p-1">
+                                                    <Icons.WhatsApp />
+                                                </div>
+                                                <div>
+                                                    <span className="block text-xs font-bold text-green-100 uppercase mb-1">Tu Misión: Pedir Código</span>
+                                                    <p className="text-sm font-bold text-white leading-tight">
+                                                        {currentCard.backContent.action}
+                                                    </p>
+                                                </div>
+                                            </button>
+                                        ) : (
+                                            /* ACCIÓN NORMAL */
+                                            <div className="flex gap-3 items-start bg-emerald-50 p-4 rounded-xl border border-emerald-100 shadow-sm">
+                                                <div className="bg-emerald-100 p-1.5 rounded-full mt-0.5 shrink-0 text-emerald-700">
+                                                    <Icons.CheckCircle />
+                                                </div>
+                                                <div>
+                                                    <span className="block text-xs font-bold text-emerald-800 uppercase mb-1">Tu Misión</span>
+                                                    <p className="text-sm text-emerald-900 font-medium">
+                                                        {currentCard.backContent.action}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </>
+                                )}
+                                
+                                {currentCard.backContent.tip && (
+                                    <div className="text-xs text-slate-500 bg-slate-100 p-3 rounded-lg flex gap-2">
+                                        <span>☝️</span>
+                                        <span className="font-semibold text-slate-600">Tip Pro: {currentCard.backContent.tip}</span>
+                                    </div>
+                                )}
+                            </div>
+                            
+                            {/* Footer Absoluto Trasero - FONDO BLANCO SÓLIDO */}
+                            <div className="absolute bottom-0 left-0 w-full p-4 flex justify-between items-center bg-white border-t border-slate-100 text-slate-400 text-xs z-20">
+                                <span>{currentCard.module}</span>
+                                <button 
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        setIsFlipped(false);
+                                    }}
+                                    className="flex items-center gap-1 font-bold text-slate-600 hover:text-emerald-600 transition-colors z-30 relative px-4 py-2 rounded-lg hover:bg-slate-50"
+                                >
+                                    Voltear <Icons.RotateCw />
+                                </button>
+                            </div>
+                        </div>
+                        </div>
+                    ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-white rounded-3xl border-2 border-dashed border-slate-300">
+                           <p className="text-slate-400 font-medium">Selecciona un módulo para empezar.</p>
+                        </div>
+                    )}
+                    </div>
+
+                    {/* Controles Externos */}
+                    <div className="flex items-center gap-6 mt-2">
+                        <button onClick={prevCard} className="p-4 rounded-full bg-white border border-slate-200 shadow-sm text-slate-500 active:scale-95 transition-all"><Icons.ChevronLeft /></button>
+                        <div className="text-sm font-bold text-slate-400 tracking-widest">{currentIndex + 1} / {filteredCards.length}</div>
+                        <button onClick={(e) => nextCard(null)} className="p-4 rounded-full bg-slate-800 shadow-lg text-white active:scale-95 transition-all"><Icons.ChevronRight /></button>
+                    </div>
+
+                    {/* === MODAL DESBLOQUEO DE NIVEL === */}
+                    {showUnlockModal && (
+                        <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                            <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 animate-bounce-short" style={{animation: 'none'}}>
+                                <div className="flex justify-between items-start mb-4">
+                                    <div className="bg-amber-100 p-2 rounded-full text-amber-600"><Icons.Lock /></div>
+                                    <button onClick={() => setShowUnlockModal(false)} className="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+                                </div>
+                                <h3 className="text-xl font-bold text-slate-800 mb-2">Siguiente Nivel Bloqueado</h3>
+                                <p className="text-slate-600 text-sm mb-6">
+                                    Para acceder a los módulos {unlockedStage * 2 + 1} y {unlockedStage * 2 + 2}, necesitas el código de acceso.
+                                </p>
+                                
+                                <button 
+                                    onClick={() => openWhatsApp("Hola, ya terminé los módulos de la Ruta Saneamiento y Estructura Financiera y quiero desbloquear el siguiente nivel.")}
+                                    className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-sm py-3 rounded-xl mb-6 transition-colors shadow-green-200 shadow-lg"
+                                >
+                                    <Icons.WhatsApp />
+                                    <span>Pedir código por WhatsApp</span>
+                                </button>
+
+                                <form onSubmit={handleUnlockSubmit} className="border-t border-slate-100 pt-4">
+                                    <p className="text-xs text-center text-slate-400 uppercase font-bold mb-2">Ingresar Contraseña</p>
+                                    <input 
+                                        type="text" 
+                                        value={unlockCodeInput}
+                                        onChange={(e) => setUnlockCodeInput(e.target.value.toUpperCase())}
+                                        placeholder="CÓDIGO"
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-slate-800 focus:ring-2 focus:ring-slate-100 outline-none text-center font-mono uppercase tracking-widest text-lg mb-2"
+                                    />
+                                    {unlockError && <p className="text-red-500 text-xs text-center mb-2">{unlockError}</p>}
+                                    <button 
+                                        type="submit"
+                                        className="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition-colors"
+                                    >
+                                        Desbloquear
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* === MODAL FINAL OBLIGATORIO === */}
+                    {showFinalModal && (
+                        <div className="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+                            <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center relative overflow-hidden">
+                                <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-blue-500"></div>
+                                <div className="bg-emerald-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-600">
+                                    <Icons.CheckCircle />
+                                </div>
+                                <h2 className="text-2xl font-black text-slate-800 mb-2">¡Ruta Completada!</h2>
+                                <p className="text-slate-600 mb-8">
+                                    Has terminado los 8 módulos. Ahora necesitamos revisar tus avances en rinconesyveredas.com y definir los siguientes pasos.
+                                </p>
+                                
+                                <button 
+                                    onClick={() => openWhatsApp("Hola, ya terminé la ruta Saneamiento y Estructura Financiera completa y quiero revisar resultados y siguientes pasos.")}
+                                    className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-xl shadow-green-200 transition-all hover:scale-105"
+                                >
+                                    <Icons.WhatsApp />
+                                    <span>Contactar para Revisión Final</span>
+                                </button>
+                                <p className="text-[10px] text-slate-400 mt-4">No hay contenido posterior sin esta validación.</p>
+                            </div>
+                        </div>
+                    )}
+
+                </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<SEOFlashCards />);
+    </script>
+</body>
+</html>

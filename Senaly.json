@@ -1,0 +1,654 @@
+[
+  {
+    "id": 0,
+    "module": "INTRO",
+    "stage": 0,
+    "moduleTitle": "Introducción al Plan de Acción",
+    "color": "bg-slate-800",
+    "lightColor": "bg-slate-50",
+    "textColor": "text-slate-800",
+    "icon": "SVG_ICON_INTRO",
+    "title": "Tu Ruta hacia el Liderazgo",
+    "frontText": "Transforma tu negocio mediante cultura y gobernanza sólida.",
+    "backContent": {
+      "explanation": "Este plan de 8 módulos te enseñará a estructurar el ADN de Myokong para reducir la rotación y delegar con confianza total en tu equipo.",
+      "example": "Pasarás de supervisar cada hamburguesa a liderar un sistema donde tu equipo comparte tus valores y protege la calidad de la marca.",
+      "tip": "La disciplina en completar cada pequeña acción diaria es lo que construye una gran empresa. No saltes ninguna etapa del proceso.",
+      "action": "Dedica 20 minutos diarios a este plan. Comprométete hoy mismo firmando digitalmente este compromiso de crecimiento para tu marca.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 1,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "Diagnóstico de Identidad Social",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "SVG_ICON_DIAGNOSTIC",
+    "title": "El Propósito Myokong",
+    "frontText": "Define el impacto social que tu marca genera hoy.",
+    "backContent": {
+      "explanation": "Identificar el porqué de tu negocio más allá de la cocina permite que los empleados conecten emocionalmente con la misión de la empresa.",
+      "example": "Si Myokong ayuda a migrantes, tu propósito es 'Crear oportunidades de vida a través de sabores que cruzan fronteras y unen familias'.",
+      "tip": "Usa ChatGPT para pulir tu misión: 'Redacta una misión para un restaurante que emplea migrantes enfocada en resiliencia'.",
+      "action": "Escribe en una hoja tres valores no negociables que definen a Myokong y pégalos en un lugar visible de la cocina hoy mismo.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 2,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "Diagnóstico de Identidad Social",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "SVG_ICON_VALUES",
+    "title": "Valores en Acción",
+    "frontText": "Convierte conceptos abstractos en conductas operativas.",
+    "backContent": {
+      "explanation": "Los valores deben ser comportamientos medibles. Si el valor es 'excelencia', esto debe traducirse en acciones específicas en el puesto.",
+      "example": "Valor: Resiliencia. Conducta: Ante un error en un pedido, el equipo mantiene la calma y ofrece una solución inmediata al cliente.",
+      "tip": "Pregunta a tu equipo qué valor ven ellos en Myokong. Te sorprenderá ver cómo perciben la marca desde adentro.",
+      "action": "Define una conducta específica para cada uno de los tres valores que elegiste en la tarjeta anterior para tu operación.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 3,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "Diagnóstico de Identidad Social",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "SVG_ICON_GAP",
+    "title": "Brecha de Retención",
+    "frontText": "¿Por qué se va el talento de tu cocina?",
+    "backContent": {
+      "explanation": "Analizar las causas de rotación te permite ajustar tu gobernanza. A veces no es el sueldo, sino la falta de visión de futuro.",
+      "example": "Si un empleado se fue tras 2 meses, analiza si fue por falta de capacitación, exceso de carga o falta de conexión con el equipo.",
+      "tip": "No tomes la renuncia como algo personal; tómala como un dato estadístico para mejorar tu sistema de selección futuro.",
+      "action": "Haz una lista de las últimas 3 renuncias y escribe el motivo principal de cada una. Identifica el patrón común de salida.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 4,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "Diagnóstico de Identidad Social",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "SVG_ICON_CULTURE",
+    "title": "Cultura vs. Operación",
+    "frontText": "Mide el clima actual de tu emprendimiento familiar.",
+    "backContent": {
+      "explanation": "La cultura existe aunque no la definas. Diagnosticar el ambiente actual es el primer paso para transformarlo en un sistema formal.",
+      "example": "Observa si tu equipo se ayuda entre sí sin que tú lo pidas o si solo actúan bajo tus órdenes directas y constantes.",
+      "tip": "Una cultura sana reduce la necesidad de supervisión constante. Si confían en el sistema, actúan por autonomía y respeto.",
+      "action": "Realiza una encuesta anónima de una pregunta a tu equipo: '¿Qué es lo que más te motiva de trabajar en Myokong?'",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 5,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "El Contrato Social Myokong",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "SVG_ICON_LAW",
+    "title": "Reglas Claras, Amistades Largas",
+    "frontText": "Define los derechos y deberes en tu Código de Honor.",
+    "backContent": {
+      "explanation": "Como abogada, sabes que un contrato previene conflictos. El Código de Honor es el marco legal y ético que rige el comportamiento interno.",
+      "example": "Regla: 'En Myokong no criticamos, aportamos soluciones'. Deber: 'Mantener la estación limpia por respeto al compañero del siguiente turno'.",
+      "tip": "Usa Canva para diseñar el documento. Que no parezca un reglamento frío, sino un manifiesto de marca inspirador y profesional.",
+      "action": "Redacta las primeras 5 reglas de oro de tu Código de Honor Myokong basándote en los valores que definiste previamente.",
+      "resources_links": [
+        {
+          "title": "Lectura: El Código de Honor",
+          "url": "https://www.entrepreneur.com/growing-a-business/every-team-needs-a-code-of-honor/311403"
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "El Contrato Social Myokong",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "SVG_ICON_ONBOARDING",
+    "title": "Bienvenida con Propósito",
+    "frontText": "El primer día define la permanencia del empleado.",
+    "backContent": {
+      "explanation": "El proceso de inducción debe centrarse en el impacto social de la marca, no solo en cómo se fríe la carne o se arma el pan.",
+      "example": "Muestra un video o cuenta la historia de cómo nació Myokong prematuramente por la migración para generar empatía inmediata.",
+      "tip": "Graba un video corto de 2 minutos en CapCut dándoles la bienvenida y explicando qué esperas de ellos como líderes.",
+      "action": "Crea una lista de chequeo de 3 pasos que todo nuevo empleado debe conocer sobre la historia de la marca en su primer día.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 7,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "El Contrato Social Myokong",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "SVG_ICON_COMMUNICATION",
+    "title": "Canales de Escucha",
+    "frontText": "Establece cómo se resolverán los conflictos internos.",
+    "backContent": {
+      "explanation": "La gobernanza social requiere canales donde el empleado pueda expresar sus necesidades sin miedo a represalias o juicios injustos.",
+      "example": "Un buzón de sugerencias digital o una reunión de 10 minutos cada lunes para hablar de 'cómo nos sentimos' antes del servicio.",
+      "tip": "Evita que las quejas se conviertan en chismes. Canalízalas siempre hacia soluciones concretas dentro de la estructura formal.",
+      "action": "Crea un grupo de WhatsApp exclusivo para 'Mejoras y Sugerencias' y define sus reglas de uso para que sea constructivo.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 8,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "El Contrato Social Myokong",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "SVG_ICON_EMPOWER",
+    "title": "Empoderamiento del Rol",
+    "frontText": "Deja de ser 'jefa' para convertirte en 'mentora'.",
+    "backContent": {
+      "explanation": "Al documentar los deberes, trasladas la responsabilidad al empleado. Ellos ya no cumplen tareas para ti, sino para el Código de Honor.",
+      "example": "En lugar de decir 'limpia eso', di: 'Recuerda que nuestro Código dice que la excelencia es nuestro estándar. ¿Cómo ves tu área?'.",
+      "tip": "La palabra clave es autonomía. Si el empleado sabe qué hacer y por qué, tú ganas libertad para escalar a los Food Trucks.",
+      "action": "Elige una tarea que hoy supervisas demasiado y delega la decisión final basándote en una regla del Código de Honor.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 9,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Estructura de Carrera por Impacto",
+    "color": "bg-cyan-600",
+    "lightColor": "bg-cyan-50",
+    "textColor": "text-cyan-600",
+    "icon": "SVG_ICON_LEVELS",
+    "title": "Niveles de Crecimiento",
+    "frontText": "Crea una escalera de ascenso clara para tu equipo.",
+    "backContent": {
+      "explanation": "Un empleado se queda cuando ve un futuro. Define niveles: Aprendiz, Experto en Sabor, y Líder de Propósito (futuro jefe de Food Truck).",
+      "example": "Nivel 1: Manejo de cocina. Nivel 2: Control de inventarios. Nivel 3: Gestión de equipo y valores sociales de Myokong.",
+      "tip": "Vincula el ascenso no solo al tiempo, sino al dominio de habilidades técnicas y al cumplimiento del Código de Honor.",
+      "action": "Escribe los requisitos básicos (3 habilidades) que un empleado necesita para pasar de 'Aprendiz' a 'Experto en Sabor'.",
+      "resources_links": [
+        {
+          "title": "Video: Cómo diseñar un plan de carrera",
+          "url": "https://www.youtube.com/watch?v=NPFI1gh3bjI"
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Estructura de Carrera por Impacto",
+    "color": "bg-cyan-600",
+    "lightColor": "bg-cyan-50",
+    "textColor": "text-cyan-600",
+    "icon": "SVG_ICON_SKILLS",
+    "title": "Matriz de Habilidades",
+    "frontText": "¿Qué deben saber hacer para crecer contigo?",
+    "backContent": {
+      "explanation": "Documenta las competencias técnicas. Esto convierte tu cocina en una escuela, elevando el valor percibido del trabajo por el empleado.",
+      "example": "Habilidades: Preparación de pan artesanal, gramaje exacto de carne, atención al cliente bajo presión, manejo de crisis.",
+      "tip": "Usa una tabla sencilla en Google Sheets para marcar qué habilidad domina cada empleado y cuál le falta aprender todavía.",
+      "action": "Haz una lista de las 5 habilidades técnicas más críticas para que Myokong funcione sin tu presencia constante.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 11,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Estructura de Carrera por Impacto",
+    "color": "bg-cyan-600",
+    "lightColor": "bg-cyan-50",
+    "textColor": "text-cyan-600",
+    "icon": "SVG_ICON_EVALUATION",
+    "title": "Evaluación con Sentido",
+    "frontText": "Mide el desempeño basándote en el propósito social.",
+    "backContent": {
+      "explanation": "La evaluación no es para castigar, sino para alinear. Premia a quien mejor represente los valores de resiliencia y apoyo mutuo.",
+      "example": "Incluye en tu evaluación: '¿Cómo ayudaste a un compañero esta semana?' o '¿Qué propuesta hiciste para mejorar el desperdicio?'.",
+      "tip": "Realiza estas evaluaciones de forma breve una vez al mes. El feedback constante es la mejor herramienta de retención.",
+      "action": "Diseña 3 preguntas clave que le harás a tus empleados en su próxima revisión mensual de desempeño y actitud.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 12,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Estructura de Carrera por Impacto",
+    "color": "bg-cyan-600",
+    "lightColor": "bg-cyan-50",
+    "textColor": "text-cyan-600",
+    "icon": "SVG_ICON_LOGISTICS",
+    "title": "Liderazgo de Food Truck",
+    "frontText": "Prepara a tus futuros capitanes de logística.",
+    "backContent": {
+      "explanation": "La escalabilidad a Food Trucks requiere líderes autónomos. El nivel más alto de carrera debe ser 'Líder de Unidad Externa'.",
+      "example": "Este líder debe saber gestionar no solo hamburguesas, sino la logística del camión, inventarios rápidos y servicio al cliente móvil.",
+      "tip": "Identifica hoy mismo quién de tu equipo tiene el potencial de liderazgo para manejar tu primer Food Truck independiente.",
+      "action": "Asigna una responsabilidad administrativa pequeña a tu mejor empleado para probar su capacidad de liderazgo y autonomía.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 13,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Incentivos y Estabilidad Operativa",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "SVG_ICON_MONEY",
+    "title": "Incentivos de Propósito",
+    "frontText": "Vincula el bono económico al crecimiento social.",
+    "backContent": {
+      "explanation": "Transforma el gasto de nómina en inversión. Crea bonos por 'Antigüedad con Propósito' o por 'Cumplimiento de Metas de Equipo'.",
+      "example": "Bono por 6 meses de permanencia sin faltas al Código de Honor. Esto premia la lealtad y la alineación con tu cultura de marca.",
+      "tip": "Los incentivos no siempre son dinero. Tiempo libre, capacitación externa o reconocimientos públicos también generan gran valor emocional.",
+      "action": "Define un incentivo no monetario que puedas otorgar este mes al empleado que mejor cumpla con el Código de Honor.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 14,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Incentivos y Estabilidad Operativa",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "SVG_ICON_BENEFITS",
+    "title": "Salario Emocional",
+    "frontText": "Lo que retiene al equipo más allá del dinero.",
+    "backContent": {
+      "explanation": "Para un migrante, la estabilidad y el sentido de pertenencia son vitales. El salario emocional es el apoyo que brindas como comunidad.",
+      "example": "Flexibilidad horaria para trámites legales o apoyo en la búsqueda de vivienda. Estos gestos elevan el costo emocional de renunciar.",
+      "tip": "Registra estos beneficios en un documento para que el equipo sepa que Myokong es un lugar que realmente se preocupa por ellos.",
+      "action": "Escribe un beneficio de 'salario emocional' que Myokong ya ofrece y comunícalo formalmente a tu equipo esta semana.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 15,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Incentivos y Estabilidad Operativa",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "SVG_ICON_STABILITY",
+    "title": "Coste de Rotación",
+    "frontText": "Entiende cuánto dinero pierdes cada vez que alguien se va.",
+    "backContent": {
+      "explanation": "Calcular el costo de contratar y entrenar te motivará a invertir más en retención. La estabilidad es rentabilidad pura para el negocio.",
+      "example": "Incluye tiempo de entrevista, uniformes nuevos, mermas por falta de experiencia y tiempo tuyo enseñando desde cero otra vez.",
+      "tip": "Si retener a un buen empleado te cuesta un bono, suele ser mucho más barato que contratar a alguien totalmente nuevo.",
+      "action": "Calcula cuánto dinero y horas te cuesta aproximadamente que un empleado renuncie y sea reemplazado hoy en Myokong.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 16,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Incentivos y Estabilidad Operativa",
+    "color": "bg-teal-600",
+    "lightColor": "bg-teal-50",
+    "textColor": "text-teal-600",
+    "icon": "SVG_ICON_RECOGNITION",
+    "title": "Rituales de Reconocimiento",
+    "frontText": "Haz visible el buen desempeño de tu gente.",
+    "backContent": {
+      "explanation": "La gobernanza social se fortalece cuando celebras a quienes cumplen el 'Contrato Social'. Crea el ritual del 'Líder Myokong del Mes'.",
+      "example": "Publica una foto en las redes sociales de Myokong presentando al empleado destacado. Esto les da orgullo y visibilidad ante los clientes.",
+      "tip": "Usa Canva para crear un diploma o post de redes sociales. El reconocimiento público es un motor de compromiso muy potente.",
+      "action": "Elige a un miembro de tu equipo hoy y dale un reconocimiento verbal frente a todos por una acción específica bien hecha.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 17,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Gobernanza y Delegación Efectiva",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "SVG_ICON_DELEGATE",
+    "title": "El Arte de Soltar",
+    "frontText": "Transfiere el control operativo sin perder la calidad.",
+    "backContent": {
+      "explanation": "Delegar no es 'mandar', es confiar en el sistema que creaste. Si hay reglas claras, el equipo puede decidir sin consultarte todo.",
+      "example": "Si falta un ingrediente, el equipo debe saber bajo qué criterio comprarlo o sustituirlo según el manual, sin llamarte de inmediato.",
+      "tip": "Empieza delegando decisiones pequeñas. Si fallan, corrige el proceso, no a la persona. Ajusta el sistema para que no falle.",
+      "action": "Identifica una decisión que tomas a diario y escribe el criterio exacto para que tu equipo pueda tomarla solo desde mañana.",
+      "resources_links": [
+        {
+          "title": "Guía: Pasos para delegar con éxito",
+          "url": "https://asana.com/es/resources/how-to-delegate"
+        }
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Gobernanza y Delegación Efectiva",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "SVG_ICON_AUDIT",
+    "title": "Supervisión Indirecta",
+    "frontText": "Controla los resultados, no cada movimiento.",
+    "backContent": {
+      "explanation": "Como abogada, sabes que las pruebas mandan. Crea listas de verificación (Checklists) que el equipo firme al terminar su turno.",
+      "example": "Checklist de cierre: 'Cocina limpia, inventario contado, caja cuadrada, luces apagadas'. Tú solo revisas que el documento esté completo.",
+      "tip": "Usa Google Forms para que te envíen el reporte de cierre digitalmente. Así tienes control remoto desde tu celular en tiempo real.",
+      "action": "Crea un checklist de 5 puntos críticos para la apertura de Myokong y pídeles que lo completen mañana sin excepción.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 19,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Gobernanza y Delegación Efectiva",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "SVG_ICON_MEETING",
+    "title": "Reuniones de Alineación",
+    "frontText": "Sincroniza la visión social con la operativa.",
+    "backContent": {
+      "explanation": "La gobernanza se mantiene viva con comunicación regular. Las reuniones de 15 minutos enfocan al equipo en los objetivos de la semana.",
+      "example": "Agenda: 5 min para éxitos, 5 min para problemas operativos, 5 min para recordar un valor del Código de Honor Myokong.",
+      "tip": "Mantén las reuniones cortas y de pie. Esto evita que se vuelvan improductivas y mantiene la energía alta para el servicio.",
+      "action": "Programa tu primera 'Reunión de Alineación' de 15 minutos para el inicio del próximo turno de trabajo de tu equipo.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 20,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Gobernanza y Delegación Efectiva",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "SVG_ICON_FEEDBACK",
+    "title": "Cultura de Mejora Continua",
+    "frontText": "Fomenta que el equipo proponga cambios al sistema.",
+    "backContent": {
+      "explanation": "Un sistema de gobernanza social exitoso escucha a quienes operan. Si ellos proponen una mejora, se sienten dueños del proceso.",
+      "example": "Si un cocinero propone cambiar el orden de la línea de ensamble para ser más rápido, pruébalo y dale el crédito por la mejora.",
+      "tip": "No castigues el error que nace de intentar mejorar algo. El error es una lección; la apatía es el verdadero problema del negocio.",
+      "action": "Pregunta a tu equipo hoy: '¿Qué paso de la preparación de la burger podríamos simplificar para tardar menos tiempo?'.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 21,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Digitalización de la Cultura",
+    "color": "bg-purple-600",
+    "lightColor": "bg-purple-50",
+    "textColor": "text-purple-600",
+    "icon": "SVG_ICON_AVATAR",
+    "title": "El Avatar de la Marca",
+    "frontText": "Usa tecnología para vencer tu ansiedad social.",
+    "backContent": {
+      "explanation": "Como mencionaste HeyGen, úsalo para crear un avatar que explique la cultura y las pautas a tus empleados y clientes sin que salgas tú.",
+      "example": "Crea un video donde el avatar de Myokong dé la bienvenida a nuevos empleados y explique los 3 valores fundamentales de la marca.",
+      "tip": "Usa ChatGPT para escribir el guion del avatar: 'Escribe un saludo de bienvenida motivador para un nuevo empleado de mi restaurante'.",
+      "action": "Entra a HeyGen o Canva y crea un pequeño video de 30 segundos con un avatar presentándose como la voz oficial de Myokong.",
+      "resources_links": [
+        {
+          "title": "Tutorial: Cómo usar HeyGen para tu marca",
+          "url": "https://www.google.com/search?q=Tutorial%3A+C%C3%B3mo+usar+HeyGen+para+tu+marca&oq=Tutorial%3A+C%C3%B3mo+usar+HeyGen+para+tu+marca&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQRRg60gEHNDgyajBqOagCBrACAfEFnCfiiWXtAFc&sourceid=chrome&ie=UTF-8#fpstate=ive&vld=cid:16d15694,vid:gVJmq8gAtOE,st:0"
+        }
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Digitalización de la Cultura",
+    "color": "bg-purple-600",
+    "lightColor": "bg-purple-50",
+    "textColor": "text-purple-600",
+    "icon": "SVG_ICON_AUTOMATION",
+    "title": "Manuales en la Nube",
+    "frontText": "Centraliza el conocimiento para que sea accesible.",
+    "backContent": {
+      "explanation": "Usa herramientas digitales para que el equipo consulte las reglas y recetas sin preguntarte. Esto genera independencia total.",
+      "example": "Crea una carpeta en Google Drive con videos cortos de 1 minuto mostrando cómo se hace cada proceso. El equipo puede verlos en su celular.",
+      "tip": "Graba los videos con tu celular de forma natural. No necesitas gran producción, solo claridad en los pasos de la receta.",
+      "action": "Sube un video de un proceso clave de tu cocina a una carpeta compartida y enséñale a tu equipo cómo acceder a ella.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 23,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Digitalización de la Cultura",
+    "color": "bg-purple-600",
+    "lightColor": "bg-purple-50",
+    "textColor": "text-purple-600",
+    "icon": "SVG_ICON_SOCIAL_BIZ",
+    "title": "Pautas con Propósito",
+    "frontText": "Muestra tu impacto social para atraer mejor talento.",
+    "backContent": {
+      "explanation": "Usa tus conocimientos en Facebook Business para hacer pautas de reclutamiento que vendan 'propósito', no solo un empleo de cocina.",
+      "example": "Anuncio: '¿Buscas una oportunidad de crecimiento? Únete a Myokong, donde tu talento migrante es nuestra mayor fortaleza. Aplica aquí'.",
+      "tip": "Segmenta tus pautas para llegar a personas que compartan tus valores. Esto filtrará a los candidatos antes de la entrevista física.",
+      "action": "Diseña un borrador de anuncio en Facebook que resalte el beneficio social de trabajar en Myokong en lugar de solo el sueldo.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 24,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Digitalización de la Cultura",
+    "color": "bg-purple-600",
+    "lightColor": "bg-purple-50",
+    "textColor": "text-purple-600",
+    "icon": "SVG_ICON_AI_CULTURE",
+    "title": "IA para la Gobernanza",
+    "frontText": "Usa la IA para resolver dudas de tu equipo.",
+    "backContent": {
+      "explanation": "Puedes configurar un asistente sencillo que responda dudas sobre el Código de Honor o recetas, basándose en tus manuales cargados.",
+      "example": "Entrena a un GPT personalizado con tu Código de Honor para que tus líderes puedan consultarle: '¿Qué dice el Código sobre retrasos?'.",
+      "tip": "Esto reduce tu carga operativa de responder siempre lo mismo. La tecnología se convierte en tu mano derecha en la gobernanza.",
+      "action": "Hazle una pregunta a ChatGPT: 'Basado en este Código de Honor [pega el tuyo], ¿cómo debo actuar ante una falta de respeto?'.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 25,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Optimización y Escalabilidad Humana",
+    "color": "bg-rose-600",
+    "lightColor": "bg-rose-50",
+    "textColor": "text-rose-600",
+    "icon": "SVG_ICON_SCALE",
+    "title": "Células de Trabajo",
+    "frontText": "Prepara la estructura para los Food Trucks.",
+    "backContent": {
+      "explanation": "Cada Food Truck debe funcionar como una célula autónoma con su propio líder y cultura Myokong, replicando el sistema central.",
+      "example": "El líder del Truck es responsable del equipo, el inventario y el cumplimiento del Código de Honor, reportándote solo resultados semanales.",
+      "tip": "La escalabilidad real no es comprar más camiones, es formar más líderes que piensen como tú y protejan la marca como propia.",
+      "action": "Define la estructura de mando ideal para un Food Truck: ¿Quién cocina, quién sirve, quién lidera la unidad?",
+      "resources_links": [
+        {
+          "title": "Video: Cómo escalar un negocio de comida",
+          "url": "https://www.tiktok.com/@menthaculinary/video/7530426978579549445"
+        }
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Optimización y Escalabilidad Humana",
+    "color": "bg-rose-600",
+    "lightColor": "bg-rose-50",
+    "textColor": "text-rose-600",
+    "icon": "SVG_ICON_SUCCESSION",
+    "title": "Plan de Sucesión",
+    "frontText": "Asegura que Myokong viva sin depender de ti.",
+    "backContent": {
+      "explanation": "Un negocio robusto tiene planes para cuando el líder no está. Entrena a alguien para que pueda ser 'tú' en la toma de decisiones críticas.",
+      "example": "Delega la autoridad de contratar o sancionar (bajo el Código de Honor) a tu mano derecha. Evalúa cómo maneja esa responsabilidad.",
+      "tip": "Si puedes irte de vacaciones una semana y el negocio sigue operando perfecto, has logrado una gobernanza exitosa y escalable.",
+      "action": "Tómate medio día libre esta semana sin contestar el teléfono del negocio y evalúa cómo resolvió el equipo los imprevistos.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 27,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Optimización y Escalabilidad Humana",
+    "color": "bg-rose-600",
+    "lightColor": "bg-rose-50",
+    "textColor": "text-rose-600",
+    "icon": "SVG_ICON_QUALITY",
+    "title": "Auditoría de Valores",
+    "frontText": "Verifica que el ADN de la marca no se pierda.",
+    "backContent": {
+      "explanation": "Al crecer, el riesgo es que la cultura se diluya. Debes hacer auditorías sorpresa no solo de comida, sino de cumplimiento de valores.",
+      "example": "Visita tu punto de venta como 'cliente misterioso' o pide a un amigo que lo haga y evalúe la actitud y calidez del equipo.",
+      "tip": "Si detectas que los valores se están perdiendo, refuerza de inmediato con una nueva capacitación o reunión de alineación profunda.",
+      "action": "Diseña un formulario de 5 preguntas para un 'cliente misterioso' enfocado en el trato y la cultura de servicio de tu equipo.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 28,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Optimización y Escalabilidad Humana",
+    "color": "bg-rose-600",
+    "lightColor": "bg-rose-50",
+    "textColor": "text-rose-600",
+    "icon": "SVG_ICON_EXTERNAL",
+    "title": "Relaciones de Impacto",
+    "frontText": "Lleva tu gobernanza social fuera del local.",
+    "backContent": {
+      "explanation": "Conecta con ONGs de migrantes o fundaciones. Tu sistema de carrera puede ser un modelo para otras empresas sociales en el futuro.",
+      "example": "Alianzas donde Myokong sea el lugar de primera empleabilidad certificada para programas de reinserción o apoyo a migrantes.",
+      "tip": "Esto posiciona a Myokong no solo como una hamburguesería, sino como un referente de impacto social y gobernanza responsable.",
+      "action": "Investiga y contacta una organización local que apoye a migrantes para ofrecer tu sistema de empleo como una alianza social.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 29,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Consolidación de la Cultura Myokong",
+    "color": "bg-emerald-600",
+    "lightColor": "bg-emerald-50",
+    "textColor": "text-emerald-600",
+    "icon": "SVG_ICON_LEGACY",
+    "title": "El Legado Myokong",
+    "frontText": "Consolida tu marca como una escuela de vida.",
+    "backContent": {
+      "explanation": "Al llegar aquí, tu cultura es tu mayor activo. Los empleados no solo trabajan, se transforman. Tu negocio tiene alma y estructura.",
+      "example": "Testimonios de empleados que crecieron contigo: 'Empecé lavando platos y hoy dirijo un Food Truck'. Eso es gobernanza social real.",
+      "tip": "Documenta estos casos de éxito. Son la mejor publicidad para atraer inversionistas y clientes que valoran el impacto positivo.",
+      "action": "Entrevista a tu empleado más antiguo sobre su crecimiento en Myokong y escribe un párrafo corto sobre su evolución profesional.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 30,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Consolidación de la Cultura Myokong",
+    "color": "bg-emerald-600",
+    "lightColor": "bg-emerald-50",
+    "textColor": "text-emerald-600",
+    "icon": "SVG_ICON_SYSTEM",
+    "title": "El Manual de Cultura",
+    "frontText": "Formaliza todo lo aprendido en un libro de marca.",
+    "backContent": {
+      "explanation": "Reúne el Código de Honor, el plan de carrera y los incentivos en un solo documento final. Es el 'testamento' operativo de Myokong.",
+      "example": "Un PDF interactivo con links a los videos de capacitación y fotos de los rituales de reconocimiento que implementaste.",
+      "tip": "Este manual es lo que venderías si algún día decides franquiciar el modelo de Food Trucks con propósito social.",
+      "action": "Compila todos los documentos que creaste en los módulos anteriores en una sola carpeta digital organizada por temas.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 31,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Consolidación de la Cultura Myokong",
+    "color": "bg-emerald-600",
+    "lightColor": "bg-emerald-50",
+    "textColor": "text-emerald-600",
+    "icon": "SVG_ICON_FUTURE",
+    "title": "Visión a 5 Años",
+    "frontText": "Proyecta el crecimiento con base en tu equipo.",
+    "backContent": {
+      "explanation": "Tu gobernanza te permite soñar. ¿Cuántos Food Trucks puedes manejar con el sistema humano que ya tienes estructurado y estable?",
+      "example": "Visión: '10 Food Trucks operados por líderes formados en nuestra cultura, impactando a 50 familias migrantes cada año'.",
+      "tip": "No limites tu visión por miedo a la rotación. Con este sistema, la rotación ya no es una amenaza, sino un proceso controlado.",
+      "action": "Escribe tu meta de crecimiento de unidades (locales/Trucks) para los próximos 3 años basada en tu capacidad de delegar.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 32,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Consolidación de la Cultura Myokong",
+    "color": "bg-emerald-600",
+    "lightColor": "bg-emerald-50",
+    "textColor": "text-emerald-600",
+    "icon": "SVG_ICON_FREEDOM",
+    "title": "Libertad de la Fundadora",
+    "frontText": "Disfruta de tu rol como estratega y visionaria.",
+    "backContent": {
+      "explanation": "Has pasado de ser la que 'resuelve todo' a ser la que 'diseña todo'. Tu negocio ya no te posee, tú posees un sistema que genera valor.",
+      "example": "Ahora puedes dedicarte a innovar en nuevas recetas de 'sabores del mundo' o buscar nuevas locaciones mientras el equipo opera solo.",
+      "tip": "Recuerda que tu rol como abogada y emprendedora es proteger el orden y el crecimiento. Sigue alimentando la cultura siempre.",
+      "action": "Tómate una tarde libre para planificar tu próxima gran innovación gastronómica, sabiendo que Myokong está en buenas manos.",
+      "resources_links": []
+    }
+  }
+]

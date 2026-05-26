@@ -1,0 +1,665 @@
+[
+	{
+		"id": 1,
+		"module": "MÓDULO 1",
+		"stage": 1,
+		"moduleTitle": "Propuesta de Valor y Segmentos",
+		"color": "bg-blue-600",
+		"lightColor": "bg-blue-50",
+		"textColor": "text-blue-600",
+		"icon": "Target",
+		"title": "El Valor de la Exclusividad",
+		"frontText": "¿Por qué te compran online si tienes local?",
+		"backContent": {
+			"explanation": "Tus clientes online buscan exclusividad y comodidad, no solo precio. Entender esto permite cobrar un valor superior al del local físico.",
+			"example": "Un cliente paga $280k por un par exclusivo en Instagram que en el local se vende a $220k por ser venta masiva.",
+			"tip": "No compitas por precio; compite por la exclusividad de los modelos que traes de China.",
+			"action": "Lista 3 razones por las que tus clientes online están dispuestos a pagar más que en el local.",
+			"resources_links": [{
+				"title": "Propuestas de Valor para E-commerce",
+				"url": "https://fomo.com/blog/value-proposition-examples"
+			}]
+		}
+	},
+	{
+		"id": 2,
+		"module": "MÓDULO 1",
+		"stage": 1,
+		"moduleTitle": "Propuesta de Valor y Segmentos",
+		"color": "bg-blue-600",
+		"lightColor": "bg-blue-50",
+		"textColor": "text-blue-600",
+		"icon": "Users",
+		"title": "Mapa de Empatía Financiera",
+		"frontText": "Entiende los miedos y deseos de tu comprador.",
+		"backContent": {
+			"explanation": "Usa Design Thinking para entender si tu cliente prefiere pagar envío incluido o ver el desglose. Esto afecta cómo presentas tus precios.",
+			"example": "Si el cliente teme perder su dinero, ofrecer pago contra entrega es un servicio que tiene un costo financiero extra.",
+			"tip": "Entrevista a dos clientes fieles y pregúntales qué les genera confianza al pagar online.",
+			"action": "Dibuja un mapa de empatía simple: ¿Qué oye, ve y siente tu cliente antes de comprar un sneaker premium?",
+			"resources_links": [{
+				"title": "Mapa de Empatía paso a paso",
+				"url": "https://www.rdstation.com/blog/es/mapa-de-empatia/"
+			}]
+		}
+	},
+	{
+		"id": 3,
+		"module": "MÓDULO 1",
+		"stage": 1,
+		"moduleTitle": "Propuesta de Valor y Segmentos",
+		"color": "bg-blue-600",
+		"lightColor": "bg-blue-50",
+		"textColor": "text-blue-600",
+		"icon": "ShoppingBag",
+		"title": "Segmentación por Rentabilidad",
+		"frontText": "No todos los sneakers dejan la misma ganancia.",
+		"backContent": {
+			"explanation": "Debes separar a los clientes que buscan ofertas de los que buscan lanzamientos. Los segundos sostienen tu estructura financiera.",
+			"example": "El cliente de lanzamientos exclusivos permite un margen del 100%, mientras que el de básicos solo un 30%.",
+			"tip": "Enfoca el 80% de tu publicidad en el segmento que te deja mayor margen de utilidad.",
+			"action": "Identifica cuáles son las 3 referencias de sneakers que más margen de ganancia te dejaron el mes pasado.",
+			"resources_links": [{
+				"title": "Articulo: Segmentación de clientes",
+				"url": "https://www.shopify.com/co/blog/segmentacion-de-mercado"
+			}]
+		}
+	},
+	{
+		"id": 4,
+		"module": "MÓDULO 1",
+		"stage": 1,
+		"moduleTitle": "Propuesta de Valor y Segmentos",
+		"color": "bg-blue-600",
+		"lightColor": "bg-blue-50",
+		"textColor": "text-blue-600",
+		"icon": "Star",
+		"title": "Validación de Mercado Online",
+		"frontText": "Prueba tus precios antes de importar mucho stock.",
+		"backContent": {
+			"explanation": "Usa el prototipado de Design Thinking para ver si el mercado acepta un nuevo precio alto sin haber comprado el stock aún.",
+			"example": "Publica un 'Coming Soon' con el precio proyectado y mide cuántas personas preguntan por la disponibilidad.",
+			"tip": "Si nadie pregunta, el precio o el modelo no son los correctos para tu segmento online.",
+			"action": "Realiza una encuesta en historias de Instagram comparando dos modelos con sus respectivos precios.",
+			"resources_links": [{
+				"title": "Cómo validar ideas de negocio",
+				"url": "https://www.bbvaspark.com/es/noticias/como-validar-idea-de-negocio/"
+			}]
+		}
+	},
+	{
+		"id": 5,
+		"module": "MÓDULO 2",
+		"stage": 1,
+		"moduleTitle": "Costos de Origen e Importación",
+		"color": "bg-indigo-600",
+		"lightColor": "bg-indigo-50",
+		"textColor": "text-indigo-600",
+		"icon": "Globe",
+		"title": "Costo Unitario de Importación",
+		"frontText": "¿Cuánto cuesta el par puesto en tu bodega?",
+		"backContent": {
+			"explanation": "El costo no es el precio del proveedor. Es la suma de: Producto + Envío internacional + Aranceles + Comisiones de giro.",
+			"example": "Zapato $120k + Flete $30k + Arancel $10k + Comisión $5k = Costo Real $165k.",
+			"tip": "Calcula tus costos siempre en la moneda local (COP) para evitar confusiones con el dólar.",
+			"action": "Suma todos los gastos de tu última importación y divídelos por el número de pares recibidos.",
+			"resources_links": [{
+				"title": "Calculadora de costos de importación",
+				"url": "https://www.empiiu.com/calculadora-importaciones"
+			}]
+		}
+	},
+	{
+		"id": 6,
+		"module": "MÓDULO 2",
+		"stage": 1,
+		"moduleTitle": "Costos de Origen e Importación",
+		"color": "bg-indigo-600",
+		"lightColor": "bg-indigo-50",
+		"textColor": "text-indigo-600",
+		"icon": "TrendingDown",
+		"title": "El Riesgo Cambiario",
+		"frontText": "Protege tus ganancias de las subidas del dólar.",
+		"backContent": {
+			"explanation": "Como importas, si el dólar sube, tu margen baja. Debes tener un colchón financiero para estas variaciones.",
+			"example": "Si proyectaste costos con dólar a $3.900 y sube a $4.100, tu ganancia por par podría caer un 5%.",
+			"tip": "Añade un 3% extra a tu costo de producto como reserva de fluctuación cambiaria.",
+			"action": "Revisa a qué tasa de cambio pagaste tu última mercancía y compárala con el precio de hoy.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 7,
+		"module": "MÓDULO 2",
+		"stage": 1,
+		"moduleTitle": "Costos de Origen e Importación",
+		"color": "bg-indigo-600",
+		"lightColor": "bg-indigo-50",
+		"textColor": "text-indigo-600",
+		"icon": "Box",
+		"title": "Costo de Inventario Quieto",
+		"frontText": "La mercancía en bodega es dinero que no se mueve.",
+		"backContent": {
+			"explanation": "Tener pares que no se venden por meses genera un costo de oportunidad. Ese dinero podría estar en modelos nuevos.",
+			"example": "10 pares de $150k guardados 6 meses son $1.5M que no están produciendo utilidad.",
+			"tip": "Si un modelo no se vende en 45 días, liquídalo al costo para recuperar el capital rápido.",
+			"action": "Haz una lista de los modelos que llevan más de 2 meses en stock sin venderse.",
+			"resources_links": [{
+				"title": "Gestión de inventarios para PYMES",
+				"url": "https://almagrario.com/blog/gestion-de-inventarios-para-pymes-en-colombia-claves-del-exito/"
+			}]
+		}
+	},
+	{
+		"id": 8,
+		"module": "MÓDULO 2",
+		"stage": 1,
+		"moduleTitle": "Costos de Origen e Importación",
+		"color": "bg-indigo-600",
+		"lightColor": "bg-indigo-50",
+		"textColor": "text-indigo-600",
+		"icon": "Shield",
+		"title": "Seguros y Pérdidas",
+		"frontText": "Prevé daños o pérdidas en el transporte.",
+		"backContent": {
+			"explanation": "En importaciones, siempre hay un riesgo de mercancía dañada o cajas golpeadas. Esto debe ser un costo previsto.",
+			"example": "Si de cada 100 pares, 2 llegan con la caja destruida, ese es un costo que debe absorber el precio de venta.",
+			"tip": "Destina el 1% de cada venta a un fondo de garantías y averías.",
+			"action": "Cuenta cuántos pares han llegado con defectos en el último año y calcula esa pérdida en dinero.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 9,
+		"module": "MÓDULO 3",
+		"stage": 2,
+		"moduleTitle": "Costos Operativos y Packaging",
+		"color": "bg-green-600",
+		"lightColor": "bg-green-50",
+		"textColor": "text-green-600",
+		"icon": "Package",
+		"title": "El Costo del Unboxing Premium",
+		"frontText": "Tu empaque no es un regalo, es un costo de venta.",
+		"backContent": {
+			"explanation": "Mencionaste que envías cajas y detalles. Cada sticker, papel seda y caja suma al gasto operativo del negocio.",
+			"example": "Caja ($3.500) + Papel ($500) + Sticker ($200) + Tarjeta ($300) = $4.500 por cada pedido.",
+			"tip": "Busca proveedores mayoristas para el empaque; un ahorro de $500 por caja son miles al año.",
+			"action": "Haz una lista de todos los insumos que usas para empacar un solo par y suma sus precios.",
+			"resources_links": [{
+				"title": "Importancia del packaging en costos",
+				"url": "https://www.tiktok.com/@thevavig/video/7421771328803409158"
+			}]
+		}
+	},
+	{
+		"id": 10,
+		"module": "MÓDULO 3",
+		"stage": 2,
+		"moduleTitle": "Costos Operativos y Packaging",
+		"color": "bg-green-600",
+		"lightColor": "bg-green-50",
+		"textColor": "text-green-600",
+		"icon": "Truck",
+		"title": "Logística y Envíos Nacionales",
+		"frontText": "¿Quién paga el envío? Estrategia de costos.",
+		"backContent": {
+			"explanation": "El envío gratis no existe; o lo paga el cliente o lo asume tu margen de ganancia en el producto.",
+			"example": "Si el envío cuesta $15k y tu margen es $80k, ahora tu margen real es $65k por par.",
+			"tip": "Sube el precio del producto ligeramente para cubrir el envío sin que el cliente lo sienta como un cargo extra.",
+			"action": "Calcula el costo promedio de envío a las 3 ciudades donde más vendes habitualmente.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 11,
+		"module": "MÓDULO 3",
+		"stage": 2,
+		"moduleTitle": "Costos Operativos y Packaging",
+		"color": "bg-green-600",
+		"lightColor": "bg-green-50",
+		"textColor": "text-green-600",
+		"icon": "CreditCard",
+		"title": "Comisiones de Pasarelas",
+		"frontText": "Lo que Mercado Pago y Wompi se quedan.",
+		"backContent": {
+			"explanation": "Las pasarelas de pago cobran una comisión por cada transacción. Es un gasto invisible pero muy constante.",
+			"example": "Venta de $300k - Comisión (3.5% + $900) - IVA = Recibes aprox. $287.500 netos.",
+			"tip": "Siempre calcula tus precios de venta online sobre el valor neto que queda tras la comisión.",
+			"action": "Entra a tu cuenta de pagos y descarga el reporte de comisiones cobradas del último mes.",
+			"resources_links": [{
+				"title": "Comisiones Mercado Pago Colombia",
+				"url": "https://www.mercadopago.com.co/ayuda/costos-recibir-pagos_220"
+			}]
+		}
+	},
+	{
+		"id": 12,
+		"module": "MÓDULO 3",
+		"stage": 2,
+		"moduleTitle": "Costos Operativos y Packaging",
+		"color": "bg-green-600",
+		"lightColor": "bg-green-50",
+		"textColor": "text-green-600",
+		"icon": "RotateCcw",
+		"title": "Costo de Cambios de Talla",
+		"frontText": "Cuando el zapato no le queda al cliente.",
+		"backContent": {
+			"explanation": "Los cambios generan doble flete y manipulación. Si no tienes política de cobro clara, es pérdida directa.",
+			"example": "Un cambio de talla puede costar $30k en fletes. Si ganas $80k, ese par ya solo te dejó $50k.",
+			"tip": "Usa una guía de tallas muy precisa en centímetros para reducir los cambios a menos del 3%.",
+			"action": "Define una política clara: ¿Quién paga el flete de regreso si la talla no le queda al cliente?",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 13,
+		"module": "MÓDULO 4",
+		"stage": 2,
+		"moduleTitle": "Fuentes de Ingresos y Márgenes",
+		"color": "bg-yellow-600",
+		"lightColor": "bg-yellow-50",
+		"textColor": "text-yellow-600",
+		"icon": "PieChart",
+		"title": "Estrategia de Margen Bruto",
+		"frontText": "Asegura que cada par cubra tus gastos fijos.",
+		"backContent": {
+			"explanation": "El margen bruto es la diferencia entre el precio de venta y el costo total de producto. Debe ser alto.",
+			"example": "Para sneakers premium online, un margen saludable es mínimo del 40% al 60% sobre el costo total.",
+			"tip": "Si tu margen es menor al 30%, estás trabajando para pagarle solo a los proveedores y publicidad.",
+			"action": "Calcula el margen porcentual de tus 5 productos más vendidos actualmente.",
+			"resources_links": [{
+				"title": "Cómo calcular el margen de utilidad",
+				"url": "https://www.tiktok.com/@capital_inteligente/video/7584612553058176268?q=C%C3%B3mo%20calcular%20el%20margen%20de%20utilidad&t=1771530744868"
+			}]
+		}
+	},
+	{
+		"id": 14,
+		"module": "MÓDULO 4",
+		"stage": 2,
+		"moduleTitle": "Fuentes de Ingresos y Márgenes",
+		"color": "bg-yellow-600",
+		"lightColor": "bg-yellow-50",
+		"textColor": "text-yellow-600",
+		"icon": "Tag",
+		"title": "Precios Psicológicos",
+		"frontText": "Cómo percibe el cliente el valor de tus sneakers.",
+		"backContent": {
+			"explanation": "En el mercado de réplicas premium, un precio demasiado bajo genera desconfianza sobre la calidad real.",
+			"example": "Vender a $279.900 se percibe mejor que a $280.000, pero mantiene el margen alto de ganancia.",
+			"tip": "Compara tus precios con la competencia high-end de Instagram, no con los locales del centro.",
+			"action": "Ajusta tus precios web usando terminaciones en .900 y observa la reacción en clics.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 15,
+		"module": "MÓDULO 4",
+		"stage": 2,
+		"moduleTitle": "Fuentes de Ingresos y Márgenes",
+		"color": "bg-yellow-600",
+		"lightColor": "bg-yellow-50",
+		"textColor": "text-yellow-600",
+		"icon": "Zap",
+		"title": "Venta Sugerida (Upselling)",
+		"frontText": "Aumenta el ticket promedio de cada compra.",
+		"backContent": {
+			"explanation": "Es más fácil venderle algo extra a quien ya decidió comprarte que conseguir un cliente totalmente nuevo.",
+			"example": "Ofrece un kit de limpieza de $20k cuando el cliente ya eligió sus sneakers premium de $280k.",
+			"tip": "El kit de limpieza tiene un margen muy alto y no añade casi peso al envío físico.",
+			"action": "Crea un combo 'Sneaker + Kit de Limpieza' con un pequeño descuento en el valor total.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 16,
+		"module": "MÓDULO 4",
+		"stage": 2,
+		"moduleTitle": "Fuentes de Ingresos y Márgenes",
+		"color": "bg-yellow-600",
+		"lightColor": "bg-yellow-50",
+		"textColor": "text-yellow-600",
+		"icon": "Calendar",
+		"title": "Ingresos por Preventa",
+		"frontText": "Financia tus importaciones con el dinero del cliente.",
+		"backContent": {
+			"explanation": "La preventa reduce tu necesidad de capital propio y asegura que la mercancía llegue vendida desde China.",
+			"example": "Ofrece un 10% de descuento si el cliente paga por adelantado y espera 15 días por su modelo.",
+			"tip": "Usa las preventas solo para modelos que sepas que tienen alta demanda comprobada anteriormente.",
+			"action": "Elige un modelo en tendencia y lanza una campaña de preventa por 48 horas.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 17,
+		"module": "MÓDULO 5",
+		"stage": 3,
+		"moduleTitle": "Recursos y Actividades Clave",
+		"color": "bg-orange-600",
+		"lightColor": "bg-orange-50",
+		"textColor": "text-orange-600",
+		"icon": "Clock",
+		"title": "El Valor de Tu Tiempo",
+		"frontText": "Tú eres el recurso más caro de la empresa.",
+		"backContent": {
+			"explanation": "Si pasas 5 horas empacando cajas, no estás pensando en cómo vender más. Debes medir cuánto vale tu hora.",
+			"example": "Si tu meta es ganar $5M al mes, tu hora vale aprox. $30k. ¿Empacar cajas vale realmente eso?",
+			"tip": "Delega tareas operativas apenas el margen de las ventas te permita contratar un apoyo por horas.",
+			"action": "Anota durante 2 días cuántas horas dedicas a: Ventas, Empaque y Creación de Contenido.",
+			"resources_links": [{
+				"title": "Cómo calcular el costo de tu hora",
+				"url": "https://www.tiktok.com/@deudas.sinenredos/video/7600182831159004437?q=C%C3%B3mo%20calcular%20el%20costo%20de%20tu%20hora&t=1771530798971"
+			}]
+		}
+	},
+	{
+		"id": 18,
+		"module": "MÓDULO 5",
+		"stage": 3,
+		"moduleTitle": "Recursos y Actividades Clave",
+		"color": "bg-orange-600",
+		"lightColor": "bg-orange-50",
+		"textColor": "text-orange-600",
+		"icon": "Cpu",
+		"title": "IA para Eficiencia Operativa",
+		"frontText": "Ahorra dinero en diseño y redacción.",
+		"backContent": {
+			"explanation": "Ya usas IA para fondos. Ahora úsala para redactar descripciones de productos que vendan mucho más.",
+			"example": "Usa ChatGPT para crear 10 descripciones de sneakers en 5 minutos, ahorrando horas de redacción manual.",
+			"tip": "La IA no solo ahorra tiempo, mejora la calidad visual de tu página sin pagar a un diseñador caro.",
+			"action": "Usa una IA para generar el guion de tus próximos 3 videos de TikTok sobre sneakers.",
+			"resources_links": []
+		}
+		}
+	},
+	{
+		"id": 19,
+		"module": "MÓDULO 5",
+		"stage": 3,
+		"moduleTitle": "Recursos y Actividades Clave",
+		"color": "bg-orange-600",
+		"lightColor": "bg-orange-50",
+		"textColor": "text-orange-600",
+		"icon": "MessageSquare",
+		"title": "Automatización de WhatsApp",
+		"frontText": "Cierra ventas mientras duermes o estás en bodega.",
+		"backContent": {
+			"explanation": "Dedicas mucho tiempo a responder lo mismo. Las respuestas rápidas son un recurso financiero de ahorro.",
+			"example": "Tener un mensaje listo con: Tabla de tallas + Métodos de pago + Link de la web oficial.",
+			"tip": "WhatsApp Business es gratuito y reduce el tiempo de cierre de venta en un 50% aproximadamente.",
+			"action": "Configura 5 respuestas rápidas para las dudas que más te quitan tiempo hoy mismo.",
+			"resources_links": [{
+				"title": "Configurar respuestas rápidas en WhatsApp",
+				"url": "https://faq.whatsapp.com/1791149784551042/?locale=es_LA&cms_platform=android"
+			}]
+		}
+	},
+	{
+		"id": 20,
+		"module": "MÓDULO 5",
+		"stage": 3,
+		"moduleTitle": "Recursos y Actividades Clave",
+		"color": "bg-orange-600",
+		"lightColor": "bg-orange-50",
+		"textColor": "text-orange-600",
+		"icon": "Database",
+		"title": "Mantenimiento de la Web",
+		"frontText": "Tu tienda online es un activo, no un gasto.",
+		"backContent": {
+			"explanation": "Pagar el dominio y el hosting es como pagar el arriendo de un local. Debe estar siempre optimizado.",
+			"example": "Un link roto en tu web es una venta perdida de $250k. Revisa tu web cada semana sin falta.",
+			"tip": "Asegúrate de que las fotos carguen rápido para que el cliente no se desespere y se vaya.",
+			"action": "Entra a tu página desde el celular de un amigo y verifica que el botón de pago funcione bien.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 21,
+		"module": "MÓDULO 6",
+		"stage": 3,
+		"moduleTitle": "Canales y Marketing Rentable",
+		"color": "bg-pink-600",
+		"lightColor": "bg-pink-50",
+		"textColor": "text-pink-600",
+		"icon": "BarChart",
+		"title": "Costo de Adquisición (CAC)",
+		"frontText": "¿Cuánto te cuesta comprar un cliente?",
+		"backContent": {
+			"explanation": "El CAC es lo que inviertes en publicidad dividido por las ventas logradas. Es vital para no quebrar.",
+			"example": "Gastas $100k en Facebook Ads y cierras 4 ventas. Tu CAC es de $25k por cada cliente nuevo.",
+			"tip": "Tu margen de ganancia por par siempre debe ser mayor que tu CAC + Costo de envío físico.",
+			"action": "Divide tu última inversión en publicidad entre el número de clientes nuevos que llegaron.",
+			"resources_links": [{
+				"title": "Qué es el CAC y cómo medirlo",
+				"url": "https://www.tiktok.com/@byliliantraverso/video/7522667637097139512"
+			}]
+		}
+	},
+	{
+		"id": 22,
+		"module": "MÓDULO 6",
+		"stage": 3,
+		"moduleTitle": "Canales y Marketing Rentable",
+		"color": "bg-pink-600",
+		"lightColor": "bg-pink-50",
+		"textColor": "text-pink-600",
+		"icon": "Heart",
+		"title": "Retención y Recompra",
+		"frontText": "Venderle al mismo cliente es 5 veces más barato.",
+		"backContent": {
+			"explanation": "Tu base de datos de WhatsApp es oro. Un cliente que ya te compró no te cuesta publicidad de nuevo.",
+			"example": "Enviar una promoción de segundo par a clientes antiguos tiene un costo de $0 y alta conversión.",
+			"tip": "Etiqueta en WhatsApp a tus clientes por talla para enviarles solo lo que les sirve realmente.",
+			"action": "Escríbele a 5 clientes que te compraron hace más de 3 meses para ofrecerles un beneficio.",
+			"resources_links": [{
+				"title": "Estrategias de fidelización por WhatsApp",
+				"url": "https://business.whatsapp.com/blog/build-brand-loyalty-through-conversational-messaging?lang=es_LA"
+			}]
+		}
+	},
+	{
+		"id": 23,
+		"module": "MÓDULO 6",
+		"stage": 3,
+		"moduleTitle": "Canales y Marketing Rentable",
+		"color": "bg-pink-600",
+		"lightColor": "bg-pink-50",
+		"textColor": "text-pink-600",
+		"icon": "Share2",
+		"title": "Retorno de Inversión (ROI)",
+		"frontText": "Mide qué canal te trae dinero real.",
+		"backContent": {
+			"explanation": "No todos los likes son ventas. Debes saber si TikTok te genera más dinero real que Instagram hoy.",
+			"example": "Si TikTok trae 100 seguidores pero 0 ventas, e Instagram 10 seguidores y 2 ventas, invierte en IG.",
+			"tip": "Usa enlaces de seguimiento para saber exactamente de dónde vienen tus ventas en la web.",
+			"action": "Identifica de qué red social vinieron tus últimas 10 ventas confirmadas del negocio.",
+			"resources_links": [{
+				"title": "ROI, ROAS y Conversión",
+				"url": "https://www.tiktok.com/@burdoaudiovisual/video/7532244967494864136"
+			}]
+		}
+	},
+	{
+		"id": 24,
+		"module": "MÓDULO 6",
+		"stage": 3,
+		"moduleTitle": "Canales y Marketing Rentable",
+		"color": "bg-pink-600",
+		"lightColor": "bg-pink-50",
+		"textColor": "text-pink-600",
+		"icon": "DollarSign",
+		"title": "Presupuesto de Ads",
+		"frontText": "No gastes, invierte con un plan.",
+		"backContent": {
+			"explanation": "Debes asignar un monto fijo mensual para publicidad, basado en tu meta de ventas, no en lo que sobre.",
+			"example": "Para vender 50 pares al mes, quizás necesitas invertir $1.000.000 constantes en pauta digital.",
+			"tip": "Empieza con poco ($10k diarios) y sube solo cuando veas que esas ventas son rentables para ti.",
+			"action": "Define un presupuesto máximo de inversión en publicidad para los próximos 30 días naturales.",
+			"resources_links": [{
+				"title": "Guía básica de Facebook Ads 2024",
+				"url": "https://www.youtube.com/watch?v=cMq2pmf4Fl4"
+			}]
+		}
+	},
+	{
+		"id": 25,
+		"module": "MÓDULO 7",
+		"stage": 4,
+		"moduleTitle": "Saneamiento y Flujo de Caja",
+		"color": "bg-teal-600",
+		"lightColor": "bg-teal-50",
+		"textColor": "text-teal-600",
+		"icon": "ShieldCheck",
+		"title": "Separación de Bolsillos",
+		"frontText": "Tu dinero personal NO es el de Monkey.",
+		"backContent": {
+			"explanation": "Mezclar cuentas es el error fatal. No puedes saber si eres rentable si pagas tus gastos personales de ahí.",
+			"example": "Usa una cuenta de banco o Nequi dedicada exclusivamente a los ingresos y gastos de la página web.",
+			"tip": "Asígnate un sueldo fijo mensual y transpórtalo a tu cuenta personal; lo demás se queda allí.",
+			"action": "Abre un bolsillo o cuenta nueva hoy mismo solo para los pagos de tus clientes online.",
+			"resources_links": [{
+				"title": "Finanzas: Regla 50/30/20",
+				"url": "https://www.youtube.com/shorts/zkOaCfv9esg"
+			}]
+		}
+	},
+	{
+		"id": 26,
+		"module": "MÓDULO 7",
+		"stage": 4,
+		"moduleTitle": "Saneamiento y Flujo de Caja",
+		"color": "bg-teal-600",
+		"lightColor": "bg-teal-50",
+		"textColor": "text-teal-600",
+		"icon": "Flag",
+		"title": "Punto de Equilibrio Mensual",
+		"frontText": "¿Cuántos pares debes vender para no perder?",
+		"backContent": {
+			"explanation": "Es el número mágico donde tus ganancias cubren todos tus costos fijos (publicidad, web, tu sueldo).",
+			"example": "Si tus gastos fijos son $2M y ganas $100k por par, debes vender 20 pares para quedar en tablas.",
+			"tip": "Una vez pases tu punto de equilibrio, cada par extra vendido es utilidad neta para tu inversión.",
+			"action": "Suma tus gastos fijos mensuales y divídelos por la utilidad promedio que te deja un par hoy.",
+			"resources_links": [{
+				"title": "Calculadora de Punto de Equilibrio",
+				"url": "https://www.plandemejora.com/calculadora-punto-equilibrio/"
+			}]
+		}
+	},
+	{
+		"id": 27,
+		"module": "MÓDULO 7",
+		"stage": 4,
+		"moduleTitle": "Saneamiento y Flujo de Caja",
+		"color": "bg-teal-600",
+		"lightColor": "bg-teal-50",
+		"textColor": "text-teal-600",
+		"icon": "TrendingUp",
+		"title": "El Flujo de Caja (Cashflow)",
+		"frontText": "Que no te falte efectivo para importar.",
+		"backContent": {
+			"explanation": "Vender mucho no sirve si no tienes efectivo para la siguiente importación. El dinero debe rotar rápido.",
+			"example": "Si Mercado Pago retiene tu dinero 14 días, debes planear tus compras contando con ese retraso.",
+			"tip": "Evita dar créditos a clientes; en el e-commerce el pago debe ser inmediato para el flujo sano.",
+			"action": "Anota las fechas en las que recibes el dinero vs. cuando lo necesitas para comprar stock nuevo.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 28,
+		"module": "MÓDULO 7",
+		"stage": 4,
+		"moduleTitle": "Saneamiento y Flujo de Caja",
+		"color": "bg-teal-600",
+		"lightColor": "bg-teal-50",
+		"textColor": "text-teal-600",
+		"icon": "AlertTriangle",
+		"title": "Fondo de Imprevistos",
+		"frontText": "Prepárate para los meses de vacas flacas.",
+		"backContent": {
+			"explanation": "El comercio tiene meses altos y bajos. Un fondo de reserva evita que te endeudes en meses lentos.",
+			"example": "Guarda el 5% de la utilidad de cada venta en una cuenta de ahorros que no toques para nada más.",
+			"tip": "Tu meta es tener ahorrado el valor de 3 meses de tus gastos fijos de operación del negocio.",
+			"action": "Define un monto pequeño semanal para empezar a construir tu fondo de emergencia hoy.",
+			"resources_links": [{
+				"title": "Cómo crear un fondo de emergencia",
+				"url": "https://www.google.com/search?newwindow=1&sca_esv=d9206005abff93d2&sxsrf=ANbL-n4PpCs0cE_EEe6gwwEorOj0bsgIHQ:1771531135802&udm=7&fbs=ADc_l-YpKcnEWtgFdQBLOEgy0nTBq19033OnNlSXzTICSahSyl42z_dt5m9jUzaAvwsPPWMe42hUlAg4pCfhhyPGDd3RgYpl7q5cKQfc4EhfxcGSF4Fk0U5vZSiZZhkFqJdCcXcdnzNyPKvV8NQVGAulUi0xCs0GK3atnKfp8VOKtyhndUr2OMuVVgcDMMdOJpQsUm8_SDA1BN9WwrL4c_NYjlJGlenrjpddQ8SBJejAd2i1kLutPGw&q=C%C3%B3mo+crear+un+fondo+de+emergencia+empresarial&sa=X&ved=2ahUKEwjqj7vgq-aSAxU9RTABHXiGCGcQtKgLegQIFxAB&biw=1440&bih=645&dpr=2#fpstate=ive&vld=cid:c6fd1292,vid:xw2IViHSH7Q,st:0"
+			}]
+		}
+	},
+	{
+		"id": 29,
+		"module": "MÓDULO 8",
+		"stage": 4,
+		"moduleTitle": "Alianzas y Futuro de Monkey",
+		"color": "bg-purple-600",
+		"lightColor": "bg-purple-50",
+		"textColor": "text-purple-600",
+		"icon": "MapPin",
+		"title": "El Fondo de la Sede 85",
+		"frontText": "Ahorro programado para tu meta a 3 años.",
+		"backContent": {
+			"explanation": "Tu sueño de un local premium requiere capital. Debes ver cada venta online como un ladrillo para ese local.",
+			"example": "Si cada par aporta $10k al fondo del local, con 1.000 ventas habrás ahorrado $10M iniciales.",
+			"tip": "Este fondo debe estar en una cuenta que genere intereses, como una cuenta de alto rendimiento.",
+			"action": "Calcula cuánto dinero necesitas ahorrar mensualmente para llegar a tu meta de inversión en 3 años.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 30,
+		"module": "MÓDULO 8",
+		"stage": 4,
+		"moduleTitle": "Alianzas y Futuro de Monkey",
+		"color": "bg-purple-600",
+		"lightColor": "bg-purple-50",
+		"textColor": "text-purple-600",
+		"icon": "Briefcase",
+		"title": "Acuerdos Claros con Socios",
+		"frontText": "Finanzas sanas entre amigos y socios.",
+		"backContent": {
+			"explanation": "Tu socio se va a China y tú te quedas con la operación. Es el momento de definir compensaciones reales.",
+			"example": "Si tú haces el 80% del trabajo operativo aquí, debes recibir un pago por labor antes de repartir.",
+			"tip": "Los acuerdos financieros escritos evitan que la amistad se dañe por malentendidos de dinero futuro.",
+			"action": "Redacta un borrador de acuerdo con tu socio sobre cómo se manejará el dinero mientras él viaja.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 31,
+		"module": "MÓDULO 8",
+		"stage": 4,
+		"moduleTitle": "Alianzas y Futuro de Monkey",
+		"color": "bg-purple-600",
+		"lightColor": "bg-purple-50",
+		"textColor": "text-purple-600",
+		"icon": "Globe",
+		"title": "Escalamiento: Alianzas en China",
+		"frontText": "Mejora tus costos negociando en origen.",
+		"backContent": {
+			"explanation": "Tener a tu socio en China es una ventaja financiera. Pueden negociar precios mucho mejores por volumen.",
+			"example": "Bajar el costo de un sneaker de $30 USD a $25 USD por volumen aumenta tu margen neto notablemente.",
+			"tip": "Pídele a tu socio que busque proveedores de empaque más económicos allá para importar todo junto.",
+			"action": "Haz una lista de los 5 modelos que más vas a necesitar para que tu socio cotice volúmenes allá.",
+			"resources_links": []
+		}
+	},
+	{
+		"id": 32,
+		"module": "MÓDULO 8",
+		"stage": 4,
+		"moduleTitle": "Alianzas y Futuro de Monkey",
+		"color": "bg-purple-600",
+		"lightColor": "bg-purple-50",
+		"textColor": "text-purple-600",
+		"icon": "Award",
+		"title": "Auditoría de Salud Financiera",
+		"frontText": "Revisión final: ¿Es Monkey un negocio sano?",
+		"backContent": {
+			"explanation": "Al finalizar estos 8 módulos, debes ser capaz de ver tus números y saber cuánto dinero ganaste hoy.",
+			"example": "Si hoy vendiste 3 pares, debes saber que te quedaron $320k libres tras pagar todos los costos.",
+			"tip": "Haz esta revisión el primer domingo de cada mes para ajustar tu estrategia de precios futura.",
+			"action": "Completa tu matriz de costos final con todos los aprendizajes de estas 32 tarjetas del plan.",
+			"resources_links": []
+		}
+	}
+]

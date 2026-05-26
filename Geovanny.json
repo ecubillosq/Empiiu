@@ -1,0 +1,654 @@
+[
+    {
+        "id": 0,
+        "module": "INTRO",
+        "stage": 0,
+        "moduleTitle": "Bienvenido al Plan",
+        "color": "bg-gray-800",
+        "lightColor": "bg-gray-100",
+        "textColor": "text-gray-800",
+        "icon": "<Icons.Target />",
+        "title": "Tu camino hacia el control",
+        "frontText": "Validar antes de gastar: el secreto del éxito de tu academia.",
+        "backContent": {
+            "explanation": "Este plan te enseñará a crear un Producto Mínimo Viable y validarlo usando un archivo de Excel paso a paso. Así tomarás la decisión de alquilar tu local basándote en datos reales y no en fe.",
+            "example": "Aprenderás a calcular tu costo por hora, fijar precios rentables y usar WhatsApp Business para captar estudiantes. El Excel te mostrará cuántos alumnos necesitas para cubrir los gastos fijos.",
+            "tip": "La disciplina es tu mejor aliada. Llena tu Excel a medida que avanzas en cada tarjeta. Este documento será tu mapa financiero para asegurar que tu academia de moda sea completamente sostenible.",
+            "action": "Lee las treinta y dos tarjetas siguientes. Abre una nueva hoja de cálculo en tu computador y prepárate para registrar cada número de tu academia. Tu experiencia merece un negocio muy sólido.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 1,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "El MVP en tu Excel",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "<Icons.Book />",
+        "title": "Definición del MVP",
+        "frontText": "Diseña un solo curso corto para probar la demanda del mercado.",
+        "backContent": {
+            "explanation": "Un Producto Mínimo Viable reduce el riesgo de inversión. En vez de lanzar siete cursos simultáneos, diseñarás un curso único. Esto te permite medir la demanda antes de comprometer tu capital.",
+            "example": "Elige el curso de patronaje básico como tu MVP. Será un programa corto de cuatro semanas donde enseñarás a hacer faldas. Este formato atrae a estudiantes sin saturarte operativamente al inicio.",
+            "tip": "No te preocupes si sientes que ofreces poco al principio. Los estudiantes valoran más dominar una habilidad específica rápidamente que abrumarse con un plan de estudios inmenso e interminable.",
+            "action": "Abre tu nuevo archivo de Excel. En la primera pestaña escribe el nombre de tu curso piloto. Detalla el objetivo principal que lograrán tus estudiantes y la duración exacta de estas clases hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 2,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "El MVP en tu Excel",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "<Icons.Users />",
+        "title": "Perfil del estudiante",
+        "frontText": "Define en tu Excel a quién le enseñarás con claridad total.",
+        "backContent": {
+            "explanation": "Comprender a quién le vendes determina cómo te comunicas. No todos buscan lo mismo; tu curso piloto debe enfocarse en un solo perfil de estudiante dispuesto a pagar por tu experiencia técnica.",
+            "example": "Tu cliente ideal podría ser un joven emprendedor que desea aprender a coser streetwear para iniciar su propia marca de ropa, diferenciándose de alguien que solo busca hacer simples arreglos.",
+            "tip": "Si tratas de venderle a todo el mundo, tu mensaje se diluirá. Definir a tu cliente facilitará crear contenido atractivo y te ayudará a evitar graves confusiones en tu publicidad de expectativa.",
+            "action": "En tu documento de Excel, crea una sección llamada 'Perfil del Estudiante'. Escribe su edad promedio, su mayor frustración técnica y el objetivo exacto que cumplirá al matricularse en tu curso.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 3,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "El MVP en tu Excel",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "<Icons.Award />",
+        "title": "Promesa de valor",
+        "frontText": "Vende la gran transformación final, no solo horas de clase.",
+        "backContent": {
+            "explanation": "La promesa de valor es la transformación real que garantizas. Los clientes no compran simples horas de costura, compran la capacidad de crear sus prendas. Sé muy claro sobre el gran resultado.",
+            "example": "En lugar de ofrecer un simple 'Curso de confección', tu promesa será: 'Aprende a diseñar y confeccionar tu primera colección de moda urbana en solo cuatro semanas, sin experiencia previa'.",
+            "tip": "Utiliza palabras que generen acción y mucha esperanza. Si tu promesa de valor es confusa o suena idéntica a la de cualquier otra escuela técnica, perderás la atención de esos prospectos rápido.",
+            "action": "Redacta tres opciones de promesa de valor en tu Excel. Pídele a una herramienta de inteligencia artificial que evalúe cuál de las tres alternativas resulta más persuasiva para tu cliente ideal.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 4,
+        "module": "MÓDULO 1",
+        "stage": 1,
+        "moduleTitle": "El MVP en tu Excel",
+        "color": "bg-blue-600",
+        "lightColor": "bg-blue-50",
+        "textColor": "text-blue-600",
+        "icon": "<Icons.Grid />",
+        "title": "Estructura académica",
+        "frontText": "Asegura un proceso de aprendizaje que sea lógico y medible.",
+        "backContent": {
+            "explanation": "Una clase estructurada asegura que el estudiante aprenda y vuelva. Debes dividir el conocimiento en pasos muy lógicos, garantizando que cada encuentro tenga un objetivo práctico claro y medible.",
+            "example": "Semana uno: toma de medidas. Semana dos: patronaje base. Semana tres: corte de tela. Semana cuatro: confección. Cada clase debe terminar con un avance físico real que emocione al estudiante.",
+            "tip": "Evita el exceso de teoría aburrida y pesada. Como docente experto, sabes que la mejor forma de mantener el entusiasmo es permitirles interactuar con las máquinas desde el primer minuto de clase.",
+            "action": "En tu archivo Excel, crea la pestaña 'Estructura'. Divide las semanas y asigna una meta específica a cada clase. Define todos los materiales exactos que necesitará el alumno para poder cumplir.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 5,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "Estructura de Costos",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "<Icons.Home />",
+        "title": "Gastos fijos base",
+        "frontText": "Identifica y anota en tu documento lo que pagas vendas o no.",
+        "backContent": {
+            "explanation": "Los costos fijos son gastos obligatorios que debes pagar sin importar si tienes diez alumnos o ninguno. Identificarlos es el primer paso vital para evitar sorpresas financieras en tu academia.",
+            "example": "El arriendo mensual de tu futuro espacio comercial, los servicios de agua, energía e internet, y tu sueldo básico, son costos fijos. Estos números no cambian según la cantidad de clases dadas.",
+            "tip": "Registrar estos valores en tu Excel te dará la claridad necesaria. No puedes proyectar una academia rentable si omites gastos esenciales creyendo que podrás cubrirlos con tu fondo de ahorros.",
+            "action": "Abre una pestaña en Excel llamada 'Costos Fijos Mensuales'. Lista los gastos inamovibles de tu futura academia, asigna valores estimados muy realistas y programa una celda con la suma total.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 6,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "Estructura de Costos",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "<Icons.Scissors />",
+        "title": "Gastos variables",
+        "frontText": "Conoce detalladamente lo que inviertes por cada estudiante.",
+        "backContent": {
+            "explanation": "Los costos variables dependen directamente del número de inscritos. Cada nuevo estudiante incrementa este gasto, por lo que debes conocerlo exactamente para no perder dinero al vender tus cupos.",
+            "example": "Los hilos, el papel periódico para patronar, las agujas especiales y el mantenimiento extra de las máquinas de coser por uso frecuente son ejemplos claros de tus costos variables por cada alumno.",
+            "tip": "Registra hasta el detalle más pequeño posible. Un carrete de hilo puede parecer insignificante, pero multiplicar pequeños descuidos por muchos alumnos destruirá todo tu margen de ganancia mensual.",
+            "action": "En tu Excel, crea una columna de 'Costo Variable Unitario'. Enumera cada insumo que gastarás por un solo estudiante durante tu curso MVP. Suma los valores para obtener el costo por alumno hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 7,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "Estructura de Costos",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "<Icons.UserCheck />",
+        "title": "Tu propio salario",
+        "frontText": "Un negocio responsable siempre debe sostener a su propio dueño.",
+        "backContent": {
+            "explanation": "Es un error gravísimo no incluir tu propio salario en los costos. Si no te pagas un sueldo desde el inicio, estarás subsidiando el negocio con tu trabajo gratuito y terminarás muy agotado pronto.",
+            "example": "Imagina que vendes muchos cursos pero el dinero solo alcanza para el arriendo. Si no asignaste una cifra para tu sueldo mensual dentro de los gastos fijos del Excel, estarás trabajando gratis.",
+            "tip": "Define un salario realista para esta primera etapa de validación. No ganarás millones el primer mes, pero establecer un pago básico asegura que tu esfuerzo como docente sea siempre recompensado.",
+            "action": "Determina el valor exacto del salario mensual que necesitas para cubrir tus gastos personales básicos. Agrega esta cifra inmediatamente a la pestaña de 'Costos Fijos' en tu archivo de Excel hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 8,
+        "module": "MÓDULO 2",
+        "stage": 1,
+        "moduleTitle": "Estructura de Costos",
+        "color": "bg-indigo-600",
+        "lightColor": "bg-indigo-50",
+        "textColor": "text-indigo-600",
+        "icon": "<Icons.PieChart />",
+        "title": "Totalización y meta",
+        "frontText": "Suma tus rubros para conocer tu requerimiento de liquidez total.",
+        "backContent": {
+            "explanation": "Totalizar tus finanzas te mostrará la realidad operativa del negocio. Al sumar tus costos fijos y variables, sabrás la cantidad exacta de dinero que requiere tu academia para funcionar un mes.",
+            "example": "Si tus gastos fijos suman dos millones y tienes cinco estudiantes que te cuestan cincuenta mil pesos cada uno, tu gasto total mensual será de dos millones doscientos cincuenta mil pesos netos.",
+            "tip": "Mantén este documento de Excel completamente actualizado. Las cifras te permitirán saber si el capital de tu liquidación es suficiente para sostener los primeros tres meses de total operación.",
+            "action": "En tu hoja de Excel, crea una fórmula automática que sume el total de tus costos fijos con la proyección de gastos variables para cinco estudiantes. Este será tu presupuesto operativo inicial.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 9,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Capacidad y Precio",
+        "color": "bg-teal-600",
+        "lightColor": "bg-teal-50",
+        "textColor": "text-teal-600",
+        "icon": "<Icons.Clock />",
+        "title": "Capacidad operativa",
+        "frontText": "Establece tu inventario de horas de enseñanza disponibles.",
+        "backContent": {
+            "explanation": "La capacidad instalada define tu verdadero límite. No puedes dar clases las veinticuatro horas. Debes calcular el tiempo que puedes dedicar a enseñar sin descuidar la administración del local.",
+            "example": "Si dictas tres clases semanales de cuatro horas cada una, sumarás doce horas. Esto equivale a cuarenta y ocho horas mensuales de enseñanza, marcando tu límite máximo de ingresos por servicios.",
+            "tip": "Utiliza herramientas que te ayuden a medir tu esfuerzo laboral. Reservar horas exclusivas para tareas administrativas y descanso evitará que la pasión por enseñar termine destruyendo tu salud.",
+            "action": "Calcula cuántas horas a la semana darás clases de forma realista. Multiplica ese número por cuatro semanas y anótalo en el Excel. Usa la herramienta de Empiiu recomendada en los recursos abajo.",
+            "resources_links": [
+                {
+                    "title": "Calculadora Horas Laborales",
+                    "url": "https://www.empiiu.com/herramienta-horas-empiiu"
+                }
+            ]
+        }
+    },
+    {
+        "id": 10,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Capacidad y Precio",
+        "color": "bg-teal-600",
+        "lightColor": "bg-teal-50",
+        "textColor": "text-teal-600",
+        "icon": "<Icons.Activity />",
+        "title": "Costo de tu hora",
+        "frontText": "Divide tus costos para hallar el valor crítico de tu trabajo.",
+        "backContent": {
+            "explanation": "Saber el costo de tu hora de trabajo es fundamental para no regalar tu inmenso conocimiento. Al dividir tus gastos mensuales entre las horas de enseñanza, conocerás tu costo mínimo operativo real.",
+            "example": "Si tus gastos fijos son dos millones y solo puedes enseñar cincuenta horas al mes, tu hora de enseñanza te cuesta cuarenta mil pesos. Cobrar menos de esa cifra significa perder dinero siempre.",
+            "tip": "Este dato numérico suele ser muy revelador. Muchos docentes fijan tarifas bajas por puro miedo, ignorando que cada clase impartida por debajo del costo real genera grandes e invisibles pérdidas.",
+            "action": "Toma el total de tus gastos fijos en el Excel y divídelo entre tu número máximo de horas mensuales de clase. Anota y resalta ese valor: este es el costo mínimo absoluto por cada hora enseñada.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 11,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Capacidad y Precio",
+        "color": "bg-teal-600",
+        "lightColor": "bg-teal-50",
+        "textColor": "text-teal-600",
+        "icon": "<Icons.TrendingUp />",
+        "title": "Margen de ganancia",
+        "frontText": "Añade rentabilidad obligatoria a tu negocio formativo pronto.",
+        "backContent": {
+            "explanation": "El margen de rentabilidad es el oxígeno que permite crecer a tu empresa. Cobrar solo para cubrir tus costos te estanca totalmente. Debes agregar un porcentaje de utilidad para asegurar expansión.",
+            "example": "Si tu costo operativo por hora es de cuarenta mil pesos, debes sumarle un margen de ganancia del treinta por ciento. Así, el precio real que deberás cobrar subirá a cincuenta y dos mil pesos.",
+            "tip": "El margen ideal nunca debe ser inferior al treinta por ciento. Este dinero sobrante te permitirá a futuro modernizar tus máquinas, invertir en publicidad digital o soportar meses muy difíciles.",
+            "action": "Abre tu hoja de Excel, toma el costo de tu hora calculada y multiplícalo por uno punto tres. Ese nuevo resultado será el precio de venta sugerido por hora para asegurar un negocio sostenible.",
+            "resources_links": [
+                {
+                    "title": "Cómo calcular precios",
+                    "url": "https://www.youtube.com/watch?v=9baGsfK1T2w"
+                }
+            ]
+        }
+    },
+    {
+        "id": 12,
+        "module": "MÓDULO 3",
+        "stage": 2,
+        "moduleTitle": "Capacidad y Precio",
+        "color": "bg-teal-600",
+        "lightColor": "bg-teal-50",
+        "textColor": "text-teal-600",
+        "icon": "<Icons.DollarSign />",
+        "title": "Precio de venta",
+        "frontText": "Define el valor exacto a cobrar multiplicando horas y ganancias.",
+        "backContent": {
+            "explanation": "El precio final de tu curso no se basa en adivinanzas, sino en una estructura sólida. Multiplicar tu precio de venta por hora por la duración total del programa definirá el valor exacto a cobrar.",
+            "example": "Si tu hora con ganancia cuesta cincuenta mil pesos y tu curso piloto dura dieciséis horas repartidas en cuatro semanas, el valor total que el estudiante deberá pagar será ochocientos mil pesos.",
+            "tip": "No reduzcas tu precio final por temor. Si el monto te parece alto, aumenta la calidad de la experiencia educativa en el aula, en lugar de sacrificar injustamente toda tu rentabilidad financiera.",
+            "action": "Define el total de horas de tu curso piloto. Multiplica esa cantidad por tu precio por hora con ganancia. Registra el precio oficial de venta final en la celda correspondiente de tu archivo Excel.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 13,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Punto de Equilibrio",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "<Icons.Crosshair />",
+        "title": "Fórmula de equilibrio",
+        "frontText": "Calcula cuántas matrículas necesitas para cubrir todo el mes.",
+        "backContent": {
+            "explanation": "El punto de equilibrio es el número mágico de estudiantes donde no ganas ni pierdes dinero. Conocer esta cifra exacta te da mucha tranquilidad, sabiendo cuántos cupos necesitas llenar por mes.",
+            "example": "Si los costos fijos totales de tu academia suman un millón y la ganancia por cada curso vendido es de cien mil pesos, necesitarás asegurar diez alumnos mensuales para poder cubrir los gastos.",
+            "tip": "Este indicador numérico elimina toda la ansiedad de las ventas ciegas. Saber exactamente cuántas personas requieres permite que tus esfuerzos de publicidad se vuelvan muy específicos y claros.",
+            "action": "Divide tus costos fijos totales de Excel entre la ganancia neta que deja cada curso. El resultado te indicará la cantidad de estudiantes requerida al mes para no generar pérdidas operativas.",
+            "resources_links": [
+                {
+                    "title": "Calcular Punto Equilibrio",
+                    "url": "https://www.youtube.com/watch?v=Q5ZC2Xv6Ui0"
+                }
+            ]
+        }
+    },
+    {
+        "id": 14,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Punto de Equilibrio",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "<Icons.Target />",
+        "title": "Metas de ventas",
+        "frontText": "Alinea tu equilibrio financiero con tus horas de instrucción.",
+        "backContent": {
+            "explanation": "Una vez calculado el punto de equilibrio, debes transformarlo en una meta de ventas real. Esto conecta tus ejercicios financieros de Excel con tu futura estrategia comercial de forma muy directa.",
+            "example": "Si tu Excel dictamina que requieres quince estudiantes mensuales para lograr rentabilidad, debes definir si tienes la capacidad de dictar suficientes clases para acomodar a esas quince personas.",
+            "tip": "Comparar tu meta de estudiantes con tu límite de capacidad instalada te dirá de inmediato si tu modelo de negocio funciona. Si requieres más alumnos de los que puedes atender, debes subir precios.",
+            "action": "Compara en tu Excel la cantidad de alumnos del punto de equilibrio con tu capacidad mensual de enseñanza. Asegúrate de que tu límite de tiempo te permita aceptar a todos los estudiantes necesarios.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 15,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Punto de Equilibrio",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "<Icons.BarChart2 />",
+        "title": "Escenarios futuros",
+        "frontText": "Planifica posibilidades positivas y negativas para tu negocio.",
+        "backContent": {
+            "explanation": "Planificar diferentes escenarios te prepara para enfrentar la realidad sin pánico. Debes crear una proyección pesimista, una realista y una optimista para saber cómo reaccionará tu gran academia.",
+            "example": "Escenario bajo: tres alumnos. Escenario normal: seis alumnos. Escenario alto: doce alumnos. Analizar esto detenidamente antes de abrir el local te permitirá medir riesgos financieros con certeza.",
+            "tip": "No tomes decisiones importantes basándote solo en el escenario optimista. Evalúa qué harías si el primer mes consigues pocos estudiantes. Esto evitará que gastes el dinero de tu liquidación mal.",
+            "action": "Escribe en tu Excel los ingresos proyectados para los tres escenarios mencionados. Si tu escenario realista no supera el punto de equilibrio, ajusta inmediatamente tus costos o sube el precio.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 16,
+        "module": "MÓDULO 4",
+        "stage": 2,
+        "moduleTitle": "Punto de Equilibrio",
+        "color": "bg-green-600",
+        "lightColor": "bg-green-50",
+        "textColor": "text-green-600",
+        "icon": "<Icons.Key />",
+        "title": "La gran decisión",
+        "frontText": "Define si arriendas un local o validas tu producto digitalmente.",
+        "backContent": {
+            "explanation": "El objetivo de llenar este Excel es tomar decisiones informadas. Los números te mostrarán si firmar un contrato de arriendo ahora mismo es prudente, o si primero debes validar consiguiendo leads.",
+            "example": "Si el Excel muestra que necesitas veinte alumnos para pagar el local, y hoy no tienes a ninguno interesado, lo más sabio es postergar el arriendo y enfocarte de lleno en vender tu curso piloto.",
+            "tip": "Los números no mienten, nunca los ignores. El Excel que acabas de construir es tu principal herramienta gerencial para garantizar que el emprendimiento crezca de manera sólida y muy sostenible.",
+            "action": "Analiza tu documento Excel finalizado. Escribe en la última celda una conclusión honesta sobre tu viabilidad financiera actual. Esto marcará el inicio de la siguiente gran etapa: el prelanzamiento.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 17,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "Configuración Digital",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "<Icons.Smartphone />",
+        "title": "WhatsApp de empresa",
+        "frontText": "Separa tu vida personal creando un robusto canal profesional.",
+        "backContent": {
+            "explanation": "Separar tu vida personal de la academia proyecta total autoridad. WhatsApp Business te permite automatizar mensajes, configurar horarios de servicio y crear un perfil muy serio para tus clientes.",
+            "example": "Cuando un alumno escriba, en lugar de ver una foto informal tuya, verá el logotipo corporativo de la academia. Podrá consultar horarios y el catálogo de servicios sin esperar que le respondas.",
+            "tip": "La informalidad suele espantar a los clientes que pagan buenas tarifas. Responder desde un perfil empresarial brinda mucha seguridad, especialmente cuando vendes servicios educativos tan valiosos.",
+            "action": "Descarga la aplicación WhatsApp Business en tu celular hoy. Configura cuidadosamente el perfil de empresa con el nombre de tu academia, ubicación precisa, categoría educativa y horarios de clase.",
+            "resources_links": [
+                {
+                    "title": "Guía de WhatsApp Business",
+                    "url": "https://www.youtube.com/watch?v=el4-NbSwhhs"
+                }
+            ]
+        }
+    },
+    {
+        "id": 18,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "Configuración Digital",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "<Icons.MessageCircle />",
+        "title": "Mensajes inmediatos",
+        "frontText": "Automatiza la bienvenida para que nadie se quede sin respuesta.",
+        "backContent": {
+            "explanation": "No tienes el tiempo libre para responder exactamente lo mismo todo el día. Los mensajes automáticos aseguran que los interesados reciban respuestas rápidas, elevando la percepción de calidad total.",
+            "example": "Un buen mensaje inicial: 'Hola, gracias por contactar a la academia. En breve te asesoraremos. Mientras tanto, conoce el temario de nuestro curso piloto de patronaje ingresando a este enlace'.",
+            "tip": "No abuses de las respuestas robóticas. Usa un mensaje de bienvenida cálido para saludar y un mensaje de ausencia amable si te escriben tarde. La calidez humana siempre debe sentirse en el texto.",
+            "action": "Ve a las herramientas para empresa en WhatsApp Business. Activa un mensaje de bienvenida amigable que salude al prospecto e incluya una breve pregunta sobre su actual nivel de experiencia en moda.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 19,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "Configuración Digital",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "<Icons.ShoppingBag />",
+        "title": "Catálogo del curso",
+        "frontText": "Evita escribir largos textos mostrando el curso visualmente.",
+        "backContent": {
+            "explanation": "Tu catálogo de WhatsApp es la vitrina más accesible que posees. Mostrar tu MVP aquí evita largas explicaciones y permite que el cliente potencial visualice el temario y el precio muy rápidamente.",
+            "example": "Crea un ítem titulado 'Curso MVP de Patronaje'. En la descripción, coloca la promesa de valor que creaste en el Excel, la duración y el precio. Sube una foto llamativa de tus máquinas de coser.",
+            "tip": "Mantén este catálogo digital muy simple. Como estamos en fase de validación, no publiques aún los siete cursos que planeas ofrecer. Concéntrate exclusivamente en vender el curso piloto inicial.",
+            "action": "Ingresa a tu WhatsApp Business y añade un artículo al catálogo. Usa la información de tu archivo Excel para detallar el precio real y los beneficios clave que obtendrán los futuros estudiantes.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 20,
+        "module": "MÓDULO 5",
+        "stage": 3,
+        "moduleTitle": "Configuración Digital",
+        "color": "bg-orange-600",
+        "lightColor": "bg-orange-50",
+        "textColor": "text-orange-600",
+        "icon": "<Icons.Camera />",
+        "title": "Ecosistema Instagram",
+        "frontText": "Prepara tus redes para conectar tráfico hacia el WhatsApp hoy.",
+        "backContent": {
+            "explanation": "Las redes sociales deben funcionar como embudos hacia tu WhatsApp. Convertir tu cuenta de Instagram a perfil profesional te brindará estadísticas útiles y te dejará insertar botones de contacto.",
+            "example": "Con una cuenta profesional sabrás si tus seguidores realmente interactúan con tus videos educativos de costura y podrás agregar un botón para que te escriban a WhatsApp con tan solo dar un clic.",
+            "tip": "El perfil de la academia no es para subir tus fotos personales. Cada publicación debe educar o invitar a tomar acción. Utiliza un logotipo limpio para poder transmitir el máximo profesionalismo.",
+            "action": "Entra a la configuración de tu cuenta de Instagram. Cámbiate a 'Perfil Profesional', elige la categoría de 'Educación' y enlaza directamente tu nuevo número de WhatsApp Business en la biografía.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 21,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "Google Forms y Lista",
+        "color": "bg-purple-600",
+        "lightColor": "bg-purple-50",
+        "textColor": "text-purple-600",
+        "icon": "<Icons.List />",
+        "title": "La lista de espera",
+        "frontText": "No intentes vender de golpe; primero mide si hay reales deseos.",
+        "backContent": {
+            "explanation": "Antes de invertir tus ahorros en maquinaria, necesitas garantizar que hay clientes. Una lista de espera gratuita permite medir la demanda de tu curso MVP evaluando el interés real del gran mercado.",
+            "example": "En lugar de lanzar una agresiva oferta de ventas, puedes anunciar: 'Lanzaremos un curso intensivo de patronaje. Únete a la lista de espera oficial para recibir un gran beneficio exclusivo pronto'.",
+            "tip": "Las listas de espera generan urgencia de forma natural. Las personas valoran mucho más aquello que parece ser limitado o que exige una reserva, incrementando los registros de clientes potenciales.",
+            "action": "Define el beneficio exacto para quienes se registren en la lista. Podría ser un descuento sobre el precio que fijaste en Excel o una revisión gratuita. Anótalo para usarlo en el próximo módulo.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 22,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "Google Forms y Lista",
+        "color": "bg-purple-600",
+        "lightColor": "bg-purple-50",
+        "textColor": "text-purple-600",
+        "icon": "<Icons.FileText />",
+        "title": "Creación del Google Form",
+        "frontText": "Guarda ordenadamente los datos de todos tus prospectos clave.",
+        "backContent": {
+            "explanation": "Necesitas una plataforma sencilla para almacenar la información de los prospectos. Google Forms es gratis y agrupa automáticamente las respuestas en una base de datos perfecta para un seguimiento.",
+            "example": "Un usuario abre tu formulario web y escribe su nombre y celular. Tú recibes esta valiosa información al instante, formando una lista de contactos que contactarás el día central del lanzamiento.",
+            "tip": "No solicites demasiada información en el formulario. Si haces demasiadas preguntas, la mayoría de personas abandonará la página. Pide únicamente los datos de contacto absolutamente indispensables.",
+            "action": "Abre Google Forms y diseña un formulario corto llamado 'Lista de Espera: Curso Piloto'. Ajusta los colores al estilo de tu marca y escribe un texto de agradecimiento cálido y profesional al final.",
+            "resources_links": [
+                {
+                    "title": "Tutorial Google Forms",
+                    "url": "https://www.youtube.com/watch?v=LeGf66M-r60"
+                }
+            ]
+        }
+    },
+    {
+        "id": 23,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "Google Forms y Lista",
+        "color": "bg-purple-600",
+        "lightColor": "bg-purple-50",
+        "textColor": "text-purple-600",
+        "icon": "<Icons.HelpCircle />",
+        "title": "Preguntas estratégicas",
+        "frontText": "Perfila a tu estudiante mediante interrogantes bien directas.",
+        "backContent": {
+            "explanation": "Hacer las preguntas correctas te permite perfilar adecuadamente a cada cliente. Debes solicitar su contacto directo, pero también incluir una consulta que te revele su principal barrera técnica.",
+            "example": "Pregunta clave uno: Nombre completo. Pregunta dos: Número de WhatsApp. Pregunta tres: ¿Cuál ha sido tu mayor frustración al coser? Estas respuestas te darán ideas para tus videos promocionales.",
+            "tip": "Asegúrate de marcar la casilla del teléfono como un campo estrictamente obligatorio. Sin ese valioso número de contacto, te será totalmente imposible lograr cierres de venta exitosos más adelante.",
+            "action": "Añade las tres preguntas principales a tu Google Form. Configura el campo del celular para que valide que solo se ingresen números y conviértelo en un requisito obligatorio antes de enviar todo.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 24,
+        "module": "MÓDULO 6",
+        "stage": 3,
+        "moduleTitle": "Google Forms y Lista",
+        "color": "bg-purple-600",
+        "lightColor": "bg-purple-50",
+        "textColor": "text-purple-600",
+        "icon": "<Icons.Link />",
+        "title": "El enlace siempre visible",
+        "frontText": "Facilita la captura de datos colocándolo en todas tus redes.",
+        "backContent": {
+            "explanation": "El formulario no tendrá éxito si nadie sabe dónde encontrarlo. Es vital colocar el enlace directo en tus redes sociales para canalizar de forma correcta el tráfico hacia tu gran lista de espera.",
+            "example": "Tu perfil de Instagram debería indicar: 'Aprende a crear tus prendas desde cero. Asegura tu lugar en nuestro nuevo taller de patronaje registrándote aquí', apuntando con una flecha hacia el link.",
+            "tip": "Considera utilizar un acortador de enlaces gratuito para que la URL se vea más atractiva y limpia. Un enlace excesivamente largo suele generar desconfianza y reduce radicalmente la tasa de clics.",
+            "action": "Copia el enlace final de tu Google Form. Dirígete a tu Instagram, pégalo en el campo 'Sitio Web' y realiza una prueba desde tu celular para verificar que el formulario se abra sin ningún problema.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 25,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Expectativa y Autoridad",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "<Icons.Calendar />",
+        "title": "Calendario del prelanzamiento",
+        "frontText": "Prepara tus contenidos semanales para calentar la gran venta.",
+        "backContent": {
+            "explanation": "El pre-lanzamiento busca encender la necesidad genuina del cliente. Publicarás contenido educativo que active su profundo deseo de compra varias semanas antes de ofrecer formalmente el curso MVP.",
+            "example": "Día uno: un error fatal de costura. Día cinco: compartiendo tu historia como profesional. Día doce: revelando el temario de tu curso. Día catorce: avisando que pronto abrirás muy pocos cupos.",
+            "tip": "La anticipación filtra curiosos y enfoca la atención. Si las personas consumen estos valiosos videos preparatorios, estarán más abiertas emocionalmente a pagar cuando finalmente ofrezcas los cupos.",
+            "action": "Abre una nueva pestaña en tu Excel llamada 'Plan de Contenidos'. Crea un calendario simple de catorce días, asignando un tema educativo específico para publicar en tus redes cada cuarenta horas.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 26,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Expectativa y Autoridad",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "<Icons.Video />",
+        "title": "Soluciones instantáneas",
+        "frontText": "Demuestra tu experticia resolviendo fallas muy comunes rápido.",
+        "backContent": {
+            "explanation": "Tus redes no deben ser un catálogo aburrido. Tienes que demostrar tus amplios conocimientos resolviendo de forma gratuita los problemas habituales de la audiencia para ganar su absoluta confianza.",
+            "example": "En vez de solo afirmar que llevas doce años trabajando, graba un video dinámico explicando el error más repetido al enhebrar una máquina de coser análoga y cómo corregirlo en muy pocos segundos.",
+            "tip": "La educación práctica genera increíbles resultados. Si enseñas algo muy valioso gratis, la gente asumirá inevitablemente que tu programa de pago posee una inmensa calidad y deseará inscribirse.",
+            "action": "En la sección de contenidos de tu Excel, lista tres problemas técnicos recurrentes de los principiantes. Graba un primer video corto solucionando uno de ellos desde la comodidad de tu celular hoy.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 27,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Expectativa y Autoridad",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "<Icons.User />",
+        "title": "Tu verdadera historia",
+        "frontText": "Conecta emocionalmente compartiendo tus enormes doce años.",
+        "backContent": {
+            "explanation": "La experiencia personal conecta mucho más que cualquier teoría. Tu audiencia debe saber quién les enseñará. Contar tu historia de doce años en la industria valida inmediatamente tu gran autoridad.",
+            "example": "Sube un video narrando brevemente cómo iniciaste en el mundo del diseño y cómo esa experiencia te inspiró a crear una academia diferente para ayudar a emprendedores a lanzar sus marcas de ropa.",
+            "tip": "No necesitas la mejor cámara de cine para compartir anécdotas inspiradoras. La honestidad siempre triunfa. Las personas conectan y compran a otros seres humanos que lucen genuinos y profesionales.",
+            "action": "Escribe en tu Excel los puntos principales de tu historia profesional. Graba un video sincero de un minuto relatando tu trayectoria y explicando la misión detrás de la creación de esta gran academia.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 28,
+        "module": "MÓDULO 7",
+        "stage": 4,
+        "moduleTitle": "Expectativa y Autoridad",
+        "color": "bg-red-600",
+        "lightColor": "bg-red-50",
+        "textColor": "text-red-600",
+        "icon": "<Icons.ArrowRight />",
+        "title": "Llamado a la acción",
+        "frontText": "Cada video debe dirigir a las personas al formulario creado.",
+        "backContent": {
+            "explanation": "De nada sirve generar contenido excelente si no le indicas a la gente el paso siguiente a seguir. Toda publicación debe concluir con una clara invitación hacia tu enlace de la gran lista de espera.",
+            "example": "Al terminar un video, menciona: 'Si deseas aprender a lograr acabados perfectos, inscríbete a la lista de espera de nuestro próximo taller haciendo clic en el enlace oficial de mi perfil hoy mismo'.",
+            "tip": "Jamás sientas pena por vender tus conocimientos. Posees una experiencia técnica que tu zona requiere. Ofrecerles la brillante oportunidad de capacitarse contigo es brindarles un servicio grandioso.",
+            "action": "Define una instrucción clara para cerrar cada video. A partir de este momento, finalizarás todas tus publicaciones educativas invitando a las personas a visitar el formulario de la lista de espera.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 29,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Apertura y Cierre",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "<Icons.Unlock />",
+        "title": "El anuncio de ventas",
+        "frontText": "Avisa a tu lista de espera que las puertas ya están abiertas.",
+        "backContent": {
+            "explanation": "El lanzamiento oficial es el día central en que habilitas la recepción del dinero. Inicia contactando primero a tu gran lista de espera, pues ellos demostraron interés y merecen toda la prioridad.",
+            "example": "Manda un mensaje emotivo por WhatsApp: '¡Hoy iniciamos! Solo dispongo de cinco cupos para el programa de diseño. Responde a este mensaje para recibir los datos de pago y asegurar tu lugar rápido'.",
+            "tip": "La escasez real estimula fuertemente las ventas. Si dijiste que solo ofrecerías cupos limitados, cúmplelo estrictamente. Esto garantiza que las personas tomen decisiones de pago sin mucha demora.",
+            "action": "Redacta tu mensaje persuasivo de venta final. Incluye un saludo cordial, la oferta central respaldada por tu Excel, el precio exacto y la advertencia clara de que dispones de muy pocos lugares.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 30,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Apertura y Cierre",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "<Icons.CreditCard />",
+        "title": "Plataformas de pago",
+        "frontText": "Elimina barreras habilitando billeteras digitales muy veloces.",
+        "backContent": {
+            "explanation": "Debes evitar complicaciones financieras en el cobro. Si el prospecto tiene dificultades para transferir, perderás esa venta. Habilitar plataformas digitales es clave para lograr recibir anticipos.",
+            "example": "Ofrecer excelentes alternativas virtuales de pago inmediato, como transferencias interbancarias directas o el uso de Nequi, garantiza que el estudiante pueda inscribirse en muy pocos minutos.",
+            "tip": "Exige tu comprobante de transacción rápidamente. Jamás cuentes un lugar como vendido oficialmente hasta que los fondos aparezcan confirmados en tu cuenta. Las meras intenciones no pagan recibos.",
+            "action": "Comprueba que tus aplicaciones bancarias operen correctamente y sin ningún tipo de límite de recepción. Elabora un mensaje con tus datos bancarios precisos, listo para enviarse con solo un clic.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 31,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Apertura y Cierre",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "<Icons.RefreshCw />",
+        "title": "Seguimiento amistoso",
+        "frontText": "Recupera ventas pausadas contactando a indecisos sutilmente.",
+        "backContent": {
+            "explanation": "Algunas personas preguntarán, pero guardarán un completo silencio después. Esto es muy normal. Realizar un seguimiento cuidadoso y amable puede recuperar muchísimas ventas que considerabas perdidas.",
+            "example": "Escríbeles al día siguiente: 'Hola María, noté tu interés pero parece que hay dudas. Solo me quedan dos vacantes disponibles ahora. ¿Existe algo sobre el precio o temario en lo que pueda ayudarte?'.",
+            "tip": "Ejecutar seguimientos no significa rogar; representa una estupenda atención al usuario. A menudo los prospectos no completan el pago porque se distrajeron o tuvieron un problema técnico temporal.",
+            "action": "Revisa todas las conversaciones de WhatsApp y arma una lista con quienes no pagaron aún. Mándales un texto empático y personalizado buscando comprender y resolver la pequeña barrera que los frena.",
+            "resources_links": []
+        }
+    },
+    {
+        "id": 32,
+        "module": "MÓDULO 8",
+        "stage": 4,
+        "moduleTitle": "Apertura y Cierre",
+        "color": "bg-yellow-600",
+        "lightColor": "bg-yellow-50",
+        "textColor": "text-yellow-600",
+        "icon": "<Icons.CheckCircle />",
+        "title": "Evaluación del éxito",
+        "frontText": "Compara las ventas con las proyecciones de tu Excel final.",
+        "backContent": {
+            "explanation": "Concluido este valioso ejercicio, analiza los números finales. Este pre-lanzamiento validará la rentabilidad usando los parámetros de Excel, permitiéndote decidir si alquilas o no un gran local.",
+            "example": "Si el Excel indicaba que requerías diez alumnos para abrir operaciones, y lograste vender doce cupos en la validación online, sabrás con absoluta certeza que tu plan de negocio funciona perfecto.",
+            "tip": "Si generaste varias inscripciones, ya tienes un negocio operando. Si los resultados fueron nulos, analiza los errores, ajusta los precios o renueva tu propuesta sin gastar la preciada liquidación.",
+            "action": "Suma el ingreso recaudado durante esta etapa y regístralo en tu Excel. Evalúa detalladamente si lograste cumplir tu punto de equilibrio y toma una decisión objetiva antes de firmar cualquier arriendo.",
+            "resources_links": []
+        }
+    }
+]

@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Estratégico | Empiiu & Compensar</title>
+    
+    <!-- Google Fonts: Poppins (Títulos) e Inter (Cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- html2pdf.js para Exportación a PDF multipágina -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración Tailwind personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            purple: '#51459E',
+                            dark: '#3E357B',
+                            light: '#6A5ACD',
+                        },
+                        compensar: '#FF6B00',
+                        surface: '#F5F7FA',
+                        border: '#E9ECF2',
+                        text: {
+                            main: '#4A5568',
+                            muted: '#A0AEC0'
+                        },
+                        status: {
+                            green: '#22C55E',
+                            yellow: '#F59E0B',
+                            red: '#EF4444'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'premium-hover': '0 10px 25px -5px rgba(81, 69, 158, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y utilidades premium */
+        body { background-color: #F5F7FA; color: #4A5568; }
+        .font-display { font-family: 'Poppins', sans-serif; }
+        
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(233, 236, 242, 0.8);
+        }
+        
+        .premium-card {
+            background: #FFFFFF;
+            border-radius: 1rem;
+            border: 1px solid #E9ECF2;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .premium-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(81, 69, 158, 0.1);
+            border-color: rgba(81, 69, 158, 0.2);
+        }
+
+        /* Scrollbar estilizado */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #E9ECF2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A0AEC0; }
+
+        /* Animaciones */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse-soft { animation: pulseSoft 2s infinite; }
+        @keyframes pulseSoft {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* Tablas */
+        .table-row-hover:hover { background-color: #F8FAFC; cursor: pointer; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER PRINCIPAL -->
+    <header class="fixed top-0 w-full z-50 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logos -->
+                <div class="flex items-center gap-6">
+                    <img src="empiiu.png" alt="Empiiu Logo" class="h-8 object-contain" onerror="this.outerHTML='<span class=\'font-display font-bold text-2xl text-brand-purple tracking-tight\'>empiiu</span>'">
+                    <i data-lucide="x" class="w-4 h-4 text-text-muted"></i>
+                    <img src="images.png" alt="Compensar Logo" class="h-8 object-contain" onerror="this.outerHTML='<span class=\'font-display font-bold text-xl text-compensar tracking-tight\'>compensar</span>'">
+                </div>
+
+                <!-- Selector de Vistas (Tabs) -->
+                <div class="hidden md:flex bg-surface p-1 rounded-lg border border-border">
+                    <button onclick="app.switchView('global')" id="tab-global" class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 bg-white shadow-sm text-brand-dark">
+                        Vista Global
+                    </button>
+                    <button onclick="app.switchView('individual')" id="tab-individual" class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 text-text-muted hover:text-text-main">
+                        Vista Individual
+                    </button>
+                </div>
+                
+                <!-- Perfil Admin -->
+                <div class="flex items-center gap-3 border-l border-border pl-6">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-semibold text-text-main">Admin Piloto</p>
+                        <p class="text-xs text-text-muted">Comité Directivo</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-brand-light/20 flex items-center justify-center text-brand-purple font-display font-bold border border-brand-purple/20">
+                        AP
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="pt-28 pb-16 flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- ========================================== -->
+        <!-- VISTA GLOBAL -->
+        <!-- ========================================== -->
+        <div id="view-global" class="space-y-8 fade-in">
+            
+            <!-- Encabezado de la vista -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div>
+                    <h1 class="font-display text-3xl font-bold text-brand-dark">Dashboard Estratégico de Resultados</h1>
+                    <p class="text-text-muted mt-1 flex items-center gap-2">
+                        <i data-lucide="rocket" class="w-4 h-4"></i> Programa Piloto de Aceleración de Emprendedores
+                    </p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="app.exportToPDF('view-global', this)" class="flex items-center gap-2 px-4 py-2 bg-white border border-border rounded-lg text-sm font-medium text-text-main hover:bg-surface transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i> Exportar Informe
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-brand-purple text-white rounded-lg text-sm font-medium hover:bg-brand-dark transition-colors shadow-lg shadow-brand-purple/20">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sincronizar Datos
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPIs Ejecutivos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5" id="kpi-container">
+                <!-- Se llenará vía JS -->
+            </div>
+
+            <!-- Gráficos y Visualizaciones -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Mapa de Estado del Programa (Donut) -->
+                <div class="premium-card p-6 lg:col-span-1 flex flex-col">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-semibold text-brand-dark">Estado del Programa</h3>
+                        <div class="p-1.5 bg-surface rounded-md"><i data-lucide="pie-chart" class="w-4 h-4 text-brand-purple"></i></div>
+                    </div>
+                    <div class="relative flex-grow min-h-[220px] flex items-center justify-center">
+                        <canvas id="chartProgramStatus"></canvas>
+                        <!-- Texto central absoluto -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mt-4">
+                            <span class="text-3xl font-display font-bold text-brand-dark">24</span>
+                            <span class="text-xs text-text-muted uppercase tracking-wide">Total</span>
+                        </div>
+                    </div>
+                    <!-- Insight de IA -->
+                    <div class="mt-4 bg-brand-light/10 border border-brand-purple/20 rounded-lg p-3 flex gap-3 items-start">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-brand-purple shrink-0 mt-0.5"></i>
+                        <p class="text-sm text-brand-dark/80 font-medium">
+                            <span class="font-bold text-brand-purple">18 emprendedores</span> mantienen ejecución al día. 2 requieren intervención inmediata.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Distribución de Prioridades (Bar) -->
+                <div class="premium-card p-6 lg:col-span-2 flex flex-col">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-semibold text-brand-dark">Focos de Aceleración Activos</h3>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-surface text-text-muted rounded-md border border-border">Top: Ventas</span>
+                        </div>
+                    </div>
+                    <div class="relative flex-grow w-full min-h-[250px]">
+                        <canvas id="chartPriorities"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progreso Semanal (Timeline Estratégico) -->
+            <div class="premium-card p-6">
+                <h3 class="font-display font-semibold text-brand-dark mb-6">Ruta de Ejecución del Piloto</h3>
+                <div class="relative">
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-border -translate-y-1/2 z-0 hidden md:block"></div>
+                    <!-- Barra de progreso real -->
+                    <div class="absolute top-1/2 left-0 h-1 bg-brand-purple -translate-y-1/2 z-0 transition-all duration-1000 hidden md:block" style="width: 70%;"></div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 relative z-10">
+                        <!-- Semana 1 -->
+                        <div class="flex flex-col items-center text-center group">
+                            <div class="w-10 h-10 rounded-full bg-brand-purple text-white flex items-center justify-center font-bold text-sm shadow-lg mb-3 border-4 border-white transition-transform group-hover:scale-110">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-semibold text-sm text-brand-dark">S1: Diagnóstico</h4>
+                            <p class="text-xs text-text-muted mt-1">Línea base y BMC</p>
+                        </div>
+                        <!-- Semana 2 -->
+                        <div class="flex flex-col items-center text-center group">
+                            <div class="w-10 h-10 rounded-full bg-brand-purple text-white flex items-center justify-center font-bold text-sm shadow-lg mb-3 border-4 border-white transition-transform group-hover:scale-110">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-semibold text-sm text-brand-dark">S2: Implementación</h4>
+                            <p class="text-xs text-text-muted mt-1">Estructura de métricas</p>
+                        </div>
+                        <!-- Semana 3 -->
+                        <div class="flex flex-col items-center text-center group">
+                            <div class="w-10 h-10 rounded-full bg-brand-purple text-white flex items-center justify-center font-bold text-sm shadow-lg mb-3 border-4 border-white transition-transform group-hover:scale-110">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-semibold text-sm text-brand-dark">S3: Validación</h4>
+                            <p class="text-xs text-text-muted mt-1">Pruebas de mercado</p>
+                        </div>
+                        <!-- Semana 4 -->
+                        <div class="flex flex-col items-center text-center group relative">
+                            <div class="absolute -top-2 -right-2 w-3 h-3 bg-compensar rounded-full animate-ping"></div>
+                            <div class="w-10 h-10 rounded-full bg-white text-brand-purple border-2 border-brand-purple flex items-center justify-center font-bold text-sm shadow-lg mb-3 ring-4 ring-white transition-transform group-hover:scale-110">
+                                4
+                            </div>
+                            <h4 class="font-semibold text-sm text-brand-purple">S4: Consolidación</h4>
+                            <p class="text-xs text-text-muted mt-1">Ajuste de modelo</p>
+                        </div>
+                        <!-- Semana 5 -->
+                        <div class="flex flex-col items-center text-center group opacity-50">
+                            <div class="w-10 h-10 rounded-full bg-surface text-text-muted border border-border flex items-center justify-center font-bold text-sm shadow-sm mb-3 border-4 border-white transition-transform group-hover:scale-110">
+                                5
+                            </div>
+                            <h4 class="font-semibold text-sm text-text-main">S5: Cierre y Auditoría</h4>
+                            <p class="text-xs text-text-muted mt-1">Resultados finales</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla Inteligente de Emprendedores -->
+            <div class="premium-card overflow-hidden">
+                <div class="p-5 border-b border-border flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <h3 class="font-display font-semibold text-brand-dark text-lg">Monitoreo de Emprendedores</h3>
+                    
+                    <div class="flex gap-3 w-full sm:w-auto">
+                        <div class="relative w-full sm:w-64">
+                            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"></i>
+                            <input type="text" placeholder="Buscar empresa o líder..." class="w-full pl-9 pr-4 py-2 text-sm border border-border rounded-lg bg-surface focus:bg-white focus:ring-2 focus:ring-brand-purple/20 focus:border-brand-purple outline-none transition-all">
+                        </div>
+                        <button class="p-2 border border-border rounded-lg bg-white text-text-muted hover:bg-surface hover:text-brand-dark transition-colors">
+                            <i data-lucide="filter" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-surface/50 text-xs text-text-muted uppercase tracking-wider border-b border-border">
+                                <th class="px-6 py-4 font-medium">Emprendedor / Startup</th>
+                                <th class="px-6 py-4 font-medium">Foco Estratégico</th>
+                                <th class="px-6 py-4 font-medium">Avance Global</th>
+                                <th class="px-6 py-4 font-medium">Estado</th>
+                                <th class="px-6 py-4 font-medium text-right">Última Actividad</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" class="text-sm divide-y divide-border">
+                            <!-- Se llena vía JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 border-t border-border bg-surface/30 flex justify-center">
+                    <button class="text-sm font-medium text-brand-purple hover:text-brand-dark transition-colors">Ver todos los registros</button>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VISTA INDIVIDUAL -->
+        <!-- ========================================== -->
+        <div id="view-individual" class="hidden space-y-6 fade-in">
+            
+            <!-- Header Individual -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 w-full md:w-auto">
+                    <button onclick="app.switchView('global')" class="flex items-center gap-2 text-text-muted hover:text-brand-purple transition-colors text-sm font-medium whitespace-nowrap">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver a vista global
+                    </button>
+                    
+                    <div class="hidden sm:block w-px h-6 bg-border"></div>
+                    
+                    <!-- Selector Inteligente de Emprendedores -->
+                    <div class="relative w-full sm:w-72">
+                        <i data-lucide="users" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-brand-purple z-10"></i>
+                        <select id="entrepreneur-selector" onchange="app.switchView('individual', this.value)" class="w-full pl-9 pr-8 py-2 text-sm font-medium border border-border rounded-lg bg-white focus:bg-white focus:ring-2 focus:ring-brand-purple/20 focus:border-brand-purple outline-none transition-all appearance-none cursor-pointer text-brand-dark shadow-sm relative z-0">
+                            <!-- Opciones llenadas por JS -->
+                        </select>
+                        <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none z-10"></i>
+                    </div>
+                </div>
+                
+                <div class="flex gap-2">
+                    <span class="px-3 py-1 bg-status-green/10 text-status-green border border-status-green/20 rounded-full text-xs font-semibold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-green pulse-soft" id="ind-status-dot"></span> <span id="ind-status-text">Al día</span>
+                    </span>
+                    <button onclick="app.exportToPDF('view-individual', this)" class="px-3 py-1 bg-white border border-border rounded-lg text-xs font-medium hover:bg-surface text-text-main transition-colors flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i> Descargar Reporte
+                    </button>
+                </div>
+            </div>
+
+            <!-- Perfil del Emprendedor -->
+            <div id="profile-header-container">
+                <!-- Se llena vía JS -->
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Columna Izquierda: Radar y NPS -->
+                <div class="space-y-6 lg:col-span-1">
+                    
+                    <!-- Diagnóstico BMC (Radar) -->
+                    <div class="premium-card p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-display font-semibold text-brand-dark">Madurez del Modelo (BMC)</h3>
+                            <div class="group relative cursor-help">
+                                <i data-lucide="info" class="w-4 h-4 text-text-muted"></i>
+                                <div class="absolute right-0 w-48 p-2 mt-2 bg-gray-800 text-white text-xs rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                                    Compara la línea base (Diagnóstico inicial) vs estado actual de ejecución.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative w-full h-[260px] flex items-center justify-center">
+                            <canvas id="chartBmcRadar"></canvas>
+                        </div>
+                        
+                        <div class="mt-4 grid grid-cols-2 gap-2 text-center text-xs">
+                            <div class="bg-surface p-2 rounded">
+                                <span class="block text-text-muted">Puntaje Inicial</span>
+                                <span class="font-bold text-brand-dark text-lg" id="ind-score-base">42%</span>
+                            </div>
+                            <div class="bg-brand-purple/10 p-2 rounded border border-brand-purple/20">
+                                <span class="block text-brand-purple font-medium">Actual</span>
+                                <span class="font-bold text-brand-dark text-lg" id="ind-score-current">78%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NPS y Feedback -->
+                    <div class="premium-card p-6">
+                        <h3 class="font-display font-semibold text-brand-dark mb-4">Satisfacción y NPS</h3>
+                        <div class="flex items-end gap-4 mb-4">
+                            <div class="text-4xl font-display font-bold text-brand-dark" id="ind-nps-score">9.5</div>
+                            <div class="mb-1 flex text-status-yellow">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <i data-lucide="star-half" class="w-5 h-5 fill-current"></i>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-surface rounded-lg text-sm italic text-text-main border-l-4 border-compensar">
+                            "La metodología me obligó a validar mis costos reales antes de salir a vender. Ha sido un punto de quiebre para nuestra rentabilidad."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Prioridades y Ejecución -->
+                <div class="space-y-6 lg:col-span-2">
+                    
+                    <!-- Foco Estratégico y Avance -->
+                    <div class="premium-card p-6">
+                        <h3 class="font-display font-semibold text-brand-dark mb-5">Prioridad Estratégica Actual</h3>
+                        
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 p-4 bg-brand-light/5 border border-brand-purple/10 rounded-xl mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white rounded-lg shadow-sm flex items-center justify-center text-brand-purple border border-border">
+                                    <i data-lucide="target" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-brand-purple font-bold uppercase tracking-wider mb-1" id="ind-priority">Validación de Costos</p>
+                                    <h4 class="font-semibold text-brand-dark text-lg" id="ind-objective">Optimizar estructura de unit economics</h4>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-1/3">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-text-muted">Progreso del Foco</span>
+                                    <span class="font-bold text-brand-dark" id="ind-progress-text">85%</span>
+                                </div>
+                                <div class="w-full bg-border rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-brand-purple to-brand-light h-2 rounded-full progress-bar" style="width: 85%" id="ind-progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Checklists visuales -->
+                        <h4 class="text-sm font-semibold text-text-main mb-3 uppercase tracking-wider">Acciones Asignadas</h4>
+                        <div class="space-y-3" id="ind-tasks">
+                            <!-- JS fill -->
+                        </div>
+                    </div>
+
+                    <!-- Ejecución Real (Métricas de acción, NO consumo) -->
+                    <div class="premium-card p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-display font-semibold text-brand-dark">Ejecución y Evidencias</h3>
+                            <span class="text-xs font-medium px-2 py-1 bg-surface text-text-muted rounded border border-border">Últimos 7 días</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                            <div class="p-4 border border-border rounded-xl flex flex-col items-center text-center bg-white hover:border-brand-light transition-colors group">
+                                <div class="w-10 h-10 rounded-full bg-brand-purple/10 text-brand-purple flex items-center justify-center mb-2 group-hover:bg-brand-purple group-hover:text-white transition-colors">
+                                    <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-2xl font-bold text-brand-dark">4</span>
+                                <span class="text-xs text-text-muted mt-1">Herramientas Diligenciadas</span>
+                            </div>
+                            <div class="p-4 border border-border rounded-xl flex flex-col items-center text-center bg-white hover:border-brand-light transition-colors group">
+                                <div class="w-10 h-10 rounded-full bg-compensar/10 text-compensar flex items-center justify-center mb-2 group-hover:bg-compensar group-hover:text-white transition-colors">
+                                    <i data-lucide="file-check" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-2xl font-bold text-brand-dark">2</span>
+                                <span class="text-xs text-text-muted mt-1">Entregables Subidos</span>
+                            </div>
+                            <div class="p-4 border border-border rounded-xl flex flex-col items-center text-center bg-white hover:border-status-green transition-colors group">
+                                <div class="w-10 h-10 rounded-full bg-status-green/10 text-status-green flex items-center justify-center mb-2 group-hover:bg-status-green group-hover:text-white transition-colors">
+                                    <i data-lucide="line-chart" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-2xl font-bold text-brand-dark">1</span>
+                                <span class="text-xs text-text-muted mt-1">Simuladores Finalizados</span>
+                            </div>
+                        </div>
+
+                        <!-- Historial de actividad (Timestamp) -->
+                        <div class="relative pl-6 border-l-2 border-border space-y-6 mt-8">
+                            <div class="relative">
+                                <div class="absolute -left-[31px] w-4 h-4 bg-white border-2 border-brand-purple rounded-full"></div>
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-sm font-semibold text-brand-dark">Carga de matriz de costos final</p>
+                                        <p class="text-xs text-text-muted mt-1">Archivo Excel procesado exitosamente por el sistema.</p>
+                                    </div>
+                                    <span class="text-xs text-text-muted bg-surface px-2 py-1 rounded">Hoy, 10:45 AM</span>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[31px] w-4 h-4 bg-white border-2 border-border rounded-full"></div>
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-sm font-semibold text-brand-dark">Diligenciamiento: Entrevista de clientes</p>
+                                        <p class="text-xs text-text-muted mt-1">15 validaciones registradas en la herramienta.</p>
+                                    </div>
+                                    <span class="text-xs text-text-muted bg-surface px-2 py-1 rounded">Ayer, 16:30 PM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- LOGICA Y ARQUITECTURA JS                   -->
+    <!-- ========================================== -->
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        /* ==============================================================
+         * ARQUITECTURA SUPABASE (MOCK / PREPARACIÓN PARA PRODUCCIÓN)
+         * ==============================================================
+         * * Notas para el desarrollador de Backend:
+         * Reemplazar los métodos de esta clase con llamadas reales usando @supabase/supabase-js
+         * * Ejemplo real:
+         * const { data, error } = await supabase.from('entrepreneurs').select('*')
+         */
+        
+        class MockSupabaseService {
+            
+            constructor() {
+                // Base de datos simulada completa para persistencia entre vistas
+                this.db = {
+                    entrepreneurs: [
+                        { 
+                            id: 1, name: 'Laura Martínez', project: 'EcoLogistics', industry: 'Logística', location: 'Bogotá, D.C.', timeInProgram: '4 Semanas', avatar: 'LM', status: 'green', lastActive: 'Hace 2 horas', nps: 9.5,
+                            priority: { name: 'Ventas B2B', objective: 'Cerrar 3 pilotos corporativos', progress: 85 },
+                            bmcBase: [40, 50, 30, 60, 40, 50, 30, 40, 20], bmcCurrent: [80, 85, 70, 75, 80, 60, 70, 85, 75],
+                            tasks: [
+                                { id: 101, text: 'Definir perfil de cliente ideal (ICP)', done: true },
+                                { id: 102, text: 'Estructurar deck comercial B2B', done: true },
+                                { id: 103, text: 'Lanzar campaña outbound', done: false },
+                            ]
+                        },
+                        { 
+                            id: 2, name: 'Andrés Silva', project: 'FinTech Ya', industry: 'Finanzas', location: 'Medellín, ANT', timeInProgram: '4 Semanas', avatar: 'AS', status: 'yellow', lastActive: 'Hace 1 día', nps: 7.2,
+                            priority: { name: 'Modelo Operativo', objective: 'Automatizar conciliación bancaria', progress: 45 },
+                            bmcBase: [50, 40, 40, 30, 50, 60, 40, 30, 40], bmcCurrent: [60, 50, 45, 40, 55, 65, 50, 45, 50],
+                            tasks: [
+                                { id: 201, text: 'Mapear proceso operativo actual', done: true },
+                                { id: 202, text: 'Cotizar APIs bancarias', done: false },
+                                { id: 203, text: 'Implementar script de validación', done: false },
+                            ]
+                        },
+                        { 
+                            id: 3, name: 'Carolina Reyes', project: 'AgriSmart', industry: 'Agrotech', location: 'Cali, VAC', timeInProgram: '4 Semanas', avatar: 'CR', status: 'green', lastActive: 'Hace 5 min', nps: 9.8,
+                            priority: { name: 'Validación Costos', objective: 'Optimizar BOM de sensores IoT', progress: 92 },
+                            bmcBase: [60, 70, 50, 40, 50, 70, 60, 50, 60], bmcCurrent: [90, 85, 80, 75, 85, 90, 85, 80, 95],
+                            tasks: [
+                                { id: 301, text: 'Revisar proveedores de hardware', done: true },
+                                { id: 302, text: 'Proyectar modelo de importación vs local', done: true },
+                            ]
+                        },
+                        { 
+                            id: 4, name: 'Diego Torres', project: 'EduMatch', industry: 'EdTech', location: 'Bucaramanga, SAN', timeInProgram: '4 Semanas', avatar: 'DT', status: 'red', lastActive: 'Hace 5 días', nps: 5.0,
+                            priority: { name: 'Pitch/Captación', objective: 'Definir canales de adquisición', progress: 20 },
+                            bmcBase: [30, 30, 20, 20, 30, 20, 20, 20, 20], bmcCurrent: [35, 35, 25, 25, 30, 25, 25, 25, 25],
+                            tasks: [
+                                { id: 401, text: 'Grabar video pitch de prueba', done: false },
+                                { id: 402, text: 'Crear landing page de registro', done: false },
+                            ]
+                        },
+                        { 
+                            id: 5, name: 'Valentina Gómez', project: 'SaludConecta', industry: 'HealthTech', location: 'Barranquilla, ATL', timeInProgram: '4 Semanas', avatar: 'VG', status: 'green', lastActive: 'Ayer', nps: 8.5,
+                            priority: { name: 'Estrategia Digital', objective: 'Diseñar funnel de conversión de pacientes', progress: 68 },
+                            bmcBase: [50, 60, 40, 50, 40, 50, 50, 40, 50], bmcCurrent: [70, 75, 65, 70, 60, 70, 75, 65, 70],
+                            tasks: [
+                                { id: 501, text: 'Instalar Analytics y Píxeles', done: true },
+                                { id: 502, text: 'Lanzar campaña SEM', done: false },
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            async fetchGlobalMetrics() {
+                await new Promise(r => setTimeout(r, 400));
+                return {
+                    active: { value: 24, total: 25, label: "Emprendedores Activos", trend: "+2", isGood: true },
+                    progress: { value: 68, label: "Progreso Promedio", trend: "+5%", isGood: true },
+                    risk: { value: 8, label: "Riesgo de Deserción", trend: "-3%", isGood: true, unit: "%" },
+                    nps: { value: 8.7, label: "NPS Promedio", trend: "+0.2", isGood: true, unit: "/10" }
+                };
+            }
+
+            async fetchProgramStatus() {
+                return { green: 18, yellow: 4, red: 2 };
+            }
+
+            async fetchPrioritiesDistribution() {
+                return [
+                    { name: 'Ventas B2B', count: 8 },
+                    { name: 'Validación Costos', count: 6 },
+                    { name: 'Estrategia Digital', count: 5 },
+                    { name: 'Modelo Operativo', count: 3 },
+                    { name: 'Pitch/Captación', count: 2 }
+                ];
+            }
+
+            async fetchEntrepreneurs() {
+                // Adaptamos la data detallada para la vista de tabla global
+                return this.db.entrepreneurs.map(e => ({
+                    id: e.id, name: e.name, project: e.project, industry: e.industry,
+                    priority: e.priority.name, progress: e.priority.progress, status: e.status, 
+                    lastActive: e.lastActive, avatar: e.avatar
+                }));
+            }
+
+            async fetchEntrepreneurDetails(id) {
+                // Buscamos el emprendedor específico por su ID
+                const entp = this.db.entrepreneurs.find(e => e.id === parseInt(id));
+                return entp || this.db.entrepreneurs[0]; // fallback
+            }
+
+            // --- GESTIÓN DE ACCIONES ASIGNADAS CON PERSISTENCIA MOCK ---
+            
+            async updateTaskStatus(taskId, isDone) {
+                console.log(`[Supabase Mock] UPDATE tasks SET done = ${isDone} WHERE id = ${taskId}`);
+                for(let e of this.db.entrepreneurs) {
+                    let task = e.tasks.find(t => t.id === taskId);
+                    if(task) task.done = isDone;
+                }
+                return { success: true };
+            }
+
+            async updateTaskText(taskId, newText) {
+                console.log(`[Supabase Mock] UPDATE tasks SET text = "${newText}" WHERE id = ${taskId}`);
+                for(let e of this.db.entrepreneurs) {
+                    let task = e.tasks.find(t => t.id === taskId);
+                    if(task) task.text = newText;
+                }
+                return { success: true };
+            }
+
+            async addTask(entrepreneurId, text) {
+                console.log(`[Supabase Mock] INSERT INTO tasks (entrepreneur_id, text) VALUES (${entrepreneurId}, "${text}")`);
+                const newTask = { id: Date.now(), text: text, done: false };
+                const entp = this.db.entrepreneurs.find(e => e.id === entrepreneurId);
+                if(entp) entp.tasks.push(newTask);
+                return newTask;
+            }
+
+            async deleteTask(taskId) {
+                console.log(`[Supabase Mock] DELETE FROM tasks WHERE id = ${taskId}`);
+                for(let e of this.db.entrepreneurs) {
+                    e.tasks = e.tasks.filter(t => t.id !== taskId);
+                }
+                return { success: true };
+            }
+        }
+
+        const supabase = new MockSupabaseService();
+
+        /* ==============================================================
+         * LÓGICA DE LA INTERFAZ Y RENDERIZADO (VIEW CONTROLLER)
+         * ============================================================== */
+
+        const app = {
+            currentView: 'global',
+            charts: {},
+            currentEntrepreneurData: null,
+            
+            async init() {
+                await this.renderGlobalView();
+            },
+
+            async switchView(viewName, entityId = null) {
+                this.currentView = viewName;
+                
+                // Animaciones de transición suaves
+                document.getElementById('view-global').classList.add('hidden');
+                document.getElementById('view-individual').classList.add('hidden');
+                
+                // Actualizar Tabs
+                document.getElementById('tab-global').className = viewName === 'global' 
+                    ? 'px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 bg-white shadow-sm text-brand-dark' 
+                    : 'px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 text-text-muted hover:text-text-main hover:bg-white/50';
+                
+                document.getElementById('tab-individual').className = viewName === 'individual' 
+                    ? 'px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 bg-white shadow-sm text-brand-dark' 
+                    : 'px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 text-text-muted hover:text-text-main hover:bg-white/50';
+
+                // Renderizar la vista correspondiente
+                const targetView = document.getElementById(`view-${viewName}`);
+                targetView.classList.remove('hidden');
+                
+                // Reiniciar animación fade-in
+                targetView.classList.remove('fade-in');
+                void targetView.offsetWidth; // Trigger reflow
+                targetView.classList.add('fade-in');
+
+                if (viewName === 'global') {
+                    await this.renderGlobalView();
+                } else if (viewName === 'individual') {
+                    await this.renderIndividualView(entityId || 1);
+                }
+            },
+
+            async renderGlobalView() {
+                // 1. Cargar KPIs
+                const metrics = await supabase.fetchGlobalMetrics();
+                const kpiContainer = document.getElementById('kpi-container');
+                
+                const kpiHTML = Object.entries(metrics).map(([key, data]) => `
+                    <div class="premium-card p-5 group">
+                        <div class="flex justify-between items-start mb-2">
+                            <p class="text-sm font-medium text-text-muted">${data.label}</p>
+                            <span class="flex items-center text-xs font-bold ${data.isGood ? 'text-status-green' : 'text-status-red'} bg-${data.isGood ? 'status-green' : 'status-red'}/10 px-2 py-1 rounded-md">
+                                ${data.trend} ${data.isGood ? '↑' : '↓'}
+                            </span>
+                        </div>
+                        <h3 class="text-3xl font-display font-bold text-brand-dark group-hover:text-brand-purple transition-colors">
+                            ${data.value}${data.unit || ''}
+                            ${data.total ? `<span class="text-lg text-text-muted font-sans font-normal">/ ${data.total}</span>` : ''}
+                        </h3>
+                    </div>
+                `).join('');
+                kpiContainer.innerHTML = kpiHTML;
+
+                // 2. Cargar Gráficos
+                const statusData = await supabase.fetchProgramStatus();
+                this.renderDonutChart(statusData);
+
+                const priorityData = await supabase.fetchPrioritiesDistribution();
+                this.renderBarChart(priorityData);
+
+                // 3. Cargar Tabla
+                const entrepreneurs = await supabase.fetchEntrepreneurs();
+                const tableBody = document.getElementById('table-body');
+                
+                tableBody.innerHTML = entrepreneurs.map(emp => {
+                    const statusColors = {
+                        green: { text: 'text-status-green', bg: 'bg-status-green', icon: 'check-circle' },
+                        yellow: { text: 'text-status-yellow', bg: 'bg-status-yellow', icon: 'alert-triangle' },
+                        red: { text: 'text-status-red', bg: 'bg-status-red', icon: 'x-circle' }
+                    };
+                    const colorStr = statusColors[emp.status];
+
+                    return `
+                    <tr class="table-row-hover transition-colors" onclick="app.switchView('individual', ${emp.id})">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-brand-light/10 text-brand-purple flex items-center justify-center font-bold text-sm border border-brand-purple/20">
+                                    ${emp.avatar}
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-brand-dark">${emp.name}</p>
+                                    <p class="text-xs text-text-muted">${emp.project} • ${emp.industry}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface text-text-main border border-border">
+                                ${emp.priority}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-semibold text-brand-dark w-8">${emp.progress}%</span>
+                                <div class="w-24 bg-border rounded-full h-1.5">
+                                    <div class="bg-brand-purple h-1.5 rounded-full" style="width: ${emp.progress}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-1 ${colorStr.text} text-sm font-medium">
+                                <i data-lucide="${colorStr.icon}" class="w-4 h-4"></i>
+                                ${emp.status === 'green' ? 'Óptimo' : emp.status === 'yellow' ? 'Riesgo Moderado' : 'Alerta'}
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right text-sm text-text-muted">
+                            ${emp.lastActive}
+                        </td>
+                    </tr>
+                    `;
+                }).join('');
+                
+                // Re-init iconos creados dinámicamente
+                lucide.createIcons();
+            },
+
+            async renderIndividualView(id) {
+                const parsedId = parseInt(id) || 1;
+                const data = await supabase.fetchEntrepreneurDetails(parsedId);
+                
+                // Llenar el selector dinámico
+                const allEntrepreneurs = await supabase.fetchEntrepreneurs();
+                const selector = document.getElementById('entrepreneur-selector');
+                selector.innerHTML = allEntrepreneurs.map(e => 
+                    `<option value="${e.id}" ${e.id === parsedId ? 'selected' : ''}>${e.name} (${e.project})</option>`
+                ).join('');
+
+                // Actualizar badges de estado en el header
+                const statusInfo = {
+                    green: { text: 'Al día', color: 'status-green', bg: 'bg-status-green/10', border: 'border-status-green/20' },
+                    yellow: { text: 'Riesgo Moderado', color: 'status-yellow', bg: 'bg-status-yellow/10', border: 'border-status-yellow/20' },
+                    red: { text: 'Alerta', color: 'status-red', bg: 'bg-status-red/10', border: 'border-status-red/20' }
+                }[data.status];
+                
+                const badgeContainer = document.getElementById('ind-status-text').parentElement;
+                badgeContainer.className = `px-3 py-1 ${statusInfo.bg} text-${statusInfo.color} border ${statusInfo.border} rounded-full text-xs font-semibold flex items-center gap-1 transition-colors`;
+                document.getElementById('ind-status-dot').className = `w-1.5 h-1.5 rounded-full bg-${statusInfo.color} ${data.status !== 'red' ? 'pulse-soft' : 'animate-ping'}`;
+                document.getElementById('ind-status-text').textContent = statusInfo.text;
+
+                // Actualizar Header Perfil
+                const headerHtml = `
+                    <div class="premium-card p-6 flex flex-col md:flex-row items-center gap-6 relative overflow-hidden">
+                        <!-- Elemento decorativo brand -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-purple/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+                        
+                        <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-brand-purple to-brand-light text-white flex items-center justify-center font-display font-bold text-3xl shadow-lg border-4 border-white z-10">
+                            ${data.avatar}
+                        </div>
+                        <div class="flex-grow text-center md:text-left z-10">
+                            <div class="flex flex-col md:flex-row md:items-center gap-3 mb-2">
+                                <h2 class="font-display text-2xl font-bold text-brand-dark">${data.name}</h2>
+                                <span class="px-2 py-1 bg-surface border border-border text-xs font-medium text-text-main rounded-md">CEO & Founder</span>
+                            </div>
+                            <p class="text-text-muted text-sm mb-3">
+                                <span class="font-semibold text-brand-purple">${data.project}</span> • ${data.industry} • <i data-lucide="map-pin" class="w-3 h-3 inline"></i> ${data.location}
+                            </p>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm">
+                                <div class="flex items-center gap-1.5 bg-brand-light/10 text-brand-dark px-3 py-1.5 rounded-lg border border-brand-purple/20">
+                                    <i data-lucide="clock" class="w-4 h-4 text-brand-purple"></i>
+                                    <span>${data.timeInProgram} en el programa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('profile-header-container').innerHTML = headerHtml;
+
+                // Actualizar NPS Score visual
+                document.getElementById('ind-nps-score').textContent = data.nps;
+
+                // Actualizar prioridad
+                document.getElementById('ind-priority').textContent = data.priority.name;
+                document.getElementById('ind-objective').textContent = data.priority.objective;
+                document.getElementById('ind-progress-text').textContent = data.priority.progress + '%';
+                
+                // Pequeño delay para animar la barra
+                setTimeout(() => {
+                    document.getElementById('ind-progress-bar').style.width = data.priority.progress + '%';
+                }, 100);
+
+                // Asignar contexto actual y renderizar tareas dinámicas y editables
+                this.currentEntrepreneurData = data;
+                this.renderTasks();
+
+                // Renderizar Radar Chart
+                this.renderRadarChart(data.bmcBase, data.bmcCurrent);
+
+                lucide.createIcons();
+            },
+
+            // --- RENDERIZADO E INTERACCIÓN DE ACCIONES ASIGNADAS ---
+
+            renderTasks() {
+                const tasksHtml = this.currentEntrepreneurData.tasks.map(t => `
+                    <div class="flex items-center justify-between p-2 rounded-lg border ${t.done ? 'bg-status-green/5 border-status-green/20' : 'bg-surface border-border'} transition-colors group hover:border-brand-purple/30">
+                        <div class="flex items-center gap-3 w-full">
+                            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="app.toggleTaskStatus(${t.id}, this.checked)" class="w-4 h-4 text-brand-purple rounded border-gray-300 focus:ring-brand-purple cursor-pointer accent-brand-purple">
+                            <input type="text" value="${t.text}" 
+                                onblur="app.updateTaskText(${t.id}, this.value)" 
+                                onkeydown="if(event.key === 'Enter') this.blur()" 
+                                class="bg-transparent border-none focus:ring-1 focus:ring-brand-purple/50 rounded w-full text-sm ${t.done ? 'text-text-muted line-through' : 'text-brand-dark font-medium'} outline-none px-1 py-0.5 transition-all" 
+                                placeholder="Escribe la acción a ejecutar...">
+                        </div>
+                        <button onclick="app.deleteTask(${t.id})" class="text-text-muted hover:text-status-red opacity-0 group-hover:opacity-100 transition-opacity p-1" title="Eliminar">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+                
+                const addBtnHtml = `
+                    <button onclick="app.addTask()" class="w-full mt-2 py-2 border-2 border-dashed border-border rounded-lg text-sm font-medium text-text-muted hover:text-brand-purple hover:border-brand-purple/50 hover:bg-brand-purple/5 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Añadir nueva acción
+                    </button>
+                `;
+                
+                document.getElementById('ind-tasks').innerHTML = tasksHtml + addBtnHtml;
+                lucide.createIcons();
+            },
+
+            async toggleTaskStatus(id, isDone) {
+                const task = this.currentEntrepreneurData.tasks.find(t => t.id === id);
+                if (task) task.done = isDone;
+                await supabase.updateTaskStatus(id, isDone);
+                this.renderTasks(); // Re-render visual para clases y colores
+            },
+
+            async updateTaskText(id, newText) {
+                const task = this.currentEntrepreneurData.tasks.find(t => t.id === id);
+                if (task && task.text !== newText) {
+                    task.text = newText;
+                    await supabase.updateTaskText(id, newText);
+                }
+            },
+
+            async addTask() {
+                // Creamos tarea vacía en Supabase y actualizamos UI
+                const newTask = await supabase.addTask(this.currentEntrepreneurData.id, "");
+                this.currentEntrepreneurData.tasks.push(newTask);
+                this.renderTasks();
+                
+                // UX: Hacemos auto-focus en el nuevo input creado
+                setTimeout(() => {
+                    const inputs = document.querySelectorAll('#ind-tasks input[type="text"]');
+                    if (inputs.length > 0) inputs[inputs.length - 1].focus();
+                }, 50);
+            },
+
+            async deleteTask(id) {
+                // Eliminación instantánea optimista (como Notion/SaaS modernos)
+                await supabase.deleteTask(id);
+                this.currentEntrepreneurData.tasks = this.currentEntrepreneurData.tasks.filter(t => t.id !== id);
+                this.renderTasks();
+            },
+
+            // --- EXPORTACIÓN DE PDF MULTIPÁGINA ---
+            
+            async exportToPDF(viewId, buttonElement) {
+                const element = document.getElementById(viewId);
+                const originalHTML = buttonElement.innerHTML;
+                
+                // 1. Cambiar estado del botón a "Cargando"
+                buttonElement.innerHTML = '<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Generando PDF...';
+                buttonElement.disabled = true;
+
+                // 2. CORRECCIÓN DE COLOR (Fix para el bug de "colores lavados"):
+                // Removemos la clase de animación para que html2canvas lea la opacidad real al 100%
+                element.classList.remove('fade-in');
+                element.style.animation = 'none';
+                element.style.opacity = '1';
+                
+                // Aseguramos un color de fondo sólido para que los gráficos no se mezclen con el canal Alfa
+                const originalBg = element.style.backgroundColor;
+                element.style.backgroundColor = '#F5F7FA';
+
+                // Forzar un ancho fijo antes de la captura para evitar cortes de Responsive
+                const originalWidth = element.style.width;
+                element.style.width = '1200px'; 
+                
+                // 3. Ocultar todos los botones para que NO salgan impresos en el PDF (limpieza visual)
+                const actionButtons = element.querySelectorAll('button');
+                const buttonStyles = [];
+                actionButtons.forEach((btn, index) => {
+                    buttonStyles[index] = btn.style.display;
+                    btn.style.display = 'none';
+                });
+
+                // 4. Pausa de 150ms para permitir que el navegador aplique los estilos antes de tomar la captura
+                await new Promise(resolve => setTimeout(resolve, 150));
+                
+                // Opciones robustas de html2pdf
+                const opt = {
+                    margin:       0.4,
+                    filename:     `Reporte_Estrategico_${viewId === 'view-global' ? 'Global' : 'Individual'}.pdf`,
+                    image:        { type: 'jpeg', quality: 1 },
+                    html2canvas:  { 
+                        scale: 2, 
+                        useCORS: true, 
+                        logging: false,
+                        backgroundColor: '#F5F7FA' // Fuerza el fondo en la captura interna
+                    },
+                    jsPDF:        { unit: 'in', format: 'a3', orientation: viewId === 'view-global' ? 'landscape' : 'portrait' }
+                };
+
+                try {
+                    await html2pdf().set(opt).from(element).save();
+                } catch (error) {
+                    console.error("Error al generar el PDF: ", error);
+                } finally {
+                    // 5. Restaurar todo a la normalidad
+                    element.style.width = originalWidth;
+                    element.style.backgroundColor = originalBg;
+                    
+                    // Restaurar visibilidad de botones
+                    actionButtons.forEach((btn, index) => {
+                        btn.style.display = buttonStyles[index];
+                    });
+
+                    buttonElement.innerHTML = originalHTML;
+                    buttonElement.disabled = false;
+                    lucide.createIcons();
+                }
+            },
+
+            // --- MÉTODOS DE GRÁFICOS (CHART.JS) ---
+
+            renderDonutChart(data) {
+                if(this.charts.donut) this.charts.donut.destroy();
+                
+                const ctx = document.getElementById('chartProgramStatus').getContext('2d');
+                this.charts.donut = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Óptimo (Verde)', 'Riesgo Moderado (Amarillo)', 'Alerta (Rojo)'],
+                        datasets: [{
+                            data: [data.green, data.yellow, data.red],
+                            backgroundColor: ['#22C55E', '#F59E0B', '#EF4444'],
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '75%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { family: 'Inter', size: 12 } } },
+                            tooltip: { backgroundColor: '#3E357B', padding: 12, cornerRadius: 8, bodyFont: { family: 'Inter' } }
+                        }
+                    }
+                });
+            },
+
+            renderBarChart(dataArr) {
+                if(this.charts.bar) this.charts.bar.destroy();
+                
+                const ctx = document.getElementById('chartPriorities').getContext('2d');
+                this.charts.bar = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: dataArr.map(d => d.name),
+                        datasets: [{
+                            label: 'Empresas enfocadas',
+                            data: dataArr.map(d => d.count),
+                            backgroundColor: '#6A5ACD',
+                            borderRadius: 6,
+                            barThickness: 24
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { grid: { display: false, drawBorder: false }, ticks: { display: false } },
+                            y: { grid: { display: false, drawBorder: false }, ticks: { font: { family: 'Inter', size: 13 }, color: '#4A5568' } }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { backgroundColor: '#3E357B', padding: 12, cornerRadius: 8 }
+                        }
+                    }
+                });
+            },
+
+            renderRadarChart(base, current) {
+                if(this.charts.radar) this.charts.radar.destroy();
+                
+                const ctx = document.getElementById('chartBmcRadar').getContext('2d');
+                this.charts.radar = new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Prop. Valor', 'Segmentos', 'Canales', 'Relación', 'Ingresos', 'Recursos', 'Actividades', 'Socios', 'Costos'],
+                        datasets: [
+                            {
+                                label: 'Línea Base (Semana 1)',
+                                data: base,
+                                backgroundColor: 'rgba(160, 174, 192, 0.2)',
+                                borderColor: '#A0AEC0',
+                                pointBackgroundColor: '#A0AEC0',
+                                borderWidth: 1.5,
+                            },
+                            {
+                                label: 'Actual (Ejecución)',
+                                data: current,
+                                backgroundColor: 'rgba(81, 69, 158, 0.2)',
+                                borderColor: '#51459E',
+                                pointBackgroundColor: '#51459E',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: '#51459E',
+                                borderWidth: 2,
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                angleLines: { color: 'rgba(233, 236, 242, 0.8)' },
+                                grid: { color: 'rgba(233, 236, 242, 0.8)' },
+                                pointLabels: { font: { family: 'Inter', size: 10 }, color: '#4A5568' },
+                                ticks: { display: false, min: 0, max: 100 }
+                            }
+                        },
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11, family: 'Inter'} } }
+                        }
+                    }
+                });
+            }
+        };
+
+        // Arrancar la app
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+
+    </script>
+</body>
+</html>

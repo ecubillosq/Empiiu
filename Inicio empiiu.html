@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        empiiu: {
+                            primary: '#443785',
+                            purple: '#6a3c9e',
+                            orange: '#ff5701',
+                            cyan: '#9debf6',
+                            blue: '#747dd8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            scroll-behavior: smooth;
+        }
+        html, body {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            width: 100%;
+            overflow-x: hidden; /* Crucial para iframes en Wix */
+        }
+        .text-balance {
+            text-wrap: balance;
+        }
+        .hero-gradient-text {
+            /* Degradado ajustado según la imagen: Morado -> Azul -> Teal */
+            background: linear-gradient(to right, #5b32a8, #228db9, #11b89d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtle-grid {
+            background-size: 40px 40px;
+            background-image: radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -10px rgba(255, 87, 1, 0.5);
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-6 lg:pt-8 pb-10 lg:pb-12 flex items-center justify-center overflow-hidden bg-white">
+        
+        <!-- Elemento SVG de Conexiones (Red/Constelación) -->
+        <div class="absolute inset-0 z-0 pointer-events-none opacity-[0.15]">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="constellation" x="0" y="0" width="600" height="600" patternUnits="userSpaceOnUse">
+                        <!-- Nodos -->
+                        <circle cx="100" cy="100" r="3" fill="#6a3c9e" />
+                        <circle cx="250" cy="50" r="2" fill="#6a3c9e" />
+                        <circle cx="450" cy="150" r="4" fill="#6a3c9e" />
+                        <circle cx="150" cy="300" r="2.5" fill="#6a3c9e" />
+                        <circle cx="350" cy="350" r="3.5" fill="#6a3c9e" />
+                        <circle cx="550" cy="400" r="2" fill="#6a3c9e" />
+                        <circle cx="50" cy="500" r="3" fill="#6a3c9e" />
+                        <circle cx="250" cy="550" r="4" fill="#6a3c9e" />
+                        <circle cx="400" cy="500" r="2" fill="#6a3c9e" />
+
+                        <!-- Conexiones principales -->
+                        <line x1="100" y1="100" x2="250" y2="50" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="250" y1="50" x2="450" y2="150" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="100" y1="100" x2="150" y2="300" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="250" y1="50" x2="350" y2="350" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="450" y1="150" x2="350" y2="350" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="450" y1="150" x2="550" y2="400" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="150" y1="300" x2="350" y2="350" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="150" y1="300" x2="50" y2="500" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="150" y1="300" x2="250" y2="550" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="350" y1="350" x2="250" y2="550" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="350" y1="350" x2="400" y2="500" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="550" y1="400" x2="400" y2="500" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="50" y1="500" x2="250" y2="550" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="250" y1="550" x2="400" y2="500" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+
+                        <!-- Conexiones para cruzar los bordes del patrón -->
+                        <line x1="450" y1="150" x2="700" y2="100" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="-100" y1="50" x2="100" y2="100" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="400" y1="500" x2="650" y2="650" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="50" y1="500" x2="-50" y2="650" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="250" y1="50" x2="300" y2="-100" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                        <line x1="250" y1="550" x2="300" y2="700" stroke="#6a3c9e" stroke-width="0.7" stroke-opacity="0.6" />
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#constellation)"></rect>
+            </svg>
+        </div>
+
+        <!-- Background Elements (CSS only) -->
+        <div class="absolute top-0 right-0 w-[40vw] h-[40vw] bg-empiiu-cyan opacity-10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 z-0"></div>
+        <div class="absolute bottom-0 left-0 w-[30vw] h-[30vw] bg-empiiu-blue opacity-10 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/4 z-0"></div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="fade-in">
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full border border-slate-200 bg-white/50 backdrop-blur-sm mb-6">
+                    <span class="flex h-2 w-2 rounded-full bg-empiiu-orange"></span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-empiiu-primary">Mentoría Personalizada</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-empiiu-primary mb-6 tracking-tight leading-[1.1] text-balance">
+                    Empiiu <span class="hero-gradient-text">transforma</span> tu manera de emprender
+                </h1>
+                
+                <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 mb-8 leading-relaxed text-balance">
+                    Descubre las áreas clave de tu negocio con nuestro diagnóstico inteligente. A partir de este análisis, se activarán tareas y recomendaciones que contribuirán a mejorar la salud de tu emprendimiento.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://www.empiiu.com/entrevista" onclick="window.top.location.href='https://www.empiiu.com/entrevista'; return false;" class="btn-hover px-10 py-5 bg-empiiu-orange text-white rounded-2xl font-bold text-lg shadow-lg">
+                        AGENDAR UNA SESIÓN
+                    </a>
+                </div>
+            </div>
+            
+            <!-- CSS Abstract Visual Support -->
+            <!-- Aquí aplicamos "hidden md:flex" para ocultar todo este bloque en móviles -->
+            <div class="hidden md:flex mt-10 lg:mt-12 justify-center fade-in" style="animation-delay: 0.3s;">
+                <div class="relative w-full max-w-lg aspect-video">
+                    <div class="absolute inset-0 bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border border-slate-100 flex items-center justify-center overflow-hidden">
+                        <!-- Abstract Dashboard Representation -->
+                        <div class="w-full h-full p-8 flex flex-col space-y-4">
+                            <div class="h-4 w-1/3 bg-slate-100 rounded"></div>
+                            <div class="grid grid-cols-3 gap-4 flex-grow">
+                                <div class="bg-empiiu-cyan/20 rounded-xl flex flex-col items-center justify-center p-4">
+                                    <div class="w-8 h-8 rounded-full bg-white mb-2"></div>
+                                    <div class="h-2 w-full bg-white rounded"></div>
+                                </div>
+                                <div class="bg-empiiu-orange/10 rounded-xl flex flex-col items-center justify-center p-4">
+                                    <div class="w-8 h-8 rounded-full bg-white mb-2"></div>
+                                    <div class="h-2 w-full bg-white rounded"></div>
+                                </div>
+                                <div class="bg-empiiu-blue/20 rounded-xl flex flex-col items-center justify-center p-4">
+                                    <div class="w-8 h-8 rounded-full bg-white mb-2"></div>
+                                    <div class="h-2 w-full bg-white rounded"></div>
+                                </div>
+                            </div>
+                            <div class="h-24 bg-slate-50 rounded-xl border border-dashed border-slate-200 flex items-center justify-center">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Diagnosticamos tu negocio</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating elements -->
+                    <div class="absolute -top-4 -right-4 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="text-xs font-bold text-slate-700">Luisa completó la ruta de educación financiera</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METHODOLOGY SECTION -->
+    <section class="py-10 lg:py-14 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-8 lg:mb-12">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-empiiu-primary mb-4 lg:mb-6">¿Cómo funciona <span class="text-empiiu-orange">Empiiu</span>?</h2>
+                <p class="text-slate-500 font-medium uppercase tracking-[0.2em] text-sm">Metodología de tres pasos</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Paso 1 -->
+                <div class="group p-8 rounded-[32px] bg-slate-50 border border-slate-100 transition-all hover:bg-white hover:shadow-2xl hover:shadow-empiiu-primary/5">
+                    <div class="w-14 h-14 bg-empiiu-cyan/30 rounded-2xl flex items-center justify-center mb-6">
+                        <span class="text-xl font-black text-empiiu-primary">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-empiiu-primary">Diagnóstico</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed text-balance">
+                        Responde nuestro cuestionario y cuéntanos tu historia para descubrir las áreas prioritarias de tu negocio.
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="group p-8 rounded-[32px] bg-slate-50 border border-slate-100 transition-all hover:bg-white hover:shadow-2xl hover:shadow-empiiu-primary/5">
+                    <div class="w-14 h-14 bg-empiiu-orange/20 rounded-2xl flex items-center justify-center mb-6">
+                        <span class="text-xl font-black text-empiiu-orange">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-empiiu-primary">Acciona</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed text-balance">
+                        Sigue las misiones y acciones establecidas. Tendrás la autonomía para tomar decisiones estratégicas. Tu liderazgo es clave.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="group p-8 rounded-[32px] bg-slate-50 border border-slate-100 transition-all hover:bg-white hover:shadow-2xl hover:shadow-empiiu-primary/5">
+                    <div class="w-14 h-14 bg-empiiu-blue/30 rounded-2xl flex items-center justify-center mb-6">
+                        <span class="text-xl font-black text-empiiu-primary">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-empiiu-primary">Crece</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed text-balance">
+                        Verás un impacto positivo en tu negocio. Cada misión completada será un paso hacia el crecimiento y la mejora continua.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="py-10 lg:py-14 bg-slate-50 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                <div class="relative">
+                    <h2 class="text-4xl md:text-6xl font-extrabold text-empiiu-primary mb-6 lg:mb-8 leading-tight">
+                        Sobre <span class="underline decoration-empiiu-orange decoration-8 underline-offset-8">Empiiu</span>
+                    </h2>
+                    <p class="text-xl md:text-2xl text-slate-700 font-medium leading-relaxed">
+                        Somos una plataforma dedicada a transformar la manera en que los emprendedores aprenden y crecen, combinando diagnóstico inteligente con educación práctica.
+                    </p>
+                </div>
+                <div class="bg-white p-8 lg:p-12 rounded-[48px] shadow-xl border border-slate-100">
+                    <div class="mb-6 flex items-center space-x-2">
+                        <div class="w-8 h-[2px] bg-empiiu-orange"></div>
+                        <span class="text-sm font-bold uppercase tracking-widest text-empiiu-orange">Nuestra historia</span>
+                    </div>
+                    <div class="space-y-4 lg:space-y-6 text-slate-600 leading-relaxed">
+                        <p>Como emprendedores, experimentamos de primera mano la frustración de no saber por dónde empezar o en qué área del negocio necesita más atención.</p>
+                        <p>Sabíamos que había miles de recursos educativos disponibles, pero faltaba algo crucial: una guía personalizada que te dijera exactamente qué aprender y en qué orden.</p>
+                        <p class="font-bold text-empiiu-primary border-l-4 border-empiiu-cyan pl-6">Así nació Empiiu... primero te ayuda a entender dónde estás, luego te muestra el camino y finalmente te acompaña con contenido práctico.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CO-FOUNDERS SECTION -->
+    <section class="py-10 lg:py-14 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-8 lg:mb-10">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-empiiu-primary mb-3 lg:mb-4 tracking-tight">Nuestro Equipo</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">Liderazgo estratégico y tecnológico para tu emprendimiento</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+                <!-- Frank Card -->
+                <div class="bg-white border border-slate-100 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all flex flex-col items-center text-center">
+                    <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-empiiu-primary/5 flex items-center justify-center mb-4 lg:mb-6">
+                        <svg class="w-8 h-8 lg:w-10 lg:h-10 text-empiiu-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    </div>
+                    <h4 class="text-xl lg:text-2xl font-extrabold text-empiiu-primary mb-1">Frank Tórres</h4>
+                    <p class="text-empiiu-orange font-bold text-[10px] lg:text-xs uppercase tracking-widest mb-4 lg:mb-6">CO-FUNDADOR</p>
+                    <p class="text-slate-500 text-sm mb-6 lg:mb-8 leading-relaxed">
+                        Ingeniero de software y emprendedor apasionado por construir productos que funcionan y resuelven problemas reales.
+                    </p>
+                    <a href="https://www.linkedin.com/in/franktorresrivera/" target="_blank" class="flex items-center space-x-2 text-empiiu-blue hover:text-empiiu-purple font-bold transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        <span class="text-xs">LinkedIn</span>
+                    </a>
+                </div>
+
+                <!-- Erika Card -->
+                <div class="bg-white border border-slate-100 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all flex flex-col items-center text-center">
+                    <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-empiiu-primary/5 flex items-center justify-center mb-4 lg:mb-6">
+                        <svg class="w-8 h-8 lg:w-10 lg:h-10 text-empiiu-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    </div>
+                    <h4 class="text-xl lg:text-2xl font-extrabold text-empiiu-primary mb-1">Erika Cubillos</h4>
+                    <p class="text-empiiu-orange font-bold text-[10px] lg:text-xs uppercase tracking-widest mb-4 lg:mb-6">CO-FUNDADORA</p>
+                    <p class="text-slate-500 text-sm mb-6 lg:mb-8 leading-relaxed">
+                        Estratega digital, project manager y scrum master. Experta en publicidad digital y modelos de negocio escalables.
+                    </p>
+                    <a href="https://www.linkedin.com/in/erikacubillos/" target="_blank" class="flex items-center space-x-2 text-empiiu-blue hover:text-empiiu-purple font-bold transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        <span class="text-xs">LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-12 lg:py-16 bg-empiiu-primary text-center relative overflow-hidden">
+        <!-- Inner decoration -->
+        <div class="absolute inset-0 subtle-grid opacity-10"></div>
+        <div class="absolute -top-24 -left-24 w-64 h-64 bg-empiiu-orange opacity-20 rounded-full blur-[80px]"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-5xl font-black text-white mb-6 lg:mb-8 leading-tight">
+                    ¿Listo para transformar tu negocio?
+                </h2>
+                <p class="text-white/80 text-base lg:text-lg mb-8 lg:mb-10 font-medium">
+                    Únete a cientos de emprendedores que ya están creciendo con Empiiu
+                </p>
+                <a href="https://www.empiiu.com/entrevista" onclick="window.top.location.href='https://www.empiiu.com/entrevista'; return false;" class="btn-hover px-10 py-5 lg:px-12 lg:py-6 bg-white text-empiiu-primary rounded-3xl font-black text-lg lg:text-xl shadow-2xl inline-block">
+                    AGENDAR UNA SESIÓN
+                </a>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

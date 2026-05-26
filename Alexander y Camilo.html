@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta Automatización Híbrida del Diagnóstico - Juli Arb</title>
+
+    <!-- React y ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel para traducir JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes bounce-short {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .animate-bounce-short {
+            animation: bounce-short 1s infinite;
+        }
+
+        /* Estilos para enlaces dentro de las tarjetas */
+        .card-link {
+            color: #2563eb;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .card-link:hover {
+            color: #1e40af;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+        
+        // --- ÍCONOS SVG ---
+        const Icons = {
+            Wallet: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></svg>,
+            User: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>,
+            Tag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" /><path d="M7 7h.01" /></svg>,
+            Home: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>,
+            Package: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7.5 4.27 9 5.15" /><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.27 6.96 8.73 5.05 8.73-5.05" /><path d="M12 22.08V12" /></svg>,
+            ClipboardList: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg>,
+            AlertTriangle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" x2="12" y1="9" y2="13" /><line x1="12" x2="12.01" y1="17" y2="17" /></svg>,
+            Trash2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>,
+            Calculator: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>,
+            FileText: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="16" x2="8" y1="13" y2="13" /><line x1="16" x2="8" y1="17" y2="17" /><line x1="10" x2="8" y1="9" y2="9" /></svg>,
+            TrendingUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>,
+            BarChart3: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>,
+            BookOpen: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>,
+            ArrowDownUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 16 4 4 4-4" /><path d="M7 20V4" /><path d="m21 8-4-4-4 4" /><path d="M17 4v16" /></svg>,
+            Calendar: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2" /><line x1="16" x2="16" y1="2" y2="6" /><line x1="8" x2="8" y1="2" y2="6" /><line x1="3" x2="21" y1="10" y2="10" /></svg>,
+            Smartphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><line x1="12" x2="12" y1="18" y2="18" /></svg>,
+            Map: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" /><line x1="9" x2="9" y1="3" y2="18" /><line x1="15" x2="15" y1="6" y2="21" /></svg>,
+            Zap: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>,
+            MessageCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>,
+            ShieldCheck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>,
+            Timer: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>,
+            LineChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>,
+            Megaphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg>,
+            PiggyBank: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z" /><path d="M7 11h.01" /><path d="M11 7.5h4" /></svg>,
+            Star: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>,
+            Scissors: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><line x1="20" x2="8.12" y1="4" y2="15.88" /><line x1="14.47" x2="20" y1="14.48" y2="20" /><line x1="8.12" x2="12" y1="8.12" y2="12" /></svg>,
+            Users: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
+            Trophy: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg>,
+            Target: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>,
+            Shield: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>,
+            Coins: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>,
+            Layout: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="9" x2="9" y1="21" y2="9" /></svg>,
+            Lock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>,
+            RotateCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg>,
+            WhatsApp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>,
+            CheckCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>,
+            ChevronLeft: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>,
+            ChevronRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>,
+            Clock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+            UserCheck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>,
+            FileSearch: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>,
+            Layers: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polygon points="2 17 12 22 22 17"/><polygon points="2 12 12 17 22 12"/></svg>,
+            Cpu: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>,
+            Settings: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>,
+            Type: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>,
+            Palette: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.836-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>,
+            Terminal: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>,
+            FileUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><polyline points="12 12 12 18"/><polyline points="9 15 12 12 15 15"/></svg>,
+            MessageSquare: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
+            Copy: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>,
+            Heart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>,
+            Eye: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>,
+            Sparkles: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>,
+            Workflow: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>,
+            Mail: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
+            FolderLock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5"/><rect width="8" height="5" x="14" y="17" rx="1"/><path d="M20 17v-2a2 2 0 1 0-4 0v2"/></svg>,
+            BarChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>,
+            Repeat: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>,
+            Mic: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>,
+            Link: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
+            Database: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>,
+            PenTool: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>,
+            PlayCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>,
+            Video: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>,
+            Image: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>,
+            Share2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>,
+            Upload: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>,
+            Activity: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+            CheckSquare: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>,
+            Award: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>,
+            
+            // -- NEW ICONS FOR CARDS --
+            Book: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>,
+            Grid: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>,
+            PieChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>,
+            DollarSign: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>,
+            Crosshair: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>,
+            BarChart2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>,
+            Key: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>,
+            ShoppingBag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>,
+            Camera: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>,
+            List: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>,
+            HelpCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>,
+            ArrowRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>,
+            Unlock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>,
+            CreditCard: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>,
+            RefreshCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        };
+        // --- DATOS DEL CURSO ---
+        const cardsData = [
+            {
+                "id": 0,
+                "module": "INTRO",
+                "stage": 0,
+                "moduleTitle": "Bienvenida al Plan de Acción",
+                "color": "bg-slate-900",
+                "lightColor": "bg-slate-50",
+                "textColor": "text-slate-900",
+                "icon": <Icons.Target />,
+                "title": "Ingeniería de Tracción Comercial",
+                "frontText": "De la validación técnica a la escala de ingresos reales.",
+                "backContent": {
+                    "explanation": "Este plan transforma Woltmarkets de un producto funcional a una maquinaria de generación de ingresos. Pasaremos de la venta uno a uno a un sistema de adquisición y monetización automatizado.",
+                    "example": "Aprenderán a estructurar un embudo B2B para captar comercios masivamente y a lanzar 'Wolt Ads' como una nueva línea de ingresos que potencie la visibilidad de sus clientes y su flujo de caja.",
+                    "tip": "La disciplina en la ejecución es el algoritmo del éxito. Como ingenieros, traten cada tarjeta como un micro-servicio que, al integrarse, optimiza el rendimiento global de su modelo de negocio.",
+                    "action": "Comprométanse a dedicar 30 minutos diarios para ejecutar una tarjeta. Al finalizar los 8 módulos, habrán pasado del 43% de nacimiento a una estructura sólida lista para la etapa de crecimiento.",
+                    "resources_links": [
+                        {
+                            "title": "Recursos para emprendedores EMPIIU",
+                            "url": "https://www.empiiu.com/recursos-para-emprendedores"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 1,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "Estructura del Embudo B2B",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.Cpu />,
+                "title": "Arquitectura del Cliente Ideal",
+                "frontText": "Definición técnica del perfil de comercio (ICP).",
+                "backContent": {
+                    "explanation": "Para escalar deben segmentar comercios que carecen de infraestructura digital sólida pero tienen producto validado. No busquen a todos, busquen a los que la digitalización les urge ahora mismo.",
+                    "example": "Un negocio de calzado con 5 años de trayectoria que solo vende por local físico y estados de WhatsApp es el candidato perfecto para su propuesta de 'tienda, visibilidad y acompañamiento constante'.",
+                    "tip": "Apliquen lógica booleana en sus búsquedas para filtrar por sector y tamaño de empresa. La precisión en el origen del lead determina matemáticamente la tasa de conversión final del embudo comercial.",
+                    "action": "Redacten un documento técnico con 3 criterios de exclusión y 3 de inclusión para su prospecto B2B. Inviertan 20 minutos en esto para evitar el desperdicio futuro de valiosos recursos comerciales.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 2,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "Estructura del Embudo B2B",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.Layout />,
+                "title": "Diseño del Flujo de Conversión",
+                "frontText": "Estructuración del embudo de adquisición de tiendas.",
+                "backContent": {
+                    "explanation": "El flujo debe ser: Contenido Educativo -> Landing Page Técnica -> Contacto Automatizado -> Cierre. Cada etapa debe filtrar a los curiosos para que solo el comercio calificado llegue al cierre.",
+                    "example": "Diseñen una secuencia donde un anuncio en redes sobre 'Cómo digitalizar tu inventario' lleve a una página que explique los beneficios de Woltmarkets y termine en un agendamiento de demostración.",
+                    "tip": "Midan el 'tiempo de permanencia' en su landing page. Si el usuario sale rápido, su mensaje técnico es confuso. Simplifiquen la comunicación pero mantengan el rigor estratégico en la propuesta.",
+                    "action": "Dibujen el diagrama de flujo de su embudo comercial en una hoja. Identifiquen qué herramienta usarán en cada paso (ej. WhatsApp Business para el contacto) y aseguren que no existan cuellos de botella.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 3,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "Estructura del Embudo B2B",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.Zap />,
+                "title": "Propuesta de Valor Simplificada",
+                "frontText": "Dejar de vender software para vender resultados.",
+                "backContent": {
+                    "explanation": "Su oferta no es una tienda online, es: 'Te creamos tu tienda + te damos visibilidad + te acompañamos'. El comerciante paga por la solución al problema de ventas, no por la arquitectura del sitio.",
+                    "example": "En lugar de decir 'tenemos servidores rápidos', digan: 'Tu tienda estará lista en 48 horas con tráfico garantizado desde nuestra comunidad'. El cambio de enfoque aumenta el valor percibido hoy.",
+                    "tip": "Utilicen el modelo de 'Job to be Done'. El cliente no compra un martillo, compra el cuadro colgado. En Woltmarkets, el cliente compra la tranquilidad de estar presente en el mundo digital actual.",
+                    "action": "Escriban su nueva propuesta de valor en máximo 140 caracteres. Asegúrense de que incluya el beneficio principal (ventas) y el diferenciador de comunidad que los separa de los líderes globales.",
+                    "resources_links": [
+                        {
+                            "title": "Certificación en Ventas Inbound",
+                            "url": "https://academy.hubspot.com/es/courses/inbound-sales"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 4,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "Estructura del Embudo B2B",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.FileText />,
+                "title": "Estandarización del Pitch Comercial",
+                "frontText": "Creación de la presentación de ventas maestra.",
+                "backContent": {
+                    "explanation": "Para no depender de explicaciones uno a uno, necesitan un pitch estandarizado en video o PDF. Debe atacar dolores, mostrar la solución técnica y presentar una llamada a la acción irresistible.",
+                    "example": "Un video de 3 minutos donde Alexander explique cómo un comercio duplicó sus visitas al unirse a la comunidad de Woltmarkets es más efectivo que una llamada de una hora sin estructura técnica.",
+                    "tip": "Apliquen la técnica de 'Storytelling Analítico': presenten datos duros de tráfico actual y mézclenlos con la historia de éxito de un vendedor real para generar confianza y deseo de pertenencia.",
+                    "action": "Diseñen un borrador de 5 diapositivas: 1. El Problema del Comercio, 2. La Solución Woltmarkets, 3. Cómo funciona (técnico), 4. Casos de Éxito, 5. Oferta de entrada con urgencia limitada.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 5,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "Arquitectura de Adquisición de Leads",
+                "color": "bg-blue-700",
+                "lightColor": "bg-blue-100",
+                "textColor": "text-blue-700",
+                "icon": <Icons.WhatsApp />,
+                "title": "WhatsApp Business Estratégico",
+                "frontText": "Automatización del primer contacto comercial.",
+                "backContent": {
+                    "explanation": "WhatsApp no es solo chat, es su CRM inicial. Configuren respuestas rápidas para las 10 preguntas frecuentes y usen etiquetas para clasificar leads por su etapa en el embudo de conversión actual.",
+                    "example": "Etiqueten a los comercios como: 'Lead Nuevo', 'En Demostración', 'Pendiente Pago' y 'Tienda Activa'. Esto les permitirá hacer seguimientos precisos sin perder ninguna oportunidad de cierre real.",
+                    "tip": "Eviten el spam. Usen las listas de difusión solo para contenido de altísimo valor. La regulación en Colombia es estricta con la protección de datos; aseguren siempre el consentimiento del usuario.",
+                    "action": "Configuren 3 mensajes de respuesta rápida en su WhatsApp Business que respondan: 1. ¿Qué es Woltmarkets?, 2. Costos de suscripción, 3. Requisitos para abrir la tienda hoy mismo de forma rápida.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 6,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "Arquitectura de Adquisición de Leads",
+                "color": "bg-blue-700",
+                "lightColor": "bg-blue-100",
+                "textColor": "text-blue-700",
+                "icon": <Icons.Users />,
+                "title": "Generación de Leads en Redes",
+                "frontText": "Contenido que educa y atrae comercios B2B.",
+                "backContent": {
+                    "explanation": "Sus redes sociales deben hablarle al dueño del negocio. Publiquen tutoriales cortos sobre digitalización y testimonios. El objetivo es posicionarse como expertos en el ecosistema digital local.",
+                    "example": "Un reel que muestre: '3 errores comunes al vender online y cómo Woltmarkets los soluciona'. Este contenido genera autoridad técnica y atrae leads calificados interesados en mejorar sus procesos.",
+                    "tip": "No busquen 'likes', busquen 'leads'. Cada publicación debe tener una llamada a la acción clara, como 'Comenta TIENDA para enviarte nuestra guía técnica gratuita'. Midan la conversión de cada post.",
+                    "action": "Programen 3 publicaciones para esta semana enfocadas 100% en atraer comercios. Usen herramientas como Canva para mantener una estética profesional y alineada a la marca Woltmarkets Colombia.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 7,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "Arquitectura de Adquisición de Leads",
+                "color": "bg-blue-700",
+                "lightColor": "bg-blue-100",
+                "textColor": "text-blue-700",
+                "icon": <Icons.Target />,
+                "title": "Landing Page de Alta Conversión",
+                "frontText": "El nodo central de su estrategia de captación.",
+                "backContent": {
+                    "explanation": "Su landing debe ser una máquina de captura de datos. Minimicen los puntos de fuga; el único objetivo es que el comerciante deje sus datos para recibir una asesoría técnica o demo del producto.",
+                    "example": "Una landing simple con un titular potente: 'Únete al Centro Comercial Digital más grande de Colombia'. Un formulario de 4 campos y un botón de WhatsApp flotante para cerrar dudas de inmediato.",
+                    "tip": "Midan la velocidad de carga. Como ingenieros saben que cada segundo de retraso disminuye la conversión. Optimicen imágenes y scripts para garantizar una experiencia de usuario móvil impecable hoy.",
+                    "action": "Revisen su página web actual. Eliminen cualquier enlace que distraiga del objetivo principal: captar el lead del comercio. Aseguren que el formulario de contacto funcione correctamente en móviles.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 8,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "Arquitectura de Adquisición de Leads",
+                "color": "bg-blue-700",
+                "lightColor": "bg-blue-100",
+                "textColor": "text-blue-700",
+                "icon": <Icons.Activity />,
+                "title": "Medición de KPIs Iniciales",
+                "frontText": "Lo que no se mide no se puede optimizar.",
+                "backContent": {
+                    "explanation": "Deben rastrear el número de leads mensuales, la tasa de conversión a clientes y el costo por adquisición (CAC). Estos datos les darán la base matemática para proyectar el crecimiento a escala.",
+                    "example": "Si invierten $100.000 en pauta y obtienen 10 comercios que pagan suscripción, su CAC es de $10.000. Si la suscripción es de $100.000, tienen un modelo saludable con retorno de inversión positivo.",
+                    "tip": "Utilicen una hoja de cálculo simple para llevar este control semanalmente. Los datos les dirán en qué parte del embudo están perdiendo personas y dónde deben aplicar ingeniería de procesos inmediata.",
+                    "action": "Creen un tablero de control en Google Sheets con 4 columnas: Leads, Presentaciones realizadas, Cierres y Ventas totales. Llenen los datos de la última semana para tener su línea base actual.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 9,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Ingeniería del Cierre de Ventas",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.CheckCircle />,
+                "title": "Protocolo de Seguimiento",
+                "frontText": "Sistematización del 'Follow-up' comercial.",
+                "backContent": {
+                    "explanation": "La mayoría de las ventas se pierden por falta de seguimiento. Implementen un protocolo de 3 toques: 24 horas después del contacto, 3 días después y 7 días después para maximizar la conversión.",
+                    "example": "Si un prospecto vio la demo pero no compró, a las 48 horas envíenle un caso de éxito técnico de su sector. A los 7 días, denle un incentivo de 'pago anual con descuento' para cerrar la venta.",
+                    "tip": "Usen recordatorios automáticos en su calendario. El seguimiento no es molestar, es ayudar al cliente a tomar la decisión de digitalizar su negocio antes de que la competencia lo haga primero.",
+                    "action": "Escriban 3 plantillas de seguimiento para WhatsApp. Cada una debe tener un objetivo diferente: resolver dudas técnicas, ofrecer un beneficio extra o recordar la propuesta de valor única hoy.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 10,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Ingeniería del Cierre de Ventas",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.BarChart />,
+                "title": "Manejo de Objeciones Técnicas",
+                "frontText": "Superando las barreras de entrada del comercio.",
+                "backContent": {
+                    "explanation": "Anticipen las dudas: ¿Es difícil de usar? ¿Cómo me pagan? ¿Hay soporte? Tengan respuestas técnicas preparadas que demuestren la solidez de la arquitectura y la facilidad del panel de control.",
+                    "example": "Ante la objeción 'no sé de tecnología', respondan: 'Nuestra plataforma está diseñada para ser gestionada desde el móvil en 10 min, y nosotros configuramos el inventario inicial por usted'.",
+                    "tip": "Documenten cada nueva objeción que escuchen. Conviértanlas en contenido para sus redes sociales. Si alguien pregunta algo, es probable que muchos otros tengan la misma duda técnica sin resolver.",
+                    "action": "Hagan una lista de las 5 objeciones más frecuentes que han recibido. Redacten una respuesta técnica y persuasiva para cada una, enfocada en la facilidad de uso y el soporte de Woltmarkets.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 11,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Ingeniería del Cierre de Ventas",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.ShoppingBag />,
+                "title": "Cierre de Ventas en Vivo",
+                "frontText": "Técnicas para convertir prospectos en clientes.",
+                "backContent": {
+                    "explanation": "En la llamada o reunión de cierre, enfoquen la conversación en el retorno de inversión (ROI). Muestren cómo la suscripción se paga sola con un par de ventas adicionales gracias a la visibilidad.",
+                    "example": "Digan: 'Su inversión mensual es de $X. Con que su tienda genere solo 2 ventas adicionales desde nuestro marketplace, el costo de la plataforma queda cubierto y el resto es utilidad pura'.",
+                    "tip": "Utilicen el 'Cierre por Amarrado'. Hagan preguntas donde la respuesta siempre sea 'Sí'. ¿Le gustaría tener más visibilidad? ¿Le parece bien que el sistema automatice sus cobros? El cierre es natural.",
+                    "action": "Practiquen su pitch de cierre con un colega. Asegúrense de que al final de la conversación siempre haya una pregunta clara de pago: '¿Desea iniciar con el plan mensual o aprovechar el descuento anual?'.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 12,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Ingeniería del Cierre de Ventas",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.Award />,
+                "title": "Onboarding del Nuevo Comercio",
+                "frontText": "Garantizando el éxito inicial del suscriptor.",
+                "backContent": {
+                    "explanation": "Los primeros 7 días son críticos para evitar la deserción. Asegúrense de que el comercio suba sus productos y entienda cómo gestionar pedidos. Un cliente que usa la herramienta es un cliente que renueva.",
+                    "example": "Envíen un 'Kit de Bienvenida' digital con videos cortos de 1 minuto: 'Cómo subir tu primer producto', 'Cómo compartir tu link' y 'Cómo ver tus estadísticas de tráfico' de forma analítica y clara.",
+                    "tip": "Automaticen este proceso con una secuencia de correos o mensajes. La percepción de 'acompañamiento' es lo que genera lealtad en el sector de los marketplaces y diferencia su marca de gigantes de USA.",
+                    "action": "Creen una lista de chequeo de 5 pasos que todo nuevo comercio debe completar en sus primeras 48 horas. Verifiquen que cada paso sea ejecutable en menos de 10 minutos por el usuario final.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 13,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Control Financiero y Recurrencia",
+                "color": "bg-green-700",
+                "lightColor": "bg-green-100",
+                "textColor": "text-green-700",
+                "icon": <Icons.DollarSign />,
+                "title": "Optimización del LTV Comercial",
+                "frontText": "Maximizando el valor de vida del cliente.",
+                "backContent": {
+                    "explanation": "El Lifetime Value (LTV) es cuánto dinero deja un cliente durante toda su relación con ustedes. Para aumentarlo, deben trabajar en la retención y en ofrecer servicios adicionales de valor agregado.",
+                    "example": "Un comercio que paga $300.000 al año tiene un LTV de $300.000. Si logran que dure 3 años y compre pauta interna (Wolt Ads), su valor para la empresa sube a más de $1.500.000 sin costo de adquisición.",
+                    "tip": "Escuchen las necesidades de sus comercios. Si muchos piden una funcionalidad técnica específica, es una oportunidad de crear un plan 'Premium' o un 'Add-on' pagado para aumentar sus ingresos hoy.",
+                    "action": "Calculen el tiempo promedio que un comercio permanece activo actualmente. Si es bajo, identifiquen la causa técnica o comercial y definan una estrategia de retención para el próximo mes.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 14,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Control Financiero y Recurrencia",
+                "color": "bg-green-700",
+                "lightColor": "bg-green-100",
+                "textColor": "text-green-700",
+                "icon": <Icons.Repeat />,
+                "title": "Gestión de Cobranza Automatizada",
+                "frontText": "Eliminando la fricción en los ingresos recurrentes.",
+                "backContent": {
+                    "explanation": "Como ingenieros, saben que el flujo de caja es el combustible. Implementen sistemas de pago recurrentes para que la suscripción se debite automáticamente, reduciendo la gestión manual de cobranza.",
+                    "example": "Usen pasarelas de pago que permitan suscripciones (ej. Wompi o PayU). Esto evita que tengan que llamar cada mes para cobrar y reduce significativamente la tasa de cancelación por olvido.",
+                    "tip": "Ofrezcan un incentivo claro por el pago anual (ej. 2 meses gratis). Esto les da flujo de caja inmediato para reinvertir en pauta y adquirir más comercios masivamente, acelerando su crecimiento.",
+                    "action": "Revisen su pasarela de pago actual y verifiquen si permite la creación de planes de suscripción automática. Si no es así, evalúen el costo técnico de migrar a una que sí lo permita este mes.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 15,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Control Financiero y Recurrencia",
+                "color": "bg-green-700",
+                "lightColor": "bg-green-100",
+                "textColor": "text-green-700",
+                "icon": <Icons.AlertTriangle />,
+                "title": "Prevención de la Deserción (Churn)",
+                "frontText": "Analizando por qué los comercios se van.",
+                "backContent": {
+                    "explanation": "El 'Churn Rate' es el porcentaje de comercios que cancelan. En un marketplace, la causa principal es la falta de ventas. Deben asegurar que el tráfico que generan llegue a los productos de sus clientes.",
+                    "example": "Si un comercio no ha tenido visitas en 15 días, disparen una alerta técnica y envíenle consejos sobre cómo mejorar sus fotos o descripciones para atraer al usuario final de la comunidad.",
+                    "tip": "La 'humanización' de la venta es su diferencial. Un mensaje de apoyo técnico preventivo puede salvar una cuenta antes de que el dueño decida que el gasto no vale la pena. Sean proactivos con la data.",
+                    "action": "Identifiquen a los 3 comercios con menos tráfico en el último mes. Llámenlos o escríbanles para ofrecerles una optimización técnica rápida de sus perfiles y midan el impacto en su actividad futura.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 16,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Control Financiero y Recurrencia",
+                "color": "bg-green-700",
+                "lightColor": "bg-green-100",
+                "textColor": "text-green-700",
+                "icon": <Icons.Coins />,
+                "title": "Reinversión en Crecimiento",
+                "frontText": "El ciclo de escala de Woltmarkets.",
+                "backContent": {
+                    "explanation": "Una vez tengan ingresos recurrentes, destinen un porcentaje fijo (ej. 20%) a pauta para atraer clientes finales. Si atraen compradores, los vendedores vendrán por añadidura y pagarán más.",
+                    "example": "Si recaudan $5.000.000 en suscripciones, reinviertan $1.000.000 en anuncios de Facebook/Google dirigidos a compradores finales interesados en los productos que sus comercios ya ofrecen.",
+                    "tip": "No vean el marketing como un gasto, sino como una inversión técnica en adquisición de tráfico. Optimizando el costo por clic (CPC) maximizan la rentabilidad de cada peso invertido en el sistema.",
+                    "action": "Definan qué porcentaje de sus ingresos mensuales actuales van a reinvertir en marketing digital. Establezcan un presupuesto máximo de prueba para los próximos 30 días y midan el retorno técnico.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 17,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Lanzamiento de Wolt Ads",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.Megaphone />,
+                "title": "Nueva Línea: Wolt Ads",
+                "frontText": "Monetización del tráfico interno del sitio.",
+                "backContent": {
+                    "explanation": "Transformen su alcance digital en un producto vendible. 'Wolt Ads' permite que los comercios paguen por visibilidad destacada en banners y búsquedas, diversificando sus ingresos actuales.",
+                    "example": "Un comercio de tecnología paga un extra mensual para aparecer en el banner principal de la categoría 'Electrónica'. Esto aumenta sus ventas y a ustedes les genera un ingreso de margen casi 100%.",
+                    "tip": "Inicien con una prueba piloto. Ofrezcan el servicio gratis por 7 días a sus 3 mejores comercios y midan el aumento de clics. Usen esos datos reales para vender el paquete a los demás clientes.",
+                    "action": "Diseñen el esquema técnico de 'Wolt Ads'. Definan dónde aparecerán los anuncios (Home, categorías, búsquedas) y cómo se gestionará la subida de los banners por parte de los clientes B2B.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 18,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Lanzamiento de Wolt Ads",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.Layers />,
+                "title": "Paquetes Publicitarios (B/P/P)",
+                "frontText": "Estructura de precios para visibilidad extra.",
+                "backContent": {
+                    "explanation": "Creen tres niveles: Básico (banners laterales), Pro (banners en Home + 1 historia IG) y Premium (Posición #1 en búsquedas + Post dedicado). Esto profesionaliza su relación comercial hoy.",
+                    "example": "Paquete Premium: Por $150.000 extra al mes, el comercio garantiza 5.000 impresiones de su marca ante compradores calificados. Es una oferta clara que cualquier dueño de negocio entiende y valora.",
+                    "tip": "Miren referentes en USA como los sistemas de pauta interna de grandes retailers. El secreto está en la segmentación: que el anuncio aparezca a quien realmente está buscando ese producto específico.",
+                    "action": "Redacten el tarifario de sus 3 paquetes publicitarios. Asegúrense de que los precios sean accesibles pero que reflejen el valor del tráfico masivo que están construyendo en Woltmarkets.",
+                    "resources_links": [
+                        {
+                            "title": "Guía de Publicidad Digital",
+                            "url": "https://www.facebook.com/business/help"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 19,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Lanzamiento de Wolt Ads",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.Smartphone />,
+                "title": "Ads en Redes Sociales (Wolt Social)",
+                "frontText": "Vendiendo su alcance en Instagram/FB.",
+                "backContent": {
+                    "explanation": "Su Instagram no es solo para Woltmarkets, es una vitrina para sus clientes. Cobren por menciones, historias destacadas o reels dedicados. Ustedes ponen la audiencia, el comercio el producto.",
+                    "example": "Realicen un 'Especial de Viernes' donde por un pago extra promocionan 5 productos destacados de diferentes comercios. Esto atrae al usuario final y genera ingresos inmediatos por publicidad.",
+                    "tip": "Mantengan la calidad estética. Si el contenido se ve como publicidad barata, el usuario lo ignora. Inviertan tiempo en producir piezas que generen deseo de compra y confianza en el vendedor final.",
+                    "action": "Creen un calendario de contenidos para 'Wolt Social'. Definan cuántos espacios publicitarios tendrán disponibles a la semana para no saturar a su audiencia y mantener un alto 'engagement'.",
+                    "resources_links": [
+                        {
+                            "title": "Google Ads para Negocios",
+                            "url": "https://ads.google.com/home/"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 20,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Lanzamiento de Wolt Ads",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.LineChart />,
+                "title": "Reportes de Rendimiento de Ads",
+                "frontText": "Demostrando el valor de la inversión publicitaria.",
+                "backContent": {
+                    "explanation": "El comercio debe saber que su inversión funciona. Entreguen un reporte simple: cuántas personas vieron su banner y cuántas hicieron clic. La transparencia técnica asegura la renovación del servicio.",
+                    "example": "Un mensaje mensual: 'Hola Camilo, este mes tu pauta en Wolt Ads te generó 450 clics directos a tu tienda. Tu costo por clic fue de solo $200 pesos'. Esto valida su modelo ante cualquier cliente.",
+                    "tip": "Como ingenieros, automaticen la extracción de esta data desde su plataforma. Un dashboard sencillo que el cliente pueda consultar en tiempo real aumenta drásticamente el valor de su propuesta B2B.",
+                    "action": "Diseñen una plantilla de reporte de resultados para sus anunciantes. Debe incluir 3 métricas clave: Impresiones (vistas), Clics (interés) y CTR (efectividad del anuncio) de forma visual.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 21,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Seguridad, SIC y Confianza",
+                "color": "bg-orange-700",
+                "lightColor": "bg-orange-100",
+                "textColor": "text-orange-700",
+                "icon": <Icons.ShieldCheck />,
+                "title": "Cumplimiento Normativo SIC",
+                "frontText": "Blindando el negocio legalmente en Colombia.",
+                "backContent": {
+                    "explanation": "La SIC exige transparencia en precios, reversión de pagos y protección de datos. Aseguren que Woltmarkets cumpla al 100% para evitar multas y generar confianza en el comprador final de la plataforma.",
+                    "example": "Tener términos y condiciones claros y un botón de 'Peticiones, Quejas y Reclamos' (PQR) visible no es solo legal, es una señal de que Woltmarkets es una empresa seria y responsable con el cliente.",
+                    "tip": "No subestimen la regulación de comercio electrónico. Un marketplace legalmente sólido es mucho más atractivo para futuros inversionistas que uno que opera en zonas grises de la normativa actual.",
+                    "action": "Revisen sus Términos y Condiciones y su Política de Privacidad. Asegúrense de que estén actualizados según la Ley 1480 de 2011 (Estatuto del Consumidor en Colombia) y sean fáciles de leer.",
+                    "resources_links": [
+                        {
+                            "title": "Curso La protección del consumidor en el comercio electrónico",
+                            "url": "https://sedeelectronica.sic.gov.co/formacion/curso/la-proteccion-del-consumidor-en-el-comercio-electronico"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 22,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Seguridad, SIC y Confianza",
+                "color": "bg-orange-700",
+                "lightColor": "bg-orange-100",
+                "textColor": "text-orange-700",
+                "icon": <Icons.Lock />,
+                "title": "Transacciones Seguras",
+                "frontText": "Garantizando la integridad del pago.",
+                "backContent": {
+                    "explanation": "La mayor barrera del ecommerce es el miedo al fraude. Utilicen certificados SSL y pasarelas con protocolos 3D Secure. Comuniquen esto activamente al usuario para reducir la fricción en la compra.",
+                    "example": "Coloquen sellos de 'Pago Seguro' y los logos de las pasarelas reconocidas en el checkout. Esto psicológicamente baja la guardia del comprador y aumenta la tasa de conversión de carritos abandonados.",
+                    "tip": "Monitoreen transacciones sospechosas. Como ingenieros, pueden crear scripts que detecten comportamientos inusuales. Proteger al comprador es la mejor forma de proteger la reputación de Woltmarkets.",
+                    "action": "Verifiquen que el certificado SSL de su sitio esté activo y configurado correctamente. Realicen una compra de prueba para asegurar que el flujo de pago sea fluido y transmita total seguridad.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 23,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Seguridad, SIC y Confianza",
+                "color": "bg-orange-700",
+                "lightColor": "bg-orange-100",
+                "textColor": "text-orange-700",
+                "icon": <Icons.UserCheck />,
+                "title": "Validación de Vendedores",
+                "frontText": "Curaduría para mantener la calidad del mall.",
+                "backContent": {
+                    "explanation": "Un mal vendedor daña la reputación de todo el 'centro comercial'. Implementen un proceso de validación básico (KYC) para asegurar que los comercios que se unen sean reales y cumplan lo prometido.",
+                    "example": "Soliciten el RUT o documento de identidad antes de activar una tienda. Esto filtra a posibles estafadores y garantiza que la comunidad de Woltmarkets se mantenga como un lugar de confianza mutua.",
+                    "tip": "Creen un sistema de 'Vendedor Verificado' con un sello especial. Motiven a los comercios a cumplir con este proceso para obtener más visibilidad y confianza por parte de los compradores finales.",
+                    "action": "Definan los 3 documentos mínimos que solicitarán a cada nuevo comercio para verificar su identidad. Integren este paso en su proceso de onboarding comercial de manera sencilla pero obligatoria.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 24,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Seguridad, SIC y Confianza",
+                "color": "bg-orange-700",
+                "lightColor": "bg-orange-100",
+                "textColor": "text-orange-700",
+                "icon": <Icons.Heart />,
+                "title": "Humanización y Reseñas",
+                "frontText": "Construyendo confianza a través de la data social.",
+                "backContent": {
+                    "explanation": "En Colombia, la historia detrás del vendedor importa. Permitan que los compradores dejen reseñas reales. La prueba social es el factor número uno de conversión en el comercio electrónico moderno.",
+                    "example": "Un producto con 5 estrellas y 10 comentarios positivos vende 4 veces más que uno sin reseñas. Incentiven a los compradores a calificar su experiencia para retroalimentar al sistema comercial.",
+                    "tip": "No borren las críticas constructivas. Úsenlas para mostrar cómo el comercio resuelve problemas. La transparencia en la resolución de conflictos genera más confianza que una perfección artificial hoy.",
+                    "action": "Activen o mejoren el sistema de calificaciones en su plataforma. Diseñen un mensaje automático que se envíe al comprador 3 días después de la entrega invitándolo a calificar su compra.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 25,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Social Commerce y Escala",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.MessageCircle />,
+                "title": "Estrategia de Social Commerce",
+                "frontText": "Integrando la venta social al ecosistema técnico.",
+                "backContent": {
+                    "explanation": "El Social Commerce es vender donde el usuario ya está. Woltmarkets debe facilitar la compartición de productos en WhatsApp, permitiendo que la transacción se cierre dentro de su estructura segura.",
+                    "example": "Añadan un botón de 'Pedir por WhatsApp' que envíe el link del producto y un mensaje pre-cargado. Esto capitaliza el hábito de uso masivo de esta app en Colombia pero mantiene el orden del inventario.",
+                    "tip": "La hiper-personalización es clave. Usen la data de navegación para recomendar productos por WhatsApp a usuarios interesados. Pasen del marketing masivo al marketing de precisión analítica hoy.",
+                    "action": "Asegúrense de que todos los productos en Woltmarkets tengan botones de compartir optimizados para WhatsApp. Verifiquen que el mensaje generado incluya toda la información relevante del pedido.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 26,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Social Commerce y Escala",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.Sparkles />,
+                "title": "Hyper-Personalización de Ofertas",
+                "frontText": "Entregando el producto correcto al usuario ideal.",
+                "backContent": {
+                    "explanation": "Utilicen algoritmos simples para mostrar productos basados en el historial de búsqueda del usuario. Si alguien buscó 'zapatos', la Home de Woltmarkets debe priorizar esa categoría en su visita.",
+                    "example": "Implementen una sección de 'Recomendados para ti'. Como ingenieros, pueden usar cookies o perfiles de usuario para dinamizar el catálogo y aumentar la probabilidad de compra en cada sesión.",
+                    "tip": "No saturen. La personalización debe sentirse como una ayuda, no como vigilancia. Ofrezcan valor sugiriendo complementos (Cross-selling), como medias si compraron zapatos, mejorando el ticket.",
+                    "action": "Definan qué datos de usuario están recolectando actualmente. Identifiquen cómo podrían usarlos para personalizar la experiencia de compra en el 'Home' de Woltmarkets el próximo trimestre.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 27,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Social Commerce y Escala",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.Workflow />,
+                "title": "Automatización de Contenidos",
+                "frontText": "Escalando la visibilidad con IA y herramientas.",
+                "backContent": {
+                    "explanation": "Crear contenido para 100 comercios es imposible manualmente. Usen herramientas de IA para generar descripciones de productos y creativos publicitarios masivos que alimenten su línea de Wolt Ads.",
+                    "example": "Usen LLMs para redactar posts de Instagram atractivos para cada comercio suscriptor. Esto les permite ofrecer 'Gestión de Redes' como parte del paquete Premium sin aumentar sus costos operativos.",
+                    "tip": "La eficiencia técnica es su mayor ventaja competitiva. Automatizar la creación de contenido les permite escalar a miles de comercios sin necesidad de un equipo gigante de marketing tradicional.",
+                    "action": "Integren una herramienta de IA (como ChatGPT o Canva Magic Studio) en su flujo de trabajo para generar los copys de las redes sociales de Woltmarkets. Midan cuánto tiempo ahorran semanalmente.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 28,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Social Commerce y Escala",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.Share2 />,
+                "title": "Marketing de Afiliados Interno",
+                "frontText": "Convirtiendo a la comunidad en su fuerza de ventas.",
+                "backContent": {
+                    "explanation": "Permitan que los mismos comercios o usuarios recomienden otros comercios a cambio de beneficios. El crecimiento orgánico impulsado por incentivos técnicos es el más barato y sostenible a largo plazo.",
+                    "example": "Si un comercio trae a otro negocio referido, ambos reciben un mes gratis de Wolt Ads. Esto crea un efecto de red donde su comunidad trabaja para expandir la base de datos de Woltmarkets hoy.",
+                    "tip": "Midan la viralidad. Si cada cliente nuevo trae a 1.2 clientes adicionales, tienen un crecimiento exponencial garantizado. Diseñen el sistema técnico para que el seguimiento sea automático e infalible.",
+                    "action": "Diseñen las reglas de su programa de referidos. ¿Qué gana el que refiere? ¿Qué gana el nuevo? Asegúrense de que el costo del incentivo sea menor que su costo de adquisición (CAC) promedio.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 29,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Dashboards y Escalabilidad",
+                "color": "bg-red-700",
+                "lightColor": "bg-red-100",
+                "textColor": "text-red-700",
+                "icon": <Icons.BarChart2 />,
+                "title": "Dashboards de Gestión Estratégica",
+                "frontText": "Visualización técnica de la salud del negocio.",
+                "backContent": {
+                    "explanation": "Como ingenieros, necesitan un tablero central con KPIs en tiempo real: MRR (Ingreso Recurrente Mensual), CAC, LTV y Churn. Estos datos guían sus decisiones sin sesgos emocionales ni suposiciones.",
+                    "example": "Un dashboard que les muestre que el 80% de sus ingresos viene del 20% de los comercios (Pareto). Esto les indica que deben enfocar sus esfuerzos de Wolt Ads en potenciar a esos clientes clave.",
+                    "tip": "No se pierdan en métricas de vanidad. El número de clics es bueno, pero el número de transacciones exitosas y el flujo de caja neto son lo que realmente mantiene viva la empresa y permite escalar.",
+                    "action": "Integren sus fuentes de datos (Pasarela, Analytics, CRM) en un solo panel de control visual. Pueden usar Looker Studio para tener una visión técnica 360 de Woltmarkets Colombia cada mañana.",
+                    "resources_links": [
+                        {
+                            "title": "Conceptos de Analítica Web",
+                            "url": "https://analytics.google.com/analytics/academy/"
+                        }
+                    ]
+                }
+            },
+            {
+                "id": 30,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Dashboards y Escalabilidad",
+                "color": "bg-red-700",
+                "lightColor": "bg-red-100",
+                "textColor": "text-red-700",
+                "icon": <Icons.TrendingUp />,
+                "title": "Optimización del Unit Economics",
+                "frontText": "Asegurando la rentabilidad de cada transacción.",
+                "backContent": {
+                    "explanation": "Deben entender cuánto ganan por cada tienda después de todos los costos (servidores, soporte, pauta). El objetivo es que cada nueva tienda sea rentable desde el primer día de su suscripción.",
+                    "example": "Si el ingreso por tienda es $50.000 y el costo operativo es $10.000, tienen un margen del 80%. Esto les permite saber exactamente cuánto pueden gastar en marketing para adquirir más tiendas hoy.",
+                    "tip": "Busquen la eficiencia algorítmica. Si logran reducir el costo de soporte mediante automatización o tutoriales claros, su margen neto aumenta sin necesidad de subir los precios a los comercios.",
+                    "action": "Calculen su 'Margen de Contribución' por cliente. Tomen el precio de suscripción y réstenle los costos variables directos. Asegúrense de que este número sea positivo y suficiente para crecer.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 31,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Dashboards y Escalabilidad",
+                "color": "bg-red-700",
+                "lightColor": "bg-red-100",
+                "textColor": "text-red-700",
+                "icon": <Icons.Database />,
+                "title": "Escalabilidad de Infraestructura",
+                "frontText": "Preparando el sistema para el tráfico masivo.",
+                "backContent": {
+                    "explanation": "A medida que crezcan, la carga técnica aumentará. Aseguren que su arquitectura soporte miles de transacciones concurrentes. La estabilidad del sitio es su promesa de valor fundamental al comercio.",
+                    "example": "Implementen balanceadores de carga y optimicen sus bases de datos. Un sitio que se cae durante una temporada de descuentos (como el Black Friday) destruye la confianza de toda la comunidad B2B.",
+                    "tip": "Realicen pruebas de estrés periódicas. Es mejor descubrir una falla técnica en un entorno controlado que durante el lanzamiento de una campaña publicitaria masiva de Wolt Ads en sus redes sociales.",
+                    "action": "Revisen su plan de hosting y arquitectura actual. Identifiquen cuál es el límite de usuarios simultáneos que soportan y tracen un plan técnico para duplicar esa capacidad en los próximos 6 meses.",
+                    "resources_links": []
+                }
+            },
+            {
+                "id": 32,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Dashboards y Escalabilidad",
+                "color": "bg-red-700",
+                "lightColor": "bg-red-100",
+                "textColor": "text-red-700",
+                "icon": <Icons.Trophy />,
+                "title": "Hoja de Ruta hacia Crecimiento",
+                "frontText": "Hitos finales para pasar de Nacimiento a Escala.",
+                "backContent": {
+                    "explanation": "Han pasado del 43% a un sistema estructurado. Su meta ahora es la consistencia. Con un embudo B2B y una línea de Ads funcionando, Woltmarkets está listo para dominar el mercado independiente local.",
+                    "example": "Su próximo hito: Llegar a 500 comercios activos con un Churn menor al 5% mensual. Con estos números, Woltmarkets será una plataforma atractiva para cualquier ronda de inversión en Latam.",
+                    "tip": "No pierdan la agilidad de ingenieros. El mercado de los marketplaces cambia rápido; manténganse actualizados y listos para pivotar su estrategia técnica según los datos que su propio sistema arroje.",
+                    "action": "Redacten los 3 objetivos principales para el próximo trimestre. Asegúrense de que sean específicos, medibles y alineados con la tracción comercial y la generación de ingresos inmediatos hoy.",
+                    "resources_links": []
+                }
+            }
+        ];
+
+        function SEOFlashCards() {
+            const routeName = "Tracción Comercial y Generación de Ingresos Inmediatos";
+            const businessName = "Camilo & Alexander";
+            const routeDescription = "diseñar un embudo comercial claro para comercios (B2B)"
+
+            // Obtenemos los módulos únicos, pero NO añadimos "Todos" al principio
+            const modules = useMemo(() => [...new Set(cardsData.map(c => c.module))], []);
+
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [isFlipped, setIsFlipped] = useState(false);
+            const [filter, setFilter] = useState(modules[0]); // Iniciar en Módulo 1
+
+            // ESTADO DE DESBLOQUEO (Inicia en 1)
+            const [unlockedStage, setUnlockedStage] = useState(1);
+
+            const [showUnlockModal, setShowUnlockModal] = useState(false);
+            const [showFinalModal, setShowFinalModal] = useState(false);
+            const [unlockCodeInput, setUnlockCodeInput] = useState("");
+            const [unlockError, setUnlockError] = useState("");
+
+            // Filtrado
+            const filteredCards = filter === "Todos"
+                ? cardsData
+                : cardsData.filter(card => card.module === filter);
+
+            const currentCard = filteredCards[currentIndex];
+
+            // Lógica de Bloqueo
+            const isCardLocked = currentCard.stage > unlockedStage;
+
+            // Manejador de Cambio de Módulo
+            const handleFilterChange = (newFilter) => {
+                const sampleCard = cardsData.find(c => c.module === newFilter);
+                if (sampleCard && sampleCard.stage > unlockedStage) {
+                    setShowUnlockModal(true);
+                    return;
+                }
+                setFilter(newFilter);
+                setCurrentIndex(0);
+                setIsFlipped(false);
+            };
+
+            // Navegación Siguiente
+            const nextCard = (e) => {
+                // Detiene propagación para evitar conflictos con el giro de la tarjeta
+                if (e) {
+                    e.stopPropagation();
+                    e.nativeEvent.stopImmediatePropagation();
+                }
+
+                // Si estamos en la última tarjeta del filtro actual
+                if (currentIndex === filteredCards.length - 1) {
+                    // Modal final del curso
+                    if (currentCard.backContent.unlockFinal) {
+                        setShowFinalModal(true);
+                        return;
+                    }
+
+                    // Si el filtro actual es "Todos" (ya no se usa pero por seguridad) o en un módulo
+                    // Verificar si el siguiente módulo está bloqueado
+                    // En este caso, si estamos al final del módulo y no es el final del curso, probablemente debamos
+                    // cambiar de módulo o mostrar el modal si el siguiente está bloqueado.
+                    // Pero como filtramos por módulo, "filteredCards.length - 1" es el final del módulo visualizado.
+
+                    // Lógica para avanzar al siguiente módulo automáticamente o mostrar modal
+                    const currentModuleIndex = modules.indexOf(filter);
+                    if (currentModuleIndex < modules.length - 1) {
+                        const nextModule = modules[currentModuleIndex + 1];
+                        const nextModuleSample = cardsData.find(c => c.module === nextModule);
+
+                        if (nextModuleSample.stage > unlockedStage) {
+                            setShowUnlockModal(true);
+                            return;
+                        } else {
+                            // Si está desbloqueado, cambiamos de filtro al siguiente módulo
+                            setFilter(nextModule);
+                            setCurrentIndex(0);
+                            setIsFlipped(false);
+                            return;
+                        }
+                    }
+                }
+
+                // Voltea la tarjeta al frente para la transición
+                setIsFlipped(false);
+
+                // Espera la mitad de la animación (250ms) para cambiar el contenido
+                setTimeout(() => {
+                    const nextIndex = (currentIndex + 1) % filteredCards.length;
+
+                    // Doble verificación de seguridad
+                    if (filteredCards[nextIndex].stage > unlockedStage) {
+                        setShowUnlockModal(true);
+                    } else {
+                        setCurrentIndex(nextIndex);
+                    }
+                }, 250);
+            };
+
+            const prevCard = (e) => {
+                if (e) e.stopPropagation();
+                setIsFlipped(false);
+                setTimeout(() => {
+                    setCurrentIndex((prev) => (prev - 1 + filteredCards.length) % filteredCards.length);
+                }, 250);
+            };
+
+            const handleFlip = () => {
+                if (!isCardLocked) {
+                    setIsFlipped(!isFlipped);
+                } else {
+                    setShowUnlockModal(true);
+                }
+            };
+
+            const handleUnlockSubmit = (e) => {
+                e.preventDefault();
+
+                // CÓDIGOS ACTUALIZADOS
+                const validCodes = {
+                    1: "#rqFXh@1J87V", // Pasa a Nivel 2
+                    2: "bVtvtE3PQ!@0",   // Pasa a Nivel 3
+                    3: "VQ9@v2N0Eu!*",        // Pasa a Nivel 4
+                };
+
+                const inputClean = unlockCodeInput.trim().toUpperCase();
+                const expectedCode = validCodes[unlockedStage];
+
+                if (inputClean === expectedCode) {
+                    setUnlockedStage(prev => Math.min(prev + 1, 4));
+                    setShowUnlockModal(false);
+                    setUnlockCodeInput("");
+                    setUnlockError("");
+                } else {
+                    setUnlockError("Código incorrecto. Pídelo por WhatsApp.");
+                }
+            };
+
+            const openWhatsApp = (msg) => {
+                const phone = "573014619330";
+                const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+                window.open(url, '_blank');
+            };
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
+                    {/* Header */}
+                    <header className="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+                        <div className="px-6 py-4 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden">
+                                    <img src="Empii (1).png" alt="Empiiu Robot" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.parentElement.innerHTML = '🤖' }} />
+                                </div>
+                                <div>
+                                    <h1 className="text-lg font-bold tracking-tight text-slate-800 leading-none">{routeName}</h1>
+                                    <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-0.5">{businessName}</p>
+                                </div>
+                            </div>
+                            <div className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                                Nivel {unlockedStage}/4
+                            </div>
+                        </div>
+                    </header>
+
+                    <main className="flex-1 max-w-5xl mx-auto w-full p-4 flex flex-col items-center justify-start gap-4 pb-12">
+
+                        {/* Intro Box */}
+                        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-left relative overflow-hidden w-full max-w-3xl">
+                            <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+                            <h2 className="text-lg font-bold text-slate-800 mb-2">{routeName}</h2>
+                            <p className="text-slate-600 text-sm leading-relaxed mb-3">
+                                Esta ruta práctica de 4 semanas está diseñada para {routeDescription}. Sin teoría infinita, solo acciones reales para <strong>{businessName}</strong>.
+                            </p>
+                            <p className="text-xs text-slate-500 italic">
+                                💡 Avanza con calma: 2 módulos por semana. Haz los ejercicios.
+                            </p>
+                        </div>
+
+                        {/* Module Filter - AJUSTADO: Ahora usa flex-wrap para verse completo en mobile */}
+                        <div className="w-full py-1 flex flex-wrap justify-center gap-2 px-2">
+                            {modules.map((mod) => {
+                                const modSample = cardsData.find(c => c.module === mod);
+                                const isLocked = modSample && modSample.stage > unlockedStage;
+
+                                return (
+                                    <button
+                                        key={mod}
+                                        onClick={() => handleFilterChange(mod)}
+                                        className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide transition-all whitespace-nowrap border flex items-center gap-2 mb-1 ${filter === mod
+                                            ? "bg-slate-800 text-white border-slate-800 shadow-md"
+                                            : isLocked
+                                                ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                                                : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"
+                                            }`}
+                                    >
+                                        {isLocked && <div className="w-3 h-3"><Icons.Lock /></div>}
+                                        {mod.replace("MÓDULO ", "M")}
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        {/* Card Container: Fixed Size for All Cards */}
+                        <div className="relative w-full max-w-2xl perspective-1000 group transition-all duration-300 ease-in-out">
+                            {filteredCards.length > 0 ? (
+                                <div
+                                    onClick={handleFlip}
+                                    className={`relative w-full duration-500 transform-style-3d cursor-pointer transition-all ${isFlipped ? "rotate-y-180" : ""
+                                        }`}
+                                >
+                                    {/* FRENTE */}
+                                    <div
+                                        className={`w-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col backface-hidden overflow-visible transition-all duration-300 ease-in-out ${isFlipped ? "hidden" : ""}`}
+                                    >
+                                        {/* Overlay de Bloqueo Visual */}
+                                        {isCardLocked && (
+                                            <div className="absolute inset-0 bg-slate-100/95 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-8">
+                                                <div className="bg-white p-4 rounded-full shadow-lg mb-4 text-slate-400">
+                                                    <Icons.Lock />
+                                                </div>
+                                                <h3 className="text-xl font-bold text-slate-700 mb-2">Contenido Bloqueado</h3>
+                                                <p className="text-sm text-slate-500 mb-6">Debes completar los módulos anteriores e ingresar tu código.</p>
+                                                <button
+                                                    onClick={(e) => { e.stopPropagation(); setShowUnlockModal(true); }}
+                                                    className="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-bold shadow-lg hover:bg-slate-700 transition-colors"
+                                                >
+                                                    Desbloquear Nivel
+                                                </button>
+                                            </div>
+                                        )}
+
+                                        <div className="w-full flex-1 flex flex-col items-center justify-center px-4 md:px-8 py-12 text-center">
+                                            <div className={`mb-4 p-3 rounded-2xl shadow-sm ${currentCard.lightColor} ${currentCard.textColor}`}>
+                                                {currentCard.icon}
+                                            </div>
+                                            <div className={`text-[10px] font-black uppercase tracking-widest mb-1 ${currentCard.textColor}`}>
+                                                {currentCard.module}
+                                            </div>
+                                            <div className="text-xs font-medium text-slate-400 mb-2">
+                                                {currentCard.moduleTitle}
+                                            </div>
+                                            <h3 className="text-xl md:text-2xl font-bold text-slate-800 mb-3 leading-tight">
+                                                {currentCard.title}
+                                            </h3>
+                                            <p className="text-slate-600 text-base md:text-lg font-medium leading-relaxed max-w-md mx-auto">
+                                                {currentCard.frontText}
+                                            </p>
+                                        </div>
+
+                                        {/* Footer Frontal */}
+                                        <div className="w-full p-4 border-t border-slate-50 flex items-center justify-center gap-2 text-slate-400 text-sm bg-white">
+                                            <Icons.RotateCw />
+                                            <span className="uppercase font-bold text-xs tracking-wide">Voltear tarjeta</span>
+                                        </div>
+                                    </div>
+
+                                    {/* REVERSO */}
+                                    <div
+                                        className={`w-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col backface-hidden rotate-y-180 rounded-3xl transition-all duration-300 ease-in-out ${isFlipped ? "" : "hidden"}`}
+                                    >
+                                        {/* Header Absoluto Trasero */}
+                                        <div className={`shrink-0 px-6 py-3 border-b border-slate-100 flex items-center gap-3 bg-white rounded-3xl ${currentCard.textColor}`}>
+                                            <div className="scale-75 origin-left">{currentCard.icon}</div>
+                                            <span className="font-bold text-xs uppercase tracking-wide truncate max-w-[300px]">{currentCard.title}</span>
+                                        </div>
+
+                                        {/* Contenido */}
+                                        <div className="flex-1 p-5 md:p-8 space-y-3 md:space-y-5 text-left">
+                                            {currentCard.backContent.explanation && (
+                                                <div>
+                                                    <h4 className="font-bold text-slate-900 text-sm mb-1 flex items-center gap-2">
+                                                        💡 Explicación
+                                                    </h4>
+                                                    <p className="text-slate-600 text-sm leading-relaxed">
+                                                        {currentCard.backContent.explanation}
+                                                    </p>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.example && (
+                                                <div className="pl-4 border-l-4 border-slate-200 py-1 bg-slate-50 p-3 rounded-r-lg">
+                                                    <h4 className="font-bold text-slate-700 text-xs mb-1">EJEMPLO {businessName}</h4>
+                                                    <p className="text-slate-500 text-sm italic">"{currentCard.backContent.example}"</p>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.action && (
+                                                <>
+                                                    {currentCard.hasWhatsAppAction ? (
+                                                        /* BOTÓN WHATSAPP SÓLIDO */
+                                                        <button
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                openWhatsApp(`Hola, quiero el código para desbloquear el nivel: ${currentCard.backContent.action.replace("Solicita el código para ", "")}`);
+                                                            }}
+                                                            className="w-full flex gap-3 items-center bg-green-500 p-4 rounded-xl shadow-md hover:bg-green-600 transition-colors text-left group/btn text-white"
+                                                        >
+                                                            <div className="p-1">
+                                                                <Icons.WhatsApp />
+                                                            </div>
+                                                            <div>
+                                                                <span className="block text-xs font-bold text-green-100 uppercase mb-1">Tu Misión: Pedir Código</span>
+                                                                <p className="text-sm font-bold text-white leading-tight">
+                                                                    {currentCard.backContent.action}
+                                                                </p>
+                                                            </div>
+                                                        </button>
+                                                    ) : (
+                                                        /* ACCIÓN NORMAL */
+                                                        <div className="flex gap-3 items-start bg-emerald-50 p-4 rounded-xl border border-emerald-100 shadow-sm">
+                                                            <div className="bg-emerald-100 p-1.5 rounded-full mt-0.5 shrink-0 text-emerald-700">
+                                                                <Icons.CheckCircle />
+                                                            </div>
+                                                            <div>
+                                                                <span className="block text-xs font-bold text-emerald-800 uppercase mb-1">Tu Misión</span>
+                                                                <p className="text-sm text-emerald-900 font-medium">
+                                                                    {currentCard.backContent.action}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                </>
+                                            )}
+
+                                            {currentCard.backContent.tip && (
+                                                <div className="text-xs text-slate-500 bg-slate-100 p-3 rounded-lg flex gap-2">
+                                                    <span>☝️</span>
+                                                    <span className="font-semibold text-slate-600">Tip Pro: {currentCard.backContent.tip}</span>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.resources_links && currentCard.backContent.resources_links.length > 0 && (
+                                                <div>
+                                                    <h4 className="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                                                        📚 Recursos
+                                                    </h4>
+                                                    <div className="space-y-2">
+                                                        {currentCard.backContent.resources_links.map((resource, idx) => (
+                                                            <a
+                                                                key={idx}
+                                                                href={resource.url}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                onClick={(e) => e.stopPropagation()}
+                                                                className="card-link block text-sm p-3 bg-blue-50 border border-blue-100 rounded-lg hover:bg-blue-100 transition-colors"
+                                                            >
+                                                                {resource.title}
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Footer Trasero */}
+                                        <div className="w-full p-4 flex justify-between items-center bg-white border-t border-slate-100 text-slate-400 text-xs">
+                                            <span>{currentCard.module}</span>
+                                            <button
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setIsFlipped(false);
+                                                }}
+                                                className="flex items-center gap-1 font-bold text-slate-600 hover:text-emerald-600 transition-colors z-30 relative px-4 py-2 rounded-lg hover:bg-slate-50"
+                                            >
+                                                Voltear <Icons.RotateCw />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="w-full h-full flex items-center justify-center bg-white rounded-3xl border-2 border-dashed border-slate-300">
+                                    <p className="text-slate-400 font-medium">Selecciona un módulo para empezar.</p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Controles Externos */}
+                        <div className="flex items-center justify-center gap-6 mt-6 mb-8">
+                            <button onClick={prevCard} className="p-4 rounded-full bg-white border border-slate-200 shadow-sm text-slate-500 active:scale-95 transition-all"><Icons.ChevronLeft /></button>
+                            <div className="text-sm font-bold text-slate-400 tracking-widest">{currentIndex + 1} / {filteredCards.length}</div>
+                            <button onClick={(e) => nextCard(null)} className="p-4 rounded-full bg-slate-800 shadow-lg text-white active:scale-95 transition-all"><Icons.ChevronRight /></button>
+                        </div>
+
+                        {/* === MODAL DESBLOQUEO DE NIVEL === */}
+                        {showUnlockModal && (
+                            <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                                <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 animate-bounce-short" style={{ animation: 'none' }}>
+                                    <div className="flex justify-between items-start mb-4">
+                                        <div className="bg-amber-100 p-2 rounded-full text-amber-600"><Icons.Lock /></div>
+                                        <button onClick={() => setShowUnlockModal(false)} className="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-slate-800 mb-2">Siguiente Nivel Bloqueado</h3>
+                                    <p className="text-slate-600 text-sm mb-6">
+                                        Para acceder a los módulos {unlockedStage * 2 + 1} y {unlockedStage * 2 + 2}, necesitas el código de acceso.
+                                    </p>
+
+                                    <button
+                                        onClick={() => openWhatsApp("Hola, ya terminé los módulos de la Ruta Automatización Híbrida del Diagnóstico y quiero desbloquear el siguiente nivel.")}
+                                        className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-sm py-3 rounded-xl mb-6 transition-colors shadow-green-200 shadow-lg"
+                                    >
+                                        <Icons.WhatsApp />
+                                        <span>Pedir código por WhatsApp</span>
+                                    </button>
+
+                                    <form onSubmit={handleUnlockSubmit} className="border-t border-slate-100 pt-4">
+                                        <p className="text-xs text-center text-slate-400 uppercase font-bold mb-2">Ingresar Contraseña</p>
+                                        <input
+                                            type="text"
+                                            value={unlockCodeInput}
+                                            onChange={(e) => setUnlockCodeInput(e.target.value.toUpperCase())}
+                                            placeholder="CÓDIGO"
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-slate-800 focus:ring-2 focus:ring-slate-100 outline-none text-center font-mono uppercase tracking-widest text-lg mb-2"
+                                        />
+                                        {unlockError && <p className="text-red-500 text-xs text-center mb-2">{unlockError}</p>}
+                                        <button
+                                            type="submit"
+                                            className="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition-colors"
+                                        >
+                                            Desbloquear
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* === MODAL FINAL OBLIGATORIO === */}
+                        {showFinalModal && (
+                            <div className="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+                                <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center relative overflow-hidden">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-blue-500"></div>
+                                    <div className="bg-emerald-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-600">
+                                        <Icons.CheckCircle />
+                                    </div>
+                                    <h2 className="text-2xl font-black text-slate-800 mb-2">¡Ruta Completada!</h2>
+                                    <p className="text-slate-600 mb-8">
+                                        Has terminado los 8 módulos. Ahora necesitamos revisar tus avances en rinconesyveredas.com y definir los siguientes pasos.
+                                    </p>
+
+                                    <button
+                                        onClick={() => openWhatsApp("Hola, ya terminé la ruta Automatización Híbrida del Diagnóstico completa y quiero revisar resultados y siguientes pasos.")}
+                                        className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-xl shadow-green-200 transition-all hover:scale-105"
+                                    >
+                                        <Icons.WhatsApp />
+                                        <span>Contactar para Revisión Final</span>
+                                    </button>
+                                    <p className="text-[10px] text-slate-400 mt-4">No hay contenido posterior sin esta validación.</p>
+                                </div>
+                            </div>
+                        )}
+
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<SEOFlashCards />);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta Automatización Híbrida del Diagnóstico - Juli Arb</title>
+
+    <!-- React y ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel para traducir JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes bounce-short {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .animate-bounce-short {
+            animation: bounce-short 1s infinite;
+        }
+
+        /* Estilos para enlaces dentro de las tarjetas */
+        .card-link {
+            color: #2563eb;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .card-link:hover {
+            color: #1e40af;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+        
+        // --- ÍCONOS SVG ---
+        const Icons = {
+            Wallet: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></svg>,
+            User: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>,
+            Tag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" /><path d="M7 7h.01" /></svg>,
+            Home: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>,
+            Package: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7.5 4.27 9 5.15" /><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.27 6.96 8.73 5.05 8.73-5.05" /><path d="M12 22.08V12" /></svg>,
+            ClipboardList: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg>,
+            AlertTriangle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" x2="12" y1="9" y2="13" /><line x1="12" x2="12.01" y1="17" y2="17" /></svg>,
+            Trash2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>,
+            Calculator: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>,
+            FileText: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="16" x2="8" y1="13" y2="13" /><line x1="16" x2="8" y1="17" y2="17" /><line x1="10" x2="8" y1="9" y2="9" /></svg>,
+            TrendingUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>,
+            BarChart3: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>,
+            BookOpen: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>,
+            ArrowDownUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 16 4 4 4-4" /><path d="M7 20V4" /><path d="m21 8-4-4-4 4" /><path d="M17 4v16" /></svg>,
+            Calendar: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2" /><line x1="16" x2="16" y1="2" y2="6" /><line x1="8" x2="8" y1="2" y2="6" /><line x1="3" x2="21" y1="10" y2="10" /></svg>,
+            Smartphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><line x1="12" x2="12" y1="18" y2="18" /></svg>,
+            Map: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" /><line x1="9" x2="9" y1="3" y2="18" /><line x1="15" x2="15" y1="6" y2="21" /></svg>,
+            Zap: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>,
+            MessageCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>,
+            ShieldCheck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>,
+            Timer: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>,
+            LineChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>,
+            Megaphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg>,
+            PiggyBank: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z" /><path d="M7 11h.01" /><path d="M11 7.5h4" /></svg>,
+            Star: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>,
+            Scissors: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><line x1="20" x2="8.12" y1="4" y2="15.88" /><line x1="14.47" x2="20" y1="14.48" y2="20" /><line x1="8.12" x2="12" y1="8.12" y2="12" /></svg>,
+            Users: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
+            Trophy: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg>,
+            Target: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>,
+            Shield: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>,
+            Coins: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>,
+            Layout: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="9" x2="9" y1="21" y2="9" /></svg>,
+            Lock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>,
+            RotateCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg>,
+            WhatsApp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>,
+            CheckCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>,
+            ChevronLeft: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>,
+            ChevronRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>,
+            Clock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+            UserCheck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>,
+            FileSearch: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>,
+            Layers: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polygon points="2 17 12 22 22 17"/><polygon points="2 12 12 17 22 12"/></svg>,
+            Cpu: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>,
+            Settings: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>,
+            Type: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>,
+            Palette: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.836-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>,
+            Terminal: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>,
+            FileUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><polyline points="12 12 12 18"/><polyline points="9 15 12 12 15 15"/></svg>,
+            MessageSquare: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
+            Copy: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>,
+            Heart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>,
+            Eye: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>,
+            Sparkles: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>,
+            Workflow: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>,
+            Mail: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
+            FolderLock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5"/><rect width="8" height="5" x="14" y="17" rx="1"/><path d="M20 17v-2a2 2 0 1 0-4 0v2"/></svg>,
+            BarChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>,
+            Repeat: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>,
+            Mic: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>,
+            Link: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
+            Database: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>,
+            PenTool: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>,
+            PlayCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>,
+            Video: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>,
+            Image: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>,
+            Share2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>,
+            Upload: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>,
+            Activity: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+            CheckSquare: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>,
+            Award: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>,
+            Book: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>,
+            Grid: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>,
+            PieChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>,
+            DollarSign: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>,
+            Crosshair: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>,
+            BarChart2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>,
+            Key: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>,
+            ShoppingBag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>,
+            Camera: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>,
+            List: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>,
+            HelpCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>,
+            ArrowRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>,
+            Unlock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>,
+            CreditCard: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>,
+            RefreshCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>,
+            
+            // -- NEW ICONS FOR CARDS --
+            RefreshCcw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>,
+            Truck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13" rx="1" ry="1"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>,
+            Search: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
+            Table: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>,
+            Box: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>,
+            ArrowUpRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>,
+            FilePlus: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>,
+            Briefcase: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>,
+            Hotel: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>,
+            Gift: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>,
+            Edit: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>,
+            Compass: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>,
+            Scale: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>,
+            Flag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        };
+        // --- DATOS DEL CURSO ---
+        const cardsData = [
+{
+"id": 0,
+"module": "INTRO",
+"stage": 0,
+"moduleTitle": "Bienvenida al Plan Financiero",
+"color": "bg-slate-900",
+"lightColor": "bg-slate-50",
+"textColor": "text-slate-900",
+"icon": "Icons.Target",
+"title": "Cuentas Claras para Elena",
+"frontText": "Domina tus números para que tu local crezca con seguridad.",
+"backContent": {
+"explanation": "Este plan te enseñará a organizar tus finanzas. Pasaremos de notas sueltas a un solo archivo o cuaderno claro donde sabrás cuánto ganas. Es hora de dominar el dinero con pasos muy sencillos.",
+"example": "Aprenderás a sumar cuánto te cuesta realmente preparar las carnes al barril del fin de semana y los postres de los días de semana, asegurando que cada producto que vendas deje ganancias.",
+"tip": "No le temas a los números, lo haremos paso a paso con palabras muy simples. La clave de tu éxito financiero será la disciplina diaria para anotar cada movimiento en tu cuaderno o archivo.",
+"action": "Dedica veinte minutos hoy para revisar cómo organizarás la información. Busca un cuaderno exclusivo solo para Antojos y Detalles Elena o abre un documento de Excel totalmente en blanco.",
+"resources_links": []
+}
+},
+{
+"id": 1,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "El Tablero de Entradas y Salidas",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.BookOpen",
+"title": "El Registro Diario",
+"frontText": "Controla cada moneda que ingresa y sale.",
+"backContent": {
+"explanation": "Para tener control, debes anotar cada peso que entra y sale. Ya no mezclaremos notas. Un registro diario es como un mapa que te muestra la salud financiera de tu local de forma muy clara.",
+"example": "Si compras huevos por la mañana, anotas como salida. Si vendes un postre por la tarde, anotas como entrada. Incluso la compra más pequeña, como una cinta o bolsa, debe ser registrada hoy.",
+"tip": "Nunca dejes el registro para el final de la semana porque la memoria suele fallar. Anotar de inmediato te garantiza que no haya fugas de dinero invisibles que se coman todas tus ganancias.",
+"action": "Abre tu Excel en blanco y nombra la primera pestaña 'Día a Día'. Haz dos columnas simples: 'Entradas' y 'Salidas'. Anota los tres últimos movimientos que hiciste hoy para empezar el hábito.",
+"resources_links": [
+{
+"title": "Conoce Microsoft Excel",
+"url": "https://www.microsoft.com/es-xl/microsoft-365/excel"
+}
+]
+}
+},
+{
+"id": 2,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "El Tablero de Entradas y Salidas",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.UserCheck",
+"title": "La Separación del Dinero",
+"frontText": "El negocio tiene sus propios recursos.",
+"backContent": {
+"explanation": "El error más común es usar la plata del negocio para compras de tu hogar. Tu local es diferente a ti. Debes tener una caja o cuenta separada estrictamente para tu emprendimiento desde hoy.",
+"example": "Si necesitas comprar pan para el desayuno de tu familia, no saques el dinero de la caja de Antojos y Detalles Elena. Ese dinero le pertenece únicamente a tu local físico y sus ingredientes.",
+"tip": "Usa un monedero o cuenta diferente. Cuando veas dinero en la caja de tu negocio, recuerda que no todo es ganancia libre; gran parte es para reponer los ingredientes que usarás mañana mismo.",
+"action": "Busca una caja, sobre o alcancía que usarás desde hoy exclusivamente para el efectivo de tu local. Colócale una etiqueta que diga 'Plata del Negocio - No Tocar para Uso Personal' de una vez.",
+"resources_links": []
+}
+},
+{
+"id": 3,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "El Tablero de Entradas y Salidas",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.Layers",
+"title": "Categorizar los Gastos",
+"frontText": "Entiende en qué estás invirtiendo el capital.",
+"backContent": {
+"explanation": "No todas las salidas de dinero son iguales. Para entender tus finanzas, clasifica los gastos en ingredientes, empaques o servicios. Esto te dirá por dónde se escapa tu capital base diario.",
+"example": "Al registrar una salida en tu pestaña 'Día a Día', no pongas solo 'compras'. Escribe 'Carne para barril' o 'Luz del local'. Así sabrás si gastaste más en productos para vender o en extras.",
+"tip": "Agrupar los gastos de esta manera tan sencilla te permite ver claramente si un proveedor está subiendo mucho los precios y si necesitas buscar alternativas más económicas para tu emprendimiento.",
+"action": "Revisa las salidas de la última semana y clasifícalas en tres listas muy simples: ingredientes, elementos de empaque y gastos del local. Anota esto en tu cuaderno o en la hoja de tu Excel.",
+"resources_links": []
+}
+},
+{
+"id": 4,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "El Tablero de Entradas y Salidas",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "Icons.BarChart",
+"title": "El Balance Semanal",
+"frontText": "El momento de evaluar el resultado del esfuerzo.",
+"backContent": {
+"explanation": "Al final de la semana, suma todas las entradas y réstale todas las salidas. Este cálculo tan fácil te dirá si la semana te dejó dinero libre o si el negocio consumió tus ahorros anteriores.",
+"example": "Si de lunes a domingo entraron quinientos mil pesos por ventas, pero salieron cuatrocientos mil en gastos, sabes que tu saldo a favor es de cien mil pesos. Esa será tu primera gran victoria.",
+"tip": "Elige un día tranquilo, como el lunes por la mañana o el domingo por la noche, para hacer este cierre semanal. Convierte este momento en un ritual sagrado y especial para cuidar tu capital.",
+"action": "En tu misma pestaña 'Día a Día', suma todo lo que anotaste en Entradas y réstale lo de Salidas. Haz esta simple resta con los datos de esta semana para conocer el saldo final de tu local.",
+"resources_links": []
+}
+},
+{
+"id": 5,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Estructura de los Costos",
+"color": "bg-cyan-600",
+"lightColor": "bg-cyan-50",
+"textColor": "text-cyan-600",
+"icon": "Icons.Home",
+"title": "Los Costos Fijos",
+"frontText": "Las bases que mantienen el negocio abierto.",
+"backContent": {
+"explanation": "Los costos fijos son los gastos que siempre debes pagar cada mes, sin importar si vendes mucho o no vendes nada. Son los cimientos que mantienen abierto tu punto de venta todos los meses.",
+"example": "El arriendo de tu local físico y el pago del internet son costos fijos. Aunque llueva y no vendas carnes al barril el fin de semana, igual tendrás que pagar esos gastos a fin de cada mes.",
+"tip": "Mantén tus costos fijos lo más bajos posible al inicio. Entre menos gastos obligatorios tengas en tu mes, menos presión vas a sentir para alcanzar metas de ventas que sean muy exageradas.",
+"action": "Abre una segunda pestaña en tu Excel llamada 'Costos Fijos'. Escribe ahí todos los gastos mensuales obligatorios de tu local. Anota el valor de cada uno y súmalos para saber cuánto te cuesta.",
+"resources_links": []
+}
+},
+{
+"id": 6,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Estructura de los Costos",
+"color": "bg-cyan-600",
+"lightColor": "bg-cyan-50",
+"textColor": "text-cyan-600",
+"icon": "Icons.Package",
+"title": "Los Costos Variables",
+"frontText": "Los insumos que hacen posibles las ventas.",
+"backContent": {
+"explanation": "Los costos variables son aquellos que suben o bajan dependiendo de cuánto vendas. Si produces más, gastas más. Estos están ligados directamente a la preparación de tus carnes y los postres.",
+"example": "La carne, el carbón para el barril y las cajas de empaque son gastos variables. Si un fin de semana logras vender el doble de porciones, tendrás que comprar el doble de todos estos insumos.",
+"tip": "Busca siempre proveedores mayoristas para los ingredientes que más usas. Un pequeño ahorro en el precio de la carne o empaques aumentará tu ganancia directa en cada plato que logres vender.",
+"action": "Crea una tercera pestaña en Excel llamada 'Costos Variables'. Anota ahí la lista de los ingredientes que necesitas para preparar tu producto más vendido y ponle al lado cuánto te costó comprar.",
+"resources_links": []
+}
+},
+{
+"id": 7,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Estructura de los Costos",
+"color": "bg-cyan-600",
+"lightColor": "bg-cyan-50",
+"textColor": "text-cyan-600",
+"icon": "Icons.Eye",
+"title": "La Trampa Oculta",
+"frontText": "Los gastos hormiga que arruinan la ganancia.",
+"backContent": {
+"explanation": "Los gastos ocultos o gastos hormiga son compras muy pequeñas que parecen insignificantes, pero que al sumarlas arruinan tus ganancias. Un pasaje, una bolsa extra, todo esto siempre suma.",
+"example": "Si todos los días sacas mil pesos de la caja para comprarte una botella de agua, al mes son treinta mil pesos menos de ganancia. Esto afecta directamente a las cuentas de tu local físico.",
+"tip": "La mejor forma de combatir los gastos ocultos es la disciplina radical. Anota en tu pestaña de Día a Día hasta la moneda más pequeña que salga de la caja, así verás a dónde se va la plata.",
+"action": "Durante los próximos tres días, comprométete a anotar en tu Excel cualquier gasto menor a cinco mil pesos. Al final del tercer día, suma estos pequeños gastos y analiza cuánto suman en total.",
+"resources_links": []
+}
+},
+{
+"id": 8,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Estructura de los Costos",
+"color": "bg-cyan-600",
+"lightColor": "bg-cyan-50",
+"textColor": "text-cyan-600",
+"icon": "Icons.Monitor",
+"title": "Tu Propia Herramienta",
+"frontText": "Un archivo sencillo hecho por ti misma.",
+"backContent": {
+"explanation": "Llevar las cuentas en Excel en un solo archivo con varias pestañas te ayudará a evitar errores de sumas y te ahorrará horas de trabajo manual. Es tu mejor aliado para crecer con mucho orden.",
+"example": "Si anotas tus ventas y gastos en tu Excel 'Mis Cuentas', puedes usar la herramienta de suma automática. Si un proveedor te cambia el precio de la carne, solo lo actualizas y listo, muy fácil.",
+"tip": "No busques plantillas complicadas de internet. Tu propio Excel con las tres pestañas que creaste es más que suficiente para empezar a dominar los números de Antojos y Detalles Elena hoy mismo.",
+"action": "Entra a tu Excel 'Mis Cuentas'. Revisa que tengas las pestañas 'Día a Día', 'Costos Fijos' y 'Costos Variables'. Familiarízate con pasar de una hoja a otra. Será tu única herramienta contable.",
+"resources_links": [
+{
+"title": "Hojas de Cálculo Simples",
+"url": "https://www.google.com/intl/es/sheets/about/"
+}
+]
+}
+},
+{
+"id": 9,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "La Merma y los Desperdicios",
+"color": "bg-teal-600",
+"lightColor": "bg-teal-50",
+"textColor": "text-teal-600",
+"icon": "Icons.Scissors",
+"title": "Entendiendo la Merma",
+"frontText": "El peso real después de la preparación.",
+"backContent": {
+"explanation": "La merma es la reducción natural de un producto al prepararlo. Lo que compras crudo no pesa igual cuando está asado. Entender este detalle es súper importante para poner el precio correcto.",
+"example": "Si compras un kilo de carne cruda para el barril, después de asarla puede pesar menos por la pérdida de sus jugos. Tu costo real de la carne debe calcularse sobre el peso que ya está cocinado.",
+"tip": "Si ignoras que la carne se reduce, estarás regalando una parte de tu inversión sin darte cuenta. Pesa siempre tus ingredientes antes y después de meterlos al barril para conocer esta diferencia.",
+"action": "El próximo fin de semana, pesa una porción de carne cruda y luego pésala cuando salga del barril. Anota la diferencia en gramos en tu cuaderno para que sepas cuánta carne se reduce al asarla.",
+"resources_links": []
+}
+},
+{
+"id": 10,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "La Merma y los Desperdicios",
+"color": "bg-teal-600",
+"lightColor": "bg-teal-50",
+"textColor": "text-teal-600",
+"icon": "Icons.Trash2",
+"title": "Frenar el Desperdicio",
+"frontText": "Comida botada es dinero de tu bolsillo botado.",
+"backContent": {
+"explanation": "El desperdicio es la comida que se daña por errores o mala manipulación. A diferencia de la reducción natural de la carne, este gasto sí se puede evitar con buena organización en tu cocina.",
+"example": "Si preparas muchos postres entre semana y no se venden, se dañan. Esos postres botados son billetes perdidos de tu caja. Es mejor producir menos y vender todo, que producir mucho y luego botar.",
+"tip": "Implementa el sistema donde lo primero que guardas en la nevera, es lo primero que debes usar. Pon los ingredientes más antiguos adelante para asegurar que nada se te pase de su fecha límite.",
+"action": "Revisa tu nevera y tu despensa hoy mismo. Coloca al frente los ingredientes que lleven más tiempo ahí guardados para que sean los primeritos que uses en las preparaciones de esta nueva semana.",
+"resources_links": []
+}
+},
+{
+"id": 11,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "La Merma y los Desperdicios",
+"color": "bg-teal-600",
+"lightColor": "bg-teal-50",
+"textColor": "text-teal-600",
+"icon": "Icons.ShoppingBag",
+"title": "Costear el Empaque",
+"frontText": "Ninguna caja o servilleta es un regalo libre.",
+"backContent": {
+"explanation": "El recipiente, la servilleta y la bolsita no son un regalo para el cliente, son parte integral del gasto de tu producto. Cada cosita que entregas debe ser cobrada en tu precio de venta final.",
+"example": "Si vendes una carne al barril, debes sumar lo que te costó la bandeja, el papel aluminio y los cubiertos. Ese combo de empaque puede sumar fácilmente un valor extra que no estabas cobrando hoy.",
+"tip": "Compra todos tus empaques al por mayor siempre que puedas. Si compras por poquitos en la tienda, tus gastos van a subir muchísimo y afectarás la ganancia libre de tu propio emprendimiento local.",
+"action": "Saca un empaque completo de los que usas para entregar la carne. En tu pestaña 'Costos Variables', anota cuánto te cuesta la caja, la bolsa y las servilletas de manera individual y suma el total.",
+"resources_links": []
+}
+},
+{
+"id": 12,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "La Merma y los Desperdicios",
+"color": "bg-teal-600",
+"lightColor": "bg-teal-50",
+"textColor": "text-teal-600",
+"icon": "Icons.PieChart",
+"title": "Porciones Estándar",
+"frontText": "El cliente recibe lo mismo cada vez que compra.",
+"backContent": {
+"explanation": "Servir al ojo o calcular sin medidas es el enemigo de las cuentas claras. Debes establecer una cantidad exacta para cada plato y asegurarte de cumplirla siempre en tu punto de venta al público.",
+"example": "Si hoy sirves un buen trozo de carne y mañana uno más grande por el mismo precio, estás perdiendo platica y confundiendo a tu cliente. Mantener siempre el mismo tamaño es tu mejor herramienta.",
+"tip": "Usa una pequeña báscula de cocina o tazas medidoras para tus postres. La precisión no significa ser tacaña con el cliente, significa ser muy profesional y asegurar que tu negocio no pierda dinero.",
+"action": "Compra o usa una gramera. Define el peso exacto en gramos que debe tener la porción de carne al barril y anótalo en una hojita que pegues en un lugar muy visible de tu área de trabajo hoy mismo.",
+"resources_links": []
+}
+},
+{
+"id": 13,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Tu Trabajo Vale",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.User",
+"title": "El Tiempo no es Gratis",
+"frontText": "Eres empleada de tu propio negocio.",
+"backContent": {
+"explanation": "El error de muchos emprendedores es no incluir su propio pago dentro de los gastos del negocio. Si no cobras por tu tiempo y esfuerzo, tu local te está esclavizando lentamente sin darte ganancia.",
+"example": "Si tú no estuvieras horneando o asando en el barril, tendrías que pagarle a alguien para que lo haga. Ese pago del ayudante es el valor que debes asignarle a tu propio trabajo de todos los días.",
+"tip": "No puedes pretender ganar millones el primer mes, pero sí debes ponerle un valor base a tus horas de trabajo. Esto dignifica tu labor diaria y establece un gasto real para los productos vendidos.",
+"action": "Define un valor realista para tu hora de trabajo basándote en lo básico más un extra por tu gran sazón. Abre una pestaña nueva en Excel llamada 'Mi Pago' y anota ese valor por hora que decidiste.",
+"resources_links": []
+}
+},
+{
+"id": 14,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Tu Trabajo Vale",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.Timer",
+"title": "Tiempo de Preparación",
+"frontText": "El cronómetro define la rentabilidad real.",
+"backContent": {
+"explanation": "El gasto de producción no solo lleva los ingredientes y el empaque, también incluye tus minutos de trabajo. Debes sumar un poquito de tu valor por hora al gasto base de cada preparación que haces.",
+"example": "Si hacer diez postres te toma una hora completa, divide el valor de tu hora entre diez. Ese pequeño cobro por tu trabajo debe sumarse al gasto individual de cada postre que haces en la semana.",
+"tip": "Hazte el hábito de medir el tiempo real de preparación. Un detalle que lleva muchísimas horas de trabajo manual debe tener un precio de venta más alto, o no será un negocio rentable para ti jamás.",
+"action": "Toma un reloj y mide cuántos minutos te toma preparar una orden de carne al barril de principio a fin. Anota este tiempo en tu pestaña 'Mi Pago' para saber cuánto vale ese gran esfuerzo de tu parte.",
+"resources_links": []
+}
+},
+{
+"id": 15,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Tu Trabajo Vale",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.Calendar",
+"title": "Fijar tu Salario",
+"frontText": "Recibe un pago ordenado y dignifica tu trabajo.",
+"backContent": {
+"explanation": "En lugar de sacar platica de la caja cada vez que necesitas algo personal, debes fijarte un pago quincenal o mensual. El negocio te pagará a ti en unas fechas específicas que tú misma vas a elegir.",
+"example": "Puedes decidir pagarte a ti misma cada quince días, por ejemplo, una cantidad básica y fija. Así vas a respetar el dinero de la caja registradora y al mismo tiempo vas a ordenar tu propia economía.",
+"tip": "Comienza con un pago pequeñito. A medida que el local de Antojos y Detalles Elena genere más ventas, podrás subirte el pago. Lo vital en esta fase inicial es proteger el dinero base del negocio.",
+"action": "Escribe en tu pestaña 'Mi Pago' la cantidad fija que vas a retirar para ti el próximo mes. Ponle fechas exactas de cobro, como los días quince y treinta, para mantener un orden estricto siempre.",
+"resources_links": []
+}
+},
+{
+"id": 16,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Tu Trabajo Vale",
+"color": "bg-emerald-600",
+"lightColor": "bg-emerald-50",
+"textColor": "text-emerald-600",
+"icon": "Icons.FolderLock",
+"title": "Proteger la Caja",
+"frontText": "Efectivo disponible no es dinero libre.",
+"backContent": {
+"explanation": "A veces el negocio hace plata rápido, pero recuerda que no todo el efectivo en la caja es ganancia para ti. Una gran parte es para reponer la carne y otra parte es para pagar servicios del local.",
+"example": "Si un domingo vendes todo y tienes cien mil pesos en caja, no te los gastes. Al menos sesenta mil serán obligatorios para comprar los insumos que vas a necesitar para la siguiente semana de ventas.",
+"tip": "Usa la técnica de los sobres de papel. Reparte el efectivo en sobres marcados: pago de carne, pago de luz, y finalmente tu pago. De esta manera tan visual no vas a tocar dinero que está reservado.",
+"action": "Consigue tres sobres de papel. Marca uno con 'Mi Pago' y otro con 'Insumos'. Al final del día domingo, separa la platica correspondiente de las ventas y guárdala en su sobre para no mezclar nada.",
+"resources_links": []
+}
+},
+{
+"id": 17,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Costo Total del Producto",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "Icons.Calculator",
+"title": "La Suma Muy Sencilla",
+"frontText": "Suma todos los elementos de tu producción.",
+"backContent": {
+"explanation": "Para poner un precio muy justo a tus productos, primero debes sumar todos los ingredientes, el empaque y un poquito de tu tiempo. Esta suma total es lo que realmente te cuesta hacer un solo plato.",
+"example": "Tu costo es sumar: lo que valió la porción de carne ya asada, las papas, la bolsita, la caja y los diez minutos de tu trabajo. Con esto ya sabes que hacer un solo plato te cuesta diez mil pesos.",
+"tip": "Nunca copies los precios de otros locales. Ellos tienen otros proveedores y pagan arriendos distintos. Debes calcular tus propios números para asegurar que a ti sí te quede ganancia en el bolsillo.",
+"action": "Ve a la pestaña 'Costos Variables' en tu Excel. Haz una lista sencilla sumando el valor de la carne, el empaque y tu tiempo. El total de esa suma será el verdadero costo de un plato de barril.",
+"resources_links": []
+}
+},
+{
+"id": 18,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Costo Total del Producto",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "Icons.Shield",
+"title": "El Margen de Error",
+"frontText": "Protege tu negocio si la comida sube de precio.",
+"backContent": {
+"explanation": "Los precios de los alimentos en Colombia suben y bajan mucho. Hoy compras la papa barata y mañana amanece muy cara. Por eso debes sumar un poquito de dinero extra al costo para estar muy protegida.",
+"example": "Si hacer un plato te cuesta diez mil pesos al sumar todo, asume mentalmente que te cuesta diez mil quinientos. Esos quinientos pesitos extra te van a proteger si la carne sube de precio de repente.",
+"tip": "Revisa a cómo estás comprando los ingredientes principales cada quincena. Si notas que la carne subió de precio de manera definitiva, tendrás que subir tu precio de venta final para no perder dinero.",
+"action": "Súmale quinientos o mil pesos extra al costo de tu plato principal. Anota en tu Excel este nuevo número y llámalo 'Costo Protegido'. Esto te servirá como un pequeño colchón de seguridad mensual.",
+"resources_links": []
+}
+},
+{
+"id": 19,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Costo Total del Producto",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "Icons.ArrowDownUp",
+"title": "Ayuda para el Arriendo",
+"frontText": "El plato debe ayudar a pagar el arriendo mensual.",
+"backContent": {
+"explanation": "Cada plato que vendes debe ayudar a pagar el arriendo y servicios. Por eso, además de los ingredientes, debes sumarle un valor pequeñito a cada venta para que ayude a cubrir los gastos de tu local.",
+"example": "Si la luz llega por cien mil pesos y vendes cien platos al mes, cada plato debe ayudar a pagar mil pesos de esa luz. Ese mil se lo sumas al costo para saber el valor final real de tu preparación.",
+"tip": "Entre más postres y carnes vendas en tu local cada mes, más fácil será pagar el arriendo porque el gasto se reparte entre muchas más ventas, haciendo que tu negocio crezca de manera muy saludable.",
+"action": "Piensa en cuántos platos de carne vendes al mes. Divide el valor de tu luz y arriendo entre esa cantidad de ventas. Súmale ese pequeño valor al costo de tu plato en la pestaña de tu Excel hoy.",
+"resources_links": []
+}
+},
+{
+"id": 20,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "El Costo Total del Producto",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "Icons.Smartphone",
+"title": "Tu Archivo Sencillo",
+"frontText": "Tu Excel es todo lo que necesitas para triunfar.",
+"backContent": {
+"explanation": "Usar fórmulas complicadas solo trae dolores de cabeza. La belleza de tu archivo de Excel 'Mis Cuentas' es que con sumar y restar ya tienes todo el control necesario para triunfar en tu negocio.",
+"example": "No necesitas saber de economía avanzada. Si en tu hoja sumas diez mil de carne, dos mil de empaque y tres mil de tu tiempo, sabes que el plato cuesta quince mil. Así de fácil y sin ningún estrés.",
+"tip": "Aprovecha que tu Excel puede sumar automáticamente una columna. Confía en tu archivo, mantenlo muy sencillo y no agregues datos que no entiendas. Un archivo simple significa mucho más control total.",
+"action": "Revisa tu pestaña 'Costos Variables'. Asegúrate de que solo tenga tres columnas: Nombre del ingrediente, Cantidad usada y Valor. Borra cualquier otra cosa que sea complicada o que no vayas a usar.",
+"resources_links": []
+}
+},
+{
+"id": 21,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "El Semáforo de la Ganancia",
+"color": "bg-yellow-600",
+"lightColor": "bg-yellow-50",
+"textColor": "text-yellow-600",
+"icon": "Icons.TrendingUp",
+"title": "Tu Platica Libre",
+"frontText": "El dinero que hace crecer tu emprendimiento local.",
+"backContent": {
+"explanation": "La utilidad es la platica pura que te sobra después de pagar gastos e ingredientes. Es la ganancia real que hará crecer a Antojos y Detalles Elena mes a mes sin ningún problema en tus finanzas.",
+"example": "Si vendes un plato a treinta mil, pero hacerlo te costó veinte mil sumando empaques, servicios y tu pago, esos diez mil libres son tu utilidad. Es la platica que va a capitalizar tu emprendimiento.",
+"tip": "No confundas la venta con la ganancia. Toda la plata que entra a la caja se ve muy bonita, pero la ganancia real es solo esa porción libre que queda luego de pagar todo lo que necesitas para tu local.",
+"action": "Toma el plato que más vendes los fines de semana. Réstale lo que te cuesta hacerlo al precio al que lo vendes. Escribe con un color verde en tu cuaderno el valor exacto de la platica libre obtenida.",
+"resources_links": []
+}
+},
+{
+"id": 22,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "El Semáforo de la Ganancia",
+"color": "bg-yellow-600",
+"lightColor": "bg-yellow-50",
+"textColor": "text-yellow-600",
+"icon": "Icons.AlertTriangle",
+"title": "La Alerta del Color Rojo",
+"frontText": "Vender a pérdida destruye tu platica ganada.",
+"backContent": {
+"explanation": "Usaremos el Semáforo. Si al restar tus gastos al precio de venta el resultado es cero o menor, estás en luz roja. Ese plato te está dando pérdidas silenciosas y debes tomar medidas urgentes hoy mismo.",
+"example": "Vendes un detalle a veinte mil, pero al sumar bien bolsitas, dulces y tu tiempo, ves que armarlo cuesta veintidós mil. Estás en rojo, perdiendo dos mil pesos cada vez que un cliente te hace una compra.",
+"tip": "Si un producto de tu menú está en luz roja, tienes dos opciones: o le subes un poquito el precio de venta, o buscas proveedores mucho más económicos para reducir drásticamente todos tus gastos actuales.",
+"action": "Haz la resta sencilla entre precio de venta y gastos para tus tres productos principales. Si alguno te deja menos de dos mil pesos libres, márcalo en tu cuaderno con un círculo grande de color rojo.",
+"resources_links": []
+}
+},
+{
+"id": 23,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "El Semáforo de la Ganancia",
+"color": "bg-yellow-600",
+"lightColor": "bg-yellow-50",
+"textColor": "text-yellow-600",
+"icon": "Icons.Star",
+"title": "El Triunfo del Color Verde",
+"frontText": "Los productos estrella que sostienen tu negocio.",
+"backContent": {
+"explanation": "Si la resta te deja una ganancia muy buena y saludable que te alegra el día, estás en luz verde. Este es el producto estrella de tu negocio y es el que más debes impulsar con los clientes desde hoy mismo.",
+"example": "Si tu porción de barril te cuesta quince mil en total y la vendes a treinta y cinco mil, te deja una muy buena platica. Este plato en luz verde es el motor financiero que sostiene tu local todos los meses.",
+"tip": "Enfócate con tus energías en vender esos platos en verde. Hazles mucha publicidad de boca a boca y dales todo el protagonismo en tu menú, porque ellos son los que más rápido multiplicarán tu propio dinero.",
+"action": "Identifica cuál plato del menú te deja más platica libre en verde. Mañana, ubica este producto en la sección más bonita de tu vitrina o ofréceselo de primerito a todos los clientes que entren a comprar.",
+"resources_links": []
+}
+},
+{
+"id": 24,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "El Semáforo de la Ganancia",
+"color": "bg-yellow-600",
+"lightColor": "bg-yellow-50",
+"textColor": "text-yellow-600",
+"icon": "Icons.PenTool",
+"title": "Subir los Precios",
+"frontText": "Cobrar lo justo asegura la calidad de tu plato.",
+"backContent": {
+"explanation": "Subir precios da algo de miedo, pero vender a pérdida es peor. Ajusta tus valores con seguridad, confiando en la deliciosa sazón de tu carne y en el amor inmenso que le pones a todas tus preparaciones.",
+"example": "Si un postre estaba en rojo y debes subirle mil pesos, justifica ese pequeño aumento con tu gran sonrisa al atender o mejorando lo linda que se ve la cajita cuando se la entregas en la mano a tu cliente.",
+"tip": "Cuéntale a tus clientes fijos sobre los nuevos precios con total tranquilidad. La gente valora lo rico que cocinas y entenderá que los insumos suben. Tu trabajo lo vale, así que cobra siempre lo más justo.",
+"action": "Toma un producto que marcaste en rojo en tu cuaderno. Piénsalo bien, anota al lado el nuevo precio justo al que lo vas a vender y prepárate para empezar a cobrar ese valor desde este mismo fin de semana.",
+"resources_links": []
+}
+},
+{
+"id": 25,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "El Punto de Equilibrio",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.Target",
+"title": "Conociendo Tu Meta",
+"frontText": "Vender para asegurar el arriendo sin perder nada.",
+"backContent": {
+"explanation": "El punto de equilibrio es simplemente el día del mes donde ya pagaste todo y no debes nada. Es saber con total exactitud cuántos platos de carne debes vender para cubrir el arriendo y la luz de tu local.",
+"example": "Si al sumar tu arriendo y servicios pagas trescientos mil, y cada plato te deja diez mil libres, con vender treinta platos en el mes ya salvaste los gastos fijos. Del plato treinta y uno en adelante, ganas.",
+"tip": "Conocer este número te dará mucha paz. Ya no vas a abrir tu local cruzando los dedos, sino con una meta clarita. Sabrás en qué semana del mes lograste pagar todo y en qué momento empieza la ganancia libre.",
+"action": "Toma el total mensual de tus servicios y arriendo, y divídelo entre la ganancia libre que te deja tu plato principal. Ese número de platos es tu meta obligatoria de ventas cada mes para no perder dinero.",
+"resources_links": []
+}
+},
+{
+"id": 26,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "El Punto de Equilibrio",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.Calendar",
+"title": "Pasitos de Fin de Semana",
+"frontText": "Divide la meta grande en retos muy facilitos.",
+"backContent": {
+"explanation": "Cuando sepas cuántos platos debes vender en el mes, divide esa meta grande en fines de semana. Esto convierte un reto asustador en pequeños pasitos diarios que son muy fáciles de lograr con buena motivación.",
+"example": "Si la meta del mes es vender cuarenta carnes, significa que debes vender diez cada fin de semana. Si el sábado vendes solo ocho, ya sabes que el domingo te toca sonreír muchísimo más y lograr vender doce.",
+"tip": "Compra una pequeña pizarra o usa una cartulina en la cocina para llevar la cuenta con rayitas. Ir tachando cada plato que vendes te llenará de energía para ofrecer un postre más a todos los que entren.",
+"action": "Calcula cuántos platos debes vender este sábado y domingo para cumplir tu parte de la semana. Escribe ese número grande en una hoja visible y hazle una marca feliz cada vez que despaches un pedido nuevo.",
+"resources_links": []
+}
+},
+{
+"id": 27,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "El Punto de Equilibrio",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.Smartphone",
+"title": "Vender con WhatsApp",
+"frontText": "Usa tu celular para atraer vecinos y clientes.",
+"backContent": {
+"explanation": "Para vender más platos y lograr tu meta del mes, usa tu celular. WhatsApp es la herramienta más poderosa y sencilla para mostrarle tus postres y carnes al barril a todos tus vecinos y clientes más cercanos.",
+"example": "En vez de esperar a que la gente pase por tu calle, tómale una foto bien linda a la carne asada y ponla en tus estados de WhatsApp el viernes. Así vas a antojar a tus contactos y te harán pedidos anticipados.",
+"tip": "Usa la aplicación WhatsApp Business. Es gratuita y te permite tener respuestas guardadas para no escribir el menú cien veces, además de poner un catálogo con las fotos de Antojos y Detalles Elena fácilmente.",
+"action": "Si no la tienes, pide ayuda a un familiar para instalar WhatsApp Business en tu teléfono. Pon la mejor foto de tu carne al barril en tu estado este mismo viernes con un mensaje que diga 'Haz tu pedido hoy'.",
+"resources_links": [
+{
+"title": "Vende con WhatsApp",
+"url": "https://business.whatsapp.com/"
+}
+]
+}
+},
+{
+"id": 28,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "El Punto de Equilibrio",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "Icons.ArrowRight",
+"title": "La Ñapa Voluntaria",
+"frontText": "Logra que cada cliente te compre un postrecito.",
+"backContent": {
+"explanation": "Para llegar a tu meta de ventas rápido sin tener que buscar gente nueva, debes lograr de manera muy amable que los clientes que ya entraron a tu local gasten unos pesitos extras en otras cositas deliciosas.",
+"example": "Si un cliente te pide una carne, ofrécele con mucha alegría una buena bebida fría o uno de tus postres de la semana. Esa venta extra sube muchísimo tu ganancia sin que tengas que hacer un gran esfuerzo.",
+"tip": "El secreto es ofrecer tus postres en el momento exacto en que te están pidiendo la comida. Dilo con muchísima naturalidad: '¿Te empaco también un rico postre para que te lleves de ñapa para la familia en casa?'.",
+"action": "Inventa hoy mismo un 'combo' que mezcle tu plato fuerte de barril con un postre y una bebida. Ponle un precio atractivo a todo junto y ofrécelo con una sonrisa a los primeros tres clientes del día sábado.",
+"resources_links": []
+}
+},
+{
+"id": 29,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Cuentas Claras, Negocio Largo",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.ShieldCheck",
+"title": "El Salvavidas de Elena",
+"frontText": "Un tarrito protector para los meses duros.",
+"backContent": {
+"explanation": "Las sorpresas pasan: la nevera molesta, hay un apagón, o la carne sube de precio en el mercado. Para proteger la vida de tu lindo negocio físico, debes crear un pequeño guardadito secreto con tus ganancias.",
+"example": "De todo lo que te quedó libre de ganancia, guarda solo un diez por ciento. Si ganaste cien mil pesitos libres, guarda diez mil en un tarrito. En un mes difícil, ese pequeño tarrito va a salvar tu negocio.",
+"tip": "Nunca uses este guardadito para comprar papas normales o para los pasajes de la casa. Ese dinero es un escudo protector exclusivo de Antojos y Detalles Elena para solucionar urgencias grandes que pasen.",
+"action": "Destina una alcancía sellada, un tarrito plástico o una cuenta gratuita. Escríbele con marcador 'Salvavidas de Elena'. Guarda ahí tus primeros cinco mil pesos hoy para inaugurar este gran fondo protector.",
+"resources_links": []
+}
+},
+{
+"id": 30,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Cuentas Claras, Negocio Largo",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.RefreshCw",
+"title": "Mimos para el Local",
+"frontText": "Alimenta tu negocio para que se vea muy lindo.",
+"backContent": {
+"explanation": "El local necesita mimos para verse mejor cada día. No te gastes toda la ganancia mensual; separa un poquito de esa plata libre para mejorar cosas de tu punto de venta que te ayuden a trabajar mucho más feliz.",
+"example": "Con la plata libre que guardaste en dos meses, puedes comprar una vitrina más bonita para tus postres, un nuevo cuchillo filoso o pintar una pared. Esas pequeñas mejoras hacen que tu negocio luzca gigante.",
+"tip": "Haz una lista de deseos para tu local: ollas nuevas, luces o un gran letrero. Cuando logres tener unas semanas de buenas ganancias libres, cómprate el primer premio de la lista para motivarte a seguir creciendo.",
+"action": "Abre tu cuaderno y escribe las tres cositas que más te gustaría comprarle al local para que se vea más profesional. Ponles un precio aproximado y elige cuál será la primera que comprarás este mismo año.",
+"resources_links": []
+}
+},
+{
+"id": 31,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Cuentas Claras, Negocio Largo",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.Image",
+"title": "Menú Digital Bonito",
+"frontText": "Una foto bien linda multiplica tus pedidos.",
+"backContent": {
+"explanation": "Un menú muy bonito atrae clientes. Ya tienes buenos precios y sabes que ganas plata, ahora hay que mostrarlo con orgullo. Hacer un menú digital con tu celular te ayudará a que la gente sepa qué delicias ofreces.",
+"example": "Usa una foto súper provocativa de tu carne asada y ponle los precios que ya calculaste. Si le mandas esa imagen clara a tus vecinos por WhatsApp, vas a evitar enredos y te lloverán muchísimos más encargos.",
+"tip": "La comida entra primero por los ojos. Limpia muy bien la cámara de tu celular, busca una ventana con mucha luz natural y toma fotos preciosas de tus ricos platos justo antes de entregárselos a todos tus clientes.",
+"action": "Ingresa a la aplicación gratuita Canva. Busca una plantilla que diga 'Menú de Comida'. Sube la mejor foto de tu carne, ponle los precios reales que sacaste en tu Excel y descárgala para mandarla el viernes.",
+"resources_links": [
+{
+"title": "Menús Fáciles en Canva",
+"url": "https://www.canva.com/s/templates?query=menu+restaurante"
+}
+]
+}
+},
+{
+"id": 32,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Cuentas Claras, Negocio Largo",
+"color": "bg-purple-600",
+"lightColor": "bg-purple-50",
+"textColor": "text-purple-600",
+"icon": "Icons.CheckSquare",
+"title": "Un Negocio para Años",
+"frontText": "El gran esfuerzo asegura tu vida financiera.",
+"backContent": {
+"explanation": "Tener las cuentas claras no es trabajo de un solo domingo, es una rutina de amor diario que asegura el futuro de tu negocio. Con el Excel que creaste, armaste tu propio sistema de control para cuidar cada peso.",
+"example": "Pasaste de hojas revueltas a un Excel con pestañas de Día a Día y Costos. Ahora sabes cuánto ganas, separas tu plata y cobras sin miedo. Tu local físico de Antojos y Detalles está súper listo para durar por años.",
+"tip": "Celebra todos tus pequeños triunfos. El día que alcances la gran meta de ventas del mes sin ningún estrés financiero, prepárate el postre que más te guste y cómetelo con orgullo. Eres una gran emprendedora.",
+"action": "Abre la última hoja de tu cuaderno y escribe este compromiso: 'Prometo anotar cada venta y gasto diariamente en mi archivo para cuidar el futuro de mi negocio'. Fírmalo hoy mismo con mucho amor propio y orgullo.",
+"resources_links": []
+}
+}
+];
+
+        function SEOFlashCards() {
+            const routeName = "Estructuración del Negocio";
+            const businessName = "Elena Molina";
+            const routeDescription = "Aprende a estructurar tu negocio desde cero"
+
+            // Obtenemos los módulos únicos, pero NO añadimos "Todos" al principio
+            const modules = useMemo(() => [...new Set(cardsData.map(c => c.module))], []);
+
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [isFlipped, setIsFlipped] = useState(false);
+            const [filter, setFilter] = useState(modules[0]); // Iniciar en Módulo 1
+
+            // ESTADO DE DESBLOQUEO (Inicia en 1)
+            const [unlockedStage, setUnlockedStage] = useState(1);
+
+            const [showUnlockModal, setShowUnlockModal] = useState(false);
+            const [showFinalModal, setShowFinalModal] = useState(false);
+            const [unlockCodeInput, setUnlockCodeInput] = useState("");
+            const [unlockError, setUnlockError] = useState("");
+
+            // Filtrado
+            const filteredCards = filter === "Todos"
+                ? cardsData
+                : cardsData.filter(card => card.module === filter);
+
+            const currentCard = filteredCards[currentIndex];
+
+            // Lógica de Bloqueo
+            const isCardLocked = currentCard.stage > unlockedStage;
+
+            // Manejador de Cambio de Módulo
+            const handleFilterChange = (newFilter) => {
+                const sampleCard = cardsData.find(c => c.module === newFilter);
+                if (sampleCard && sampleCard.stage > unlockedStage) {
+                    setShowUnlockModal(true);
+                    return;
+                }
+                setFilter(newFilter);
+                setCurrentIndex(0);
+                setIsFlipped(false);
+            };
+
+            // Navegación Siguiente
+            const nextCard = (e) => {
+                // Detiene propagación para evitar conflictos con el giro de la tarjeta
+                if (e) {
+                    e.stopPropagation();
+                    e.nativeEvent.stopImmediatePropagation();
+                }
+
+                // Si estamos en la última tarjeta del filtro actual
+                if (currentIndex === filteredCards.length - 1) {
+                    // Modal final del curso
+                    if (currentCard.backContent.unlockFinal) {
+                        setShowFinalModal(true);
+                        return;
+                    }
+
+                    // Si el filtro actual es "Todos" (ya no se usa pero por seguridad) o en un módulo
+                    // Verificar si el siguiente módulo está bloqueado
+                    // En este caso, si estamos al final del módulo y no es el final del curso, probablemente debamos
+                    // cambiar de módulo o mostrar el modal si el siguiente está bloqueado.
+                    // Pero como filtramos por módulo, "filteredCards.length - 1" es el final del módulo visualizado.
+
+                    // Lógica para avanzar al siguiente módulo automáticamente o mostrar modal
+                    const currentModuleIndex = modules.indexOf(filter);
+                    if (currentModuleIndex < modules.length - 1) {
+                        const nextModule = modules[currentModuleIndex + 1];
+                        const nextModuleSample = cardsData.find(c => c.module === nextModule);
+
+                        if (nextModuleSample.stage > unlockedStage) {
+                            setShowUnlockModal(true);
+                            return;
+                        } else {
+                            // Si está desbloqueado, cambiamos de filtro al siguiente módulo
+                            setFilter(nextModule);
+                            setCurrentIndex(0);
+                            setIsFlipped(false);
+                            return;
+                        }
+                    }
+                }
+
+                // Voltea la tarjeta al frente para la transición
+                setIsFlipped(false);
+
+                // Espera la mitad de la animación (250ms) para cambiar el contenido
+                setTimeout(() => {
+                    const nextIndex = (currentIndex + 1) % filteredCards.length;
+
+                    // Doble verificación de seguridad
+                    if (filteredCards[nextIndex].stage > unlockedStage) {
+                        setShowUnlockModal(true);
+                    } else {
+                        setCurrentIndex(nextIndex);
+                    }
+                }, 250);
+            };
+
+            const prevCard = (e) => {
+                if (e) e.stopPropagation();
+                setIsFlipped(false);
+                setTimeout(() => {
+                    setCurrentIndex((prev) => (prev - 1 + filteredCards.length) % filteredCards.length);
+                }, 250);
+            };
+
+            const handleFlip = () => {
+                if (!isCardLocked) {
+                    setIsFlipped(!isFlipped);
+                } else {
+                    setShowUnlockModal(true);
+                }
+            };
+
+            const handleUnlockSubmit = (e) => {
+                e.preventDefault();
+
+                // CÓDIGOS ACTUALIZADOS
+                const validCodes = {
+                    1: "MERMA&TIEMPO", // Pasa a Nivel 2
+                    2: "COSTOS&UTILIDAD",   // Pasa a Nivel 3
+                    3: "EXPECTATIVA_Y_AUTORIDAD",        // Pasa a Nivel 4
+                };
+
+                const inputClean = unlockCodeInput.trim().toUpperCase();
+                const expectedCode = validCodes[unlockedStage];
+
+                if (inputClean === expectedCode) {
+                    setUnlockedStage(prev => Math.min(prev + 1, 4));
+                    setShowUnlockModal(false);
+                    setUnlockCodeInput("");
+                    setUnlockError("");
+                } else {
+                    setUnlockError("Código incorrecto. Pídelo por WhatsApp.");
+                }
+            };
+
+            const openWhatsApp = (msg) => {
+                const phone = "573014619330";
+                const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+                window.open(url, '_blank');
+            };
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
+                    {/* Header */}
+                    <header className="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+                        <div className="px-6 py-4 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden">
+                                    <img src="Empii (1).png" alt="Empiiu Robot" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.parentElement.innerHTML = '🤖' }} />
+                                </div>
+                                <div>
+                                    <h1 className="text-lg font-bold tracking-tight text-slate-800 leading-none">{routeName}</h1>
+                                    <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-0.5">{businessName}</p>
+                                </div>
+                            </div>
+                            <div className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                                Nivel {unlockedStage}/4
+                            </div>
+                        </div>
+                    </header>
+
+                    <main className="flex-1 max-w-5xl mx-auto w-full p-4 flex flex-col items-center justify-start gap-4 pb-12">
+
+                        {/* Intro Box */}
+                        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-left relative overflow-hidden w-full max-w-3xl">
+                            <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+                            <h2 className="text-lg font-bold text-slate-800 mb-2">{routeName}</h2>
+                            <p className="text-slate-600 text-sm leading-relaxed mb-3">
+                                Esta ruta práctica de 4 semanas está diseñada para {routeDescription}. Sin teoría infinita, solo acciones reales para <strong>{businessName}</strong>.
+                            </p>
+                            <p className="text-xs text-slate-500 italic">
+                                💡 Avanza con calma: 2 módulos por semana. Haz los ejercicios.
+                            </p>
+                        </div>
+
+                        {/* Module Filter - AJUSTADO: Ahora usa flex-wrap para verse completo en mobile */}
+                        <div className="w-full py-1 flex flex-wrap justify-center gap-2 px-2">
+                            {modules.map((mod) => {
+                                const modSample = cardsData.find(c => c.module === mod);
+                                const isLocked = modSample && modSample.stage > unlockedStage;
+
+                                return (
+                                    <button
+                                        key={mod}
+                                        onClick={() => handleFilterChange(mod)}
+                                        className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide transition-all whitespace-nowrap border flex items-center gap-2 mb-1 ${filter === mod
+                                            ? "bg-slate-800 text-white border-slate-800 shadow-md"
+                                            : isLocked
+                                                ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                                                : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"
+                                            }`}
+                                    >
+                                        {isLocked && <div className="w-3 h-3"><Icons.Lock /></div>}
+                                        {mod.replace("MÓDULO ", "M")}
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        {/* Card Container: Fixed Size for All Cards */}
+                        <div className="relative w-full max-w-2xl perspective-1000 group transition-all duration-300 ease-in-out">
+                            {filteredCards.length > 0 ? (
+                                <div
+                                    onClick={handleFlip}
+                                    className={`relative w-full duration-500 transform-style-3d cursor-pointer transition-all ${isFlipped ? "rotate-y-180" : ""
+                                        }`}
+                                >
+                                    {/* FRENTE */}
+                                    <div
+                                        className={`w-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col backface-hidden overflow-visible transition-all duration-300 ease-in-out ${isFlipped ? "hidden" : ""}`}
+                                    >
+                                        {/* Overlay de Bloqueo Visual */}
+                                        {isCardLocked && (
+                                            <div className="absolute inset-0 bg-slate-100/95 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-8">
+                                                <div className="bg-white p-4 rounded-full shadow-lg mb-4 text-slate-400">
+                                                    <Icons.Lock />
+                                                </div>
+                                                <h3 className="text-xl font-bold text-slate-700 mb-2">Contenido Bloqueado</h3>
+                                                <p className="text-sm text-slate-500 mb-6">Debes completar los módulos anteriores e ingresar tu código.</p>
+                                                <button
+                                                    onClick={(e) => { e.stopPropagation(); setShowUnlockModal(true); }}
+                                                    className="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-bold shadow-lg hover:bg-slate-700 transition-colors"
+                                                >
+                                                    Desbloquear Nivel
+                                                </button>
+                                            </div>
+                                        )}
+
+                                        <div className="w-full flex-1 flex flex-col items-center justify-center px-4 md:px-8 py-12 text-center">
+                                            <div className={`mb-4 p-3 rounded-2xl shadow-sm ${currentCard.lightColor} ${currentCard.textColor}`}>
+                                                {currentCard.icon}
+                                            </div>
+                                            <div className={`text-[10px] font-black uppercase tracking-widest mb-1 ${currentCard.textColor}`}>
+                                                {currentCard.module}
+                                            </div>
+                                            <div className="text-xs font-medium text-slate-400 mb-2">
+                                                {currentCard.moduleTitle}
+                                            </div>
+                                            <h3 className="text-xl md:text-2xl font-bold text-slate-800 mb-3 leading-tight">
+                                                {currentCard.title}
+                                            </h3>
+                                            <p className="text-slate-600 text-base md:text-lg font-medium leading-relaxed max-w-md mx-auto">
+                                                {currentCard.frontText}
+                                            </p>
+                                        </div>
+
+                                        {/* Footer Frontal */}
+                                        <div className="w-full p-4 border-t border-slate-50 flex items-center justify-center gap-2 text-slate-400 text-sm bg-white">
+                                            <Icons.RotateCw />
+                                            <span className="uppercase font-bold text-xs tracking-wide">Voltear tarjeta</span>
+                                        </div>
+                                    </div>
+
+                                    {/* REVERSO */}
+                                    <div
+                                        className={`w-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col backface-hidden rotate-y-180 rounded-3xl transition-all duration-300 ease-in-out ${isFlipped ? "" : "hidden"}`}
+                                    >
+                                        {/* Header Absoluto Trasero */}
+                                        <div className={`shrink-0 px-6 py-3 border-b border-slate-100 flex items-center gap-3 bg-white rounded-3xl ${currentCard.textColor}`}>
+                                            <div className="scale-75 origin-left">{currentCard.icon}</div>
+                                            <span className="font-bold text-xs uppercase tracking-wide truncate max-w-[300px]">{currentCard.title}</span>
+                                        </div>
+
+                                        {/* Contenido */}
+                                        <div className="flex-1 p-5 md:p-8 space-y-3 md:space-y-5 text-left">
+                                            {currentCard.backContent.explanation && (
+                                                <div>
+                                                    <h4 className="font-bold text-slate-900 text-sm mb-1 flex items-center gap-2">
+                                                        💡 Explicación
+                                                    </h4>
+                                                    <p className="text-slate-600 text-sm leading-relaxed">
+                                                        {currentCard.backContent.explanation}
+                                                    </p>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.example && (
+                                                <div className="pl-4 border-l-4 border-slate-200 py-1 bg-slate-50 p-3 rounded-r-lg">
+                                                    <h4 className="font-bold text-slate-700 text-xs mb-1">EJEMPLO {businessName}</h4>
+                                                    <p className="text-slate-500 text-sm italic">"{currentCard.backContent.example}"</p>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.action && (
+                                                <>
+                                                    {currentCard.hasWhatsAppAction ? (
+                                                        /* BOTÓN WHATSAPP SÓLIDO */
+                                                        <button
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                openWhatsApp(`Hola, quiero el código para desbloquear el nivel: ${currentCard.backContent.action.replace("Solicita el código para ", "")}`);
+                                                            }}
+                                                            className="w-full flex gap-3 items-center bg-green-500 p-4 rounded-xl shadow-md hover:bg-green-600 transition-colors text-left group/btn text-white"
+                                                        >
+                                                            <div className="p-1">
+                                                                <Icons.WhatsApp />
+                                                            </div>
+                                                            <div>
+                                                                <span className="block text-xs font-bold text-green-100 uppercase mb-1">Tu Misión: Pedir Código</span>
+                                                                <p className="text-sm font-bold text-white leading-tight">
+                                                                    {currentCard.backContent.action}
+                                                                </p>
+                                                            </div>
+                                                        </button>
+                                                    ) : (
+                                                        /* ACCIÓN NORMAL */
+                                                        <div className="flex gap-3 items-start bg-emerald-50 p-4 rounded-xl border border-emerald-100 shadow-sm">
+                                                            <div className="bg-emerald-100 p-1.5 rounded-full mt-0.5 shrink-0 text-emerald-700">
+                                                                <Icons.CheckCircle />
+                                                            </div>
+                                                            <div>
+                                                                <span className="block text-xs font-bold text-emerald-800 uppercase mb-1">Tu Misión</span>
+                                                                <p className="text-sm text-emerald-900 font-medium">
+                                                                    {currentCard.backContent.action}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                </>
+                                            )}
+
+                                            {currentCard.backContent.tip && (
+                                                <div className="text-xs text-slate-500 bg-slate-100 p-3 rounded-lg flex gap-2">
+                                                    <span>☝️</span>
+                                                    <span className="font-semibold text-slate-600">Tip Pro: {currentCard.backContent.tip}</span>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.resources_links && currentCard.backContent.resources_links.length > 0 && (
+                                                <div>
+                                                    <h4 className="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                                                        📚 Recursos
+                                                    </h4>
+                                                    <div className="space-y-2">
+                                                        {currentCard.backContent.resources_links.map((resource, idx) => (
+                                                            <a
+                                                                key={idx}
+                                                                href={resource.url}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                onClick={(e) => e.stopPropagation()}
+                                                                className="card-link block text-sm p-3 bg-blue-50 border border-blue-100 rounded-lg hover:bg-blue-100 transition-colors"
+                                                            >
+                                                                {resource.title}
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Footer Trasero */}
+                                        <div className="w-full p-4 flex justify-between items-center bg-white border-t border-slate-100 text-slate-400 text-xs">
+                                            <span>{currentCard.module}</span>
+                                            <button
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setIsFlipped(false);
+                                                }}
+                                                className="flex items-center gap-1 font-bold text-slate-600 hover:text-emerald-600 transition-colors z-30 relative px-4 py-2 rounded-lg hover:bg-slate-50"
+                                            >
+                                                Voltear <Icons.RotateCw />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="w-full h-full flex items-center justify-center bg-white rounded-3xl border-2 border-dashed border-slate-300">
+                                    <p className="text-slate-400 font-medium">Selecciona un módulo para empezar.</p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Controles Externos */}
+                        <div className="flex items-center justify-center gap-6 mt-6 mb-8">
+                            <button onClick={prevCard} className="p-4 rounded-full bg-white border border-slate-200 shadow-sm text-slate-500 active:scale-95 transition-all"><Icons.ChevronLeft /></button>
+                            <div className="text-sm font-bold text-slate-400 tracking-widest">{currentIndex + 1} / {filteredCards.length}</div>
+                            <button onClick={(e) => nextCard(null)} className="p-4 rounded-full bg-slate-800 shadow-lg text-white active:scale-95 transition-all"><Icons.ChevronRight /></button>
+                        </div>
+
+                        {/* === MODAL DESBLOQUEO DE NIVEL === */}
+                        {showUnlockModal && (
+                            <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                                <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 animate-bounce-short" style={{ animation: 'none' }}>
+                                    <div className="flex justify-between items-start mb-4">
+                                        <div className="bg-amber-100 p-2 rounded-full text-amber-600"><Icons.Lock /></div>
+                                        <button onClick={() => setShowUnlockModal(false)} className="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-slate-800 mb-2">Siguiente Nivel Bloqueado</h3>
+                                    <p className="text-slate-600 text-sm mb-6">
+                                        Para acceder a los módulos {unlockedStage * 2 + 1} y {unlockedStage * 2 + 2}, necesitas el código de acceso.
+                                    </p>
+
+                                    <button
+                                        onClick={() => openWhatsApp("Hola, ya terminé los módulos de la Ruta Automatización Híbrida del Diagnóstico y quiero desbloquear el siguiente nivel.")}
+                                        className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-sm py-3 rounded-xl mb-6 transition-colors shadow-green-200 shadow-lg"
+                                    >
+                                        <Icons.WhatsApp />
+                                        <span>Pedir código por WhatsApp</span>
+                                    </button>
+
+                                    <form onSubmit={handleUnlockSubmit} className="border-t border-slate-100 pt-4">
+                                        <p className="text-xs text-center text-slate-400 uppercase font-bold mb-2">Ingresar Contraseña</p>
+                                        <input
+                                            type="text"
+                                            value={unlockCodeInput}
+                                            onChange={(e) => setUnlockCodeInput(e.target.value.toUpperCase())}
+                                            placeholder="CÓDIGO"
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-slate-800 focus:ring-2 focus:ring-slate-100 outline-none text-center font-mono uppercase tracking-widest text-lg mb-2"
+                                        />
+                                        {unlockError && <p className="text-red-500 text-xs text-center mb-2">{unlockError}</p>}
+                                        <button
+                                            type="submit"
+                                            className="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition-colors"
+                                        >
+                                            Desbloquear
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* === MODAL FINAL OBLIGATORIO === */}
+                        {showFinalModal && (
+                            <div className="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+                                <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center relative overflow-hidden">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-blue-500"></div>
+                                    <div className="bg-emerald-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-600">
+                                        <Icons.CheckCircle />
+                                    </div>
+                                    <h2 className="text-2xl font-black text-slate-800 mb-2">¡Ruta Completada!</h2>
+                                    <p className="text-slate-600 mb-8">
+                                        Has terminado los 8 módulos. Ahora necesitamos revisar tus avances en rinconesyveredas.com y definir los siguientes pasos.
+                                    </p>
+
+                                    <button
+                                        onClick={() => openWhatsApp("Hola, ya terminé la ruta Automatización Híbrida del Diagnóstico completa y quiero revisar resultados y siguientes pasos.")}
+                                        className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-xl shadow-green-200 transition-all hover:scale-105"
+                                    >
+                                        <Icons.WhatsApp />
+                                        <span>Contactar para Revisión Final</span>
+                                    </button>
+                                    <p className="text-[10px] text-slate-400 mt-4">No hay contenido posterior sin esta validación.</p>
+                                </div>
+                            </div>
+                        )}
+
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<SEOFlashCards />);
+    </script>
+</body>
+
+</html>

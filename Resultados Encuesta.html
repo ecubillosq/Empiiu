@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía - Análisis Pre-Asamblea</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        /* Paleta de colores principal: Puedes cambiar estos códigos HEX por los de tu logo */
+                        brand: {
+                            primary: '#1e3a8a',   /* Azul oscuro corporativo */
+                            secondary: '#ea580c', /* Naranja/Dorado de acento */
+                            light: '#f1f5f9',     /* Fondo gris muy claro */
+                            dark: '#0f172a',      /* Texto oscuro */
+                            accent: '#fef4ea'     /* Fondo suave secundario */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0f172a; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .progress-bar-anim { transition: width 1.5s ease-in-out; }
+        
+        /* Optimizaciones precisas para impresión a PDF */
+        @media print {
+            body { 
+                background-color: #f1f5f9 !important; 
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important; 
+            }
+            /* Resetear contenedores grandes para permitir que se dividan naturalmente */
+            section, main, .bg-white { 
+                page-break-inside: auto !important; 
+                break-inside: auto !important; 
+            }
+            /* Clase específica para elementos PEQUEÑOS que no deben partirse por la mitad */
+            .print-avoid-break {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                margin-bottom: 20px; /* Dar un poco de respiro al cortar */
+            }
+            /* Forzar saltos de página antes de secciones mayores si es necesario */
+            .print-page-break-before {
+                page-break-before: always !important;
+            }
+            header {
+                page-break-after: avoid;
+            }
+            /* Ocultar sombras en impresión para que sea más nítido */
+            * { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased pb-12">
+
+    <!-- HEADER -->
+    <header class="bg-brand-primary text-white py-12 px-6 relative overflow-hidden print:bg-brand-primary">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-6xl mx-auto relative z-10 text-center md:text-left flex flex-col md:flex-row items-center justify-between">
+            <div class="mb-6 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-2 text-white">Análisis de Resultados</h1>
+                <h2 class="text-xl md:text-2xl font-light text-blue-200">Formulario Pre-Asamblea de Copropietarios</h2>
+                <p class="mt-4 text-sm font-medium bg-white/20 inline-block px-4 py-1 rounded-full text-white"><i class="fas fa-chart-pie mr-2 text-white"></i>Análisis Estructurado, Cuantitativo y Semántico</p>
+            </div>
+            <div class="bg-white/10 p-4 rounded-2xl border border-white/20 text-center backdrop-blur-sm print-avoid-break">
+                <i class="fas fa-file-invoice text-4xl text-brand-secondary mb-2"></i>
+                <div class="text-3xl font-black text-white">100%</div>
+                <div class="text-xs uppercase tracking-wider text-white">Procesado</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-20">
+        
+        <!-- 1. RESUMEN CUANTITATIVO GENERAL -->
+        <section class="mb-12">
+            <div class="flex items-center gap-3 mb-6 print-avoid-break">
+                <div class="bg-brand-secondary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg">1</div>
+                <h2 class="text-3xl font-bold text-brand-dark">Resumen Cuantitativo General</h2>
+            </div>
+
+            <!-- KPIs -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="glass-card p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col items-center text-center transform hover:-translate-y-1 transition-transform print-avoid-break">
+                    <i class="fas fa-users text-3xl text-brand-primary mb-3"></i>
+                    <span class="text-4xl font-black text-brand-dark">75</span>
+                    <span class="text-sm text-gray-500 font-medium">Usuarios que diligenciaron</span>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col items-center text-center transform hover:-translate-y-1 transition-transform print-avoid-break">
+                    <i class="fas fa-comments text-3xl text-brand-secondary mb-3"></i>
+                    <span class="text-4xl font-black text-brand-dark">152</span>
+                    <span class="text-sm text-gray-500 font-medium">Preguntas abiertas recibidas</span>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col items-center text-center transform hover:-translate-y-1 transition-transform print-avoid-break">
+                    <i class="fas fa-check-circle text-3xl text-green-500 mb-3"></i>
+                    <span class="text-4xl font-black text-brand-dark">144</span>
+                    <span class="text-sm text-gray-500 font-medium">Preguntas categorizadas</span>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col items-center text-center transform hover:-translate-y-1 transition-transform h-full print-avoid-break">
+                    <i class="fas fa-percentage text-3xl text-brand-primary mb-3"></i>
+                    <span class="text-4xl font-black text-brand-dark">21.9%</span>
+                    <span class="text-sm text-gray-500 font-medium mb-3">De participación (75/342 aptos)*</span>
+                    <p class="text-[10px] text-gray-400 leading-tight mt-auto border-t pt-2 w-full">*Nota: 342 es el número de apartamentos entregados según el último dato de la administración. El número restante aún pertenece a Compensar.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Torres -->
+                <div class="glass-card p-6 rounded-2xl shadow-lg border border-gray-100 print-avoid-break">
+                    <h3 class="text-lg font-bold border-b pb-3 mb-4 text-brand-dark"><i class="fas fa-building mr-2 text-brand-primary"></i>Participación por Torre</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center"><span class="w-20 font-semibold">Torre 4</span><div class="flex-1 bg-gray-200 h-3 rounded-full overflow-hidden mx-3"><div class="bg-brand-primary h-full progress-bar-anim print:bg-brand-primary" style="width: 100%;"></div></div><span class="w-8 text-right font-bold text-brand-primary">16</span></div>
+                        <div class="flex items-center"><span class="w-20 font-semibold">Torre 5</span><div class="flex-1 bg-gray-200 h-3 rounded-full overflow-hidden mx-3"><div class="bg-brand-primary h-full progress-bar-anim opacity-90 print:bg-brand-primary" style="width: 93.75%;"></div></div><span class="w-8 text-right font-bold text-brand-primary">15</span></div>
+                        <div class="flex items-center"><span class="w-20 font-semibold">Torre 6</span><div class="flex-1 bg-gray-200 h-3 rounded-full overflow-hidden mx-3"><div class="bg-brand-primary h-full progress-bar-anim opacity-80 print:bg-brand-primary" style="width: 87.5%;"></div></div><span class="w-8 text-right font-bold text-brand-primary">14</span></div>
+                        <div class="flex items-center"><span class="w-20 font-semibold">Torre 1</span><div class="flex-1 bg-gray-200 h-3 rounded-full overflow-hidden mx-3"><div class="bg-brand-primary h-full progress-bar-anim opacity-70 print:bg-brand-primary" style="width: 75%;"></div></div><span class="w-8 text-right font-bold text-brand-primary">12</span></div>
+                        <div class="flex items-center"><span class="w-20 font-semibold">Torre 3</span><div class="flex-1 bg-gray-200 h-3 rounded-full overflow-hidden mx-3"><div class="bg-brand-primary h-full progress-bar-anim opacity-60 print:bg-brand-primary" style="width: 62.5%;"></div></div><span class="w-8 text-right font-bold text-brand-primary">10</span></div>
+                        <div class="flex items-center"><span class="w-20 font-semibold">Torre 2</span><div class="flex-1 bg-gray-200 h-3 rounded-full overflow-hidden mx-3"><div class="bg-brand-primary h-full progress-bar-anim opacity-50 print:bg-brand-primary" style="width: 50%;"></div></div><span class="w-8 text-right font-bold text-brand-primary">8</span></div>
+                    </div>
+                </div>
+
+                <!-- Resumen extra y postulantes -->
+                <div class="glass-card p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col justify-between print-avoid-break">
+                    <div>
+                        <h3 class="text-lg font-bold border-b pb-3 mb-4 text-brand-dark"><i class="fas fa-info-circle mr-2 text-brand-secondary"></i>Otros Datos</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800">Preguntas no categorizadas (descartadas): 8</p>
+                                    <p class="text-sm text-gray-500">(Respuestas como "Ninguna", "N/a", "." o "No tengo preguntas por el momento").</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-id-badge text-brand-secondary mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800">Número total de postulantes: 8</p>
+                                    <p class="text-sm text-gray-500">Torre 5 (3), Torre 1 (2), Torre 4 (2), Torre 2 (1).</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ANÁLISIS POR CATEGORÍAS -->
+        <section class="mb-12">
+            <div class="flex items-center gap-3 mb-8 print-avoid-break">
+                <div class="bg-brand-secondary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg">2</div>
+                <h2 class="text-3xl font-bold text-brand-dark">Análisis por Categorías</h2>
+            </div>
+
+            <!-- CATEGORÍA 1 -->
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden mb-8">
+                <div class="bg-brand-primary px-8 py-5 text-white flex flex-col md:flex-row justify-between items-center print:bg-brand-primary print-avoid-break">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i class="fas fa-shield-halved text-2xl text-white"></i></div>
+                        <h3 class="text-2xl font-bold text-white">CATEGORÍA 1: Seguridad</h3>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-right">
+                        <div class="text-3xl font-black text-white">36.1%</div>
+                        <div class="text-sm font-medium opacity-80 text-white">52 Preguntas</div>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="bg-blue-50 border-l-4 border-brand-primary p-5 rounded-r-xl mb-8 print-avoid-break">
+                        <h4 class="font-bold text-brand-primary mb-2 uppercase text-sm tracking-wider">Justificación / Contexto inicial</h4>
+                        <p class="text-gray-700 leading-relaxed">Esta categoría agrupa las inquietudes y exigencias relacionadas con la protección del conjunto, la vigilancia y los controles físicos o tecnológicos para el ingreso de residentes y visitantes. Las palabras clave que la definen son <strong>cámaras, seguridad, ingreso, control, vigilancia, chips y perimetral</strong>. Las preguntas fueron agrupadas aquí porque reflejan la preocupación más grande de la asamblea: la vulnerabilidad de las instalaciones. Estas preguntas no fueron ignoradas, sino compiladas estratégicamente para que la administración y la empresa de vigilancia presenten un plan de acción integral.</p>
+                    </div>
+
+                    <!-- Subcat 1.1 -->
+                    <div class="mb-10 pl-4 border-l-2 border-gray-200 print-avoid-break">
+                        <div class="flex justify-between items-end mb-4">
+                            <h5 class="text-xl font-bold text-brand-dark">Subcategoría 1.1: Instalación de Cámaras de Seguridad</h5>
+                            <div class="text-right">
+                                <span class="bg-brand-accent text-brand-secondary font-bold px-3 py-1 rounded-full text-sm">24 preguntas (16.6%)</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-xs font-bold text-gray-400 uppercase mr-2">Palabras Clave:</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">cámaras</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">instalación</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">vigilancia</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">seguridad</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">parqueaderos</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">sótanos</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6 mb-4">
+                            <div>
+                                <h6 class="font-bold text-sm text-gray-500 uppercase mb-2">Preguntas originales (textuales representativas):</h6>
+                                <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 italic">
+                                    <li>"Conocer sobre el sistema de seguridad de cámaras para los ascensores sótanos y pasillos"</li>
+                                    <li>"Será posible poner cámaras dentro de las torres?"</li>
+                                    <li>"Cuando se van a instalar las cámaras de seguridad en el conjunto."</li>
+                                    <li>"Se requiere con urgencia instalada de cámaras en todos lados. Gracias la pregunta seria para cuando."</li>
+                                    <li>"es posible colocar cámaras en ascensores y parqueaderos"</li>
+                                    <li>"Cobrar una cuota extraordinaria para la compra de cámaras y su sistema para colocar en zonas comunes, parqueaderos y ascensores..."</li>
+                                    <li>"SE NECESITAN MAS CAMARAS PARA HACER SEGUIMIENTO A LOS INFRACTORES , LAS QUE EXISTEN NO SON INSUFICIENTES"</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col justify-between space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                    <h6 class="font-bold text-xs text-gray-500 uppercase mb-1">Resumen de inquietud:</h6>
+                                    <p class="text-sm text-gray-800">Solicitud masiva y reiterativa sobre fechas, viabilidad y cotizaciones para instalar (o ampliar) el circuito cerrado de cámaras en puntos críticos (torres, sótanos, parqueaderos y pasillos).</p>
+                                </div>
+                                <div class="bg-brand-primary p-[2px] rounded-xl shadow-md">
+                                    <div class="bg-white p-4 rounded-[10px] h-full">
+                                        <h6 class="font-bold text-xs text-brand-primary uppercase mb-2"><i class="fas fa-lightbulb mr-1"></i> Pregunta ideal compilada:</h6>
+                                        <p class="text-brand-dark font-medium">"La comunidad solicita conocer con urgencia el cronograma, las cotizaciones y la viabilidad (incluso a través de cuota extraordinaria) para la instalación o ampliación del sistema de cámaras de seguridad que cubra puntos críticos como ascensores, parqueaderos, sótanos, pasillos y el interior de las torres."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subcat 1.2 -->
+                    <div class="mb-10 pl-4 border-l-2 border-gray-200 print-avoid-break">
+                        <div class="flex justify-between items-end mb-4">
+                            <h5 class="text-xl font-bold text-brand-dark">Subcategoría 1.2: Control de Ingreso (Peatonal y Vehicular)</h5>
+                            <div class="text-right">
+                                <span class="bg-brand-accent text-brand-secondary font-bold px-3 py-1 rounded-full text-sm">14 preguntas (9.7%)</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-xs font-bold text-gray-400 uppercase mr-2">Palabras Clave:</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">ingreso</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">chip</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">huella</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">puertas</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">pines</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">peatonal</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">vehículos</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">stickers</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6 mb-4">
+                            <div>
+                                <h6 class="font-bold text-sm text-gray-500 uppercase mb-2">Preguntas originales (textuales representativas):</h6>
+                                <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 italic">
+                                    <li>"¿Se manejarán a futuro puertas de acceso en las entradas de los bloques y manejarán pines de ingreso en estos?"</li>
+                                    <li>"Se requiere un sistema de seguridad de ingreso tanto para la entrada principal como para el ingreso a cada torre..."</li>
+                                    <li>"¿porque la administración o el consejo no ha implementado chips para ingreso peatonal?"</li>
+                                    <li>"Chips de ingreso a vehículos, para que no estén un guarda pendiente de abrir la puerta de los vehículos?"</li>
+                                    <li>"Por qué aún están ingresando vehículos sin stickers y la administración no hace nada al respecto."</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col justify-between space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                    <h6 class="font-bold text-xs text-gray-500 uppercase mb-1">Resumen de inquietud:</h6>
+                                    <p class="text-sm text-gray-800">Preocupación por la vulnerabilidad en las porterías y la falta de control riguroso. Sugieren urgentemente la automatización del acceso (chips, huellas, pines) tanto en la entrada principal como en cada torre.</p>
+                                </div>
+                                <div class="bg-brand-primary p-[2px] rounded-xl shadow-md">
+                                    <div class="bg-white p-4 rounded-[10px] h-full">
+                                        <h6 class="font-bold text-xs text-brand-primary uppercase mb-2"><i class="fas fa-lightbulb mr-1"></i> Pregunta ideal compilada:</h6>
+                                        <p class="text-brand-dark font-medium">"¿Qué medidas tecnológicas (chips, pines, biometría) y protocolos físicos se implementarán a corto plazo para automatizar y restringir el ingreso peatonal y vehicular, y cuándo se someterá a votación su instalación?"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subcat 1.3 -->
+                    <div class="pl-4 border-l-2 border-gray-200 print-avoid-break">
+                        <div class="flex justify-between items-end mb-4">
+                            <h5 class="text-xl font-bold text-brand-dark">Subcategoría 1.3: Estrategia, Vandalismo y Empresa de Vigilancia</h5>
+                            <div class="text-right">
+                                <span class="bg-brand-accent text-brand-secondary font-bold px-3 py-1 rounded-full text-sm">14 preguntas (9.8%)</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-xs font-bold text-gray-400 uppercase mr-2">Palabras Clave:</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">medidas</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">estrategia</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">vandalismo</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">perimetral</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">guardas</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">empresa</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h6 class="font-bold text-sm text-gray-500 uppercase mb-2">Preguntas originales (textuales representativas):</h6>
+                                <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 italic">
+                                    <li>"¿Qué medidas verificables se han adoptado para corregir las fallas del servicio de seguridad y garantizar su cumplimiento mientras el contrato esté vigente..."</li>
+                                    <li>"¿Cuál es el valor mensual del contrato de vigilancia, qué servicios específicos incluye... y cuál fue el criterio para continuar con la empresa actual pese a las inconformidades presentadas?"</li>
+                                    <li>"Será posible que los vigilantes que recorren el conjunto, estén siempre haciendo el recorrido? En lo que yo veo hacen poco recorrido y lo hacen rápido..."</li>
+                                    <li>"Solución a más seguridad de las perimetrales y cámaras en parqueaderos"</li>
+                                    <li>"Que hacer con la inseguridad y el vandalismo que se presenta en el conjunto"</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col justify-between space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                    <h6 class="font-bold text-xs text-gray-500 uppercase mb-1">Resumen de inquietud:</h6>
+                                    <p class="text-sm text-gray-800">Inconformidad profunda con las fallas del servicio de vigilancia actual, la vulnerabilidad del cerramiento perimetral y la inacción frente a actos de vandalismo identificados.</p>
+                                </div>
+                                <div class="bg-brand-primary p-[2px] rounded-xl shadow-md">
+                                    <div class="bg-white p-4 rounded-[10px] h-full">
+                                        <h6 class="font-bold text-xs text-brand-primary uppercase mb-2"><i class="fas fa-lightbulb mr-1"></i> Pregunta ideal compilada:</h6>
+                                        <p class="text-brand-dark font-medium">"¿Cuál es el balance de desempeño de la actual empresa de vigilancia, qué medidas concretas se están tomando para corregir sus fallas operativas (recorridos, control perimetral), y bajo qué criterios se decidió mantener su contrato frente a las constantes inconformidades?"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORÍA 2 -->
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden mb-8 print-page-break-before">
+                <div class="bg-brand-secondary px-8 py-5 text-white flex flex-col md:flex-row justify-between items-center print:bg-brand-secondary print-avoid-break">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i class="fas fa-building text-2xl text-white"></i></div>
+                        <h3 class="text-2xl font-bold text-white">CATEGORÍA 2: Zonas Comunes e Infraestructura</h3>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-right">
+                        <div class="text-3xl font-black text-white">32.6%</div>
+                        <div class="text-sm font-medium opacity-80 text-white">47 Preguntas</div>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="bg-orange-50 border-l-4 border-brand-secondary p-5 rounded-r-xl mb-8 print-avoid-break">
+                        <h4 class="font-bold text-brand-secondary mb-2 uppercase text-sm tracking-wider">Justificación / Contexto inicial</h4>
+                        <p class="text-gray-700 leading-relaxed">Esta categoría aborda todo lo referente al estado físico del proyecto, los incumplimientos o demoras de la constructora, y la funcionalidad de los espacios. Sus palabras clave son <strong>zonas comunes, entrega, interventoría, mantenimiento, gimnasio, parque</strong>. Estas preguntas evidencian incertidumbre frente a la terminación del conjunto, por lo cual se consolidaron para exigir claridad técnica sobre cronogramas e informes de auditoría.</p>
+                    </div>
+
+                    <!-- Subcat 2.1 -->
+                    <div class="mb-10 pl-4 border-l-2 border-gray-200 print-avoid-break">
+                        <div class="flex justify-between items-end mb-4">
+                            <h5 class="text-xl font-bold text-brand-dark">Subcategoría 2.1: Entrega de Zonas y Auditoría/Interventoría</h5>
+                            <div class="text-right">
+                                <span class="bg-brand-accent text-brand-secondary font-bold px-3 py-1 rounded-full text-sm">24 preguntas (16.6%)</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-xs font-bold text-gray-400 uppercase mr-2">Palabras Clave:</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">entrega</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">interventoría</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">zonas comunes</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">terminación</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">auditoría</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6 mb-4">
+                            <div>
+                                <h6 class="font-bold text-sm text-gray-500 uppercase mb-2">Preguntas originales (textuales representativas):</h6>
+                                <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 italic">
+                                    <li>"¿Cuál es la fecha estimada para la entrega formal de los espacios públicos de la copropiedad? Aunque se informó que hubo interventoría, hasta el momento no se evidencian avances..."</li>
+                                    <li>"Cual fue el resultado de la interventoria, cuales son los levantamientos que hizo la interventora, y la escala de prioritarios."</li>
+                                    <li>"Como se encuentra el proceso de auditoria de entrega de las zonas comunes del conjunto? Por el cual se pago una cuota extraordinaria."</li>
+                                    <li>"Cuando van a terminar y entregar el conjunto tal cual lo pintaron en la venta?"</li>
+                                    <li>"CUANDO SE REALIZA LA ENTREGA DE ZONAS Y AREAS COMUNES"</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col justify-between space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                    <h6 class="font-bold text-xs text-gray-500 uppercase mb-1">Resumen de inquietud:</h6>
+                                    <p class="text-sm text-gray-800">Total opacidad e inconformismo por la falta de un informe formal sobre la auditoría/interventoría contratada y el retraso en la entrega oficial de las áreas por parte de la constructora.</p>
+                                </div>
+                                <div class="bg-brand-secondary p-[2px] rounded-xl shadow-md">
+                                    <div class="bg-white p-4 rounded-[10px] h-full">
+                                        <h6 class="font-bold text-xs text-brand-secondary uppercase mb-2"><i class="fas fa-lightbulb mr-1"></i> Pregunta ideal compilada:</h6>
+                                        <p class="text-brand-dark font-medium">"La comunidad exige la presentación del informe final de la auditoría/interventoría de zonas comunes (pagada con cuota extraordinaria), incluyendo los hallazgos prioritarios y la fecha límite en la que la constructora entregará la totalidad del proyecto en condiciones óptimas."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subcat 2.2 -->
+                    <div class="pl-4 border-l-2 border-gray-200 print-avoid-break">
+                        <div class="flex justify-between items-end mb-4">
+                            <h5 class="text-xl font-bold text-brand-dark">Subcategoría 2.2: Habilitación de Espacios Específicos (Gimnasio, Sauna, Parques)</h5>
+                            <div class="text-right">
+                                <span class="bg-brand-accent text-brand-secondary font-bold px-3 py-1 rounded-full text-sm">23 preguntas (16.0%)</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-xs font-bold text-gray-400 uppercase mr-2">Palabras Clave:</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">parque</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">arena</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">gimnasio</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">sauna</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded mr-1">bicicleteros</span>
+                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">parqueaderos</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h6 class="font-bold text-sm text-gray-500 uppercase mb-2">Preguntas originales (textuales representativas):</h6>
+                                <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 italic">
+                                    <li>"Para cuando podremos empezar a disfrutar de las diferentes zonas comunes, GYM, Coworking, Sauna, salones, terraza..."</li>
+                                    <li>"La posibilidad de sacar la arena del parque infantil que queda contiguo a la torre 1 ya que esto genera mucho desorden y suciedad..."</li>
+                                    <li>"Cuando van a dar solución al tema de los bicicleteros ya que hay bastantes y no hay lugar para dejarlas"</li>
+                                    <li>"¿Con qué facultad se modificó el uso de la zona común destinada a coworking sin aprobación de la asamblea...?"</li>
+                                    <li>"Cuál es el estado actual del proceso de entrega del parque ubicado frente al conjunto al municipio, y en caso de ya haberse entregado, por qué no se encuentra en funcionamiento...?"</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col justify-between space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                    <h6 class="font-bold text-xs text-gray-500 uppercase mb-1">Resumen de inquietud:</h6>
+                                    <p class="text-sm text-gray-800">Urgencia por usar las zonas recreativas cerradas, quejas sobre problemas de diseño (arena del parque, falta de bicicleteros) y decisiones unilaterales de administración (cambio de coworking).</p>
+                                </div>
+                                <div class="bg-brand-secondary p-[2px] rounded-xl shadow-md">
+                                    <div class="bg-white p-4 rounded-[10px] h-full">
+                                        <h6 class="font-bold text-xs text-brand-secondary uppercase mb-2"><i class="fas fa-lightbulb mr-1"></i> Pregunta ideal compilada:</h6>
+                                        <p class="text-brand-dark font-medium">"¿Cuál es el cronograma exacto para la habilitación funcional del gimnasio, sauna y zonas de juego, y qué solución estructural se le dará a los problemas de diseño del parque infantil (arena) y la falta de bicicleteros?"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORÍA 3 -->
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden mb-8 print-page-break-before">
+                <div class="bg-green-700 px-8 py-5 text-white flex flex-col md:flex-row justify-between items-center print:bg-green-700 print-avoid-break">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i class="fas fa-coins text-2xl text-white"></i></div>
+                        <h3 class="text-2xl font-bold text-white">CATEGORÍA 3: Presupuesto y Finanzas</h3>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-right">
+                        <div class="text-3xl font-black text-white">13.9%</div>
+                        <div class="text-sm font-medium opacity-80 text-white">20 Preguntas</div>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="bg-green-50 border-l-4 border-green-700 p-5 rounded-r-xl mb-8 print-avoid-break">
+                        <h4 class="font-bold text-green-800 mb-2 uppercase text-sm tracking-wider">Justificación / Contexto inicial</h4>
+                        <p class="text-gray-700 leading-relaxed">Agrupa las dudas sobre el manejo de recursos, incrementos de cuotas, políticas de cobro y deudores morosos. Palabras clave: <strong>cuota, administración, presupuesto, cobro, alquiler, cartera</strong>. Su agrupación permite preparar una rendición de cuentas financiera y legal transparente.</p>
+                    </div>
+
+                    <!-- Subcat 3.1 -->
+                    <div class="mb-10 pl-4 border-l-2 border-gray-200 print-avoid-break">
+                        <div class="flex justify-between items-end mb-4">
+                            <h5 class="text-xl font-bold text-brand-dark">Subcategoría 3.1: Cuotas de Administración y Transparencia Financiera</h5>
+                            <div class="text-right">
+                                <span class="bg-green-100 text-green-800 font-bold px-3 py-1 rounded-full text-sm">12 preguntas (8.3%)</span>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6 mb-4">
+                            <div>
+                                <h6 class="font-bold text-sm text-gray-500 uppercase mb-2">Preguntas originales (textuales representativas):</h6>
+                                <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 italic">
+                                    <li>"De manera respetuosa solicito se me informe y remita copia del acta de la Asamblea General en la cual se aprobó el incremento de la cuota de administración de $120.000 a $140.000..."</li>
+                                    <li>"En qué se gastan la plata que todos pagamos en administración?"</li>
+                                    <li>"Porque el costo de la administración es tan alto teniendo en cuenta que hay conjuntos donde se cobra la mitad..."</li>
+                                    <li>"Cuando se va hablar sobre el salario de el o la administrador y su asistente, me parece que es mucho..."</li>
+                                    <li>"¿Los apartamentos que aún no han sido vendidos, la constructora está pagando la cuota de administración completa...?"</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col justify-between space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                    <h6 class="font-bold text-xs text-gray-500 uppercase mb-1">Resumen de inquietud:</h6>
+                                    <p class="text-sm text-gray-800">Fuerte escrutinio sobre el gasto operativo, salarios administrativos, el soporte legal de los incrementos y la contribución real de la constructora.</p>
+                                </div>
+                                <div class="bg-green-700 p-[2px] rounded-xl shadow-md">
+                                    <div class="bg-white p-4 rounded-[10px] h-full">
+                                        <h6 class="font-bold text-xs text-green-700 uppercase mb-2"><i class="fas fa-lightbulb mr-1"></i> Pregunta ideal compilada:</h6>
+                                        <p class="text-brand-dark font-medium">"Se requiere la exposición de los soportes legales (actas) que avalaron los incrementos de cuota, un desglose claro de los gastos operativos/salariales actuales, y la confirmación de que la constructora está asumiendo su porcentaje de coeficiente de copropiedad de los apartamentos no vendidos."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subcat 3.2 -->
+                    <div class="pl-4 border-l-2 border-gray-200 print-avoid-break">
+                        <div class="flex justify-between items-end mb-4">
+                            <h5 class="text-xl font-bold text-brand-dark">Subcategoría 3.2: Cobros por Zonas Comunes, Parqueaderos y Cartera</h5>
+                            <div class="text-right">
+                                <span class="bg-green-100 text-green-800 font-bold px-3 py-1 rounded-full text-sm">8 preguntas (5.6%)</span>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h6 class="font-bold text-sm text-gray-500 uppercase mb-2">Preguntas originales (textuales representativas):</h6>
+                                <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 italic">
+                                    <li>"Por que es tan costoso alquilar las zonas sociales como el BBQ y el salón comunal y demás"</li>
+                                    <li>"Porque se va a cobrar por utilizar el gimnasio o la cuota debería bajar."</li>
+                                    <li>"por que habiendo tantos parqueaderos des ocupados , pretenden cobrar cuota de parqueadero?"</li>
+                                    <li>"¿Porque la administración no toma decisiones referente a los morosos ya llevan más de 2 años?"</li>
+                                    <li>"¿Cómo va el tema de cartera? Con Enel y de dónde salió esa deuda?"</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-col justify-between space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                    <h6 class="font-bold text-xs text-gray-500 uppercase mb-1">Resumen de inquietud:</h6>
+                                    <p class="text-sm text-gray-800">Rechazo al modelo de cobro (tarifas altas) por uso de bienes comunes, y exigencia de cobro coactivo real a los morosos.</p>
+                                </div>
+                                <div class="bg-green-700 p-[2px] rounded-xl shadow-md">
+                                    <div class="bg-white p-4 rounded-[10px] h-full">
+                                        <h6 class="font-bold text-xs text-green-700 uppercase mb-2"><i class="fas fa-lightbulb mr-1"></i> Pregunta ideal compilada:</h6>
+                                        <p class="text-brand-dark font-medium">"¿Bajo qué parámetros financieros se fijaron las altas tarifas de alquiler de zonas comunes, cuándo se someterán a revisión de la asamblea, y cuál es el estado real del cobro coactivo a los deudores morosos de más de 2 años?"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOS COLUMNAS PARA ASEO Y CONVIVENCIA -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8 print-page-break-before">
+                
+                <!-- CATEGORÍA 4: ASEO -->
+                <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden flex flex-col print-avoid-break">
+                    <div class="bg-teal-600 px-6 py-4 text-white flex justify-between items-center print:bg-teal-600">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-broom text-xl text-white"></i>
+                            <h3 class="text-xl font-bold text-white">4. Aseo y Mascotas</h3>
+                        </div>
+                        <span class="font-black text-xl text-white">6.9%</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="bg-teal-50 border-l-4 border-teal-600 p-3 rounded-r-lg mb-4 text-sm text-gray-700">
+                            Esta categoría trata las quejas reiterativas sobre la suciedad en pasillos y parqueaderos, así como el mal manejo de residuos por parte de tenedores de mascotas.
+                        </div>
+                        <h5 class="font-bold text-brand-dark mb-2">Subcategoría 4.1: Calidad del Servicio y Residuos</h5>
+                        <p class="text-xs text-teal-800 bg-teal-100 inline-block px-2 py-1 rounded mb-3 font-semibold">10 preguntas</p>
+                        <ul class="list-disc pl-5 space-y-1 text-xs text-gray-600 italic mb-4 flex-1">
+                            <li>"...alcance del servicio contratado con la empresa de aseo..."</li>
+                            <li>"El mejor control y manejo de los shut de basuras y poner una puerta..."</li>
+                            <li>"Frecuentemente se reportan excremento de mascotas y derrames de aceite."</li>
+                            <li>"Quisiera saber para cuándo contamos con las canecas marcadas..."</li>
+                        </ul>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-100 mt-auto">
+                            <h6 class="font-bold text-[10px] text-teal-600 uppercase mb-1">Pregunta ideal compilada:</h6>
+                            <p class="text-xs font-medium text-gray-800">"¿Cuáles son las frecuencias y áreas de cobertura exactas del contrato de aseo actual, y qué plan de choque (puertas en shuts, canecas, multas) se implementará para controlar los derrames de aceite, el desorden de basuras y los excrementos de mascotas?"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORÍA 5: CONVIVENCIA -->
+                <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden flex flex-col print-avoid-break">
+                    <div class="bg-purple-600 px-6 py-4 text-white flex justify-between items-center print:bg-purple-600">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-users text-xl text-white"></i>
+                            <h3 class="text-xl font-bold text-white">5. Convivencia</h3>
+                        </div>
+                        <span class="font-black text-xl text-white">4.2%</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="bg-purple-50 border-l-4 border-purple-600 p-3 rounded-r-lg mb-4 text-sm text-gray-700">
+                            Agrupa problemáticas de comportamiento, irrespeto de parqueaderos e incumplimiento de normas. Exigen reactivación del Comité y ejecución de multas reales.
+                        </div>
+                        <h5 class="font-bold text-brand-dark mb-2">Subcategoría 5.1: Aplicación del Manual y Multas</h5>
+                        <p class="text-xs text-purple-800 bg-purple-100 inline-block px-2 py-1 rounded mb-3 font-semibold">6 preguntas</p>
+                        <ul class="list-disc pl-5 space-y-1 text-xs text-gray-600 italic mb-4 flex-1">
+                            <li>"Es de conocimiento general que existe una grave ausencia de cultura ciudadana..."</li>
+                            <li>"Cómo se gestionan las sanciones de el Manuel de convivencia"</li>
+                            <li>"Que solución dan desde la administración para que la gente respete los puestos de parqueaderos?"</li>
+                            <li>"Colocar multas a las personas que incumplen con el manual."</li>
+                        </ul>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-100 mt-auto">
+                            <h6 class="font-bold text-[10px] text-purple-600 uppercase mb-1">Pregunta ideal compilada:</h6>
+                            <p class="text-xs font-medium text-gray-800">"¿Cuál es el procedimiento y la efectividad real de la administración para notificar, cobrar y hacer exigibles las multas a los residentes que infringen el manual de convivencia sistemáticamente?"</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CATEGORÍA 6: OTROS -->
+            <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden mb-12 print-avoid-break">
+                <div class="bg-gray-700 px-6 py-3 text-white flex justify-between items-center print:bg-gray-700">
+                    <h3 class="text-lg font-bold text-white"><i class="fas fa-ellipsis-h mr-2 text-white"></i>CATEGORÍA 6: Otros (Variados)</h3>
+                    <span class="font-bold text-white">6.3% (9 Preguntas)</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-sm text-gray-700"><strong>Palabras clave:</strong> asamblea, proyecto, inquietudes sueltas.</p>
+                    <p class="text-sm text-gray-600 mt-2"><strong>Preguntas representativas:</strong> "Por qué este proyecto es tan malo en todos los sentidos", "Cuanto va demorar la asamblea?", "Retos y objetivos 2026".</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ANÁLISIS PORCENTUAL Y RANKING -->
+        <section class="mb-12 print-page-break-before">
+            <div class="flex items-center gap-3 mb-8 print-avoid-break">
+                <div class="bg-brand-secondary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg">3</div>
+                <h2 class="text-3xl font-bold text-brand-dark">Análisis Porcentual y Ranking</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Tabla -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 print-avoid-break">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-800">
+                                <th class="p-4 border-b">Categoría</th>
+                                <th class="p-4 border-b text-center">Nº de Preguntas</th>
+                                <th class="p-4 border-b text-center">Porcentaje (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700 text-sm">
+                            <tr class="border-b hover:bg-gray-50 print-avoid-break">
+                                <td class="p-4 font-bold text-brand-primary"><i class="fas fa-shield-alt w-5 text-center mr-2"></i> Seguridad</td>
+                                <td class="p-4 text-center font-semibold">52</td>
+                                <td class="p-4 text-center font-bold text-brand-primary">36.1%</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 print-avoid-break">
+                                <td class="p-4 font-bold text-brand-secondary"><i class="fas fa-building w-5 text-center mr-2"></i> Zonas Comunes e Infraestructura</td>
+                                <td class="p-4 text-center font-semibold">47</td>
+                                <td class="p-4 text-center font-bold text-brand-secondary">32.6%</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 print-avoid-break">
+                                <td class="p-4 font-bold text-green-700"><i class="fas fa-coins w-5 text-center mr-2"></i> Presupuesto y Finanzas</td>
+                                <td class="p-4 text-center font-semibold">20</td>
+                                <td class="p-4 text-center font-bold text-green-700">13.9%</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 print-avoid-break">
+                                <td class="p-4 font-bold text-teal-600"><i class="fas fa-broom w-5 text-center mr-2"></i> Aseo</td>
+                                <td class="p-4 text-center font-semibold">10</td>
+                                <td class="p-4 text-center font-bold text-teal-600">6.9%</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 print-avoid-break">
+                                <td class="p-4 font-bold text-gray-700"><i class="fas fa-ellipsis-h w-5 text-center mr-2"></i> Otros</td>
+                                <td class="p-4 text-center font-semibold">9</td>
+                                <td class="p-4 text-center font-bold text-gray-700">6.3%</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 print-avoid-break">
+                                <td class="p-4 font-bold text-purple-600"><i class="fas fa-users w-5 text-center mr-2"></i> Convivencia</td>
+                                <td class="p-4 text-center font-semibold">6</td>
+                                <td class="p-4 text-center font-bold text-purple-600">4.2%</td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="bg-gray-800 text-white font-bold print:bg-gray-800">
+                            <tr>
+                                <td class="p-4 text-right text-white">Total Categorizadas</td>
+                                <td class="p-4 text-center text-white">144</td>
+                                <td class="p-4 text-center text-white">100%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Ranking Top 3 -->
+                <div class="flex flex-col justify-center print-avoid-break">
+                    <h3 class="text-2xl font-bold mb-6 text-brand-dark border-b-2 border-gray-200 pb-2 inline-block">Top 3 Temas Más Relevantes</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-2xl shadow-md border-l-8 border-brand-primary relative overflow-hidden flex items-start print-avoid-break">
+                            <div class="text-4xl text-gray-200 absolute right-4 top-4 font-black italic opacity-50">#1</div>
+                            <div class="flex-1">
+                                <h4 class="text-lg font-bold text-brand-primary mb-1">Seguridad (36.1%)</h4>
+                                <p class="text-sm text-gray-600">Es de lejos el tema más crítico. La asamblea demandará un cronograma claro de instalación de cámaras y control automatizado de accesos.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl shadow-md border-l-8 border-brand-secondary relative overflow-hidden flex items-start print-avoid-break">
+                            <div class="text-4xl text-gray-200 absolute right-4 top-4 font-black italic opacity-50">#2</div>
+                            <div class="flex-1">
+                                <h4 class="text-lg font-bold text-brand-secondary mb-1">Zonas Comunes e Infraestructura (32.6%)</h4>
+                                <p class="text-sm text-gray-600">Hay una profunda desconfianza e incertidumbre por la entrega formal de la obra y los resultados ocultos de la interventoría.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl shadow-md border-l-8 border-green-600 relative overflow-hidden flex items-start print-avoid-break">
+                            <div class="text-4xl text-gray-200 absolute right-4 top-4 font-black italic opacity-50">#3</div>
+                            <div class="flex-1">
+                                <h4 class="text-lg font-bold text-green-700 mb-1">Presupuesto y Finanzas (13.9%)</h4>
+                                <p class="text-sm text-gray-600">Fuerte resistencia frente al cobro por alquiler de zonas comunes, los salarios administrativos y aumentos en cuotas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. POSTULACIONES -->
+        <section class="mb-12 print-page-break-before">
+            <div class="flex items-center gap-3 mb-6 print-avoid-break">
+                <div class="bg-brand-secondary text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg shadow-lg">4</div>
+                <h2 class="text-3xl font-bold text-brand-dark">Postulaciones a Consejo / Comité</h2>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-100 mb-8 flex flex-col md:flex-row gap-6 items-center print-avoid-break">
+                <div class="bg-brand-accent p-6 rounded-2xl text-center min-w-[200px] print:bg-brand-accent">
+                    <div class="text-5xl font-black text-brand-secondary mb-2">8</div>
+                    <div class="text-sm font-bold text-brand-dark uppercase tracking-wide">Total Postulantes</div>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-brand-dark mb-2">Análisis del Perfil General:</h3>
+                    <p class="text-gray-700 leading-relaxed text-sm mb-3">El grupo de los 8 candidatos es diverso. Se destaca la presencia de profesionales (Abogado, Ingeniero Industrial), miembros activos de Juntas y Comités Directivos, y personas con experiencia previa como presidentes o miembros de consejos en otras copropiedades. A su vez, se incluyen residentes sin experiencia formal en propiedad horizontal pero con voluntad de transparencia y control de gestión.</p>
+                    <div class="bg-brand-light border-l-4 border-brand-primary p-3 rounded text-sm text-brand-dark print:bg-brand-light">
+                        <strong><i class="fas fa-info-circle text-brand-primary mr-1"></i> Aclaración importante:</strong> Todas las postulaciones recibidas fueron exclusivamente para el <strong>Consejo de Administración</strong>. Ninguna para el Comité de Convivencia.
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Postulante 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 print-avoid-break">
+                    <div class="flex justify-between items-start border-b pb-3 mb-3">
+                        <h4 class="font-bold text-brand-primary text-lg leading-tight">Diego Alexander Sierra Parra</h4>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2 py-1 rounded whitespace-nowrap ml-2">T1 - 404</span>
+                    </div>
+                    <div class="mb-2"><span class="text-xs font-bold text-gray-400 uppercase">Postulación:</span> <span class="text-sm font-semibold text-gray-800">Consejo de Administración</span></div>
+                    <div><span class="text-xs font-bold text-gray-400 uppercase block mb-1">Experiencia / Motivación:</span>
+                        <p class="text-sm text-gray-600 italic">"No tengo experiencia, es la primera vez que vivo en coopropiedad"</p>
+                    </div>
+                </div>
+
+                <!-- Postulante 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 print-avoid-break">
+                    <div class="flex justify-between items-start border-b pb-3 mb-3">
+                        <h4 class="font-bold text-brand-primary text-lg leading-tight">Jeickson Castrillon</h4>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2 py-1 rounded whitespace-nowrap ml-2">T1 - 1102</span>
+                    </div>
+                    <div class="mb-2"><span class="text-xs font-bold text-gray-400 uppercase">Postulación:</span> <span class="text-sm font-semibold text-gray-800">Consejo de Administración</span></div>
+                    <div><span class="text-xs font-bold text-gray-400 uppercase block mb-1">Experiencia / Motivación:</span>
+                        <p class="text-sm text-gray-600 italic">"Miembro de Comite Directivo en Empresa de Servicios Publicos"</p>
+                    </div>
+                </div>
+
+                <!-- Postulante 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 print-avoid-break">
+                    <div class="flex justify-between items-start border-b pb-3 mb-3">
+                        <h4 class="font-bold text-brand-primary text-lg leading-tight">Jeimmy Lorena Rodriguez</h4>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2 py-1 rounded whitespace-nowrap ml-2">T2 - 904</span>
+                    </div>
+                    <div class="mb-2"><span class="text-xs font-bold text-gray-400 uppercase">Postulación:</span> <span class="text-sm font-semibold text-gray-800">Consejo de Administración</span></div>
+                    <div><span class="text-xs font-bold text-gray-400 uppercase block mb-1">Experiencia / Motivación:</span>
+                        <p class="text-sm text-gray-600 italic">"No tengo experiencia, solo ganas de ayudar."</p>
+                    </div>
+                </div>
+
+                <!-- Postulante 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 print-avoid-break">
+                    <div class="flex justify-between items-start border-b pb-3 mb-3">
+                        <h4 class="font-bold text-brand-primary text-lg leading-tight">Brahiyan Stivenson Mondragón Fajardo</h4>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2 py-1 rounded whitespace-nowrap ml-2">T4 - 1003</span>
+                    </div>
+                    <div class="mb-2"><span class="text-xs font-bold text-gray-400 uppercase">Postulación:</span> <span class="text-sm font-semibold text-gray-800">Consejo de Administración</span></div>
+                    <div><span class="text-xs font-bold text-gray-400 uppercase block mb-1">Experiencia / Motivación:</span>
+                        <p class="text-sm text-gray-600 italic">"Máster en Eficiencia Energética y Energías Renovables, Miembro de Comité de convivencia Coca Cola FEMSA, Ingeniero Industrial"</p>
+                    </div>
+                </div>
+
+                <!-- Postulante 5 -->
+                <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 print-avoid-break">
+                    <div class="flex justify-between items-start border-b pb-3 mb-3">
+                        <h4 class="font-bold text-brand-primary text-lg leading-tight">Diego Alejandro Mendez Montes</h4>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2 py-1 rounded whitespace-nowrap ml-2">T4 - 701</span>
+                    </div>
+                    <div class="mb-2"><span class="text-xs font-bold text-gray-400 uppercase">Postulación:</span> <span class="text-sm font-semibold text-gray-800">Consejo de Administración</span></div>
+                    <div><span class="text-xs font-bold text-gray-400 uppercase block mb-1">Experiencia / Motivación:</span>
+                        <p class="text-sm text-gray-600 italic">"Me gustaría formar parte del consejo para que haya transparencia en los procesos y todo sea en beneficio de la comunidad"</p>
+                    </div>
+                </div>
+
+                <!-- Postulante 6 -->
+                <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 print-avoid-break">
+                    <div class="flex justify-between items-start border-b pb-3 mb-3">
+                        <h4 class="font-bold text-brand-primary text-lg leading-tight">Pablo Francisco Puentes Sánchez</h4>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2 py-1 rounded whitespace-nowrap ml-2">T5 - 901</span>
+                    </div>
+                    <div class="mb-2"><span class="text-xs font-bold text-gray-400 uppercase">Postulación:</span> <span class="text-sm font-semibold text-gray-800">Consejo de Administración</span></div>
+                    <div><span class="text-xs font-bold text-gray-400 uppercase block mb-1">Experiencia / Motivación:</span>
+                        <p class="text-sm text-gray-600 italic">"Abogado de profesión y presidente de varios consejos de administración en otras propiedades"</p>
+                    </div>
+                </div>
+
+                <!-- Postulante 7 -->
+                <div class="bg-white p-6 rounded-2xl shadow border border-gray-100 print-avoid-break">
+                    <div class="flex justify-between items-start border-b pb-3 mb-3">
+                        <h4 class="font-bold text-brand-primary text-lg leading-tight">Maria Alcira Suarez Castro</h4>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2 py-1 rounded whitespace-nowrap ml-2">T5 - 1202</span>
+                    </div>
+                    <div class="mb-2"><span class="text-xs font-bold text-gray-400 uppercase">Postulación:</span> <span class="text-sm font-semibold text-gray-800">Consejo de Administración</span></div>
+                    <div><span class="text-xs font-bold text-gray-400 uppercase block mb-1">Experiencia / Motivación:</span>
+                        <p class="text-sm text-gray-600 italic">"soy parte de el concejo en otro conjunto, con el doble de apartamentos y donde logramos que se pagara una cuota por apartamento del orden entre (70 mil y máximo 85 mil pesos)"</p>
+                    </div>
+                </div>
+
+                <!-- Postulante 8 (Duplicado intencional) -->
+                <div class="bg-gray-50 p-6 rounded-2xl shadow border border-gray-200 border-dashed print-avoid-break relative print:bg-gray-50">
+                    <div class="absolute -top-3 -right-3 bg-gray-600 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase">Registro Doble</div>
+                    <div class="flex justify-between items-start border-b pb-3 mb-3 border-gray-200">
+                        <h4 class="font-bold text-gray-600 text-lg leading-tight">María Alcira Suárez Castro</h4>
+                        <span class="bg-gray-200 text-gray-600 text-xs font-bold px-2 py-1 rounded whitespace-nowrap ml-2">T5 - 1202</span>
+                    </div>
+                    <div class="mb-2"><span class="text-xs font-bold text-gray-400 uppercase">Postulación:</span> <span class="text-sm font-semibold text-gray-700">Consejo de Administración</span></div>
+                    <div><span class="text-xs font-bold text-gray-400 uppercase block mb-1">Experiencia / Motivación:</span>
+                        <p class="text-sm text-gray-500 italic">"Consejero actualmente en otro conjunto residencial" <br><span class="text-[10px] text-gray-400 not-italic mt-1 block">(Registro doble por parte de la usuaria)</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

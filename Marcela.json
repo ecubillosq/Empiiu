@@ -1,0 +1,679 @@
+[
+  {
+    "id": 0,
+    "module": "INTRO",
+    "stage": 0,
+    "moduleTitle": "Ruta para el Renacer de Mercavahstore",
+    "color": "bg-slate-900",
+    "lightColor": "bg-slate-100",
+    "textColor": "text-slate-900",
+    "icon": "Play",
+    "title": "Bienvenida a tu Plan de Acción",
+    "frontText": "Transforma Mercavahstore de un sueño en hibernación a una empresa real.",
+    "backContent": {
+      "explanation": "Este Plan de Acción (PDA) es tu hoja de ruta para reactivar Mercavahstore con bases sólidas. Aprenderás a estructurar tus costos, definir márgenes reales y organizar tu operación logística diaria.",
+      "example": "Pasarás de 'asumir costos de entrega' que agotan tu bolsillo, a tener una matriz clara donde cada gramo de café o cacao traído del campo genere una utilidad real para sostener a tu familia.",
+      "tip": "La disciplina supera a la inspiración. Dedica 30 minutos al día a ejecutar las acciones propuestas; son pasos pequeños diseñados para no abrumarte mientras mantienes tu empleo actual.",
+      "action": "Lee este plan completo hoy mismo y comprométete a realizar una tarjeta cada día. Tu objetivo es que en seis meses Mercavahstore sea tu fuente de ingresos principal y 100% dedicada a ella.",
+      "resources_links": [
+        {
+          "title": "Guía: La verdad de emprender: Mentalidad y cultura",
+          "url": "https://www.youtube.com/watch?v=BXrbQiZ7aaU"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "La Realidad de tus Números",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "Target",
+    "title": "Sinceridad Financiera",
+    "frontText": "¿Por qué Mercavahstore se detuvo realmente?",
+    "backContent": {
+      "explanation": "Para avanzar, debemos aceptar que el modelo anterior no era sostenible porque los costos de entrega absorbían tu ganancia. El mercado cambió en 4 años y tus precios deben actualizarse ahora.",
+      "example": "Si antes ganabas el 20% pero el domicilio costaba el 15%, solo te quedaba un 5% para reinvertir. Eso no es un negocio, es un pasatiempo costoso que termina agotando tu energía y presupuesto.",
+      "tip": "No te culpes por los errores financieros del pasado. Úsalos como datos para construir una estructura que sí te permita pagar la universidad de tus hijas y vivir con total tranquilidad hoy.",
+      "action": "Escribe en una hoja los tres errores financieros que más te dolieron en la etapa anterior. Al lado, anota una idea simple de cómo podrías evitar que vuelvan a ocurrir en este nuevo comienzo.",
+      "resources_links": [
+        {
+          "title": "Video: Errores financieros comunes",
+          "url": "https://www.instagram.com/reels/DVKTUpBgtMg/"
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "La Realidad de tus Números",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "RefreshCcw",
+    "title": "El Mercado Post-Pandemia",
+    "frontText": "Actualizando precios y expectativas de clientes.",
+    "backContent": {
+      "explanation": "En 4 años, el costo del transporte y los insumos en Colombia ha subido drásticamente. Lo que antes valía 20 mil pesos, hoy puede costar 35 mil. Debes investigar el precio actual de tu nicho.",
+      "example": "Revisa cuánto cuesta hoy un café de especialidad de 500g en una tienda de estrato 4. Si intentas vender al precio de 2020, Mercavahstore quebrará antes de empezar. La calidad tiene un nuevo valor.",
+      "tip": "Tus clientes ideales (Congreso, Hoteles) valoran la historia y calidad. Ellos están dispuestos a pagar el precio justo si entienden el impacto social que generas con cada producto vendido.",
+      "action": "Busca en internet 3 marcas de café artesanal colombiano y anota sus precios de venta al público. Compara esos valores con los que tú tenías en mente para identificar la brecha del mercado.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 3,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "La Realidad de tus Números",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "Clock",
+    "title": "El Valor de tu Tiempo",
+    "frontText": "Tú también eres un costo que el negocio debe pagar.",
+    "backContent": {
+      "explanation": "Como madre cabeza de familia, tu tiempo es tu activo más valioso. Si Mercavahstore no puede pagarte un salario o margen por tu gestión, entonces el modelo de negocio necesita un ajuste urgente.",
+      "example": "Si dedicas 5 horas a organizar pedidos y no incluyes ese costo en el precio final, le estás regalando tu trabajo al cliente. El negocio debe ser rentable incluyendo tu valioso esfuerzo diario.",
+      "tip": "Al principio trabajarás parcial, pero proyecta cuánto debería ganar una persona por hacer lo que tú haces. Ese número debe estar contemplado en tus metas de ventas a mediano y largo plazo.",
+      "action": "Calcula cuánto te gustaría ganar por hora en Mercavahstore. Multiplícalo por las horas que piensas dedicarle a la semana. Ese es el costo de 'operación humana' que tu negocio debe cubrir pronto.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 4,
+    "module": "MÓDULO 1",
+    "stage": 1,
+    "moduleTitle": "La Realidad de tus Números",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "ClipboardList",
+    "title": "Inventario de Activos Actuales",
+    "frontText": "¿Con qué contamos hoy para arrancar?",
+    "backContent": {
+      "explanation": "Antes de pedir capital semilla, debemos saber qué tenemos. Tienes una red de proveedores, una base de 3,300 seguidores y un nicho en el Congreso. Esos son activos que valen mucho dinero.",
+      "example": "Tu red de contactos en el Congreso es un canal de ventas que muchos envidiarían. No necesitas una página web de millones si tienes acceso directo a mil clientes potenciales con poder de compra.",
+      "tip": "Valora tu experiencia previa. Los 11 años que llevas en el mercado son tu mayor garantía. Aunque estuviste en pausa, el conocimiento de los orígenes de los productos sigue vivo en tu mente.",
+      "action": "Haz una lista de 5 proveedores con los que aún tengas contacto. Llámalos o escríbeles un mensaje breve para saber si siguen operando y solicitarles un catálogo de precios actualizado hoy.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 5,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "Alianzas y Proveedores 2.0",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "Users",
+    "title": "Re-conectando con el Campo",
+    "frontText": "Actualiza tu red de productores y sus historias.",
+    "backContent": {
+      "explanation": "Mercavahstore vende historias, no solo comida. Debes verificar si tus proveedores actuales mantienen la calidad y si tienen nuevas historias de resiliencia que contar a tus clientes actuales.",
+      "example": "Contacta a la asociación de mujeres del Caquetá. Pregúntales cómo han evolucionado sus aromáticas. Esa 'historia terrible' que mencionas es lo que justifica un precio premium en el mercado.",
+      "tip": "Pide fotos reales de los cultivos o de los productores trabajando. El cliente de estrato 3 en adelante busca conexión emocional y transparencia sobre el origen de lo que consume a diario.",
+      "action": "Elige un solo producto (ej. Cacao) y pide al proveedor que te envíe una foto actual de su proceso. Guárdala en una carpeta en tu celular llamada 'Mercavahstore Historias' para usarla en el futuro.",
+      "resources_links": [
+        {
+          "title": "Storytelling para negocios",
+          "url": "https://www.youtube.com/watch?v=LE_OewPOxvE"
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "Alianzas y Proveedores 2.0",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "Truck",
+    "title": "Mínimos de Compra Reales",
+    "frontText": "Evita el error de traer de a poquitos.",
+    "backContent": {
+      "explanation": "Traer 40 cajas sale más caro por unidad que traer 200. Debes negociar con tus proveedores volúmenes mínimos que permitan que el flete no se 'coma' tu margen de ganancia en cada envío.",
+      "example": "Si el envío desde Huila cuesta $50,000, traer 10 kilos hace que cada kilo cargue con $5,000 de flete. Si traes 50 kilos, cada kilo solo carga con $1,000. Esa diferencia es tu utilidad pura.",
+      "tip": "No intentes tener todo el catálogo desde el día uno. Es mejor empezar con 3 productos de alta rotación que puedas traer en cantidades eficientes para bajar el costo logístico de entrada.",
+      "action": "Pregunta a tu proveedor de Cundinamarca cuál es el pedido mínimo para que el costo de transporte por unidad baje a la mitad. Anota ese número como tu 'meta de compra inicial' obligatoria.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 7,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "Alianzas y Proveedores 2.0",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "Search",
+    "title": "Nuevos Aliados en Bogotá",
+    "frontText": "Buscando proveedores locales para entrega rápida.",
+    "backContent": {
+      "explanation": "Para los productos que no puedes traer de lejos aún, busca productores artesanales en Bogotá o Cundinamarca que entreguen semanalmente. Esto te da flujo de caja sin invertir millones.",
+      "example": "El chico de los amasijos que viene cada ocho días a Bogotá es un aliado clave. Puedes preventer sus productos a tus contactos del Congreso y entregarlos frescos el día que él llegue.",
+      "tip": "Usa el sistema de 'Compra Anticipada': tus clientes te pagan el miércoles, tú le pagas al proveedor el jueves y entregas el viernes. Así no arriesgas tu capital propio en inventario quieto.",
+      "action": "Escríbele al chico de Cundinamarca y pídele una lista de precios para distribuidores. Pregúntale qué día exacto llega a Bogotá y en qué puntos hace sus entregas normalmente para coordinar.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 8,
+    "module": "MÓDULO 2",
+    "stage": 1,
+    "moduleTitle": "Alianzas y Proveedores 2.0",
+    "color": "bg-blue-600",
+    "lightColor": "bg-blue-50",
+    "textColor": "text-blue-600",
+    "icon": "Star",
+    "title": "Calidad Certificada",
+    "frontText": "Diferenciándote de las grandes marcas.",
+    "backContent": {
+      "explanation": "Tu ventaja competitiva es la pureza. Mientras las marcas grandes usan aceites, tú vendes cacao real al 60-100%. Debes aprender a comunicar este valor técnico para justificar tu precio.",
+      "example": "Un chocolate comercial no dice el porcentaje de cacao porque es mínimo. Tu cacao de origen es salud y sabor real. Esa es la razón por la cual un cliente te prefiere a ti sobre el supermercado.",
+      "tip": "Si un producto tiene certificaciones orgánicas o sellos de origen, resáltalos siempre. El consumidor consciente busca esos detalles técnicos para validar que su inversión vale realmente la pena.",
+      "action": "Toma un empaque de chocolate de supermercado y lee los ingredientes. Anota los 3 primeros (usualmente azúcar y grasa). Ahora anota los de tu producto. Esa será tu base para vender mejor.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 9,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Logística: El Costo Invisible",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "Table",
+    "title": "Tu Matriz Logística",
+    "frontText": "Calculando el costo real por gramo traído.",
+    "backContent": {
+      "explanation": "Debes crear una tabla simple donde asignes el costo de transporte a cada unidad de producto. No puedes cobrar lo mismo por un café de Cundinamarca que por uno de la Sierra Nevada.",
+      "example": "Si traer 100 cafés de la Sierra cuesta $300,000, cada bolsa debe sumar $3,000 de solo flete. Si no haces esto, estarás perdiendo esos $3,000 de tu bolsillo en cada venta que realices hoy.",
+      "tip": "Incluye en el costo logístico el empaque de envío (bolsas, cinta, etiquetas). A veces olvidamos que una caja de cartón y la cinta también cuestan dinero que debe salir del precio de venta.",
+      "action": "Crea una tabla en una hoja: Producto | Origen | Costo Envío Total | Unidades | Costo Envío por Unidad. Haz el ejercicio con 2 productos reales para ver cuánto dinero 'pesa' su transporte.",
+      "resources_links": [
+        {
+          "title": "Video: Cómo calcular costos de envío",
+          "url": "https://www.youtube.com/watch?v=BwLiB31PzDI"
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Logística: El Costo Invisible",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "Box",
+    "title": "Peso vs. Volumen",
+    "frontText": "El dilema de los productos livianos pero grandes.",
+    "backContent": {
+      "explanation": "Las transportadoras cobran por peso o por volumen (lo que sea mayor). Productos como las aromáticas o snacks ocupan mucho espacio aunque pesen poco, lo que encarece su envío individual.",
+      "example": "Una caja de café pesa mucho pero es pequeña. Una caja de suspiros o snacks es grande pero liviana. Aprende a mezclar productos pesados con livianos en tus pedidos para optimizar el flete.",
+      "tip": "Pide a tus proveedores que usen empaques al vacío si es posible. Esto reduce el volumen significativamente y te permite traer más unidades en la misma caja, bajando el costo por producto.",
+      "action": "Mide una caja de 1kg de café y una de 1kg de aromáticas. ¿Cuál ocupa más espacio? Esa diferencia visual te ayudará a entender por qué el flete de la aromática es más difícil de costear.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 11,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Logística: El Costo Invisible",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "MapPin",
+    "title": "Zonificación de Entregas",
+    "frontText": "No más entregas individuales por toda la ciudad.",
+    "backContent": {
+      "explanation": "Hacer un domicilio en Bosa y otro en la 170 el mismo día mata tu rentabilidad. Debes agrupar entregas por zonas o días específicos para que el costo de movilidad sea eficiente para ti.",
+      "example": "Martes: Entregas en Chapinero y Centro (Congreso). Jueves: Entregas en el Norte. Si un cliente quiere otra fecha, debe pagar un recargo o esperar al día de su zona sin ninguna excepción.",
+      "tip": "Usa tu lugar de trabajo actual como punto de acopio. Al estar en el Congreso, puedes entregar a tus colegas allí mismo, eliminando el costo de domicilio para una gran base de clientes.",
+      "action": "Define 2 días a la semana para entregas. Escríbelos en un lugar visible. A partir de ahora, cuando alguien te pida algo, ofrécele esos días como tus fechas estándar de distribución.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 12,
+    "module": "MÓDULO 3",
+    "stage": 2,
+    "moduleTitle": "Logística: El Costo Invisible",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "Home",
+    "title": "Almacenamiento Inteligente",
+    "frontText": "Cuidando el producto sin gastar en bodegas.",
+    "backContent": {
+      "explanation": "Al manejar alimentos, el almacenamiento debe evitar contaminaciones y humedad. No necesitas una bodega gigante, sino un espacio limpio, seco y organizado dentro de tu propio hogar hoy.",
+      "example": "Usa estantes plásticos y recipientes herméticos para productos como granos o cacao. Para los lácteos que planeas vender, necesitarás una nevera exclusiva que cumpla normas de higiene básicas.",
+      "tip": "El inventario quieto es dinero perdiendo valor. Aplica el sistema PEPS: Lo Primero que Entra es lo Primero que Sale. Así aseguras que siempre entregas productos frescos a tus clientes finales.",
+      "action": "Limpia un estante o rincón de tu casa que será exclusivo para Mercavahstore. Asegúrate de que no le dé el sol directo ni haya humedad. Ese será tu primer 'Centro de Distribución' oficial.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 13,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Margen: Blindando tu Ganancia",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "DollarSign",
+    "title": "Margen Mínimo de Supervivencia",
+    "frontText": "¿Cuánto debes ganar para que valga la pena?",
+    "backContent": {
+      "explanation": "Un negocio de alimentos artesanal debe apuntar a un margen del 30% al 40% después de todos los costos (producto + envío + empaque). Menos de eso pone en riesgo la estabilidad de tu hogar.",
+      "example": "Si el costo total de un café puesto en tus manos es de $25,000, venderlo a $35,000 te deja $10,000 de margen (cerca del 28%). Debes evaluar si ese monto cubre tu tiempo y gastos fijos mínimos.",
+      "tip": "No compitas por precio bajo; compite por valor. Si alguien te dice que el café está caro, recuérdale que es un producto de origen, apoyo a víctimas del conflicto y calidad de exportación.",
+      "action": "Toma el costo total del producto que calculaste en el módulo anterior. Súmale un 40% de margen. ¿Ese precio final es aceptable para un cliente del Congreso? Si sí, ese es tu nuevo precio.",
+      "resources_links": [
+        {
+          "title": "Video: Cómo calcular el margen de utilidad",
+          "url": "https://www.youtube.com/watch?v=Tu76SZILjss"
+        }
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Margen: Blindando tu Ganancia",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "FileText",
+    "title": "La Regla de los Tres Tercios",
+    "frontText": "Una forma simple de ver tus finanzas.",
+    "backContent": {
+      "explanation": "Idealmente, tu precio se divide en tres: 1/3 costo del producto, 1/3 gastos operativos (envíos, marketing, impuestos) y 1/3 ganancia neta. Es una meta a la que debemos llegar pronto.",
+      "example": "Vendes algo en $30,000: $10,000 para el campesino, $10,000 para el flete y bolsas, y $10,000 para ti. Si el flete sube, ese dinero sale de tu ganancia, por eso debes controlar la logística.",
+      "tip": "Si un producto no permite esta estructura porque es muy caro traerlo, considera sacarlo de tu portafolio temporalmente hasta que puedas comprar en volúmenes mucho más grandes y baratos.",
+      "action": "Revisa tu producto estrella. Divide su precio de venta en tres partes. Mira si el costo del producto y el flete caben en esas partes. Si se pasan, es hora de ajustar el precio al público.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 15,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Margen: Blindando tu Ganancia",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "Shield",
+    "title": "El Fondo de Imprevistos",
+    "frontText": "Protegiéndote de pérdidas por daños.",
+    "backContent": {
+      "explanation": "En alimentos, algo se puede romper o vencer. Debes incluir un pequeño porcentaje (ej. 2-3%) en tu costo para crear un colchón que cubra estas pérdidas sin afectar tu presupuesto familiar.",
+      "example": "Si vendes 100 cafés, guarda $500 de cada uno en una cajita. Si un día una bolsa llega rota, usas ese fondo para reponerla al cliente sin que ese dinero salga del mercado de tu casa hoy.",
+      "tip": "La prevención es mejor que la reposición. Invierte en un buen empaque secundario (bolsas de burbuja o cajas resistentes) para que el riesgo de daño durante el transporte sea casi nulo.",
+      "action": "Calcula cuánto dinero serían $500 pesos por cada producto que planeas vender este mes. Imagina que ya tienes ese 'seguro' guardado y siente la tranquilidad de estar protegida.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 16,
+    "module": "MÓDULO 4",
+    "stage": 2,
+    "moduleTitle": "Margen: Blindando tu Ganancia",
+    "color": "bg-green-600",
+    "lightColor": "bg-green-50",
+    "textColor": "text-green-600",
+    "icon": "Award",
+    "title": "Posicionamiento Premium",
+    "frontText": "Vender calidad para asegurar el margen.",
+    "backContent": {
+      "explanation": "Marcela, tus productos son de alta gama. El cacao al 80% no es para todo el mundo, es para quien valora su salud. Al posicionarte como 'Premium', el cliente acepta márgenes más altos con gusto.",
+      "example": "No digas 'vendo café barato'. Di 'ofrezco café de especialidad premiado'. El lenguaje cambia la percepción de valor y permite que tu margen del 40% sea visto como justo por el consumidor.",
+      "tip": "Usa etiquetas que cuenten el origen y el proceso artesanal. Un diseño sencillo hecho en Canva puede hacer que una bolsa de café pase de verse como algo genérico a un regalo de lujo total.",
+      "action": "Escribe una frase de 10 palabras que defina por qué tu producto es mejor que el del supermercado. Úsala cada vez que alguien te pregunte el precio. Esa es tu defensa del margen real.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 17,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Operación y Despacho Eficiente",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "Package",
+    "title": "Adiós al Drop-shipping",
+    "frontText": "Por qué el stock propio es tu mejor aliado.",
+    "backContent": {
+      "explanation": "Para alimentos, esperar una semana a que llegue el producto mata la venta. Necesitas tener un inventario mínimo en Bogotá para entregar de inmediato y cumplir la promesa de servicio al cliente.",
+      "example": "Si un cliente del Congreso quiere café hoy, no puede esperar a que lo traigas del Huila. Tener 10 bolsas listas en tu maleta o casa te asegura ventas impulsivas que antes perdías por demora.",
+      "tip": "Empieza con poco stock pero de mucha rotación. No compres 100 unidades de algo que no conoces; compra 20 de lo que sabes que se vende solo, como el café o los dulces tradicionales que mencionas.",
+      "action": "Identifica los 2 productos que más te preguntan tus conocidos. Esos serán los primeros que comprarás para tener en stock físico. Anota la cantidad mínima que necesitas para arrancar.",
+      "resources_links": [
+        {
+          "title": "Gestión de inventarios pequeños",
+          "url": "https://www.youtube.com/watch?v=s_GBs0V4cR0"
+        }
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Operación y Despacho Eficiente",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "CheckSquare",
+    "title": "Sistema de Pedidos Centralizado",
+    "frontText": "Organiza tus ventas para no olvidar nada.",
+    "backContent": {
+      "explanation": "Usar WhatsApp personal para todo es un caos. Necesitas un método simple para registrar quién pidió, qué pidió, si ya pagó y cuándo se entrega, evitando errores que te cuesten dinero real.",
+      "example": "Usa un cuaderno exclusivo o una hoja de cálculo simple. Registra: Fecha | Cliente | Producto | Valor | Estado de Pago | Fecha Entrega. Ver todo en un solo lugar te dará mucha paz mental.",
+      "tip": "Pide siempre el comprobante de pago antes de despachar. En un negocio pequeño, el flujo de caja es vital; no puedes permitirte 'fiados' que luego se vuelvan difíciles de cobrar a conocidos.",
+      "action": "Crea hoy tu formato de control de pedidos en un cuaderno. Registra los últimos 3 pedidos que hayas tenido (o inventa 3 para practicar). Marca con un resaltador los que ya estén pagados.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 19,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Operación y Despacho Eficiente",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "Layers",
+    "title": "Empaque con Propósito",
+    "frontText": "Protección y marca en un solo paso.",
+    "backContent": {
+      "explanation": "El empaque es la primera impresión. Debe proteger el alimento de la humedad y, al mismo tiempo, contar que es de Mercavahstore. Un empaque bonito aumenta la percepción de valor de tu producto hoy.",
+      "example": "Bolsas de papel kraft con un sello de caucho que diga 'Mercavahstore'. Es económico, ecológico y se ve muy profesional. Tus hijas pueden ayudarte con el sellado de las bolsas como apoyo inicial.",
+      "tip": "Incluye una tarjeta pequeña que cuente brevemente la historia del productor. Eso convierte una compra de comida en una experiencia de apoyo social que el cliente querrá repetir y contar.",
+      "action": "Busca en internet proveedores de bolsas de papel kraft en Bogotá. Cotiza 100 unidades y el costo de mandar a hacer un sello de madera con tu logo. Es una inversión pequeña de gran impacto.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 20,
+    "module": "MÓDULO 5",
+    "stage": 3,
+    "moduleTitle": "Operación y Despacho Eficiente",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "ShoppingBag",
+    "title": "Rutas de Entrega Inteligentes",
+    "frontText": "Optimizando tu tiempo de desplazamiento.",
+    "backContent": {
+      "explanation": "Como trabajas como asistente, tus rutas deben ser estratégicas. Entrega en el camino a tu trabajo o a la salida. No hagas viajes exclusivos de entrega a menos que el cliente pague el flete extra.",
+      "example": "Si trabajas en el centro, ofrece entregas gratuitas en esa zona. Para otras zonas, usa servicios de mensajería (tipo mensajeros urbanos) y traslada ese costo íntegramente al cliente final.",
+      "tip": "Establece un 'Mínimo para Envío Gratis'. Por ejemplo, compras superiores a $100,000 tienen domicilio incluido. Esto motiva al cliente a comprar más productos para ahorrarse el costo de envío.",
+      "action": "Dibuja un mapa simple de tus rutas diarias al trabajo. Identifica 3 puntos clave donde podrías encontrarte con clientes para entregar pedidos sin desviarte de tu camino habitual hoy.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 21,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Finanzas: Negocio vs. Hogar",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "ShieldCheck",
+    "title": "Cuentas Separadas YA",
+    "frontText": "El secreto para no 'comerse' el capital.",
+    "backContent": {
+      "explanation": "Marcela, el error más común es usar la misma billetera para el mercado de la casa y los insumos del negocio. Debes separar cada peso para saber si Mercavahstore realmente está creciendo o no.",
+      "example": "Usa una cuenta digital (Nequi o Daviplata) exclusiva para Mercavahstore. Todo lo que vendes entra ahí y todo lo que compras sale de ahí. No toques ese dinero para gastos personales ni de tus hijas.",
+      "tip": "Asígnalte un 'sueldo' pequeño o una comisión por venta. Ese dinero sí puedes pasarlo a tu cuenta personal. El resto se queda en la cuenta del negocio para comprar más productos y publicidad.",
+      "action": "Si ya tienes una cuenta digital, crea un 'colchón' o 'bolsillo' dentro de la app llamado 'Mercavahstore'. A partir de hoy, todo pago de clientes debe entrar exclusivamente a ese espacio separado.",
+      "resources_links": [
+        {
+          "title": "Video: Separar finanzas personales",
+          "url": "https://www.youtube.com/shorts/zkOaCfv9esg"
+        }
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Finanzas: Negocio vs. Hogar",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "ArrowUpRight",
+    "title": "Reinversión del 100%",
+    "frontText": "Haciendo crecer la semilla inicial.",
+    "backContent": {
+      "explanation": "En los primeros meses, no retires ganancias. Usa todo el dinero extra para comprar más variedad de productos. Así pasarás de tener 2 tipos de café a tener 5, aumentando tu catálogo real.",
+      "example": "Si vendiste $500,000 y te quedaron $150,000 de utilidad, no los gastes. Úsalos para comprar esa nueva línea de cacao o miel que tus clientes te están pidiendo. Haz que el dinero trabaje solo.",
+      "tip": "La paciencia financiera es la clave. Si logras reinvertir durante 6 meses seguidos, verás cómo Mercavahstore se convierte en una empresa con inventario sólido sin haber pedido un préstamo externo.",
+      "action": "Escribe en un papel: 'Prometo reinvertir mis primeras 10 ganancias en más inventario'. Pégalo en tu lugar de trabajo para recordarlo cada vez que recibas un pago de un cliente nuevo.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 23,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Finanzas: Negocio vs. Hogar",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "FilePlus",
+    "title": "Gastos Hormiga del Negocio",
+    "frontText": "Cuidado con los costos que no ves.",
+    "backContent": {
+      "explanation": "Las bolsas, la cinta, el internet, y hasta la luz que usas para diseñar en Canva son gastos de Mercavahstore. Debes registrarlos para que el negocio aprenda a pagarse sus propios recursos.",
+      "example": "Si compras un rollo de cinta de $5,000 para los paquetes, anótalo como gasto. Si no lo haces, al final del mes te preguntarás por qué falta dinero si 'vendiste mucho'. Todo peso cuenta hoy.",
+      "tip": "Lleva un control diario en tu celular. Hay aplicaciones gratuitas de 'Control de Gastos' que te permiten anotar en 5 segundos cada vez que compras algo para la empresa, por pequeño que sea.",
+      "action": "Busca en tu App Store una app de 'Control de Gastos'. Instálala y crea una categoría llamada 'Mercavahstore'. Anota hoy tu primer gasto (aunque sea el café que te tomaste planeando).",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 24,
+    "module": "MÓDULO 6",
+    "stage": 3,
+    "moduleTitle": "Finanzas: Negocio vs. Hogar",
+    "color": "bg-orange-600",
+    "lightColor": "bg-orange-50",
+    "textColor": "text-orange-600",
+    "icon": "Briefcase",
+    "title": "Formalización Gradual",
+    "frontText": "Regresando a la Cámara de Comercio.",
+    "backContent": {
+      "explanation": "Mencionaste que perdiste el registro por falta de pago. No te afanes en pagar hoy, pero proyecta el ahorro mensual necesario para volver a estar legalmente constituida en el futuro cercano.",
+      "example": "Estar legal te permite venderle a empresas grandes y hoteles que exigen factura. Es el puente para pasar de 'venderle a amigos' a ser una proveedora corporativa seria y reconocida en Bogotá.",
+      "tip": "Averigua sobre el 'Régimen Simple de Tributación'. Es ideal para emprendedores pequeños y ofrece beneficios que pueden facilitar tu regreso a la formalidad sin costos excesivos iniciales.",
+      "action": "Entra a la página de la Cámara de Comercio de Bogotá y consulta cuánto cuesta la renovación de una matrícula mercantil para una microempresa hoy. Divide ese valor en 6 meses de ahorro.",
+      "resources_links": [
+        {
+          "title": "Trámites Cámara de Comercio",
+          "url": "https://www.ccb.org.co/tramites-y-consultas-registrales"
+        }
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Ventas Estratégicas y Nichos",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "Users",
+    "title": "Tu Nicho en el Congreso",
+    "frontText": "Venta directa a un público con poder adquisitivo.",
+    "backContent": {
+      "explanation": "Tienes acceso a mil personas en el Congreso. Es un público de estrato 3 en adelante que valora lo nacional. No necesitas buscar clientes afuera si te enfocas en servir bien a este grupo.",
+      "example": "Organiza una 'Degustación Express' de 15 minutos en un descanso. Deja que prueben el cacao o huelan el café. La mayoría comprará por impulso y por la comodidad de tener el producto ahí mismo.",
+      "tip": "Usa el sistema de referidos. 'Si me traes a un colega que compre, te doy un 10% de descuento en tu próxima bolsa'. Esto hará que tus mismos compañeros se conviertan en tus vendedores gratis.",
+      "action": "Identifica a las 3 personas más sociables de tu oficina. Regálales una muestra pequeña de tu producto estrella y pídeles que te ayuden a difundir que Mercavahstore está de regreso oficialmente.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 26,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Ventas Estratégicas y Nichos",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "Hotel",
+    "title": "Aliados Hoteleros",
+    "frontText": "El extranjero como tu cliente ideal.",
+    "backContent": {
+      "explanation": "El turista busca llevarse 'un pedacito de Colombia'. Los hoteles son el lugar perfecto para ofrecer kits de regalo (sanchetas) que ya estén empacados y listos para meter en la maleta.",
+      "example": "Propón al hotel un kit de 'Recuerdo de Colombia': Café, cacao y un dulce típico en una caja compacta. El hotel gana una comisión y tú accedes a un mercado que paga en dólares o euros.",
+      "tip": "Asegúrate de que los empaques cumplan con normas internacionales (etiquetado claro, fechas de vencimiento). Esto da confianza al extranjero para pasar el producto por aduanas sin problemas.",
+      "action": "Redacta una propuesta de una página para el dueño del hotel con el que hablaste. Incluye fotos de los productos y una tabla de precios sugeridos para los huéspedes. Entrégala esta semana.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 27,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Ventas Estratégicas y Nichos",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "Gift",
+    "title": "Anchetas y Regalos Corporativos",
+    "frontText": "Aumentando el ticket promedio de venta.",
+    "backContent": {
+      "explanation": "Vender un café te deja $10,000. Vender una sancheta de $150,000 te puede dejar $45,000. El esfuerzo de venta es casi el mismo, pero la rentabilidad para Mercavahstore es mucho mayor en este caso.",
+      "example": "Crea 3 niveles de sanchetas: Básica, Ejecutiva y Gran Colombiana. Esto permite que el cliente elija según su presupuesto y tú aseguras una venta de volumen en un solo paquete decorado.",
+      "tip": "Usa materiales naturales para decorar las sanchetas, como el fique o cintas de colores tierra. Esto refuerza el concepto de 'Mercado del Campo' y se ve mucho más artesanal y elegante hoy.",
+      "action": "Arma una sancheta de muestra con lo que tengas en casa. Tómale una foto profesional con buena luz natural. Úsala para empezar a ofrecer este servicio de regalos a tus conocidos hoy.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 28,
+    "module": "MÓDULO 7",
+    "stage": 4,
+    "moduleTitle": "Ventas Estratégicas y Nichos",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "TrendingUp",
+    "title": "Expansión a Conjuntos Residenciales",
+    "frontText": "Llegando a las familias de estratos altos.",
+    "backContent": {
+      "explanation": "Los conjuntos residenciales en el Norte o Chapinero son mercados cerrados ideales. Puedes ofrecer entregas los sábados por la mañana, cuando las familias están haciendo su mercado semanal.",
+      "example": "Pide permiso para poner un cartel pequeño en la recepción o envía un mensaje al grupo de WhatsApp del conjunto. Ofrece productos frescos del campo que no se consiguen en el súper de la esquina.",
+      "tip": "Crea un 'Club de Suscripción': entrega café cada 15 días automáticamente a la puerta de su casa. Esto te asegura ventas recurrentes y el cliente nunca se queda sin su producto favorito hoy.",
+      "action": "Escribe un mensaje de 3 párrafos para el grupo de vecinos de tu edificio o de un amigo en el Norte. Preséntate como Mercavahstore y ofrece tu catálogo de productos del campo para este sábado.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 29,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Presencia Digital y Catálogo",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "Smartphone",
+    "title": "El Renacer de tus Redes",
+    "frontText": "Retomando tus 3,300 seguidores con fuerza.",
+    "backContent": {
+      "explanation": "No borres nada. Tus seguidores antiguos son la base de tu credibilidad. Solo necesitas darles una señal de vida con un mensaje honesto sobre tu descanso y tu regreso con nueva energía hoy.",
+      "example": "Publica una foto tuya trabajando y di: 'Nos tomamos un descanso para buscar los mejores productos del campo, ¡y ya estamos de vuelta!'. La honestidad genera mucha cercanía y confianza.",
+      "tip": "No intentes publicar todos los días si no tienes tiempo. Es mejor 3 publicaciones de alta calidad a la semana que 10 mediocres. Tus hijas pueden ayudarte con las fotos y videos cortos.",
+      "action": "Publica hoy una 'Historia' en Instagram con una foto de un café colombiano. Pon una encuesta: '¿Cuál de nuestros productos extrañabas más?'. Mira quiénes responden para re-enganchar.",
+      "resources_links": [
+        {
+          "title": "Video: Cómo reactivar una cuenta de IG",
+          "url": "https://www.tiktok.com/@lookeotuperfil/video/7394893434697305350?lang=es"
+        }
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Presencia Digital y Catálogo",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "Smartphone",
+    "title": "Catálogo en WhatsApp Business",
+    "frontText": "Tu tienda abierta las 24 horas del día.",
+    "backContent": {
+      "explanation": "Instalar WhatsApp Business te permite tener un catálogo con fotos y precios. Así, cuando un cliente pregunte, solo envías el catálogo y ahorras tiempo de explicación en cada chat individual.",
+      "example": "Sube 5 productos principales con fotos claras, descripción breve y precio. El cliente puede 'añadir al carrito' y enviarte el pedido listo. Es como tener una página web pero mucho más simple.",
+      "tip": "Usa las 'Respuestas Rápidas' para preguntas frecuentes como: '¿Cuánto cuesta el envío?' o '¿Qué medios de pago aceptan?'. Esto te hará ver muy profesional y te ahorrará mucho tiempo hoy.",
+      "action": "Descarga WhatsApp Business y configura tu perfil de empresa con el logo de Mercavahstore. Sube tu primer producto al catálogo con una foto bonita y el precio que definimos anteriormente.",
+      "resources_links": [
+        {
+          "title": "Tutorial: Catálogo WhatsApp Business",
+          "url": "https://www.youtube.com/watch?v=uArdPxgdeok"
+        }
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Presencia Digital y Catálogo",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "Edit3",
+    "title": "Canva para tu Marca",
+    "frontText": "Diseño profesional sin ser diseñadora.",
+    "backContent": {
+      "explanation": "Canva es tu mejor amigo para hacer el logo, etiquetas y el catálogo en PDF. Tiene plantillas listas donde solo debes cambiar el texto y la foto para que todo se vea de alta gama siempre.",
+      "example": "Usa una plantilla de 'Lista de Precios' en Canva. Pon el logo de Mercavahstore arriba y las fotos de tus productos. Guárdalo como PDF y envíalo a tus clientes del Congreso por mensaje directo.",
+      "tip": "Mantén los mismos colores y letras en todos tus diseños. Esto crea una 'identidad visual' que hace que la gente reconozca a Mercavahstore apenas vea un color o una imagen en sus redes sociales.",
+      "action": "Crea una cuenta gratuita en Canva. Busca la plantilla 'Logo de Alimentos' y haz una versión sencilla de tu logo. Descárgalo y úsalo como foto de perfil en tus nuevas redes sociales.",
+      "resources_links": []
+    }
+  },
+  {
+    "id": 32,
+    "module": "MÓDULO 8",
+    "stage": 4,
+    "moduleTitle": "Presencia Digital y Catálogo",
+    "color": "bg-indigo-600",
+    "lightColor": "bg-indigo-50",
+    "textColor": "text-indigo-600",
+    "icon": "Calendar",
+    "title": "Tu Plan de 6 Meses",
+    "frontText": "De empleada a empresaria de tiempo completo.",
+    "backContent": {
+      "explanation": "Marcela, este es el final del plan pero el inicio de tu nueva vida. El objetivo es que en 6 meses las ventas de Mercavahstore igualen tu sueldo actual para que puedas dedicarte 100% a tu pasión.",
+      "example": "Mes 1-2: Estructura y Costos. Mes 3-4: Ventas en Congreso y Hoteles. Mes 5-6: Expansión digital y stock físico. Sigue este ritmo y verás los resultados en la universidad de tus hijas pronto.",
+      "tip": "No estás sola. Tienes a tus hijas y este plan. Celebra cada venta por pequeña que sea; cada café vendido es un paso más hacia la empresa rentable y estable que siempre has soñado tener hoy.",
+      "action": "Escribe la fecha de hoy más 6 meses en tu calendario. Pon una nota: 'Día oficial de dedicación total a Mercavahstore'. Esa es tu meta. ¡Tú puedes lograrlo, adelante con toda la energía!",
+      "resources_links": []
+    }
+  }
+]

@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EMPIIU | Dashboard Ejecutivo</title>
+    
+    <!-- Google Fonts: Inter para legibilidad (Data), Outfit para UI Premium (Headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Ligeros, elegantes y vectoriales) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#443784',
+                            blue: '#509bc3',
+                            green: '#90ba41',
+                            cream: '#fcf5e3',
+                            alert: '#ff5601'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(68, 55, 132, 0.08)',
+                        'floating': '0 10px 40px -10px rgba(68, 55, 132, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom UI Refinements */
+        body { background-color: #FFFFFF; -webkit-tap-highlight-color: transparent; }
+        
+        /* Ocultar scrollbars para look más limpio */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Micro-interacciones */
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 40px -10px rgba(68, 55, 132, 0.15); }
+        
+        /* Mobile Stories UI */
+        .story-progress-bar { transition: width 0.1s linear; }
+        .story-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #FFFFFF; z-index: 50; flex-direction: column;
+            animation: slideUp 0.3s ease-out forwards;
+        }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        
+        /* Strict Typography rules: Bold only for titles/labels */
+        p { font-weight: 400 !important; }
+        h1, h2, h3, h4, h5, h6, .label, .metric, strong { font-family: 'Outfit', sans-serif; font-weight: 600 !important; }
+        
+        /* Path Connection Line */
+        .path-line {
+            position: absolute; width: 8px; background: #f1f5f9; top: 40px; bottom: 40px;
+            left: 50%; transform: translateX(-50%); z-index: 0; border-radius: 99px;
+        }
+    </style>
+</head>
+<body class="text-slate-700 antialiased h-screen overflow-hidden flex flex-col md:flex-row">
+
+    <!-- DESKTOP SIDEBAR / MOBILE HEADER -->
+    <aside class="w-full md:w-64 bg-slate-50 md:bg-white border-b md:border-r border-slate-200 flex flex-col z-20 shrink-0 md:h-full relative shadow-sm md:shadow-none">
+        <div class="p-4 md:p-6 flex items-center justify-between md:justify-start">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-purple flex items-center justify-center text-white font-display font-bold text-xl shadow-sm">E</div>
+                <div>
+                    <h1 class="text-lg text-slate-900 leading-tight">Paneros</h1>
+                    <span class="text-xs text-slate-500 font-medium">SaaS Premium</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex flex-col gap-2 px-4 flex-1 mt-4">
+            <button onclick="switchTab('diagnostico')" id="nav-diagnostico" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-brand-purple bg-brand-purple/10 font-medium transition-colors">
+                <i class="ph ph-activity text-xl"></i> Diagnóstico
+            </button>
+            <button onclick="switchTab('plan')" id="nav-plan" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+                <i class="ph ph-flag-checkered text-xl"></i> Plan de Acción
+            </button>
+            <button onclick="switchTab('perfil')" id="nav-perfil" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+                <i class="ph ph-user text-xl"></i> Perfil
+            </button>
+        </nav>
+
+        <!-- Desktop User Widget -->
+        <div class="hidden md:block p-4 mt-auto border-t border-slate-100 bg-slate-50/50">
+            <div class="flex items-center gap-3">
+                <img src="https://ui-avatars.com/api/?name=Julián+Aristizabal&background=fcf5e3&color=443784" class="w-10 h-10 rounded-full shadow-sm" alt="Avatar">
+                <div>
+                    <div class="text-sm font-semibold text-slate-900">Julián A.</div>
+                    <div class="text-xs text-brand-blue font-bold flex items-center gap-1">
+                        <i class="ph-fill ph-fire"></i> 3 días streak
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 bg-white relative overflow-hidden flex flex-col h-[calc(100vh-73px)] md:h-full">
+        
+        <!-- Contenedor scrolleable general -->
+        <div class="flex-1 overflow-y-auto no-scrollbar scroll-smooth pb-24 md:pb-12 w-full" id="main-scroll">
+            
+            <!-- TAB: DIAGNÓSTICO -->
+            <section id="tab-diagnostico" class="block w-full max-w-7xl mx-auto p-4 md:p-8 md:pt-10 animate-fade-in">
+                
+                <header class="mb-8 md:mb-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-cream border border-brand-green/20 text-brand-purple rounded-full text-xs font-bold uppercase tracking-wide mb-4 shadow-sm">
+                        <i class="ph-fill ph-check-circle text-brand-green"></i> Diagnóstico Estratégico Completo
+                    </div>
+                    <h2 class="text-3xl md:text-5xl text-slate-900 mb-3 tracking-tight">Radiografía del Negocio</h2>
+                    <p class="text-slate-500 max-w-2xl text-sm md:text-lg">Análisis de madurez empresarial para Paneros basado en estructura, operación y potencial de escalabilidad.</p>
+                </header>
+
+                <!-- Grid Principal Multipanel -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 mb-8">
+                    
+                    <!-- Panel Izquierdo: Resumen y Score -->
+                    <div class="lg:col-span-1 flex flex-col gap-6">
+                        <!-- Health Score Card -->
+                        <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-soft relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-brand-blue/10 to-transparent rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Nivel de Madurez</h3>
+                            <div class="flex items-end gap-2 mb-2">
+                                <span class="text-6xl text-brand-purple font-display tracking-tighter">53<span class="text-3xl text-slate-300 font-light">%</span></span>
+                            </div>
+                            <div class="text-lg font-bold text-slate-800 mb-4">Etapa: Crecimiento</div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5 mb-4 overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-blue to-brand-purple h-2.5 rounded-full" style="width: 53%"></div>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Validación real del mercado comprobada, pero carece de estructura administrativa, financiera y operativa sólida.
+                            </p>
+                        </div>
+
+                        <!-- Info Base -->
+                        <div class="bg-slate-50/80 rounded-3xl p-6 border border-slate-100">
+                            <h3 class="text-sm font-bold text-slate-900 mb-4 uppercase tracking-wide">Datos del Proyecto</h3>
+                            <ul class="space-y-3">
+                                <li class="flex justify-between items-center text-sm"><span class="text-slate-500 font-medium">Sector</span><span class="font-bold text-slate-900 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-sm">Alimentos</span></li>
+                                <li class="flex justify-between items-center text-sm"><span class="text-slate-500 font-medium">Mercado</span><span class="font-bold text-slate-900 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-sm">Desde 2018</span></li>
+                                <li class="flex justify-between items-center text-sm"><span class="text-slate-500 font-medium">Ubicación</span><span class="font-bold text-slate-900 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-sm">Santa Elena</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Panel Central/Derecho: Radar y Áreas -->
+                    <div class="lg:col-span-2 flex flex-col gap-6">
+                        
+                        <!-- Insight Highlight -->
+                        <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-soft flex flex-col md:flex-row items-center gap-8">
+                            <div class="w-full md:w-1/2 flex justify-center" id="radar-container">
+                                <!-- SVG Radar Inyectado por JS -->
+                            </div>
+                            <div class="w-full md:w-1/2">
+                                <h3 class="text-2xl font-display text-slate-900 mb-3">Insight Principal</h3>
+                                <p class="text-slate-600 mb-5 leading-relaxed">
+                                    Julián, el éxito de tu producto es innegable. Para avanzar, necesitas dejar de ver la administración como un "mal necesario" y entenderla como la herramienta que liberará tu tiempo creativo.
+                                </p>
+                                <div class="flex items-start gap-3 text-sm px-4 py-3 bg-brand-alert/10 text-brand-alert rounded-2xl border border-brand-alert/20">
+                                    <i class="ph-fill ph-warning-circle text-xl shrink-0 mt-0.5"></i>
+                                    <span class="font-bold leading-tight">Riesgo actual: Colapso operativo por éxito comercial sin estructura.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grid de Áreas de Negocio (8 completas) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Card Area 1 -->
+                            <div class="bg-white border border-slate-100 p-5 rounded-2xl card-hover relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-brand-green"></div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-slate-900">Producto y Experiencia</h4>
+                                    <span class="px-2 py-1 bg-brand-green/10 text-brand-green text-xs font-bold rounded-lg border border-brand-green/20">9/10</span>
+                                </div>
+                                <p class="text-sm text-slate-600 line-clamp-2">Propuesta de valor clara. Procesos de larga fermentación y equilibrio nutricional excelentes.</p>
+                                <div class="mt-3 text-xs font-bold text-brand-green flex items-center gap-1 uppercase tracking-wide">Saludable <i class="ph-bold ph-check"></i></div>
+                            </div>
+
+                            <!-- Card Area 2 -->
+                            <div class="bg-white border border-slate-100 p-5 rounded-2xl card-hover relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-brand-alert"></div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-slate-900">Planeación y Gestión</h4>
+                                    <span class="px-2 py-1 bg-brand-alert/10 text-brand-alert text-xs font-bold rounded-lg border border-brand-alert/20">3/10</span>
+                                </div>
+                                <p class="text-sm text-slate-600 line-clamp-2">Falta de delegación y sistemas. Alto riesgo de burnout por microgestión del fundador.</p>
+                                <div class="mt-3 text-xs font-bold text-brand-alert flex items-center gap-1 uppercase tracking-wide">Crítico <i class="ph-bold ph-warning"></i></div>
+                            </div>
+
+                            <!-- Card Area 3 -->
+                            <div class="bg-white border border-slate-100 p-5 rounded-2xl card-hover relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-brand-blue"></div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-slate-900">Ventas y Tracción</h4>
+                                    <span class="px-2 py-1 bg-brand-blue/10 text-brand-blue text-xs font-bold rounded-lg border border-brand-blue/20">7/10</span>
+                                </div>
+                                <p class="text-sm text-slate-600 line-clamp-2">Múltiples líneas de ingreso (talleres, domicilios, físico). Clientes recurrentes activos.</p>
+                                <div class="mt-3 text-xs font-bold text-brand-blue flex items-center gap-1 uppercase tracking-wide">Estable <i class="ph-bold ph-trend-up"></i></div>
+                            </div>
+
+                            <!-- Card Area 4 -->
+                            <div class="bg-white border border-slate-100 p-5 rounded-2xl card-hover relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-brand-alert"></div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-slate-900">Finanzas</h4>
+                                    <span class="px-2 py-1 bg-brand-alert/10 text-brand-alert text-xs font-bold rounded-lg border border-brand-alert/20">4/10</span>
+                                </div>
+                                <p class="text-sm text-slate-600 line-clamp-2">Mezcla de cuentas personales. Falta claridad en rentabilidad real por cada línea.</p>
+                                <div class="mt-3 text-xs font-bold text-brand-alert flex items-center gap-1 uppercase tracking-wide">Alerta <i class="ph-bold ph-warning-circle"></i></div>
+                            </div>
+
+                            <!-- Card Area 5 (Agregada PDF) -->
+                            <div class="bg-white border border-slate-100 p-5 rounded-2xl card-hover relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-[#f59e0b]"></div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-slate-900">Equipo y Talento</h4>
+                                    <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-lg border border-amber-200">5/10</span>
+                                </div>
+                                <p class="text-sm text-slate-600 line-clamp-2">El equipo operativo existe, pero falta un manual de cultura claro y delegación estructurada.</p>
+                                <div class="mt-3 text-xs font-bold text-amber-600 flex items-center gap-1 uppercase tracking-wide">Observación <i class="ph-bold ph-eye"></i></div>
+                            </div>
+
+                            <!-- Card Area 6 (Agregada PDF) -->
+                            <div class="bg-white border border-slate-100 p-5 rounded-2xl card-hover relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-[#f59e0b]"></div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-slate-900">Operaciones Físicas</h4>
+                                    <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-lg border border-amber-200">5/10</span>
+                                </div>
+                                <p class="text-sm text-slate-600 line-clamp-2">Dependencia extrema del fundador para resolver problemas o solicitar insumos de stock.</p>
+                                <div class="mt-3 text-xs font-bold text-amber-600 flex items-center gap-1 uppercase tracking-wide">Observación <i class="ph-bold ph-eye"></i></div>
+                            </div>
+
+                            <!-- Card Area 7 (Agregada PDF) -->
+                            <div class="bg-white border border-slate-100 p-5 rounded-2xl card-hover relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-brand-green"></div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-slate-900">Innovación</h4>
+                                    <span class="px-2 py-1 bg-brand-green/10 text-brand-green text-xs font-bold rounded-lg border border-brand-green/20">8/10</span>
+                                </div>
+                                <p class="text-sm text-slate-600 line-clamp-2">Capacidad alta de crear nuevos productos. Eres creativo por naturaleza y el mercado lo nota.</p>
+                                <div class="mt-3 text-xs font-bold text-brand-green flex items-center gap-1 uppercase tracking-wide">Saludable <i class="ph-bold ph-check"></i></div>
+                            </div>
+
+                            <!-- Card Area 8 (Agregada PDF) -->
+                            <div class="bg-white border border-slate-100 p-5 rounded-2xl card-hover relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-brand-green"></div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-slate-900">Marca y Marketing</h4>
+                                    <span class="px-2 py-1 bg-brand-green/10 text-brand-green text-xs font-bold rounded-lg border border-brand-green/20">8/10</span>
+                                </div>
+                                <p class="text-sm text-slate-600 line-clamp-2">Identidad visual muy sólida y comunidad leal. Las redes sociales generan tracción constante.</p>
+                                <div class="mt-3 text-xs font-bold text-brand-green flex items-center gap-1 uppercase tracking-wide">Saludable <i class="ph-bold ph-check"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prioridad Estratégica 1 (PDF Integración Correcta) -->
+                <div class="bg-gradient-to-br from-brand-purple/5 to-transparent border border-brand-purple/20 rounded-3xl p-6 md:p-10 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 opacity-5 pointer-events-none transform translate-x-1/4 -translate-y-1/4"><i class="ph-fill ph-target text-9xl text-brand-purple"></i></div>
+                    
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-brand-purple text-white rounded-2xl flex items-center justify-center text-2xl shadow-floating"><i class="ph-bold ph-flag-banner"></i></div>
+                        <div>
+                            <span class="text-xs font-bold text-brand-purple uppercase tracking-widest block mb-1">Foco Principal</span>
+                            <h3 class="text-2xl md:text-3xl font-display text-slate-900 leading-none">Prioridad Estratégica 1</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-4">Gestión Empresarial y Cultura Organizacional</h4>
+                            <p class="text-slate-600 leading-relaxed text-lg mb-6">
+                                Escalar no depende de ser más creativo, depende de volverte más empresario. No se trata de que dejes lo que amas, sino de construir un sistema que te permita dedicarte a eso sin que el negocio colapse detrás. Si logras estructurar finanzas, equipo y operación, Paneros pasará de ser un buen emprendimiento a una marca sólida.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-white shadow-soft">
+                            <strong class="flex items-center gap-2 text-brand-purple text-sm uppercase tracking-wider mb-3"><i class="ph-bold ph-route"></i> Ruta de Acción</strong>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                Hemos preparado un recurso práctico articulado a este plan. Trabajarás paso a paso para estructurar la gestión empresarial que Paneros necesita en este instante.
+                            </p>
+                            <button onclick="switchTab('plan')" class="w-full bg-slate-900 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:bg-slate-800 transition-colors flex justify-between items-center group">
+                                Iniciar Plan de Ejecución
+                                <i class="ph-bold ph-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TAB: PLAN DE ACCIÓN -->
+            <section id="tab-plan" class="hidden w-full md:p-8 md:pt-10 relative">
+                
+                <!-- Desktop View (Scroll Natural) -->
+                <div class="hidden md:flex flex-col max-w-6xl mx-auto animate-fade-in pb-12">
+                    
+                    <header class="mb-10 flex justify-between items-end border-b border-slate-100 pb-6">
+                        <div>
+                            <h2 class="text-4xl font-display text-slate-900 mb-2 tracking-tight">Ruta de Ejecución</h2>
+                            <p class="text-slate-500 text-lg">Transformando el diagnóstico en estructura escalable.</p>
+                        </div>
+                        <div class="flex gap-4 text-sm">
+                            <div class="bg-white px-5 py-3 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-brand-green shadow-[0_0_8px_rgba(144,186,65,0.6)]"></span>
+                                <strong class="font-bold text-slate-700 tracking-wide" id="desktop-progress-text">0/32 Completadas</strong>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="flex items-start gap-10">
+                        <!-- Sidebar de Progreso (Sticky Timeline) -->
+                        <div class="w-1/3 bg-slate-50/50 rounded-3xl border border-slate-200/60 p-5 flex flex-col sticky top-4 max-h-[calc(100vh-8rem)] overflow-y-auto no-scrollbar shadow-inner">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-5 px-2">Timeline Activo</h3>
+                            <div class="flex flex-col space-y-3" id="desktop-timeline">
+                                <!-- Llenado por JS -->
+                            </div>
+                        </div>
+
+                        <!-- Card Activa Expandida (Sin limitación de altura para lectura cómoda) -->
+                        <div class="w-2/3 flex flex-col gap-6" id="desktop-active-card">
+                            <!-- Llenado por JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile View (Path estilo Duolingo) -->
+                <div class="md:hidden flex flex-col min-h-full items-center p-6 text-center animate-fade-in relative pb-32">
+                    <header class="mb-8 w-full">
+                        <h2 class="text-3xl font-display text-slate-900 mb-4 tracking-tight">Tu Plan de Acción</h2>
+                        
+                        <!-- KPI Mini Flotante -->
+                        <div class="flex items-center justify-center gap-6 text-sm bg-white py-3 px-8 rounded-full shadow-soft border border-slate-100 inline-flex">
+                            <div class="flex flex-col items-center">
+                                <span class="font-display font-bold text-brand-purple text-xl" id="mobile-progress-num">0%</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Avance</span>
+                            </div>
+                            <div class="w-px h-8 bg-slate-200"></div>
+                            <div class="flex flex-col items-center">
+                                <span class="font-display font-bold text-brand-alert text-xl">🔥 3</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Racha</span>
+                            </div>
+                        </div>
+                    </header>
+
+                    <p class="text-slate-500 mb-8 text-sm">Toca un módulo para continuar con tu ruta interactiva.</p>
+
+                    <!-- Contenedor del Camino de Nodos -->
+                    <div id="mobile-timeline-path" class="w-full flex flex-col items-center relative mt-4">
+                        <!-- Nodos inyectados por JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: PERFIL -->
+            <section id="tab-perfil" class="hidden w-full max-w-4xl mx-auto p-4 md:p-8 md:pt-10 animate-fade-in pb-20">
+                <header class="mb-8 md:mb-10">
+                    <h2 class="text-3xl md:text-4xl font-display text-slate-900 mb-2">Perfil de Empresa</h2>
+                    <p class="text-slate-500 text-sm md:text-base">Gestiona la información base para personalizar la plataforma.</p>
+                </header>
+
+                <div class="bg-white border border-slate-100 rounded-3xl p-6 md:p-10 shadow-soft">
+                    <form class="space-y-8" onsubmit="event.preventDefault(); alert('Datos guardados localmente. Backend listo para integración.');">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Nombre Emprendimiento</label>
+                                <input type="text" value="Paneros" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-brand-purple/20 focus:border-brand-purple transition-colors shadow-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Sector</label>
+                                <select class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-brand-purple/20 focus:border-brand-purple transition-colors shadow-sm">
+                                    <option>Alimentos y Bebidas</option>
+                                    <option>Servicios</option>
+                                    <option>Retail</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Descripción</label>
+                            <textarea rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-brand-purple/20 focus:border-brand-purple transition-colors resize-none shadow-sm">Panadería artesanal de larga fermentación enfocada en la nutrición y el bienestar.</textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Documentos Legales (RUT)</label>
+                            <div class="border-2 border-dashed border-slate-200 bg-slate-50 rounded-2xl p-8 flex flex-col items-center justify-center text-center hover:bg-slate-100 transition-colors cursor-pointer group">
+                                <i class="ph ph-upload-simple text-4xl text-brand-blue mb-3 transform group-hover:-translate-y-1 transition-transform"></i>
+                                <span class="text-sm font-bold text-slate-700">Haz clic para subir o arrastra el archivo</span>
+                                <span class="text-xs text-slate-400 mt-2 font-medium">PDF, JPG hasta 5MB</span>
+                            </div>
+                        </div>
+
+                        <!-- Redes Sociales Dinámicas -->
+                        <div class="pt-6 border-t border-slate-100">
+                            <div class="flex justify-between items-center mb-6">
+                                <label class="block text-sm font-bold text-slate-700">Ecosistema Digital</label>
+                                <button type="button" class="text-xs font-bold text-brand-purple bg-brand-purple/10 px-4 py-2 rounded-xl hover:bg-brand-purple/20 transition-colors flex items-center gap-1">
+                                    <i class="ph-bold ph-plus"></i> Agregar Red
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center text-pink-600 shadow-sm"><i class="ph-fill ph-instagram-logo text-2xl"></i></div>
+                                    <input type="text" value="@paneros.artesanal" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:border-brand-purple shadow-sm">
+                                    <button class="text-slate-400 hover:text-brand-alert p-2"><i class="ph-bold ph-trash text-lg"></i></button>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 shadow-sm"><i class="ph-fill ph-link text-2xl"></i></div>
+                                    <input type="text" placeholder="URL Sitio Web" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:border-brand-purple shadow-sm">
+                                    <button class="text-slate-400 hover:text-brand-alert p-2"><i class="ph-bold ph-trash text-lg"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 border-t border-slate-100 flex justify-end">
+                            <button type="submit" class="bg-brand-purple text-white px-8 py-4 rounded-2xl font-bold hover:bg-[#342a66] transition-colors shadow-floating flex items-center gap-2">
+                                Guardar Configuración <i class="ph-bold ph-check"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="md:hidden fixed bottom-0 w-full bg-white/90 backdrop-blur-md border-t border-slate-200 flex justify-around items-center pb-safe pt-2 px-2 z-40 shadow-[0_-10px_40px_-10px_rgba(0,0,0,0.05)]" style="padding-bottom: max(16px, env(safe-area-inset-bottom));">
+        <button onclick="switchTab('diagnostico')" id="mob-nav-diagnostico" class="mob-nav-btn flex flex-col items-center p-2 text-brand-purple w-1/3">
+            <i class="ph-fill ph-activity text-2xl mb-1 transition-transform"></i>
+            <span class="text-[10px] font-bold tracking-wide">Radar</span>
+        </button>
+        <button onclick="switchTab('plan')" id="mob-nav-plan" class="mob-nav-btn flex flex-col items-center p-2 text-slate-400 w-1/3">
+            <div class="bg-slate-100 w-14 h-14 rounded-full flex items-center justify-center -mt-8 border-4 border-white shadow-soft transition-colors" id="mob-nav-plan-icon-wrapper">
+                <i class="ph-fill ph-flag-checkered text-2xl"></i>
+            </div>
+            <span class="text-[10px] font-bold tracking-wide mt-1">Acción</span>
+        </button>
+        <button onclick="switchTab('perfil')" id="mob-nav-perfil" class="mob-nav-btn flex flex-col items-center p-2 text-slate-400 w-1/3">
+            <i class="ph-fill ph-user text-2xl mb-1 transition-transform"></i>
+            <span class="text-[10px] font-bold tracking-wide">Perfil</span>
+        </button>
+    </nav>
+
+    <!-- MOBILE STORY OVERLAY (INMERSIVO) -->
+    <!-- FIX: style="display: none;" añadido explícitamente para evitar que la clase flex lo muestre por defecto al abrir el HTML -->
+    <div id="story-layer" class="story-layer flex-col bg-slate-900 text-white" style="display: none;">
+        
+        <!-- Story Progress Header -->
+        <div class="pt-12 px-4 pb-4 flex flex-col z-20 bg-gradient-to-b from-black/60 to-transparent">
+            <div class="flex gap-1 mb-4" id="story-progress-container">
+                <!-- Barras generadas por JS -->
+            </div>
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm border border-white/30" id="story-module-icon">
+                        <i class="ph-bold ph-target text-lg"></i>
+                    </div>
+                    <span class="text-xs font-bold tracking-widest uppercase opacity-90 text-white shadow-sm" id="story-module-title">Módulo</span>
+                </div>
+                <button onclick="closeMobileStory()" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Touch Zones para navegación manual (Atrás / Siguiente) CON INDICADORES VISUALES -->
+        <div class="absolute inset-0 z-10 flex pt-24 pb-16 pointer-events-none">
+            <div class="w-1/3 h-full pointer-events-auto cursor-pointer flex items-center justify-start opacity-50 active:opacity-100 hover:opacity-100 transition-opacity" onclick="prevStorySlide()">
+                <div class="w-10 h-24 bg-white/10 backdrop-blur-md border-y border-r border-white/20 rounded-r-3xl flex items-center justify-center text-white shadow-lg">
+                    <i class="ph-bold ph-caret-left text-2xl -ml-1"></i>
+                </div>
+            </div>
+            <div class="w-2/3 h-full pointer-events-auto cursor-pointer flex items-center justify-end opacity-50 active:opacity-100 hover:opacity-100 transition-opacity" onclick="nextStorySlide()">
+                <div class="w-10 h-24 bg-white/10 backdrop-blur-md border-y border-l border-white/20 rounded-l-3xl flex items-center justify-center text-white shadow-lg">
+                    <i class="ph-bold ph-caret-right text-2xl -mr-1"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Content Area -->
+        <div class="flex-1 flex items-center justify-center p-6 relative z-10 pointer-events-none">
+            <div id="story-content-box" class="w-full pointer-events-auto transition-all duration-300 transform scale-95 opacity-0">
+                <!-- Contenido inyectado por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC (Arquitectura Frontend) -->
+    <script>
+        /**
+         * 1. DATA LAYER (JSON Integrado)
+         * Inicializamos con datos de prueba, pero intentaremos cargar el archivo Julian.json real
+         * para cumplir la regla "Toda la información del JSON debe mantenerse EXACTAMENTE".
+         */
+        
+        const baseCard = {
+            frontText: "Sistematiza este aspecto operativo para liberar tu tiempo.",
+            backContent: {
+                explanation: "Para escalar, tu negocio debe dejar de depender exclusivamente de tu memoria. Estructurar esto permite que el equipo actúe con autonomía.",
+                example: "En lugar de explicar el proceso cada vez, creas un checklist visual que cualquier empleado nuevo puede seguir sin equivocarse.",
+                tip: "La documentación no tiene que ser perfecta, solo tiene que ser clara y accesible en el momento en que se necesita.",
+                action: "Abre el documento de trabajo, analiza la variable actual y define el estándar mínimo viable para la próxima semana.",
+                resources_links: ["https://docs.google.com/spreadsheets/d/1UQeLGHa9RiEUzTkHHKQEcWegAdPedx3SVkjj2-Lwp6A/edit?usp=drive_link"]
+            }
+        };
+
+        // Variable global principal. Empezará con los placeholders, pero si el usuario tiene
+        // el archivo Julian.json en su carpeta, lo inyectará automáticamente.
+        let actionPlanData = [
+            {
+                id: 0, module: "INTRO", stage: 0, moduleTitle: "Bienvenida al Plan de Acción",
+                color: "bg-slate-900", lightColor: "bg-slate-100", textColor: "text-slate-900", icon: "ph-rocket-launch",
+                title: "Tu Ruta Hacia el Orden",
+                frontText: "Convierte el caos administrativo en tiempo libre para crear.",
+                backContent: {
+                    explanation: "Julián, este cambio de mentalidad hacia la gestión es lo que te permitirá, a mediano plazo, contratar a ese experto que mencionamos y delegarle un sistema que ya funciona, no un enorme caos.",
+                    example: "Pasaremos de tener todos los procesos operativos en tu cabeza a un tablero visual. Así, si tu equipo necesita pedir insumos o resolver un gran problema, sabrán exactamente cómo hacerlo solos.",
+                    tip: "La gestión empresarial no es aburrida, es la herramienta principal que protegerá tu energía y garantizará que la calma de la marca se viva también adentro del negocio.",
+                    action: "Dedica 30 minutos al día a estas tarjetas. Al final, tendrás un Sistema Operativo de Gestión básico.",
+                    resources_links: ["https://docs.google.com/spreadsheets/d/1UQeLGHa9RiEUzTkHHKQEcWegAdPedx3SVkjj2-Lwp6A/edit?usp=drive_link"]
+                },
+                dynamicQuestion: "¿Cuál es el proceso operativo que hoy te quita más tiempo y energía creativa en Paneros?"
+            },
+            {
+                id: 1, module: "MÓDULO 1", stage: 1, moduleTitle: "Diagnóstico de Carga",
+                color: "bg-[#509bc3]", lightColor: "bg-[#509bc3]/10", textColor: "text-[#509bc3]", icon: "ph-magnifying-glass",
+                title: "Mapa de Fugas de Tiempo",
+                frontText: "Identifica en qué tareas de bajo valor se esconde tu energía.",
+                backContent: {
+                    explanation: "El primer paso para delegar es saber qué estás haciendo. Anotar cada pequeña tarea revela que el 60% de tu tiempo se va en cosas que no aportan al crecimiento estratégico de la panadería.",
+                    example: "Responder mensajes de IG preguntando '¿a qué hora abren?' en vez de tener respuestas automáticas o un perfil optimizado.",
+                    tip: "No juzgues las tareas mientras las anotas. El objetivo de hoy es radiografiar el caos, no solucionarlo aún.",
+                    action: "Usa el Excel adjunto. Enlista 10 tareas operativas que hiciste hoy que no requerían tus habilidades de Chef/Publicista.",
+                    resources_links: ["https://docs.google.com/spreadsheets/d/1UQeLGHa9RiEUzTkHHKQEcWegAdPedx3SVkjj2-Lwp6A/edit?usp=drive_link"]
+                },
+                dynamicQuestion: "De las tareas que enlistaste, ¿cuál es la primera que podrías estandarizar y delegar a un asistente mañana mismo?"
+            }
+        ];
+
+        // Generamos las tarjetas placeholder 2 a 30 por si no hay conexión al JSON local
+        const modules = [
+            {m: "MÓDULO 2", c: "bg-[#443784]", i: "ph-wallet"}, 
+            {m: "MÓDULO 3", c: "bg-[#90ba41]", i: "ph-users"},   
+            {m: "MÓDULO 4", c: "bg-[#ff5601]", i: "ph-factory"}, 
+            {m: "MÓDULO 5", c: "bg-teal-600", i: "ph-chart-line-up"}, 
+            {m: "MÓDULO 6", c: "bg-indigo-600", i: "ph-storefront"}, 
+            {m: "MÓDULO 7", c: "bg-rose-600", i: "ph-heartbeat"} 
+        ];
+
+        for(let i=2; i<=30; i++) {
+            let modIdx = Math.floor((i-2)/5);
+            let mod = modules[modIdx] || modules[modules.length-1];
+            actionPlanData.push({
+                id: i,
+                module: mod.m,
+                stage: 2,
+                moduleTitle: `Estructuración Fase ${i}`,
+                color: mod.c,
+                lightColor: `${mod.c}/10`.replace('bg-', ''), 
+                textColor: mod.c.replace('bg-', 'text-'),
+                icon: mod.i,
+                title: `Sistema Operativo: Tarea ${i}`,
+                frontText: baseCard.frontText,
+                backContent: {...baseCard.backContent},
+                dynamicQuestion: `Reflexiona sobre el estándar ${i}: ¿Qué política clara puedes crear para evitar que este problema llegue a ti?`
+            });
+        }
+
+        // Add Final Card Dummy
+        actionPlanData.push({
+            id: 31, module: "MÓDULO 8", stage: 4, moduleTitle: "El Gran Hito Final",
+            color: "bg-red-600", lightColor: "bg-red-50", textColor: "text-red-600", icon: "ph-trophy",
+            title: "Celebrar la Calma",
+            frontText: "Disfruta al máximo el fruto de estructurar tu creatividad.",
+            backContent: {
+                explanation: "Lograste firmemente lo más difícil: estructurar la creatividad. Diseñar una cultura sólida y un sistema de gestión permitió que la esencia de gran equilibrio de Paneros se viva puertas adentro.",
+                example: "Ahora tus amados procesos de comida lenta están respaldados por una administración tranquila y muy predecible.",
+                tip: "La tremenda disciplina organizativa es el mayor acto de amor propio para un gran emprendedor.",
+                action: "Tómate un tiempo profundo hoy para reconocer el inmenso esfuerzo. Escribe tu manifiesto de nueva gestión en el documento.",
+                resources_links: ["https://docs.google.com/spreadsheets/d/1UQeLGHa9RiEUzTkHHKQEcWegAdPedx3SVkjj2-Lwp6A/edit?usp=drive_link"]
+            },
+            dynamicQuestion: "¿Cómo se siente tu negocio hoy comparado con el Día 1, y cuál es tu próximo gran hito como verdadero empresario?"
+        });
+
+        // =========================================================
+        // FUNCIÓN AUTO-LOADER DEL ARCHIVO JSON REAL (Julian.json)
+        // =========================================================
+        async function loadRealActionPlanData() {
+            try {
+                const response = await fetch('./Julian.json');
+                if (response.ok) {
+                    const realData = await response.json();
+                    if (realData && realData.length > 0) {
+                        actionPlanData = realData;
+                        
+                        // Si ya estábamos en la tab de plan de acción, forzar un re-render con los datos reales
+                        if (STATE.currentTab === 'plan') {
+                            renderDesktopPlan();
+                            renderMobilePlan();
+                            updateProgressMetrics();
+                        }
+                    }
+                }
+            } catch (error) {
+                console.info("Info: Se están usando los datos de prueba porque el archivo 'Julian.json' no se encontró o se abrió sin servidor local (CORS).");
+            }
+        }
+
+        // -----------------------------------------------------
+        // 2. STATE MANAGEMENT & SUPABASE PREP
+        // -----------------------------------------------------
+        const STATE = {
+            currentTab: 'diagnostico',
+            progress: {
+                currentCardId: 0,
+                completed: [] // Array de IDs completados
+            },
+            // TODO: SUPABASE - Estructura lista para sync
+            userContext: {
+                user_id: 'usr_paneros_998', 
+                session_token: null
+            }
+        };
+
+        // -----------------------------------------------------
+        // 3. UI RENDER FUNCTIONS
+        // -----------------------------------------------------
+
+        function switchTab(tabId) {
+            STATE.currentTab = tabId;
+            
+            // Hide all
+            ['diagnostico', 'plan', 'perfil'].forEach(id => {
+                document.getElementById(`tab-${id}`).classList.add('hidden');
+                document.getElementById(`tab-${id}`).classList.remove('block');
+            });
+            
+            // Show target
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('block');
+            
+            // Update Desktop Nav UI
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors";
+                btn.querySelector('i').classList.replace('ph-fill', 'ph');
+            });
+            
+            const activeDesktopBtn = document.getElementById(`nav-${tabId}`);
+            if(activeDesktopBtn) {
+                activeDesktopBtn.className = "nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-brand-purple bg-brand-purple/10 font-bold transition-colors";
+                activeDesktopBtn.querySelector('i').classList.replace('ph', 'ph-fill');
+            }
+
+            // Update Mobile Nav UI
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.replace('text-brand-purple', 'text-slate-400');
+                btn.querySelector('i').classList.replace('ph-fill', 'ph');
+                if(btn.id === 'mob-nav-plan') {
+                    document.getElementById('mob-nav-plan-icon-wrapper').classList.replace('bg-brand-purple', 'bg-slate-100');
+                    document.getElementById('mob-nav-plan-icon-wrapper').classList.replace('text-white', 'text-slate-400');
+                }
+            });
+
+            const activeMobileBtn = document.getElementById(`mob-nav-${tabId}`);
+            if(activeMobileBtn) {
+                activeMobileBtn.classList.replace('text-slate-400', 'text-brand-purple');
+                activeMobileBtn.querySelector('i').classList.replace('ph', 'ph-fill');
+                if(tabId === 'plan') {
+                    document.getElementById('mob-nav-plan-icon-wrapper').classList.replace('bg-slate-100', 'bg-brand-purple');
+                    document.getElementById('mob-nav-plan-icon-wrapper').classList.replace('text-slate-400', 'text-white');
+                }
+            }
+
+            // Scroll to top
+            document.getElementById('main-scroll').scrollTop = 0;
+
+            if(tabId === 'plan') {
+                renderDesktopPlan();
+                renderMobilePlan();
+                updateProgressMetrics();
+            }
+        }
+
+        // SVG Radar Chart Logic (Vanilla JS)
+        function renderRadar() {
+            const container = document.getElementById('radar-container');
+            const data = [
+                {label: 'Valor', val: 9}, {label: 'Segmt.', val: 7},
+                {label: 'Canales', val: 6}, {label: 'Rela.', val: 8},
+                {label: 'Ingresos', val: 5}, {label: 'Recursos', val: 4},
+                {label: 'Actv.', val: 3}, {label: 'Socios', val: 4},
+                {label: 'Costos', val: 3}
+            ];
+            
+            const size = 300, center = 150, radius = 100, num = data.length;
+            let svg = `<svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[260px] overflow-visible mx-auto font-sans">`;
+            
+            // Webs
+            for (let l = 1; l <= 5; l++) {
+                let pts = '';
+                let r = (radius/5)*l;
+                for (let i = 0; i < num; i++) {
+                    let a = (Math.PI*2*i)/num - Math.PI/2;
+                    pts += `${center + r*Math.cos(a)},${center + r*Math.sin(a)} `;
+                }
+                svg += `<polygon points="${pts}" fill="none" stroke="#f1f5f9" stroke-width="2" />`;
+            }
+
+            // Axes & Labels
+            data.forEach((d, i) => {
+                let a = (Math.PI*2*i)/num - Math.PI/2;
+                let x = center + radius*Math.cos(a), y = center + radius*Math.sin(a);
+                svg += `<line x1="${center}" y1="${center}" x2="${x}" y2="${y}" stroke="#f1f5f9" stroke-width="2" />`;
+                
+                let lx = center + (radius + 20)*Math.cos(a), ly = center + (radius + 15)*Math.sin(a);
+                let anchor = "middle";
+                if(lx > center + 10) anchor = "start";
+                if(lx < center - 10) anchor = "end";
+                
+                svg += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" class="text-[11px] fill-slate-400 font-bold tracking-wider uppercase">${d.label}</text>`;
+            });
+
+            // Data Polygon
+            let dPts = '';
+            data.forEach((d, i) => {
+                let a = (Math.PI*2*i)/num - Math.PI/2;
+                let r = radius*(d.val/10);
+                let x = center + r*Math.cos(a), y = center + r*Math.sin(a);
+                dPts += `${x},${y} `;
+                svg += `<circle cx="${x}" cy="${y}" r="4.5" fill="#509bc3" stroke="#fff" stroke-width="1.5" class="z-10 shadow-sm" />`;
+            });
+            svg += `<polygon points="${dPts}" fill="#509bc3" fill-opacity="0.15" stroke="#509bc3" stroke-width="2.5" style="transform-origin: center; animation: radarGrow 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;"/>`;
+            
+            svg += `</svg>`;
+            svg += `<style>@keyframes radarGrow { from { transform: scale(0); opacity:0;} to { transform: scale(1); opacity:1;} }</style>`;
+            
+            container.innerHTML = svg;
+        }
+
+        // Render PLAN DE ACCIÓN (Desktop View)
+        function renderDesktopPlan() {
+            const tlContainer = document.getElementById('desktop-timeline');
+            let tlHTML = '';
+            
+            for(let i=0; i <= STATE.progress.currentCardId; i++) {
+                const card = actionPlanData[i];
+                if(!card) continue; // Safety check
+                
+                const isCompleted = STATE.progress.completed.includes(card.id);
+                const isActive = card.id === STATE.progress.currentCardId;
+
+                tlHTML += `
+                <div class="p-4 rounded-2xl border cursor-pointer transition-all ${isActive ? 'border-brand-purple bg-white shadow-soft ring-1 ring-brand-purple/20' : 'border-slate-200 bg-white/50 hover:bg-white'}" onclick="showCardInDesktop(${card.id})">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm ${isCompleted ? 'bg-brand-green text-white' : (isActive ? card.color + ' text-white' : 'bg-slate-100 text-slate-400')}">
+                            <i class="${isCompleted ? 'ph-bold ph-check text-xl' : 'ph-bold text-xl ' + (card.icon || 'ph-star')}"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] font-bold tracking-wider ${card.textColor || 'text-slate-500'} uppercase truncate mb-0.5">${card.module}</div>
+                            <div class="text-sm font-bold text-slate-800 truncate">${card.title}</div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }
+            tlContainer.innerHTML = tlHTML;
+            showCardInDesktop(STATE.progress.currentCardId);
+        }
+
+        function showCardInDesktop(cardId) {
+            const card = actionPlanData.find(c => c.id === cardId);
+            if(!card) return;
+            
+            const container = document.getElementById('desktop-active-card');
+            const isCompleted = STATE.progress.completed.includes(card.id);
+
+            let contentHTML = `
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-floating overflow-hidden">
+                    
+                    <div class="${card.color || 'bg-brand-purple'} text-white p-8 md:p-10 flex items-start gap-5">
+                        <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shrink-0 backdrop-blur-sm shadow-inner border border-white/20">
+                            <i class="ph-fill ${card.icon || 'ph-star'}"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-widest text-white/80 mb-2">${card.moduleTitle}</div>
+                            <h2 class="text-3xl font-display leading-tight mb-3">${card.title}</h2>
+                            <p class="text-white/90 text-lg font-medium opacity-90 leading-relaxed">${card.frontText}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8 md:p-10 bg-slate-50 border-b border-slate-100">
+                        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-2 text-brand-blue mb-3"><i class="ph-fill ph-info text-2xl"></i><strong class="text-xs uppercase tracking-widest">Explicación Estratégica</strong></div>
+                                <p class="text-base text-slate-600 leading-relaxed">${card.backContent?.explanation || ''}</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-2 text-brand-purple mb-3"><i class="ph-fill ph-lightbulb text-2xl"></i><strong class="text-xs uppercase tracking-widest">Ejemplo Práctico</strong></div>
+                                <p class="text-base text-slate-600 leading-relaxed">${card.backContent?.example || ''}</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-brand-cream/60 p-6 rounded-2xl border border-brand-green/30 mb-8 flex gap-4 items-start shadow-sm">
+                             <i class="ph-fill ph-star text-brand-green text-3xl shrink-0 mt-1"></i>
+                             <div>
+                                 <strong class="text-xs uppercase tracking-widest text-brand-green block mb-2">Tip de Consultor</strong>
+                                 <p class="text-base text-slate-700 leading-relaxed">${card.backContent?.tip || ''}</p>
+                             </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-alert"></div>
+                            <strong class="text-sm uppercase tracking-widest text-slate-900 block mb-3 flex items-center gap-2"><i class="ph-fill ph-target text-brand-alert text-xl"></i> Misión Ejecutable</strong>
+                            <p class="text-base text-slate-600 mb-6 leading-relaxed">${card.backContent?.action || ''}</p>
+                            <a href="${card.backContent?.resources_links?.[0] || '#'}" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white text-sm font-bold rounded-xl hover:bg-slate-800 transition-transform active:scale-95 shadow-md">
+                                Abrir Documento de Trabajo <i class="ph-bold ph-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-8 md:p-10 bg-white">
+                        ${isCompleted ? `
+                            <div class="bg-brand-green/10 text-brand-green p-6 rounded-2xl flex items-center gap-4 border border-brand-green/20">
+                                <i class="ph-fill ph-check-circle text-4xl"></i>
+                                <div>
+                                    <strong class="block text-lg mb-1">Misión Completada Exitosamente</strong>
+                                    <span class="text-sm font-medium opacity-90">Respuesta registrada y KPI actualizado. Avanza al siguiente módulo en el timeline.</span>
+                                </div>
+                            </div>
+                        ` : `
+                            <form onsubmit="submitTask(event, ${card.id})" class="relative">
+                                <label class="block text-base font-bold text-slate-900 mb-4">${card.dynamicQuestion}</label>
+                                <textarea id="task-answer-${card.id}" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-5 text-base font-medium focus:ring-2 focus:ring-brand-purple/20 focus:border-brand-purple transition-all resize-none mb-3 shadow-inner" placeholder="Escribe tu análisis reflexivo aquí... (mínimo 180 caracteres)" onkeyup="updateCharCount(this, ${card.id})"></textarea>
+                                <div class="flex justify-between items-center">
+                                    <span id="char-count-${card.id}" class="text-xs font-bold text-slate-400 tracking-wider">0 / 350</span>
+                                    <button type="submit" id="btn-submit-${card.id}" disabled class="bg-brand-purple text-white px-8 py-3.5 rounded-xl font-bold text-base hover:bg-[#342a66] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md flex items-center gap-2">
+                                        Completar Fase <i class="ph-bold ph-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        `}
+                    </div>
+
+                </div>
+            `;
+            container.innerHTML = contentHTML;
+        }
+
+        // Render MOBILE PLAN (Camino estilo Duolingo)
+        function renderMobilePlan() {
+            const container = document.getElementById('mobile-timeline-path');
+            if(!container) return;
+            let html = '';
+            
+            html += `<div class="path-line"></div>`;
+            
+            for(let i=0; i <= STATE.progress.currentCardId; i++) {
+                const card = actionPlanData[i];
+                if(!card) continue;
+
+                const isCompleted = STATE.progress.completed.includes(card.id);
+                const isActive = card.id === STATE.progress.currentCardId;
+                
+                let btnClass = isCompleted ? "bg-brand-green text-white shadow-[0_0_15px_rgba(144,186,65,0.4)] border-white" : 
+                               isActive ? `${card.color || 'bg-brand-purple'} text-white shadow-floating ring-4 ring-brand-purple/20 scale-110 border-white` : 
+                               "bg-slate-200 text-slate-400 border-white";
+                               
+                let iconClass = isCompleted ? "ph-check" : (card.icon || "ph-star");
+
+                let offset = i % 2 === 0 ? '-translate-x-4' : 'translate-x-4';
+                if(i===0) offset = '';
+
+                html += `
+                <div class="flex flex-col items-center mb-10 relative z-10 transform ${offset}">
+                    <button onclick="openMobileStory(${card.id})" class="w-20 h-20 rounded-full ${btnClass} flex items-center justify-center text-3xl shadow-lg transition-transform active:scale-95 border-[5px]">
+                        <i class="ph-bold ${iconClass}"></i>
+                    </button>
+                    <div class="mt-3 bg-white px-4 py-1.5 rounded-full shadow-sm border border-slate-100">
+                        <div class="text-[11px] font-bold text-slate-700 uppercase tracking-widest">${card.module}</div>
+                    </div>
+                </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        // -----------------------------------------------------
+        // 4. MOBILE STORY MODE LOGIC
+        // -----------------------------------------------------
+        let storyInterval;
+        const STORY_DURATION = 20000;
+        let currentStorySlide = 0; 
+        const SLIDE_COUNT = 5;
+        let isStoryPaused = false;
+        let activeStoryCardId = 0;
+
+        function openMobileStory(cardId) {
+            activeStoryCardId = cardId;
+            const card = actionPlanData[cardId];
+            if(!card) return;
+
+            const layer = document.getElementById('story-layer');
+            
+            // Fix del bug: Usamos flex para que sea visible de manera forzada sin depender del CSS inicial
+            layer.style.display = 'flex';
+            
+            layer.className = `story-layer flex-col ${card.color || 'bg-brand-purple'} text-white transition-colors duration-500`;
+            document.getElementById('story-module-title').innerText = card.moduleTitle;
+            document.getElementById('story-module-icon').innerHTML = `<i class="ph-bold ${card.icon || 'ph-star'} text-lg"></i>`;
+            
+            buildStoryProgressBars();
+            currentStorySlide = 0;
+            renderStoryContent(card, currentStorySlide);
+            startStoryTimer();
+        }
+
+        function closeMobileStory() {
+            const layer = document.getElementById('story-layer');
+            layer.style.animation = 'slideDown 0.3s ease-in forwards';
+            setTimeout(() => {
+                layer.style.display = 'none'; // Ocultado estricto
+                layer.style.animation = 'slideUp 0.3s ease-out forwards';
+            }, 300);
+            clearInterval(storyInterval);
+        }
+
+        function buildStoryProgressBars() {
+            const container = document.getElementById('story-progress-container');
+            let html = '';
+            for(let i=0; i<SLIDE_COUNT; i++) {
+                html += `
+                <div class="h-1.5 bg-white/20 rounded-full flex-1 overflow-hidden backdrop-blur-sm">
+                    <div id="story-prog-${i}" class="h-full bg-white story-progress-bar shadow-sm" style="width: 0%"></div>
+                </div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function startStoryTimer() {
+            clearInterval(storyInterval);
+            isStoryPaused = false;
+            
+            if(currentStorySlide === 4) {
+                document.getElementById(`story-prog-${currentStorySlide}`).style.width = '100%';
+                return;
+            }
+
+            const updateRate = 50;
+            const step = (100 / (STORY_DURATION / updateRate));
+            let currentWidth = 0;
+            const bar = document.getElementById(`story-prog-${currentStorySlide}`);
+            
+            storyInterval = setInterval(() => {
+                if(!isStoryPaused) {
+                    currentWidth += step;
+                    if(currentWidth >= 100) {
+                        currentWidth = 100;
+                        clearInterval(storyInterval);
+                        nextStorySlide();
+                    }
+                    bar.style.width = `${currentWidth}%`;
+                }
+            }, updateRate);
+        }
+
+        function pauseStory() { isStoryPaused = true; }
+        function resumeStory() { if(currentStorySlide !== 4) isStoryPaused = false; }
+
+        function nextStorySlide() {
+            const card = actionPlanData[activeStoryCardId];
+            if(currentStorySlide < SLIDE_COUNT - 1) {
+                document.getElementById(`story-prog-${currentStorySlide}`).style.width = '100%';
+                currentStorySlide++;
+                renderStoryContent(card, currentStorySlide);
+                startStoryTimer();
+            } else {
+                if(STATE.progress.completed.includes(card.id)) {
+                    if(activeStoryCardId < STATE.progress.currentCardId) {
+                        openMobileStory(activeStoryCardId + 1);
+                    } else {
+                        closeMobileStory(); 
+                    }
+                } else {
+                    const textarea = document.getElementById(`mob-task-answer-${card.id}`);
+                    if(textarea) {
+                        textarea.classList.add('ring-4', 'ring-brand-alert/50');
+                        setTimeout(() => textarea.classList.remove('ring-4', 'ring-brand-alert/50'), 400);
+                    }
+                }
+            }
+        }
+
+        function prevStorySlide() {
+            const card = actionPlanData[activeStoryCardId];
+            if(currentStorySlide > 0) {
+                document.getElementById(`story-prog-${currentStorySlide}`).style.width = '0%';
+                currentStorySlide--;
+                document.getElementById(`story-prog-${currentStorySlide}`).style.width = '0%';
+                renderStoryContent(card, currentStorySlide);
+                startStoryTimer();
+            } else {
+                if(activeStoryCardId > 0) {
+                    openMobileStory(activeStoryCardId - 1);
+                }
+            }
+        }
+
+        function renderStoryContent(card, slideIndex) {
+            const box = document.getElementById('story-content-box');
+            box.style.opacity = '0';
+            box.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                let content = '';
+                
+                switch(slideIndex) {
+                    case 0: // Explicación
+                        content = `
+                            <div class="text-center px-4">
+                                <div class="w-20 h-20 mx-auto bg-white/20 rounded-3xl flex items-center justify-center text-4xl mb-8 backdrop-blur-md shadow-inner border border-white/20">
+                                    <i class="ph-fill ph-info"></i>
+                                </div>
+                                <h2 class="text-4xl font-display font-bold mb-6 leading-tight tracking-tight">${card.title}</h2>
+                                <p class="text-xl opacity-90 leading-relaxed font-medium">${card.backContent?.explanation || ''}</p>
+                            </div>
+                        `; break;
+                    case 1: // Ejemplo
+                        content = `
+                            <div class="bg-black/20 backdrop-blur-xl p-8 md:p-10 rounded-3xl border border-white/10 shadow-2xl">
+                                <strong class="text-xs uppercase tracking-widest opacity-80 mb-4 block flex items-center gap-2"><i class="ph-fill ph-lightbulb text-brand-green text-xl"></i> Ejemplo Práctico</strong>
+                                <p class="text-3xl font-display leading-tight">${card.backContent?.example || ''}</p>
+                            </div>
+                        `; break;
+                    case 2: // Tip
+                        content = `
+                            <div class="text-center px-4">
+                                <i class="ph-fill ph-star text-7xl text-brand-green mb-8 drop-shadow-[0_0_20px_rgba(144,186,65,0.4)]"></i>
+                                <strong class="text-sm uppercase tracking-widest text-brand-green mb-4 block font-bold">Tip de Consultor</strong>
+                                <p class="text-3xl font-display leading-tight">${card.backContent?.tip || ''}</p>
+                            </div>
+                        `; break;
+                    case 3: // Misión
+                        content = `
+                            <div class="bg-white text-slate-900 p-8 rounded-3xl text-center shadow-2xl relative overflow-hidden w-full">
+                                <div class="absolute top-0 left-0 w-full h-2.5 bg-brand-alert"></div>
+                                <div class="w-16 h-16 mx-auto bg-brand-alert/10 text-brand-alert rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-inner">
+                                    <i class="ph-fill ph-target"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4 font-display">Misión Ejecutable</h3>
+                                <p class="text-slate-600 mb-8 text-lg leading-relaxed font-medium">${card.backContent?.action || ''}</p>
+                                <a href="${card.backContent?.resources_links?.[0] || '#'}" target="_blank" class="block w-full bg-slate-900 text-white py-4.5 rounded-2xl font-bold text-lg hover:bg-slate-800 active:scale-95 transition-transform shadow-lg" onclick="pauseStory()">
+                                    Abrir Documento de Trabajo
+                                </a>
+                                <p class="text-[10px] text-slate-400 mt-5 uppercase font-bold tracking-widest">Pausa aquí para ir al documento</p>
+                            </div>
+                        `; break;
+                    case 4: // Respuesta o Estado completado
+                        if(STATE.progress.completed.includes(card.id)) {
+                            content = `
+                                <div class="bg-white text-slate-900 p-8 rounded-3xl shadow-2xl w-full text-center" onclick="event.stopPropagation()">
+                                    <div class="text-brand-green flex justify-center mb-6"><i class="ph-fill ph-check-circle text-6xl drop-shadow-sm"></i></div>
+                                    <h3 class="font-display font-bold text-2xl mb-3">Módulo Completado</h3>
+                                    <p class="text-slate-500 mb-8 font-medium">Tu respuesta ha sido registrada. Has avanzado correctamente en la ruta de ejecución.</p>
+                                    <button onclick="nextStorySlide()" class="w-full bg-brand-purple text-white py-4.5 rounded-2xl font-bold text-lg transition-transform active:scale-95 shadow-md">
+                                        ${activeStoryCardId < STATE.progress.currentCardId ? 'Ir al Siguiente Módulo' : 'Cerrar Historias'}
+                                    </button>
+                                </div>
+                            `;
+                        } else {
+                            content = `
+                                <div class="bg-white text-slate-900 p-6 md:p-8 rounded-3xl shadow-2xl w-full" onclick="event.stopPropagation()">
+                                    <h3 class="font-display font-bold text-xl mb-3">Validación Final</h3>
+                                    <p class="text-sm text-slate-600 mb-5 font-medium leading-relaxed">${card.dynamicQuestion}</p>
+                                    
+                                    <form onsubmit="submitTask(event, ${card.id}, true)">
+                                        <textarea id="mob-task-answer-${card.id}" rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm font-medium focus:ring-2 focus:ring-brand-purple/20 focus:border-brand-purple transition-all resize-none mb-3 shadow-inner" placeholder="Escribe tu reflexión detallada... (mín. 180 chars)" onkeyup="updateCharCount(this, ${card.id}, true)" onfocus="pauseStory()"></textarea>
+                                        
+                                        <div class="flex justify-between items-center mb-5">
+                                            <span id="mob-char-count-${card.id}" class="text-xs font-bold text-slate-400 tracking-wider">0 / 350</span>
+                                            <span class="text-[10px] text-brand-alert font-bold uppercase tracking-widest hidden bg-brand-alert/10 px-2 py-1 rounded" id="mob-warn-${card.id}">Faltan caracteres</span>
+                                        </div>
+
+                                        <button type="submit" id="mob-btn-submit-${card.id}" disabled class="w-full bg-brand-purple text-white py-4 rounded-2xl font-bold text-lg disabled:opacity-50 disabled:bg-slate-300 transition-colors shadow-md">
+                                            Completar Módulo <i class="ph-bold ph-check ml-1"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            `;
+                        }
+                        break;
+                }
+                
+                box.innerHTML = content;
+                box.style.opacity = '1';
+                box.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // -----------------------------------------------------
+        // 5. VALIDATION & PROGRESS LOGIC
+        // -----------------------------------------------------
+        function updateCharCount(textarea, cardId, isMobile = false) {
+            const count = textarea.value.length;
+            const prefix = isMobile ? 'mob-' : '';
+            const countDisplay = document.getElementById(`${prefix}char-count-${cardId}`);
+            const btn = document.getElementById(`${prefix}btn-submit-${cardId}`);
+            
+            countDisplay.innerText = `${count} / 350`;
+            
+            if(count < 180) {
+                countDisplay.className = "text-xs font-bold text-brand-alert tracking-wider";
+                btn.disabled = true;
+                if(isMobile) document.getElementById(`mob-warn-${cardId}`).classList.remove('hidden');
+            } else if (count > 350) {
+                countDisplay.className = "text-xs font-bold text-brand-alert tracking-wider";
+                textarea.value = textarea.value.substring(0, 350);
+                btn.disabled = true;
+            } else {
+                countDisplay.className = "text-xs font-bold text-brand-green tracking-wider";
+                btn.disabled = false;
+                if(isMobile) document.getElementById(`mob-warn-${cardId}`).classList.add('hidden');
+            }
+        }
+
+        function submitTask(event, cardId, isMobile = false) {
+            event.preventDefault();
+            const prefix = isMobile ? 'mob-' : '';
+            const textarea = document.getElementById(`${prefix}task-answer-${cardId}`);
+            const text = textarea.value;
+
+            if(text.length >= 180 && text.length <= 350) {
+                
+                // TODO: [SUPABASE INTEGRATION HOOK]
+                console.log(`Guardando respuesta para Task ${cardId}:`, text);
+
+                if(!STATE.progress.completed.includes(cardId)) {
+                    STATE.progress.completed.push(cardId);
+                }
+                
+                if(STATE.progress.currentCardId < actionPlanData.length - 1) {
+                    STATE.progress.currentCardId++;
+                }
+
+                if(isMobile) {
+                    closeMobileStory();
+                }
+                
+                updateProgressMetrics();
+                renderDesktopPlan(); 
+                renderMobilePlan(); // Actualiza el camino
+            }
+        }
+
+        function updateProgressMetrics() {
+            const completed = STATE.progress.completed.length;
+            const total = actionPlanData.length;
+            const pct = Math.round((completed/total)*100);
+            
+            const dtText = document.getElementById('desktop-progress-text');
+            if(dtText) dtText.innerText = `${completed}/${total} Completadas`;
+            
+            const mobText = document.getElementById('mobile-progress-num');
+            if(mobText) {
+                mobText.innerText = `${pct}%`;
+                mobText.classList.add('scale-110', 'text-brand-green');
+                setTimeout(() => mobText.classList.remove('scale-110', 'text-brand-green'), 500);
+            }
+        }
+
+        // -----------------------------------------------------
+        // 6. INITIALIZATION
+        // -----------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRadar();
+            switchTab('diagnostico');
+            
+            // Intenta cargar las 32 tarjetas reales de forma automática
+            loadRealActionPlanData();
+        });
+
+    </script>
+</body>
+</html>

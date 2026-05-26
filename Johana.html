@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta Automatización Híbrida del Diagnóstico - Juli Arb</title>
+
+    <!-- React y ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel para traducir JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes bounce-short {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .animate-bounce-short {
+            animation: bounce-short 1s infinite;
+        }
+
+        /* Estilos para enlaces dentro de las tarjetas */
+        .card-link {
+            color: #2563eb;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .card-link:hover {
+            color: #1e40af;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+        
+        // --- ÍCONOS SVG ---
+        const Icons = {
+            Wallet: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></svg>,
+            User: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>,
+            Tag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" /><path d="M7 7h.01" /></svg>,
+            Home: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>,
+            Package: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7.5 4.27 9 5.15" /><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.27 6.96 8.73 5.05 8.73-5.05" /><path d="M12 22.08V12" /></svg>,
+            ClipboardList: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg>,
+            AlertTriangle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" x2="12" y1="9" y2="13" /><line x1="12" x2="12.01" y1="17" y2="17" /></svg>,
+            Trash2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>,
+            Calculator: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg>,
+            FileText: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><polyline points="14 2 14 8 20 8" /><line x1="16" x2="8" y1="13" y2="13" /><line x1="16" x2="8" y1="17" y2="17" /><line x1="10" x2="8" y1="9" y2="9" /></svg>,
+            TrendingUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>,
+            BarChart3: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg>,
+            BookOpen: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>,
+            ArrowDownUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 16 4 4 4-4" /><path d="M7 20V4" /><path d="m21 8-4-4-4 4" /><path d="M17 4v16" /></svg>,
+            Calendar: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2" /><line x1="16" x2="16" y1="2" y2="6" /><line x1="8" x2="8" y1="2" y2="6" /><line x1="3" x2="21" y1="10" y2="10" /></svg>,
+            Smartphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><line x1="12" x2="12" y1="18" y2="18" /></svg>,
+            Map: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" /><line x1="9" x2="9" y1="3" y2="18" /><line x1="15" x2="15" y1="6" y2="21" /></svg>,
+            Zap: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>,
+            MessageCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>,
+            ShieldCheck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>,
+            Timer: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>,
+            LineChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>,
+            Megaphone: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg>,
+            PiggyBank: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z" /><path d="M7 11h.01" /><path d="M11 7.5h4" /></svg>,
+            Star: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>,
+            Scissors: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><line x1="20" x2="8.12" y1="4" y2="15.88" /><line x1="14.47" x2="20" y1="14.48" y2="20" /><line x1="8.12" x2="12" y1="8.12" y2="12" /></svg>,
+            Users: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
+            Trophy: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg>,
+            Target: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>,
+            Shield: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>,
+            Coins: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>,
+            Layout: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="9" x2="9" y1="21" y2="9" /></svg>,
+            Lock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>,
+            RotateCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg>,
+            WhatsApp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>,
+            CheckCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>,
+            ChevronLeft: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>,
+            ChevronRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>,
+            Clock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+            UserCheck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>,
+            FileSearch: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>,
+            Layers: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polygon points="2 17 12 22 22 17"/><polygon points="2 12 12 17 22 12"/></svg>,
+            Cpu: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>,
+            Settings: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>,
+            Type: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>,
+            Palette: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.836-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>,
+            Terminal: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>,
+            FileUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><polyline points="12 12 12 18"/><polyline points="9 15 12 12 15 15"/></svg>,
+            MessageSquare: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
+            Copy: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>,
+            Heart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>,
+            Eye: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>,
+            Sparkles: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>,
+            Workflow: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>,
+            Mail: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
+            FolderLock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5"/><rect width="8" height="5" x="14" y="17" rx="1"/><path d="M20 17v-2a2 2 0 1 0-4 0v2"/></svg>,
+            BarChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>,
+            Repeat: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>,
+            Mic: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>,
+            Link: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
+            Database: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>,
+            PenTool: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>,
+            PlayCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>,
+            Video: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>,
+            Image: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>,
+            Share2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>,
+            Upload: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>,
+            Activity: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+            CheckSquare: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>,
+            Award: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>,
+            Book: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>,
+            Grid: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>,
+            PieChart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>,
+            DollarSign: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>,
+            Crosshair: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>,
+            BarChart2: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>,
+            Key: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>,
+            ShoppingBag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>,
+            Camera: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>,
+            List: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>,
+            HelpCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>,
+            ArrowRight: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>,
+            Unlock: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>,
+            CreditCard: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>,
+            RefreshCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>,
+            Flag: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>,
+
+            // -- NEW ADDED ICONS --
+            Lightbulb: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.9 1.2 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>,
+            Compass: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>,
+            Puzzle: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.611c-.946.946-2.463.946-3.409 0L8.73 19.73a1.2 1.2 0 0 1-.276-.837c.07-.47.48-.802.925-.968a2.501 2.501 0 1 0-3.214-3.214c-.166-.446-.497-.855-.968-.925a.979.979 0 0 1-.837-.276L2.748 11.9a2.41 2.41 0 0 1 0-3.409l1.611-1.61c.23-.23.556-.338.877-.29.47.07.802.48.968.925a2.501 2.501 0 1 0 3.214-3.214c-.446-.166-.855-.497-.925-.968a.979.979 0 0 1 .276-.837l1.61-1.611c.946-.946 2.463-.946 3.409 0l1.568 1.568c.23.23.556.338.878.29.47-.07.802-.48.968-.925a2.501 2.501 0 1 0 3.214 3.214c.166.446.497.855.968.925z"/></svg>,
+            Truck: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h2"/><path d="M14 9h5.17l1.36 1.36a2 2 0 0 1 .47 1.3V14h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>,
+            Wrench: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>,
+            ShoppingCart: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>,
+            Feather: () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+        };
+
+        // --- DATOS DEL CURSO ---
+        const cardsData = [
+            {
+                "id": 0,
+                "module": "INTRO",
+                "stage": 0,
+                "moduleTitle": "Bienvenida a tu Plan de Acción",
+                "color": "bg-purple-600",
+                "lightColor": "bg-purple-50",
+                "textColor": "text-purple-600",
+                "icon": <Icons.Compass />,
+                "title": "Tu camino hacia Maisa",
+                "frontText": "Transforma tu idea creativa en un negocio estructurado y viable.",
+                "backContent": {
+                "explanation": "Este plan está diseñado para que logres aterrizar la marca Maisa, pasando de los retazos y la idea mental a un producto físico real con costos claros y una estructura de negocio sólida.",
+                "example": "Aprenderás a calcular desde el valor de cada trozo de tela hasta el tiempo que inviertes tejiendo, asegurando que tu pasión por el linaje femenino sea también un proyecto rentable.",
+                "tip": "La disciplina de ejecutar pequeñas acciones diarias te permitirá avanzar a pesar de tu tiempo limitado y tus responsabilidades laborales, construyendo tu sueño paso a paso sin pausa.",
+                "action": "Dedica 20 minutos hoy a leer este plan completo y prepara una libreta exclusiva para los ejercicios de Maisa, marcando así el inicio formal de tu etapa como empresaria creativa.",
+                "resources_links": [
+                    {
+                    "title": "Guía: Qué es un Plan de Acción",
+                    "url": "https://asana.com/es/resources/action-plan"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 1,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "Inventario y Realidad Creativa",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.ClipboardList />,
+                "title": "Diagnóstico de Recursos",
+                "frontText": "Organiza lo que ya tienes para saber qué te falta para el primer bolso.",
+                "backContent": {
+                "explanation": "Johanna, tienes materiales como un kilo de retazos y telas amigables con el medio ambiente. El primer paso es listar cada recurso físico para evitar compras innecesarias.",
+                "example": "Saca de tu oficina todos los retazos, las telas beige compradas y las agujas de tejido que ya posees. Agrúpalos por tipo de material para visualizar tu inventario actual.",
+                "tip": "No subestimes lo que ya tienes; los retazos pueden ser la clave para reducir costos en la fase de prototipado inicial, permitiéndote experimentar con la estética de las matrioskas.",
+                "action": "Realiza un listado en papel de todos tus materiales (telas, hilos, retazos) y herramientas de tejido. Esto te tomará solo 15 minutos y te dará claridad sobre tu punto de partida.",
+                "resources_links": [
+                    {
+                    "title": "Cómo hacer un inventario básico",
+                    "url": "https://www.youtube.com/watch?v=E91nhVsCv3c"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 2,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "Inventario y Realidad Creativa",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.UserCheck />,
+                "title": "Mapa de Habilidades",
+                "frontText": "Identifica qué procesos harás tú y cuáles delegarás en el futuro.",
+                "backContent": {
+                "explanation": "Sabes que tejer es costoso y por eso tomas clases. Identificar tus fortalezas y debilidades te ayudará a definir quién confeccionará los bolsos y bordará las matrioskas.",
+                "example": "Anota: 'Yo tejo la matrioska, mi esposo diseña el concepto visual, necesito una costurera para el forro y bolsillo'. Este desglose define tu futura estructura operativa.",
+                "tip": "Sé honesta con tu tiempo. Si un proceso te toma demasiado, ese es el primer candidato para ser delegado a las mujeres cabeza de hogar que deseas vincular a Maisa.",
+                "action": "Escribe en dos columnas: 'Lo que sé hacer' y 'Lo que necesito que alguien más haga'. Enfócate especialmente en la confección del bolso con forro y bolsillo interno.",
+                "resources_links": [
+                    {
+                    "title": "Delegar para crecer",
+                    "url": "https://anatrenza.com/importancia-delegar-crecimiento-empresarial/"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 3,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "Inventario y Realidad Creativa",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.Lightbulb />,
+                "title": "Definición del Concepto",
+                "frontText": "Aclara las 3 líneas iniciales: Abuela, Madre e Hija.",
+                "backContent": {
+                "explanation": "El corazón de Maisa es la identidad y el linaje. Debes definir qué colores y elementos distinguirán visualmente cada una de las tres líneas fundamentales de tus bolsos.",
+                "example": "Para la línea 'Abuela', podrías usar el delantal y la camándula que mencionaste. Para la 'Madre', elige un color o símbolo que represente su esencia específica.",
+                "tip": "Usa el apoyo de tu esposo ilustrador para plasmar estas ideas en dibujos simples antes de tejerlos. Esto te ahorrará horas de prueba y error con el hilo y la aguja.",
+                "action": "Escribe tres frases cortas, una para cada línea (Abuela, Madre, Hija), describiendo el símbolo o color principal que llevará cada una basado en tus recuerdos personales.",
+                "resources_links": [
+                    {
+                    "title": "Storytelling de marca",
+                    "url": "https://www.youtube.com/watch?v=LE_OewPOxvE"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 4,
+                "module": "MÓDULO 1",
+                "stage": 1,
+                "moduleTitle": "Inventario y Realidad Creativa",
+                "color": "bg-blue-600",
+                "lightColor": "bg-blue-50",
+                "textColor": "text-blue-600",
+                "icon": <Icons.Timer />,
+                "title": "Gestión del Tiempo",
+                "frontText": "Bloquea 3 horas semanales sagradas para tu emprendimiento.",
+                "backContent": {
+                "explanation": "Mencionaste que dedicas unas 3 horas semanales al tejido y los moldes. Para avanzar sin agotarte, necesitas que ese tiempo sea productivo y esté libre de distracciones laborales.",
+                "example": "Si trabajas desde casa algunos días, usa tus pausas activas para escribir poesía para los bolsos en Canva o para practicar un nuevo punto de tejido por 15 minutos.",
+                "tip": "Aprovecha los audiolibros mientras haces informes del trabajo para nutrir tu creatividad, integrando tus dos mundos de manera fluida y sin generar estrés adicional.",
+                "action": "Elige un día de la semana y una hora específica para tu 'Sesión Maisa'. Agréndalo en tu celular y respétalo como si fuera una reunión de tu trabajo actual.",
+                "resources_links": [
+                    {
+                    "title": "Productividad para emprendedores",
+                    "url": "https://www.iebschool.com/hub/mejorar-productividad-emprendedor-creacion-empresas/"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 5,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "La Ciencia del Costo",
+                "color": "bg-indigo-600",
+                "lightColor": "bg-indigo-50",
+                "textColor": "text-indigo-600",
+                "icon": <Icons.Scissors />,
+                "title": "Materiales al Detalle",
+                "frontText": "Calcula cuánto cuesta exactamente la tela y el hilo de un solo bolso.",
+                "backContent": {
+                "explanation": "Muchos emprendedores creativos fallan al no costear los pequeños insumos. Debes saber cuánto material consumes por bolso (tela beige, hilos para la matrioska y macramé).",
+                "example": "Si el metro de tela cuesta $20.000 y usas medio metro, el costo es $10.000. Suma forros, bolsillos, hilos y las correas artesanales en macramé que imaginaste.",
+                "tip": "Usa ChatGPT para que te ayude a crear una tabla de Excel simple donde metas estos datos; aunque los números no sean lo tuyo, la IA será tu gran aliada.",
+                "action": "Toma un bolso que ya tengas de referencia, mide cuánta tela gastaría y busca en tus facturas recientes el precio de compra de esos materiales. Anota el subtotal hoy mismo.",
+                "resources_links": [
+                    {
+                    "title": "Calcula tus costos de materiales",
+                    "url": "https://www.youtube.com/watch?v=UxoL9JsxNqQ"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 6,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "La Ciencia del Costo",
+                "color": "bg-indigo-600",
+                "lightColor": "bg-indigo-50",
+                "textColor": "text-indigo-600",
+                "icon": <Icons.Clock />,
+                "title": "Valorando tu Tiempo",
+                "frontText": "Asigna un valor económico a cada hora que pasas tejiendo.",
+                "backContent": {
+                "explanation": "Tu trabajo manual es valioso. Si tejer una matrioska te toma 3 horas, ese tiempo debe pagarse. Si no cobras por tu tiempo, el negocio no será sostenible a largo plazo.",
+                "example": "Define un 'sueldo por hora'. Si decides que tu hora vale $15.000 y el bolso toma 5 horas en total, debes sumar $75.000 al costo total de producción de esa pieza única.",
+                "tip": "Aunque ahora sea un hobby, proyecta este costo pensando en las mujeres que contratarás. Ellas necesitarán un pago justo por su labor artesanal.",
+                "action": "Cronometra cuánto tiempo tardas en tejer una sola matrioska pequeña. Multiplica ese tiempo por un valor por hora razonable y súmalo a tu hoja de costos actual.",
+                "resources_links": [
+                    {
+                    "title": "Poner precio a tu mano de obra",
+                    "url": "https://www.youtube.com/watch?v=gq_SS24IQdY"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 7,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "La Ciencia del Costo",
+                "color": "bg-indigo-600",
+                "lightColor": "bg-indigo-50",
+                "textColor": "text-indigo-600",
+                "icon": <Icons.Wallet />,
+                "title": "Insumos Invisibles",
+                "frontText": "No olvides los costos de transporte, agujas y empaques.",
+                "backContent": {
+                "explanation": "Mencionaste ir a comprar retazos y tomar clases. Esos desplazamientos y el desgaste de tus herramientas también son parte de la inversión del negocio y deben registrarse.",
+                "example": "Suma el transporte al centro para comprar telas, el costo de las clases de tejido y el posible empaque donde entregarás el bolso Maisa para que sea un regalo especial.",
+                "tip": "Asigna un pequeño porcentaje (ej. 5%) sobre el costo de materiales para cubrir estos 'gastos varios'. Esto te protege de pérdidas imprevistas en la operación diaria.",
+                "action": "Haz una lista de 3 gastos que hayas tenido este mes para Maisa que NO sean telas o hilos (ej: pasajes, agujas, clases) y súmalos a tu inversión inicial de este mes.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 8,
+                "module": "MÓDULO 2",
+                "stage": 1,
+                "moduleTitle": "La Ciencia del Costo",
+                "color": "bg-indigo-600",
+                "lightColor": "bg-indigo-50",
+                "textColor": "text-indigo-600",
+                "icon": <Icons.Calculator />,
+                "title": "Costo Total de Producción",
+                "frontText": "Suma todo para obtener el costo real por bolso.",
+                "backContent": {
+                "explanation": "Ahora que tienes materiales, tiempo e insumos invisibles, únelos. Este es el valor mínimo que cuesta fabricar un bolso Maisa antes de añadir tu ganancia",
+                "example": "Materiales ($25k) + Tiempo ($75k) + Gastos varios ($5k) = $105.000. Si alguien te cobra $200.000 solo por tejerlo, ya sabes que ese proceso debe optimizarse.",
+                "tip": "Tener este número claro te dará seguridad al hablar con posibles aliados o clientas, pues sabrás exactamente cuánto dinero se requiere para producir cada nueva pieza.",
+                "action": "Suma los resultados de las 3 tarjetas anteriores y escribe en grande: 'Costo de 1 bolso Maisa = $X'. Este número será la base para definir tu precio de venta futuro.",
+                "resources_links": [
+                    {
+                    "title": "Plantilla de costos Excel",
+                    "url": "https://www.youtube.com/watch?v=0jnXnsPHJGk"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 9,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Construyendo el MVP",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.Target />,
+                "title": "Selección del Modelo Único",
+                "frontText": "Elige un solo diseño de bolso para tu primer prototipo real.",
+                "backContent": {
+                "explanation": "Tienes muchas ideas en la cabeza. Para avanzar, debes elegir un solo tamaño y diseño (ej. el bolso beige con matrioska tejida) para crear tu Producto Mínimo Viable (MVP).",
+                "example": "En lugar de pensar en 10 variaciones, enfócate en el bolso que imaginaste con correa de macramé y forro interno. Ese será tu modelo de prueba maestro.",
+                "tip": "El MVP no tiene que ser perfecto, pero debe ser 'funcional'. El objetivo es que alguien pueda usarlo y darte su opinión sobre el peso, la comodidad y la estética del diseño.",
+                "action": "Dibuja el esquema del bolso que vas a fabricar primero, incluyendo las medidas aproximadas y dónde irá ubicada la matrioska. No te compliques, un boceto a mano basta.",
+                "resources_links": [
+                    {
+                    "title": "Qué es un MVP y para qué sirve",
+                    "url": "https://www.youtube.com/shorts/854fabkeI8Y"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 10,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Construyendo el MVP",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.Puzzle />,
+                "title": "Unión de Técnicas",
+                "frontText": "Combina retazos y tejido para un diseño único y económico.",
+                "backContent": {
+                "explanation": "Consideraste usar solo retazos para bajar costos, pero amas el tejido. El MVP ideal puede ser una combinación de ambos: un cuerpo de retazos con la matrioska tejida encima.",
+                "example": "Usa la tela beige como base, añade detalles con tus retazos favoritos y destaca la matrioska con la técnica de tejido que estás aprendiendo en tus clases semanales.",
+                "tip": "Esta mezcla no solo ahorra dinero, sino que refuerza el concepto de 'identidad' y 'piezas únicas' que quieres transmitir con Maisa, haciendo cada bolso irrepetible.",
+                "action": "Elige 3 retazos de tu colección que combinen bien con la tela beige. Alfiléréalos sobre la tela para visualizar cómo se verían integrados en el diseño del bolso.",
+                "resources_links": [
+                    {
+                    "title": "Patchwork: Combinar telas",
+                    "url": "https://www.youtube.com/watch?v=62nhXAKJyt4"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 11,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Construyendo el MVP",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.Feather />,
+                "title": "Bordado de Prueba",
+                "frontText": "Teje tu primera matrioska fuera del bolso primero.",
+                "backContent": {
+                "explanation": "Es más fácil bordar o tejer la matrioska antes de armar el bolso. Debes practicar la figura de la matrioska sola para dominar el tiempo y la técnica antes de la pieza final.",
+                "example": "Toma un trozo de tela de prueba y teje la matrioska 'Abuela' con su delantal. Esto te permitirá medir el tiempo exacto de labor manual sin arriesgar el bolso completo.",
+                "tip": "No busques la perfección artística ahora; busca consistencia. Si logras hacer 3 iguales en el mismo tiempo, habrás estandarizado tu proceso más importante para Maisa.",
+                "action": "Dedica 30 minutos de tu próxima clase de tejido exclusivamente a dar forma a la silueta de la matrioska. No hagas detalles, solo define el contorno para ganar velocidad.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 12,
+                "module": "MÓDULO 3",
+                "stage": 2,
+                "moduleTitle": "Construyendo el MVP",
+                "color": "bg-green-600",
+                "lightColor": "bg-green-50",
+                "textColor": "text-green-600",
+                "icon": <Icons.Package />,
+                "title": "Finalización del Prototipo",
+                "frontText": "Ensambla todas las partes: cuerpo, matrioska y correa.",
+                "backContent": {
+                "explanation": "El momento de la verdad es unir la tela beige, el forro interno con bolsillo y la correa artesanal. Si no puedes coserlo tú, es hora de buscar el apoyo externo mencionado.",
+                "example": "Lleva tus materiales y la matrioska tejida a una costurera local y pídele que armen un 'bolso tote' con bolsillo interno siguiendo tus indicaciones de diseño.",
+                "tip": "Pide que te dejen ver el proceso de ensamble. Esto te enseñará qué partes del diseño son difíciles de fabricar y te ayudará a simplificar futuros modelos para reducir costos.",
+                "action": "Busca hoy en Google Maps o en tu barrio 3 talleres de costura o costureras independientes. Llámalas para preguntar si realizan trabajos por unidad para emprendedores.",
+                "resources_links": [
+                    {
+                    "title": "Cómo hacer un bolso forrado",
+                    "url": "https://www.youtube.com/watch?v=mhWtxyHVWCw"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 13,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Identidad y Mensaje",
+                "color": "bg-pink-600",
+                "lightColor": "bg-pink-50",
+                "textColor": "text-pink-600",
+                "icon": <Icons.BookOpen />,
+                "title": "Poesía en el Producto",
+                "frontText": "Integra tus versos de la maestría en el concepto de Maisa.",
+                "backContent": {
+                "explanation": "Estudias escritura creativa y poesía. Cada bolso puede llevar un poema corto que explique el significado del linaje femenino, dándole un valor agregado emocional inmenso.",
+                "example": "Imprime un verso sobre la 'Abuela' en una tarjeta de papel reciclado que cuelgue del bolso o que vaya impresa en el forro interno. Esto hará que Maisa no sea solo un bolso.",
+                "tip": "Usa Canva, herramienta que ya estás explorando, para diseñar estas tarjetas con una estética minimalista y profesional que acompañe la marca.",
+                "action": "Elige uno de tus poemas actuales o escribe uno de 4 versos inspirado en tu abuela y sus cuidados. Guárdalo en una carpeta de Canva llamada 'Maisa Versos'.",
+                "resources_links": [
+                    {
+                    "title": "Tutorial básico de Canva",
+                    "url": "https://www.youtube.com/watch?v=pIl-JKvHj3A"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 14,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Identidad y Mensaje",
+                "color": "bg-pink-600",
+                "lightColor": "bg-pink-50",
+                "textColor": "text-pink-600",
+                "icon": <Icons.Tag />,
+                "title": "Marca Maisa",
+                "frontText": "Define por qué el nombre Maisa resuena con tu historia.",
+                "backContent": {
+                "explanation": "El nombre Maisa surgió tras un ejercicio consciente. Debes escribir su significado para poder explicarlo a tus clientes de forma coherente y apasionada.",
+                "example": "Escribe: 'Maisa representa la unión de mis ancestras...'. Tener este relato claro te ayudará cuando alguien te pregunte por la calle qué significa tu bolso.",
+                "tip": "No necesitas registrar la marca aún, pero sí apropiarte de su narrativa. Esto te dará la base para crear contenido digital cuando decidas abrir redes sociales.",
+                "action": "Redacta en tu libreta el 'Manifiesto Maisa' en un solo párrafo. Responde: ¿Por qué existe esta marca y a quién honra?. Úsalo como tu guía espiritual de negocio.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 15,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Identidad y Mensaje",
+                "color": "bg-pink-600",
+                "lightColor": "bg-pink-50",
+                "textColor": "text-pink-600",
+                "icon": <Icons.Palette />,
+                "title": "Diseño Visual con Apoyo",
+                "frontText": "Colabora con tu esposo para estandarizar los diseños.",
+                "backContent": {
+                "explanation": "Él es ilustrador y ya te hizo una muestra de cómo quedaría el bolso. Aprovecha su talento para crear una guía visual que puedas seguir cada vez que tejas.",
+                "example": "Pídele que dibuje las 3 matrioskas (Abuela, Madre, Hija) en tamaño real sobre papel. Úsalas como plantillas para asegurar que el tamaño sea siempre el mismo en cada bolso.",
+                "tip": "Involucrar a tu familia en tareas específicas (como el diseño) te quita carga de encima y profesionaliza el look de Maisa desde el primer día sin costo adicional.",
+                "action": "Pídele a tu esposo que digitalice o dibuje firmemente los 3 diseños base. Ponlos en tu zona de trabajo como referencia visual constante para tus sesiones de tejido.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 16,
+                "module": "MÓDULO 4",
+                "stage": 2,
+                "moduleTitle": "Identidad y Mensaje",
+                "color": "bg-pink-600",
+                "lightColor": "bg-pink-50",
+                "textColor": "text-pink-600",
+                "icon": <Icons.Star />,
+                "title": "Propuesta de Valor Única",
+                "frontText": "¿Por qué alguien compraría un bolso Maisa?",
+                "backContent": {
+                "explanation": "No es solo un bolso, es un concepto de arraigo y afecto femenino. Tu propuesta de valor es la conexión emocional con la figura materna a través de una pieza artesanal.",
+                "example": "Mientras otras marcas venden 'bolsos de tela', tú vendes 'homenajes portátiles a nuestras abuelas' Esta distinción te permite cobrar un precio justo por el arte.",
+                "tip": "Cuando hables de tu negocio, no empieces por 'hago bolsos', empieza por 'ayudo a las mujeres a llevar consigo el legado de sus ancestras'. Nota la diferencia de impacto emocional.",
+                "action": "Usa ChatGPT para que te ayude a pulir tu 'Propuesta de Valor'. Escribe: 'Hago bolsos artesanales con matrioskas, quiero honrar a las abuelas. ¿Cómo puedo decir esto en una frase impactante?.",
+                "resources_links": [
+                    {
+                    "title": "Video: Propuesta de valor creativa",
+                    "url": "https://www.youtube.com/watch?v=46xFqJTJZLM"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 17,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Operación y Eficiencia",
+                "color": "bg-yellow-600",
+                "lightColor": "bg-yellow-50",
+                "textColor": "text-yellow-600",
+                "icon": <Icons.Settings />,
+                "title": "Optimización del Ensamble",
+                "frontText": "Simplifica el diseño para que la costurera trabaje más rápido.",
+                "backContent": {
+                "explanation": "Si el bolso es muy complejo, el costo de confección subirá. Debes revisar tu MVP y ver si hay costuras o detalles que se puedan simplificar sin perder la esencia estética.",
+                "example": "Quizás el bolsillo interno no necesita cremallera sino un cierre simple, o la correa artesanal puede unirse con un nudo estético en lugar de costuras complicadas.",
+                "tip": "Pregúntale a tu costurera de confianza: '¿Qué parte de este bolso te toma más tiempo?'. Usa esa respuesta para rediseñar esa pieza específica y bajar tu costo de producción.",
+                "action": "Toma tu prototipo y marca con un hilo rojo las partes donde crees que se gastó demasiado tiempo o hilo. Piensa en una forma de hacerlo con la mitad de pasos.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 18,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Operación y Eficiencia",
+                "color": "bg-yellow-600",
+                "lightColor": "bg-yellow-50",
+                "textColor": "text-yellow-600",
+                "icon": <Icons.Copy />,
+                "title": "Estandarización de Moldes",
+                "frontText": "Crea moldes rígidos en cartón para cortar la tela siempre igual.",
+                "backContent": {
+                "explanation": "Mencionaste estar cortando moldes. Si los haces en cartón rígido, el corte de la tela será exacto y desperdiciarás menos material, optimizando tu inventario de telas beige.",
+                "example": "Crea un molde para el cuerpo del bolso, otro para el forro y uno pequeño para el bolsillo interno. Márcalos con el nombre de la pieza y la cantidad de veces que debe cortarse.",
+                "tip": "Un corte preciso de tela facilita enormemente la costura posterior, reduciendo errores y piezas que deben ser descartadas, lo cual impacta directamente en tu margen de ganancia.",
+                "action": "Dedica 20 minutos a pasar tus moldes de papel a una cartulina o cartón grueso. Así no se doblarán al trazar sobre la tela de tus bolsos reales.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 19,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Operación y Eficiencia",
+                "color": "bg-yellow-600",
+                "lightColor": "bg-yellow-50",
+                "textColor": "text-yellow-600",
+                "icon": <Icons.Truck />,
+                "title": "Logística de Insumos",
+                "frontText": "Compra materiales por volumen para reducir el costo unitario.",
+                "backContent": {
+                "explanation": "Ahora compras por kilo o metros sueltos. A medida que valides tu MVP, comprar rollos de tela beige o conos de hilo más grandes reducirá el costo de cada bolso fabricado.",
+                "example": "Si compras 10 metros de tela, el precio por metro suele bajar un 15-20%. Aplica lo mismo para los hilos de tejido de tus matrioskas y los insumos del forro.",
+                "tip": "Lleva un registro de tus proveedores en tu celular. Anota quién tiene la mejor tela y quién el mejor precio en hilos para no perder tiempo buscando cada vez que necesites material.",
+                "action": "Busca el contacto de 2 mayoristas de telas en tu ciudad (ej. en el centro de Medellín) y pregunta por el precio del rollo de tela ecológica beige que usas.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 20,
+                "module": "MÓDULO 5",
+                "stage": 3,
+                "moduleTitle": "Operación y Eficiencia",
+                "color": "bg-yellow-600",
+                "lightColor": "bg-yellow-50",
+                "textColor": "text-yellow-600",
+                "icon": <Icons.ShieldCheck />,
+                "title": "Control de Calidad",
+                "frontText": "Define 3 puntos críticos que cada bolso debe cumplir.",
+                "backContent": {
+                "explanation": "Para que Maisa sea una marca reconocida, la calidad debe ser constante. Debes definir qué hace que un bolso esté 'perfecto' antes de ser entregado a una clienta.",
+                "example": "1. La matrioska no debe tener hilos sueltos. 2. El bolsillo interno debe estar bien cosido. 3. La correa de macramé debe resistir peso sin deformarse.",
+                "tip": "Revisar estos puntos te toma 2 minutos, pero te ahorra devoluciones y malas críticas, asegurando que el concepto de 'identidad' se entregue con excelencia artesanal.",
+                "action": "Escribe tu 'Lista de Chequeo' de 3 puntos. Pégala en tu área de trabajo para que siempre la veas antes de terminar una pieza.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 21,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Rentabilidad y Márgenes",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.TrendingUp />,
+                "title": "Margen de Ganancia",
+                "frontText": "Decide cuánto dinero quieres ganar por cada bolso vendido.",
+                "backContent": {
+                "explanation": "Dijiste que los números no son lo tuyo, pero necesitas una ganancia que te motivate. El margen es la diferencia entre lo que te cuesta hacerlo y en cuánto lo vendes.",
+                "example": "Si el costo total es $105.000 y lo vendes en $160.000, tu ganancia es de $55.000 (aprox. 34%). Este dinero es lo que te permitirá reinvertir en Maisa.",
+                "tip": "En productos artesanales, un margen del 30% al 50% es saludable. Recuerda que este dinero cubrirá tu tiempo y el crecimiento futuro de tu sueño.",
+                "action": "Define hoy mismo tu 'Margen Ideal'. ¿Te sentirías feliz ganando $40.000 por bolso? Úsalo para calcular tu precio de venta final sumándolo a tu costo total de producción.",
+                "resources_links": [
+                    {
+                    "title": "Cómo calcular el margen de ganancia",
+                    "url": "https://www.tiktok.com/@timoteo_garcia/video/7470158118891031863"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 22,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Rentabilidad y Márgenes",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.BarChart2 />,
+                "title": "Precios de Mercado",
+                "frontText": "Investiga cuánto cuestan bolsos artesanales similares.",
+                "backContent": {
+                "explanation": "Mencionaste que tejer es costoso y que has visto artesanías lindas. Debes comparar tu precio proyectado con lo que el mercado paga por bolsos de autor o artesanales.",
+                "example": "Busca en Instagram marcas de bolsos en tela con bordados. Si ellas venden a $180.000 y tu costo+ganancia da $160.000, estás en un rango competitivo y justo.",
+                "tip": "No compitas por precio bajo; compite por el concepto de 'identidad' y el 'trabajo manual'. Tu cliente valorará la historia detrás de la matrioska, no solo la tela beige.",
+                "action": "Busca 3 marcas de bolsos artesanales en Colombia y anota sus precios. Esto te servirá para validar si tu precio de venta es coherente con el mercado.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 23,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Rentabilidad y Márgenes",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.Crosshair />,
+                "title": "Punto de Equilibrio",
+                "frontText": "¿Cuántos bolsos debes vender para cubrir tus gastos fijos?",
+                "backContent": {
+                "explanation": "Si inviertes $500.000 en telas y clases, necesitas saber cuántos bolsos vender para recuperar esa inversión inicial. Eso se llama punto de equilibrio.",
+                "example": "Si ganas $50.000 netos por bolso, debes vender 10 bolsos para recuperar los $500.000 invertidos. A partir del bolso 11, todo es ganancia real para ti o para Maisa.",
+                "tip": "Saber esto te quita la ansiedad de 'no estar ganando'. Al principio, el objetivo es recuperar lo invertido para que el negocio se financie solo y no salga de tu sueldo actual.",
+                "action": "Suma todo lo que has gastado en Maisa hasta hoy. Divide ese total por tu ganancia proyectada por bolso. El resultado es el número de bolsos que debes vender para 'quedar en ceros'.",
+                "resources_links": [
+                    {
+                    "title": "Calculadora Punto de Equilibrio",
+                    "url": "https://www.pymesfuturo.com/puntodequilibrio.php"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 24,
+                "module": "MÓDULO 6",
+                "stage": 3,
+                "moduleTitle": "Rentabilidad y Márgenes",
+                "color": "bg-orange-600",
+                "lightColor": "bg-orange-50",
+                "textColor": "text-orange-600",
+                "icon": <Icons.PiggyBank />,
+                "title": "Fondo de Reinversión",
+                "frontText": "Separa una parte de cada venta para comprar más material.",
+                "backContent": {
+                "explanation": "Para no quedarte sin dinero para la siguiente producción, debes separar el costo del material apenas vendas un bolso. Así, Maisa crecerá con sus propias ventas.",
+                "example": "De los $160.000 recibidos, guarda inmediatamente los $55.000 que cuesta el material y la costura del siguiente bolso. Los otros $55k son tu ganancia y los $50k son el pago de tu tiempo.",
+                "tip": "Usa una cuenta separada o una 'bolsa' digital en tu app de banco para este dinero. Esto evitará que lo uses en gastos personales y te asegura tener siempre stock de telas beige.",
+                "action": "Abre una 'meta' o 'bolsillo' en tu aplicación bancaria llamado 'Insumos Maisa'. Comprométete a pasar allí el costo de reposición de cada bolso que vendas en el futuro.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 25,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Validación y Feedback",
+                "color": "bg-teal-600",
+                "lightColor": "bg-teal-50",
+                "textColor": "text-teal-600",
+                "icon": <Icons.Users />,
+                "title": "Círculo de Confianza",
+                "frontText": "Presenta tu MVP a 3 amigas o familiares para recibir crítica.",
+                "backContent": {
+                "explanation": "El MVP sirve para ser evaluado. No busques solo halagos; busca entender si el bolso es práctico, si el tamaño es correcto y si la historia de la matrioska se entiende bien.",
+                "example": "Muestra el bolso a tu hija adulta o a tus amigas emprendedoras. Pregúntales: '¿Qué le cambiarías?' o '¿Cuánto pagarías por un bolso que honra a tu abuela?",
+                "tip": "Anota cada crítica sin defenderte. Si dos personas mencionan que la correa de macramé es muy larga, ya tienes una mejora clara para tu próximo lote de producción.",
+                "action": "Escribe los nombres de 3 personas a las que les mostrarás el bolso esta semana. Llámalas o envíales un mensaje hoy mismo para agendar un café corto de validación.",
+                "resources_links": [
+                    {
+                    "title": "Cómo validar tu idea de negocio",
+                    "url": "https://kaizen.com/es/insights-es/validar-ideas-negocio/"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 26,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Validación y Feedback",
+                "color": "bg-teal-600",
+                "lightColor": "bg-teal-50",
+                "textColor": "text-teal-600",
+                "icon": <Icons.Wrench />,
+                "title": "Ajustes del Prototipo",
+                "frontText": "Aplica una mejora real basada en los comentarios recibidos.",
+                "backContent": {
+                "explanation": "No te quedes en la fase de experimentación infinita. Elige la mejora más importante mencionada por tus evaluadoras y aplícala en el siguiente bolso que fabriques.",
+                "example": "Si te dijeron que el bolsillo interno es muy pequeño para el celular, cámbialo en tus moldes de cartón inmediatamente. Así tu producto evoluciona con el cliente real.",
+                "tip": "Validar y ajustar es lo que separa un hobby de un negocio. Cada ajuste te acerca al producto que la gente realmente quiere comprar y recomendar a otros.",
+                "action": "Identifica la mejora número 1. Redibuja el molde correspondiente o cambia el paso del tejido necesario para solucionarlo en menos de 30 minutos.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 27,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Validación y Feedback",
+                "color": "bg-teal-600",
+                "lightColor": "bg-teal-50",
+                "textColor": "text-teal-600",
+                "icon": <Icons.Camera />,
+                "title": "Sesión Fotográfica Casera",
+                "frontText": "Toma 3 fotos de alta calidad de tu bolso terminado.",
+                "backContent": {
+                "explanation": "Como Maisa será muy digital[, necesitas buenas imágenes. No necesitas una cámara profesional, solo buena luz natural y un fondo que resalte la tela beige.",
+                "example": "Pon el bolso cerca de una ventana a media mañana. Toma una foto del bolso completo, un plano detalle del tejido de la matrioska y una foto de alguien usándolo",
+                "tip": "Limpia el lente de tu celular antes de disparar. La nitidez en los detalles del bordado es lo que convencerá a una clienta de la calidad artesanal de Maisa.",
+                "action": "Toma 5 fotos de tu prototipo hoy. Elige las 3 mejores y guárdalas en una carpeta de tu celular llamada 'Catálogo Maisa'.",
+                "resources_links": [
+                    {
+                    "title": "Fotografía de producto con celular",
+                    "url": "https://www.youtube.com/watch?v=dJfroXxjSBw"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 28,
+                "module": "MÓDULO 7",
+                "stage": 4,
+                "moduleTitle": "Validación y Feedback",
+                "color": "bg-teal-600",
+                "lightColor": "bg-teal-50",
+                "textColor": "text-teal-600",
+                "icon": <Icons.ShoppingCart />,
+                "title": "Primera Preventa Test",
+                "frontText": "Ofrece el bolso a tu círculo cercano antes de producir más.",
+                "backContent": {
+                "explanation": "La validación final es la venta real. Antes de comprar más tela, ofrece fabricar 3 bolsos bajo pedido a personas que ya conocen tu pasión por las matrioskas.",
+                "example": "Escribe por WhatsApp: '¡Hola! Lancé el primer modelo de Maisa que honra a nuestras abuelas. Haré solo 3 este mes. ¿Te gustaría tener uno?",
+                "tip": "Cobrar un anticipo (ej. el 50%) te dará el dinero para comprar los insumos sin tocar tu presupuesto personal, validando que el negocio es financieramente sano desde el día 1.",
+                "action": "Envía ese mensaje a 5 personas de total confianza. El objetivo no es solo vender, sino ver si el precio que definiste es aceptado sin dudas por el cliente.",
+                "resources_links": []
+                }
+            },
+            {
+                "id": 29,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Hoja de Ruta Digital",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.WhatsApp />,
+                "title": "Catálogo en WhatsApp",
+                "frontText": "Usa WhatsApp Business para mostrar tus 3 líneas de bolsos.",
+                "backContent": {
+                "explanation": "Dijiste que no eres buena con redes sociales. WhatsApp Business es mucho más sencillo y te permite tener un catálogo con fotos y precios sin complicaciones técnicas.",
+                "example": "Sube las fotos que tomaste y crea 3 productos: 'Línea Abuela', 'Línea Madre', 'Línea Hija'. Añade el precio y una descripción corta con tu toque poético.",
+                "tip": "Esta herramienta te permite ser profesional desde el inicio. Cuando alguien te pregunte por tus bolsos, solo envías el enlace del catálogo y listo; ahorras tiempo y te ves organizada.",
+                "action": "Descarga WhatsApp Business y configura tu perfil de empresa con el nombre 'Maisa'. Sube tu primer producto usando la foto del prototipo ajustado.",
+                "resources_links": [
+                    {
+                    "title": "Cómo usar WhatsApp Business",
+                    "url": "https://www.youtube.com/watch?v=el4-NbSwhhs"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 30,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Hoja de Ruta Digital",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.MessageSquare />,
+                "title": "ChatGPT para Contenidos",
+                "frontText": "Pide a la IA que escriba las descripciones de tus bolsos.",
+                "backContent": {
+                "explanation": "Ya usas ChatGPT y es tu 'mejor amigo' Úsalo para que redacte textos que vendan, integrando tus ideas de matrioskas y tu formación en escritura creativa[.",
+                "example": "Escribe a la IA: 'Tengo un bolso beige con una matrioska tejida que honra a las abuelas. Escribe una descripción de 3 frases que sea poética y me ayude a venderlo",
+                "tip": "La IA te ahorra el 'bloqueo creativo' y te permite sonar profesional aunque sientas que no sabes de marketing. Es tu aliada perfecta para optimizar tu poco tiempo libre.",
+                "action": "Pide a ChatGPT que escriba 3 opciones de biografía para tu futuro perfil de Instagram de Maisa. Elige la que más te guste y guárdala en tus notas.",
+                "resources_links": [
+                    {
+                    "title": "Prompts para vender productos",
+                    "url": "https://blog.hubspot.es/sales/prompt-ia-ventas"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 31,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Hoja de Ruta Digital",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.Calendar />,
+                "title": "Plan de Convocatorias",
+                "frontText": "Identifica fechas para apoyos gubernamentales o capital semilla.",
+                "backContent": {
+                "explanation": "Te interesa sumarte a temas gubernamentales o de la alcaldía. Necesitas estar pendiente de las convocatorias para emprendimientos sociales y artesanales en tu ciudad.",
+                "example": "Busca programas como 'Capital Semilla' o proyectos de la Gobernación que apoyen a mujeres emprendedoras que trabajen con población vulnerable como tú.",
+                "tip": "Tener tus costos claros y un MVP fotografiado (lo que hiciste en módulos anteriores) es el 80% de lo que te pedirán para postularte a estos apoyos económicos.",
+                "action": "Entra a la página de la Alcaldía de Medellín o Gobernación de Antioquia y busca la sección de 'Emprendimiento'. Anota 2 fechas de convocatorias próximas en tu calendario.",
+                "resources_links": [
+                    {
+                    "title": "Capital Semilla",
+                    "url": "https://www.creame.com.co/capital-semilla"
+                    }
+                ]
+                }
+            },
+            {
+                "id": 32,
+                "module": "MÓDULO 8",
+                "stage": 4,
+                "moduleTitle": "Hoja de Ruta Digital",
+                "color": "bg-red-600",
+                "lightColor": "bg-red-50",
+                "textColor": "text-red-600",
+                "icon": <Icons.Eye />,
+                "title": "Tu Visión a 3 Años",
+                "frontText": "Proyecta tu vida viviendo de Maisa a largo plazo.",
+                "backContent": {
+                "explanation": "Te ves funcionando muy bien digitalmente en 3 años. El plan termina aquí, pero tu ejecución debe continuar para lograr ese sueño de independencia y propósito social.",
+                "example": "Imagina a una mujer en la calle reconociendo 'el bolso de la línea abuela' de Maisa. Ese es tu motor para seguir cuando el trabajo actual te agote emocionalmente.",
+                "tip": "Recuerda que este es un proyecto a largo plazo. No te compares con otros; tu ritmo es único y cada pequeño avance en este plan de acción cuenta para tu éxito futuro.",
+                "action": "Escribe una carta a tu 'Yo' de dentro de 3 años, describiendo cómo se ve Maisa y cuántas mujeres están trabajando contigo. Guárdala junto a tus moldes de cartón.",
+                "resources_links": []
+                }
+            }
+            ];
+        function SEOFlashCards() {
+            const routeName = "Estructura del Negocio y Viabilidad (Costos + MVP)";
+            const businessName = "Johana Andrea Cifuentes Longas";
+            const routeDescription = "estructura de negocio"
+
+            // Obtenemos los módulos únicos, pero NO añadimos "Todos" al principio
+            const modules = useMemo(() => [...new Set(cardsData.map(c => c.module))], []);
+
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [isFlipped, setIsFlipped] = useState(false);
+            const [filter, setFilter] = useState(modules[0]); // Iniciar en Módulo 1
+
+            // ESTADO DE DESBLOQUEO (Inicia en 1)
+            const [unlockedStage, setUnlockedStage] = useState(1);
+
+            const [showUnlockModal, setShowUnlockModal] = useState(false);
+            const [showFinalModal, setShowFinalModal] = useState(false);
+            const [unlockCodeInput, setUnlockCodeInput] = useState("");
+            const [unlockError, setUnlockError] = useState("");
+
+            // Filtrado
+            const filteredCards = filter === "Todos"
+                ? cardsData
+                : cardsData.filter(card => card.module === filter);
+
+            const currentCard = filteredCards[currentIndex];
+
+            // Lógica de Bloqueo
+            const isCardLocked = currentCard.stage > unlockedStage;
+
+            // Manejador de Cambio de Módulo
+            const handleFilterChange = (newFilter) => {
+                const sampleCard = cardsData.find(c => c.module === newFilter);
+                if (sampleCard && sampleCard.stage > unlockedStage) {
+                    setShowUnlockModal(true);
+                    return;
+                }
+                setFilter(newFilter);
+                setCurrentIndex(0);
+                setIsFlipped(false);
+            };
+
+            // Navegación Siguiente
+            const nextCard = (e) => {
+                // Detiene propagación para evitar conflictos con el giro de la tarjeta
+                if (e) {
+                    e.stopPropagation();
+                    e.nativeEvent.stopImmediatePropagation();
+                }
+
+                // Si estamos en la última tarjeta del filtro actual
+                if (currentIndex === filteredCards.length - 1) {
+                    // Modal final del curso
+                    if (currentCard.backContent.unlockFinal) {
+                        setShowFinalModal(true);
+                        return;
+                    }
+
+                    // Si el filtro actual es "Todos" (ya no se usa pero por seguridad) o en un módulo
+                    // Verificar si el siguiente módulo está bloqueado
+                    // En este caso, si estamos al final del módulo y no es el final del curso, probablemente debamos
+                    // cambiar de módulo o mostrar el modal si el siguiente está bloqueado.
+                    // Pero como filtramos por módulo, "filteredCards.length - 1" es el final del módulo visualizado.
+
+                    // Lógica para avanzar al siguiente módulo automáticamente o mostrar modal
+                    const currentModuleIndex = modules.indexOf(filter);
+                    if (currentModuleIndex < modules.length - 1) {
+                        const nextModule = modules[currentModuleIndex + 1];
+                        const nextModuleSample = cardsData.find(c => c.module === nextModule);
+
+                        if (nextModuleSample.stage > unlockedStage) {
+                            setShowUnlockModal(true);
+                            return;
+                        } else {
+                            // Si está desbloqueado, cambiamos de filtro al siguiente módulo
+                            setFilter(nextModule);
+                            setCurrentIndex(0);
+                            setIsFlipped(false);
+                            return;
+                        }
+                    }
+                }
+
+                // Voltea la tarjeta al frente para la transición
+                setIsFlipped(false);
+
+                // Espera la mitad de la animación (250ms) para cambiar el contenido
+                setTimeout(() => {
+                    const nextIndex = (currentIndex + 1) % filteredCards.length;
+
+                    // Doble verificación de seguridad
+                    if (filteredCards[nextIndex].stage > unlockedStage) {
+                        setShowUnlockModal(true);
+                    } else {
+                        setCurrentIndex(nextIndex);
+                    }
+                }, 250);
+            };
+
+            const prevCard = (e) => {
+                if (e) e.stopPropagation();
+                setIsFlipped(false);
+                setTimeout(() => {
+                    setCurrentIndex((prev) => (prev - 1 + filteredCards.length) % filteredCards.length);
+                }, 250);
+            };
+
+            const handleFlip = () => {
+                if (!isCardLocked) {
+                    setIsFlipped(!isFlipped);
+                } else {
+                    setShowUnlockModal(true);
+                }
+            };
+
+            const handleUnlockSubmit = (e) => {
+                e.preventDefault();
+
+                // CÓDIGOS ACTUALIZADOS
+                const validCodes = {
+                    1: "INVENTARIO_REALIDAD", // Pasa a Nivel 2
+                    2: "MVP_CONSTRUYENDO",   // Pasa a Nivel 3
+                    3: "OPERACION_Y_EFICIENCIA",        // Pasa a Nivel 4
+                };
+
+                const inputClean = unlockCodeInput.trim().toUpperCase();
+                const expectedCode = validCodes[unlockedStage];
+
+                if (inputClean === expectedCode) {
+                    setUnlockedStage(prev => Math.min(prev + 1, 4));
+                    setShowUnlockModal(false);
+                    setUnlockCodeInput("");
+                    setUnlockError("");
+                } else {
+                    setUnlockError("Código incorrecto. Pídelo por WhatsApp.");
+                }
+            };
+
+            const openWhatsApp = (msg) => {
+                const phone = "573014619330";
+                const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+                window.open(url, '_blank');
+            };
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
+                    {/* Header */}
+                    <header className="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+                        <div className="px-6 py-4 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden">
+                                    <img src="Empii (1).png" alt="Empiiu Robot" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; e.target.parentElement.innerHTML = '🤖' }} />
+                                </div>
+                                <div>
+                                    <h1 className="text-lg font-bold tracking-tight text-slate-800 leading-none">{routeName}</h1>
+                                    <p className="text-[10px] text-slate-400 uppercase tracking-widest mt-0.5">{businessName}</p>
+                                </div>
+                            </div>
+                            <div className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                                Nivel {unlockedStage}/4
+                            </div>
+                        </div>
+                    </header>
+
+                    <main className="flex-1 max-w-5xl mx-auto w-full p-4 flex flex-col items-center justify-start gap-4 pb-12">
+
+                        {/* Intro Box */}
+                        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-left relative overflow-hidden w-full max-w-3xl">
+                            <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+                            <h2 className="text-lg font-bold text-slate-800 mb-2">{routeName}</h2>
+                            <p className="text-slate-600 text-sm leading-relaxed mb-3">
+                                Esta ruta práctica de 4 semanas está diseñada para {routeDescription}. Sin teoría infinita, solo acciones reales para <strong>{businessName}</strong>.
+                            </p>
+                            <p className="text-xs text-slate-500 italic">
+                                💡 Avanza con calma: 2 módulos por semana. Haz los ejercicios.
+                            </p>
+                        </div>
+
+                        {/* Module Filter - AJUSTADO: Ahora usa flex-wrap para verse completo en mobile */}
+                        <div className="w-full py-1 flex flex-wrap justify-center gap-2 px-2">
+                            {modules.map((mod) => {
+                                const modSample = cardsData.find(c => c.module === mod);
+                                const isLocked = modSample && modSample.stage > unlockedStage;
+
+                                return (
+                                    <button
+                                        key={mod}
+                                        onClick={() => handleFilterChange(mod)}
+                                        className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide transition-all whitespace-nowrap border flex items-center gap-2 mb-1 ${filter === mod
+                                            ? "bg-slate-800 text-white border-slate-800 shadow-md"
+                                            : isLocked
+                                                ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                                                : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"
+                                            }`}
+                                    >
+                                        {isLocked && <div className="w-3 h-3"><Icons.Lock /></div>}
+                                        {mod.replace("MÓDULO ", "M")}
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        {/* Card Container: Fixed Size for All Cards */}
+                        <div className="relative w-full max-w-2xl perspective-1000 group transition-all duration-300 ease-in-out">
+                            {filteredCards.length > 0 ? (
+                                <div
+                                    onClick={handleFlip}
+                                    className={`relative w-full duration-500 transform-style-3d cursor-pointer transition-all ${isFlipped ? "rotate-y-180" : ""
+                                        }`}
+                                >
+                                    {/* FRENTE */}
+                                    <div
+                                        className={`w-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col backface-hidden overflow-visible transition-all duration-300 ease-in-out ${isFlipped ? "hidden" : ""}`}
+                                    >
+                                        {/* Overlay de Bloqueo Visual */}
+                                        {isCardLocked && (
+                                            <div className="absolute inset-0 bg-slate-100/95 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-8">
+                                                <div className="bg-white p-4 rounded-full shadow-lg mb-4 text-slate-400">
+                                                    <Icons.Lock />
+                                                </div>
+                                                <h3 className="text-xl font-bold text-slate-700 mb-2">Contenido Bloqueado</h3>
+                                                <p className="text-sm text-slate-500 mb-6">Debes completar los módulos anteriores e ingresar tu código.</p>
+                                                <button
+                                                    onClick={(e) => { e.stopPropagation(); setShowUnlockModal(true); }}
+                                                    className="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-bold shadow-lg hover:bg-slate-700 transition-colors"
+                                                >
+                                                    Desbloquear Nivel
+                                                </button>
+                                            </div>
+                                        )}
+
+                                        <div className="w-full flex-1 flex flex-col items-center justify-center px-4 md:px-8 py-12 text-center">
+                                            <div className={`mb-4 p-3 rounded-2xl shadow-sm ${currentCard.lightColor} ${currentCard.textColor}`}>
+                                                {currentCard.icon}
+                                            </div>
+                                            <div className={`text-[10px] font-black uppercase tracking-widest mb-1 ${currentCard.textColor}`}>
+                                                {currentCard.module}
+                                            </div>
+                                            <div className="text-xs font-medium text-slate-400 mb-2">
+                                                {currentCard.moduleTitle}
+                                            </div>
+                                            <h3 className="text-xl md:text-2xl font-bold text-slate-800 mb-3 leading-tight">
+                                                {currentCard.title}
+                                            </h3>
+                                            <p className="text-slate-600 text-base md:text-lg font-medium leading-relaxed max-w-md mx-auto">
+                                                {currentCard.frontText}
+                                            </p>
+                                        </div>
+
+                                        {/* Footer Frontal */}
+                                        <div className="w-full p-4 border-t border-slate-50 flex items-center justify-center gap-2 text-slate-400 text-sm bg-white">
+                                            <Icons.RotateCw />
+                                            <span className="uppercase font-bold text-xs tracking-wide">Voltear tarjeta</span>
+                                        </div>
+                                    </div>
+
+                                    {/* REVERSO */}
+                                    <div
+                                        className={`w-full bg-white rounded-3xl shadow-xl border border-slate-200 flex flex-col backface-hidden rotate-y-180 rounded-3xl transition-all duration-300 ease-in-out ${isFlipped ? "" : "hidden"}`}
+                                    >
+                                        {/* Header Absoluto Trasero */}
+                                        <div className={`shrink-0 px-6 py-3 border-b border-slate-100 flex items-center gap-3 bg-white rounded-3xl ${currentCard.textColor}`}>
+                                            <div className="scale-75 origin-left">{currentCard.icon}</div>
+                                            <span className="font-bold text-xs uppercase tracking-wide truncate max-w-[300px]">{currentCard.title}</span>
+                                        </div>
+
+                                        {/* Contenido */}
+                                        <div className="flex-1 p-5 md:p-8 space-y-3 md:space-y-5 text-left">
+                                            {currentCard.backContent.explanation && (
+                                                <div>
+                                                    <h4 className="font-bold text-slate-900 text-sm mb-1 flex items-center gap-2">
+                                                        💡 Explicación
+                                                    </h4>
+                                                    <p className="text-slate-600 text-sm leading-relaxed">
+                                                        {currentCard.backContent.explanation}
+                                                    </p>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.example && (
+                                                <div className="pl-4 border-l-4 border-slate-200 py-1 bg-slate-50 p-3 rounded-r-lg">
+                                                    <h4 className="font-bold text-slate-700 text-xs mb-1">EJEMPLO {businessName}</h4>
+                                                    <p className="text-slate-500 text-sm italic">"{currentCard.backContent.example}"</p>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.action && (
+                                                <>
+                                                    {currentCard.hasWhatsAppAction ? (
+                                                        /* BOTÓN WHATSAPP SÓLIDO */
+                                                        <button
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                openWhatsApp(`Hola, quiero el código para desbloquear el nivel: ${currentCard.backContent.action.replace("Solicita el código para ", "")}`);
+                                                            }}
+                                                            className="w-full flex gap-3 items-center bg-green-500 p-4 rounded-xl shadow-md hover:bg-green-600 transition-colors text-left group/btn text-white"
+                                                        >
+                                                            <div className="p-1">
+                                                                <Icons.WhatsApp />
+                                                            </div>
+                                                            <div>
+                                                                <span className="block text-xs font-bold text-green-100 uppercase mb-1">Tu Misión: Pedir Código</span>
+                                                                <p className="text-sm font-bold text-white leading-tight">
+                                                                    {currentCard.backContent.action}
+                                                                </p>
+                                                            </div>
+                                                        </button>
+                                                    ) : (
+                                                        /* ACCIÓN NORMAL */
+                                                        <div className="flex gap-3 items-start bg-emerald-50 p-4 rounded-xl border border-emerald-100 shadow-sm">
+                                                            <div className="bg-emerald-100 p-1.5 rounded-full mt-0.5 shrink-0 text-emerald-700">
+                                                                <Icons.CheckCircle />
+                                                            </div>
+                                                            <div>
+                                                                <span className="block text-xs font-bold text-emerald-800 uppercase mb-1">Tu Misión</span>
+                                                                <p className="text-sm text-emerald-900 font-medium">
+                                                                    {currentCard.backContent.action}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                </>
+                                            )}
+
+                                            {currentCard.backContent.tip && (
+                                                <div className="text-xs text-slate-500 bg-slate-100 p-3 rounded-lg flex gap-2">
+                                                    <span>☝️</span>
+                                                    <span className="font-semibold text-slate-600">Tip Pro: {currentCard.backContent.tip}</span>
+                                                </div>
+                                            )}
+
+                                            {currentCard.backContent.resources_links && currentCard.backContent.resources_links.length > 0 && (
+                                                <div>
+                                                    <h4 className="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                                                        📚 Recursos
+                                                    </h4>
+                                                    <div className="space-y-2">
+                                                        {currentCard.backContent.resources_links.map((resource, idx) => (
+                                                            <a
+                                                                key={idx}
+                                                                href={resource.url}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                onClick={(e) => e.stopPropagation()}
+                                                                className="card-link block text-sm p-3 bg-blue-50 border border-blue-100 rounded-lg hover:bg-blue-100 transition-colors"
+                                                            >
+                                                                {resource.title}
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Footer Trasero */}
+                                        <div className="w-full p-4 flex justify-between items-center bg-white border-t border-slate-100 text-slate-400 text-xs">
+                                            <span>{currentCard.module}</span>
+                                            <button
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setIsFlipped(false);
+                                                }}
+                                                className="flex items-center gap-1 font-bold text-slate-600 hover:text-emerald-600 transition-colors z-30 relative px-4 py-2 rounded-lg hover:bg-slate-50"
+                                            >
+                                                Voltear <Icons.RotateCw />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="w-full h-full flex items-center justify-center bg-white rounded-3xl border-2 border-dashed border-slate-300">
+                                    <p className="text-slate-400 font-medium">Selecciona un módulo para empezar.</p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Controles Externos */}
+                        <div className="flex items-center justify-center gap-6 mt-6 mb-8">
+                            <button onClick={prevCard} className="p-4 rounded-full bg-white border border-slate-200 shadow-sm text-slate-500 active:scale-95 transition-all"><Icons.ChevronLeft /></button>
+                            <div className="text-sm font-bold text-slate-400 tracking-widest">{currentIndex + 1} / {filteredCards.length}</div>
+                            <button onClick={(e) => nextCard(null)} className="p-4 rounded-full bg-slate-800 shadow-lg text-white active:scale-95 transition-all"><Icons.ChevronRight /></button>
+                        </div>
+
+                        {/* === MODAL DESBLOQUEO DE NIVEL === */}
+                        {showUnlockModal && (
+                            <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                                <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 animate-bounce-short" style={{ animation: 'none' }}>
+                                    <div className="flex justify-between items-start mb-4">
+                                        <div className="bg-amber-100 p-2 rounded-full text-amber-600"><Icons.Lock /></div>
+                                        <button onClick={() => setShowUnlockModal(false)} className="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-slate-800 mb-2">Siguiente Nivel Bloqueado</h3>
+                                    <p className="text-slate-600 text-sm mb-6">
+                                        Para acceder a los módulos {unlockedStage * 2 + 1} y {unlockedStage * 2 + 2}, necesitas el código de acceso.
+                                    </p>
+
+                                    <button
+                                        onClick={() => openWhatsApp("Hola, ya terminé los módulos de la Ruta Automatización Híbrida del Diagnóstico y quiero desbloquear el siguiente nivel.")}
+                                        className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-sm py-3 rounded-xl mb-6 transition-colors shadow-green-200 shadow-lg"
+                                    >
+                                        <Icons.WhatsApp />
+                                        <span>Pedir código por WhatsApp</span>
+                                    </button>
+
+                                    <form onSubmit={handleUnlockSubmit} className="border-t border-slate-100 pt-4">
+                                        <p className="text-xs text-center text-slate-400 uppercase font-bold mb-2">Ingresar Contraseña</p>
+                                        <input
+                                            type="text"
+                                            value={unlockCodeInput}
+                                            onChange={(e) => setUnlockCodeInput(e.target.value.toUpperCase())}
+                                            placeholder="CÓDIGO"
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-slate-800 focus:ring-2 focus:ring-slate-100 outline-none text-center font-mono uppercase tracking-widest text-lg mb-2"
+                                        />
+                                        {unlockError && <p className="text-red-500 text-xs text-center mb-2">{unlockError}</p>}
+                                        <button
+                                            type="submit"
+                                            className="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition-colors"
+                                        >
+                                            Desbloquear
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* === MODAL FINAL OBLIGATORIO === */}
+                        {showFinalModal && (
+                            <div className="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+                                <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center relative overflow-hidden">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-blue-500"></div>
+                                    <div className="bg-emerald-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-600">
+                                        <Icons.CheckCircle />
+                                    </div>
+                                    <h2 className="text-2xl font-black text-slate-800 mb-2">¡Ruta Completada!</h2>
+                                    <p className="text-slate-600 mb-8">
+                                        Has terminado los 8 módulos. Ahora necesitamos revisar tus avances en rinconesyveredas.com y definir los siguientes pasos.
+                                    </p>
+
+                                    <button
+                                        onClick={() => openWhatsApp("Hola, ya terminé la ruta Automatización Híbrida del Diagnóstico completa y quiero revisar resultados y siguientes pasos.")}
+                                        className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-xl shadow-green-200 transition-all hover:scale-105"
+                                    >
+                                        <Icons.WhatsApp />
+                                        <span>Contactar para Revisión Final</span>
+                                    </button>
+                                    <p className="text-[10px] text-slate-400 mt-4">No hay contenido posterior sin esta validación.</p>
+                                </div>
+                            </div>
+                        )}
+
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<SEOFlashCards />);
+    </script>
+</body>
+
+</html>

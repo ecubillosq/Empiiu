@@ -1,0 +1,24 @@
+{
+    "id": 0,
+    "module": "INTRO",
+    "stage": 0,
+    "moduleTitle": "Ruta para el Renacer de Mercavahstore",
+    "color": "bg-slate-900",
+    "lightColor": "bg-slate-100",
+    "textColor": "text-slate-900",
+    "icon": "Play",
+    "title": "Bienvenida a tu Plan de Acción",
+    "frontText": "Transforma Mercavahstore de un sueño en hibernación a una empresa real.",
+    "backContent": {
+      "explanation": "Este Plan de Acción (PDA) es tu hoja de ruta para reactivar Mercavahstore con bases sólidas. Aprenderás a estructurar tus costos, definir márgenes reales y organizar tu operación logística diaria.",
+      "example": "Pasarás de 'asumir costos de entrega' que agotan tu bolsillo, a tener una matriz clara donde cada gramo de café o cacao traído del campo genere una utilidad real para sostener a tu familia.",
+      "tip": "La disciplina supera a la inspiración. Dedica 30 minutos al día a ejecutar las acciones propuestas; son pasos pequeños diseñados para no abrumarte mientras mantienes tu empleo actual.",
+      "action": "Lee este plan completo hoy mismo y comprométete a realizar una tarjeta cada día. Tu objetivo es que en seis meses Mercavahstore sea tu fuente de ingresos principal y 100% dedicada a ella.",
+      "resources_links": [
+        {
+          "title": "Guía: La verdad de emprender: Mentalidad y cultura",
+          "url": "https://www.youtube.com/watch?v=BXrbQiZ7aaU"
+        }
+      ]
+    }
+  }

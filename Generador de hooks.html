@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Hooks</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Animaciones personalizadas */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInFromBottom { from { transform: translateY(1rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .animate-in.fade-in { animation: fadeIn 0.7s ease-out forwards; }
+        .animate-in.slide-in-from-bottom-4 { animation: slideInFromBottom 0.7s ease-out forwards; }
+        .animate-in.zoom-in-95 { animation: zoomIn 0.2s ease-out forwards; }
+        .animate-spin { animation: spin 1s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans p-4 md:p-8 flex justify-center min-h-screen">
+    
+    <div class="max-w-5xl w-full space-y-8">
+        <!-- Header -->
+        <header class="text-center space-y-4">
+            <div class="inline-flex items-center justify-center p-3 bg-indigo-600 rounded-2xl text-white shadow-lg mb-4">
+                <i data-lucide="sparkles" class="w-8 h-8"></i>
+            </div>
+            <h1 class="text-4xl font-black tracking-tight text-slate-900">
+                Generador de <span class="text-indigo-600">Hooks</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                Herramienta estratégica para maximizar la retención en los primeros segundos y optimizar tu conversión.
+            </p>
+        </header>
+
+        <!-- Input Form -->
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+            <div class="p-6 md:p-8 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Pregunta 1: Producto -->
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-2 text-sm font-bold text-slate-700">
+                            <i data-lucide="message-square" class="w-[18px] h-[18px] text-indigo-500"></i>
+                            1. ¿Qué producto, servicio o mensaje quieres comunicar?
+                        </label>
+                        <textarea 
+                            id="inputProduct"
+                            placeholder="Ej: Viajes ecoamigables a Cali para personas que quieren turismo sostenible sin gastar mucho."
+                            class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all h-28 resize-none text-sm placeholder:text-slate-400"
+                        ></textarea>
+                    </div>
+
+                    <!-- Pregunta 2: Objetivo -->
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-2 text-sm font-bold text-slate-700">
+                            <i data-lucide="target" class="w-[18px] h-[18px] text-indigo-500"></i>
+                            2. ¿Cuál es el objetivo del contenido?
+                        </label>
+                        <select id="inputObjective" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-sm text-slate-700 cursor-pointer">
+                            <option value="" disabled selected>Selecciona tu objetivo principal...</option>
+                            <option value="Vender por WhatsApp / DM">Vender por WhatsApp / DM</option>
+                            <option value="Generar leads / captar datos">Generar leads / captar datos</option>
+                            <option value="Aumentar seguidores y viralidad">Aumentar seguidores y viralidad</option>
+                            <option value="Llevar tráfico a página web o tienda">Llevar tráfico a página web o tienda</option>
+                            <option value="Posicionamiento como autoridad / Educar">Posicionamiento como autoridad / Educar</option>
+                            <option value="Interacción (Comentarios y Guardados)">Interacción (Comentarios y Guardados)</option>
+                        </select>
+                    </div>
+
+                    <!-- Pregunta 3: Formato -->
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-2 text-sm font-bold text-slate-700">
+                            <i data-lucide="layout" class="w-[18px] h-[18px] text-indigo-500"></i>
+                            3. ¿En qué formato lo vas a publicar?
+                        </label>
+                        <select id="inputFormat" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-sm text-slate-700 cursor-pointer">
+                            <option value="" disabled selected>Selecciona el formato del contenido...</option>
+                            <option value="Reel / TikTok (Hablando a cámara)">Reel / TikTok (Hablando a cámara)</option>
+                            <option value="Reel / TikTok (Voz en off con videos)">Reel / TikTok (Voz en off con videos)</option>
+                            <option value="Carrusel de imágenes (Educativo / Historia)">Carrusel de imágenes (Educativo / Historia)</option>
+                            <option value="Anuncio en video (Ads / UGC)">Anuncio en video (Ads / UGC)</option>
+                            <option value="Post estático / Infografía">Post estático / Infografía</option>
+                            <option value="Historia de Instagram interactiva">Historia de Instagram interactiva</option>
+                        </select>
+                    </div>
+
+                    <!-- Pregunta 4: Tono -->
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-2 text-sm font-bold text-slate-700">
+                            <i data-lucide="mic-2" class="w-[18px] h-[18px] text-indigo-500"></i>
+                            4. ¿Qué tono quieres usar en el contenido?
+                        </label>
+                        <select id="inputTone" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-sm text-slate-700 cursor-pointer">
+                            <option value="" disabled selected>Selecciona el tono de tu mensaje...</option>
+                            <option value="Cercano y divertido">Cercano y divertido</option>
+                            <option value="Autoridad experta y profesional">Autoridad experta y profesional</option>
+                            <option value="Directo y urgente (Venta dura)">Directo y urgente (Venta dura)</option>
+                            <option value="Inspirador y emocional">Inspirador y emocional</option>
+                            <option value="Polémico / Disruptivo (Romper el patrón)">Polémico / Disruptivo (Romper el patrón)</option>
+                            <option value="Misterioso / Curiosidad">Misterioso / Curiosidad</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorContainer" class="hidden p-4 bg-red-50 text-red-600 rounded-xl text-sm font-medium border border-red-100 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                    <span id="errorText"></span>
+                </div>
+
+                <!-- Main Button -->
+                <button id="generateBtn" onclick="handleGenerate(false)" class="w-full py-4 mt-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white font-bold rounded-2xl shadow-lg shadow-indigo-200 flex items-center justify-center gap-2 transition-all transform active:scale-[0.98]">
+                    <i data-lucide="zap" id="generateIconNormal" class="w-5 h-5"></i>
+                    <i data-lucide="loader-2" id="generateIconLoading" class="w-5 h-5 animate-spin hidden"></i>
+                    <span id="generateBtnText">Generar Estrategia de Hooks</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center p-12 bg-slate-100/50 rounded-3xl border-2 border-dashed border-slate-200">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full shadow-sm mb-4">
+                <i data-lucide="target" class="w-[28px] h-[28px] text-indigo-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">El algoritmo te está esperando</h3>
+            <p class="text-slate-500 max-w-sm mx-auto mt-2 text-sm">
+                Define tu producto, formato y tono. Nuestra inteligencia artificial construirá ganchos que detengan el scroll al instante.
+            </p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="hidden animate-in fade-in slide-in-from-bottom-4 space-y-6 pb-12">
+            
+            <!-- Header de Resultados y Botones de Acción -->
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 px-2 bg-slate-100 p-4 rounded-2xl border border-slate-200">
+                <h2 class="text-xl md:text-2xl font-black text-slate-800 flex items-center gap-3">
+                    🎬 Resultado estratégico para tu contenido
+                </h2>
+                
+                <div class="flex flex-wrap gap-2">
+                    <button id="copyAllBtn" onclick="copyAllResults()" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-slate-700 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors font-bold text-sm shadow-sm">
+                        <i data-lucide="copy" id="copyAllIcon" class="w-4 h-4"></i>
+                        <span id="copyAllText">Copiar todos</span>
+                    </button>
+                    
+                    <button id="newOptionsBtn" onclick="handleGenerate(false)" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-50 text-indigo-700 rounded-xl hover:bg-indigo-100 transition-colors font-bold text-sm shadow-sm">
+                        <i data-lucide="rotate-ccw" id="newOptionsIcon" class="w-4 h-4"></i>
+                        Nuevas opciones
+                    </button>
+
+                    <button id="riskyBtn" onclick="handleGenerate(true)" class="flex-1 md:flex-none w-full md:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-50 text-orange-700 rounded-xl hover:bg-orange-100 transition-colors font-bold text-sm shadow-sm border border-orange-200">
+                        <i data-lucide="flame" id="riskyIconNormal" class="w-4 h-4"></i>
+                        <i data-lucide="loader-2" id="riskyIconLoading" class="w-4 h-4 animate-spin hidden"></i>
+                        Variaciones más arriesgadas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Columnas de Hooks -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Text Hooks Column -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 text-indigo-600 font-bold px-2 text-lg">
+                        <i data-lucide="zap" class="w-[22px] h-[22px]"></i>
+                        🔥 Hooks Textuales
+                    </div>
+                    <div id="textHooksContainer" class="space-y-4">
+                        <!-- Hooks textuales insertados por JS -->
+                    </div>
+                </div>
+
+                <!-- Visual Hooks Column -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 text-emerald-600 font-bold px-2 text-lg">
+                        <i data-lucide="eye" class="w-[22px] h-[22px]"></i>
+                        🎥 Hooks Visuales / Sonoros / Efecto
+                    </div>
+                    <div id="visualHooksContainer" class="space-y-4">
+                        <!-- Hooks visuales insertados por JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-slate-500 text-sm py-8 font-medium space-y-2">
+            <p>Diseñado para emprendedores con enfoque en resultados reales.</p>
+            <p>© 2026 Empiiu Mentoria Especializada</p>
+        </footer>
+    </div>
+
+    <!-- Modal de Captura de Lead (Lead Magnet) -->
+    <div id="emailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 relative animate-in zoom-in-95">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-indigo-600 text-white p-3 rounded-2xl shadow-lg">
+                <i data-lucide="lock" class="w-[28px] h-[28px]"></i>
+            </div>
+            
+            <div class="text-center mt-6 space-y-3">
+                <h3 class="text-2xl font-black text-slate-800">¡Desbloquea el acceso ilimitado!</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Estás a punto de acceder a estrategias más arriesgadas y generaciones ilimitadas. Ingresa tu correo para continuar usando la herramienta sin restricciones.
+                </p>
+            </div>
+
+            <form id="emailForm" class="mt-8 space-y-4">
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-slate-700 block text-left">Tu correo electrónico</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i data-lucide="mail" class="w-[18px] h-[18px] text-slate-400"></i>
+                        </div>
+                        <input 
+                            type="email" 
+                            id="userEmail"
+                            required
+                            placeholder="tu@correo.com"
+                            class="w-full pl-11 p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-sm"
+                        />
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 flex items-center justify-center gap-2 transition-all transform active:scale-[0.98]">
+                    Desbloquear ahora <i data-lucide="zap" class="w-[18px] h-[18px]"></i>
+                </button>
+                
+                <button type="button" onclick="closeModal()" class="w-full py-2 text-slate-400 hover:text-slate-600 font-medium text-sm transition-colors">
+                    Quizás más tarde
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script de Lógica Principal -->
+    <script>
+        // Función segura para inicializar iconos de Lucide
+        function initIcons() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            } else {
+                setTimeout(initIcons, 50);
+            }
+        }
+        
+        // Iniciar el proceso de carga de íconos
+        initIcons();
+
+        // Variables de Estado
+        let generationCount = 0;
+        let isUnlocked = false;
+        let pendingAction = null;
+        let currentResults = null;
+        let isLoading = false;
+        
+    
+        const apiKey = "AIzaSyDPuJ2p6s8sgibHWY_DOGBvi8KNUq6ojgU";
+        const modelName = "gemini-1.5-flash";
+        
+        // =======================================================================
+
+        // Elementos del DOM
+        const errorContainer = document.getElementById('errorContainer');
+        const errorText = document.getElementById('errorText');
+        const generateBtn = document.getElementById('generateBtn');
+        const resultsSection = document.getElementById('resultsSection');
+        const emptyState = document.getElementById('emptyState');
+        const textHooksContainer = document.getElementById('textHooksContainer');
+        const visualHooksContainer = document.getElementById('visualHooksContainer');
+        const emailModal = document.getElementById('emailModal');
+        const emailForm = document.getElementById('emailForm');
+        
+        // Manejador de copiado fallback
+        function copyToClipboard(text, successCallback) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                if (successCallback) successCallback();
+            } catch (err) {
+                console.error('Error al copiar', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showError(message) {
+            errorText.innerText = message;
+            errorContainer.classList.remove('hidden');
+        }
+
+        function hideError() {
+            errorContainer.classList.add('hidden');
+        }
+
+        function toggleLoadingState(loading, isRisky) {
+            isLoading = loading;
+            generateBtn.disabled = loading;
+            document.getElementById('newOptionsBtn').disabled = loading;
+            document.getElementById('riskyBtn').disabled = loading;
+
+            if (loading) {
+                if (isRisky) {
+                    document.getElementById('riskyIconNormal').classList.add('hidden');
+                    document.getElementById('riskyIconLoading').classList.remove('hidden');
+                } else {
+                    document.getElementById('generateIconNormal').classList.add('hidden');
+                    document.getElementById('generateIconLoading').classList.remove('hidden');
+                    document.getElementById('generateBtnText').innerText = "Analizando algoritmos...";
+                    document.getElementById('newOptionsIcon').classList.add('animate-spin');
+                }
+            } else {
+                document.getElementById('riskyIconNormal').classList.remove('hidden');
+                document.getElementById('riskyIconLoading').classList.add('hidden');
+                document.getElementById('generateIconNormal').classList.remove('hidden');
+                document.getElementById('generateIconLoading').classList.add('hidden');
+                document.getElementById('generateBtnText').innerText = "Generar Estrategia de Hooks";
+                document.getElementById('newOptionsIcon').classList.remove('animate-spin');
+            }
+        }
+
+        async function fetchWithRetry(url, options, retries = 5, backoff = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    const errorJson = await response.json().catch(() => ({}));
+                    const errMsg = errorJson.error?.message || `Error HTTP ${response.status}`;
+                    
+                    // No reintentar si es un error del cliente
+                    const isClientError = response.status >= 400 && response.status < 500 && response.status !== 429;
+                    if (isClientError) {
+                        const error = new Error(errMsg);
+                        error.isClientError = true;
+                        throw error;
+                    }
+                    throw new Error(errMsg);
+                }
+                return await response.json();
+            } catch (err) {
+                if (retries > 0 && !err.isClientError) {
+                    await new Promise(resolve => setTimeout(resolve, backoff));
+                    return fetchWithRetry(url, options, retries - 1, backoff * 2);
+                }
+                throw err;
+            }
+        }
+
+        async function handleGenerate(risky = false) {
+            if (isLoading) return;
+
+            const product = document.getElementById('inputProduct').value;
+            const objective = document.getElementById('inputObjective').value;
+            const format = document.getElementById('inputFormat').value;
+            const tone = document.getElementById('inputTone').value;
+
+            if (!product || !objective || !format || !tone) {
+                showError("Por favor, completa las 4 preguntas estratégicas para continuar.");
+                return;
+            }
+
+            // Lógica Lead Magnet
+            if (generationCount >= 1 && !isUnlocked) {
+                pendingAction = risky;
+                emailModal.classList.remove('hidden');
+                return;
+            }
+
+            hideError();
+            toggleLoadingState(true, risky);
+
+            const systemPrompt = `Eres un experto de élite en comunicación estratégica, marketing digital, comportamiento del consumidor y tendencias actuales en redes sociales (TikTok, IG Reels, YouTube Shorts).
+            
+            Tu misión es generar 5 hooks textuales y 5 hooks visuales/sonoros estrictamente diseñados para maximizar la retención en los primeros 3 segundos y mejorar la tasa de conversión.
+            
+            PROCESO DE ANÁLISIS INTERNO (Aplica esto antes de generar):
+            1. Analiza la intención de conversión y la etapa del embudo implícita en el objetivo del usuario.
+            2. Ajusta la estructura narrativa según el formato indicado.
+            3. Aplica principios psicológicos probados: curiosidad, contraste, beneficio directo, tensión narrativa o interrupción de patrón.
+            4. Utiliza tendencias actuales: hooks tipo "error común", micro-historias, declaraciones disruptivas, datos específicos/creíbles, o conversaciones directas.
+            
+            REGLAS ESTRICTAS:
+            - PROHIBIDO usar fórmulas genéricas, anticuadas o clichés ("¿Sabías qué?", "Te enseño a...", "3 tips para...").
+            - Los hooks textuales deben ser cortos, potentes, adaptados al tono solicitado y diseñados para abrir el video o texto con fuerza.
+            - Los hooks visuales/sonoros deben ser realizables: acciones concretas, sonidos específicos, movimientos de cámara, ritmo, textos en pantalla o recursos narrativos actuales.
+            ${risky ? '\n⚠️ MODO ARRIESGADO ACTIVADO: El usuario pide variaciones arriesgadas. Utiliza ganchos sumamente disruptivos, declaraciones polémicas (sin violar normas), ángulos contraintuitivos y una interrupción de patrón agresiva. Ve al límite para destacar.' : ''}
+
+            Responde exclusivamente en formato JSON con esta estructura:
+            {
+              "textualHooks": ["hook1", "hook2", "hook3", "hook4", "hook5"],
+              "visualHooks": ["visual1", "visual2", "visual3", "visual4", "visual5"]
+            }`;
+
+            const userPrompt = `Producto/Mensaje: ${product}\nObjetivo: ${objective}\nFormato: ${format}\nTono deseado: ${tone}`;
+
+            try {
+                // 👇 Utilizamos la variable de modelo dinámica
+                const result = await fetchWithRetry(
+                    `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: userPrompt }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] },
+                            generationConfig: { 
+                                responseMimeType: "application/json",
+                                responseSchema: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        textualHooks: { type: "ARRAY", items: { type: "STRING" } },
+                                        visualHooks: { type: "ARRAY", items: { type: "STRING" } }
+                                    }
+                                }
+                            }
+                        })
+                    }
+                );
+
+                const data = JSON.parse(result.candidates[0].content.parts[0].text);
+                currentResults = data;
+                renderResults(data);
+                generationCount++;
+                
+            } catch (err) {
+                console.error("Detalle del error:", err);
+                let mensajeError = "Hubo un error al conectar con el motor estratégico. Por favor, intenta de nuevo.";
+                
+                // Si el error es por falta de API Key o configuración
+                if (err.message && (err.message.toLowerCase().includes("api key") || err.message.toLowerCase().includes("key not valid"))) {
+                    mensajeError = "Falta tu API Key o es inválida. Asegúrate de que tu clave de Google Gemini sea correcta.";
+                } else if (err.message) {
+                    mensajeError = "Error: " + err.message;
+                }
+                
+                showError(mensajeError);
+            } finally {
+                toggleLoadingState(false, false);
+            }
+        }
+
+        function renderResults(data) {
+            emptyState.classList.add('hidden');
+            
+            // Render Text Hooks
+            textHooksContainer.innerHTML = data.textualHooks.map((hook, idx) => `
+                <div class="group relative bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all hover:border-indigo-300">
+                    <p class="text-slate-800 pr-10 font-bold text-[15px] leading-relaxed">"${hook}"</p>
+                    <button onclick="copySingleHook('${hook.replace(/'/g, "\\'")}', this)" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all">
+                        <i data-lucide="copy" class="w-[18px] h-[18px]"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // Render Visual Hooks
+            visualHooksContainer.innerHTML = data.visualHooks.map((hook, idx) => `
+                <div class="group relative bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all hover:border-emerald-300">
+                    <div class="flex gap-4">
+                        <div class="mt-0.5">
+                            <i data-lucide="${idx % 2 === 0 ? 'volume-2' : 'layout'}" class="w-5 h-5 text-emerald-500"></i>
+                        </div>
+                        <p class="text-slate-700 font-medium text-[15px] leading-relaxed pr-8">${hook}</p>
+                    </div>
+                    <button onclick="copySingleHook('${hook.replace(/'/g, "\\'")}', this)" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all">
+                        <i data-lucide="copy" class="w-[18px] h-[18px]"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            resultsSection.classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function copySingleHook(text, btnElement) {
+            copyToClipboard(text, () => {
+                btnElement.innerHTML = '<i data-lucide="check-circle-2" class="w-[18px] h-[18px] text-emerald-500"></i>';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                setTimeout(() => {
+                    btnElement.innerHTML = '<i data-lucide="copy" class="w-[18px] h-[18px]"></i>';
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }, 2000);
+            });
+        }
+
+        function copyAllResults() {
+            if (!currentResults) return;
+            const allText = `🎬 Resultado estratégico para tu contenido\n\n🔥 HOOKS TEXTUALES:\n${currentResults.textualHooks.map((h, i) => `${i + 1}. ${h}`).join('\n')}\n\n🎥 HOOKS VISUALES / SONOROS / EFECTO:\n${currentResults.visualHooks.map((h, i) => `${i + 1}. ${h}`).join('\n')}`;
+            
+            const btnText = document.getElementById('copyAllText');
+            const btnIcon = document.getElementById('copyAllIcon');
+            
+            copyToClipboard(allText, () => {
+                btnText.innerText = '¡Copiado!';
+                btnIcon.setAttribute('data-lucide', 'check-circle-2');
+                btnIcon.classList.add('text-emerald-500');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                
+                setTimeout(() => {
+                    btnText.innerText = 'Copiar todos';
+                    btnIcon.setAttribute('data-lucide', 'copy');
+                    btnIcon.classList.remove('text-emerald-500');
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }, 2000);
+            });
+        }
+
+        function closeModal() {
+            emailModal.classList.add('hidden');
+            pendingAction = null;
+        }
+
+        // Manejar el submit del formulario del Modal Lead Magnet
+        emailForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('userEmail').value;
+            if (!email) return;
+
+            // AQUÍ PUEDES HACER EL FETCH A ZAPIER, MAKE O WIX
+            // Ejemplo:
+            // fetch('URL_DE_TU_WEBHOOK', { method: 'POST', body: JSON.stringify({ email: email }) });
+            console.log("Nuevo Lead Capturado:", email);
+
+            isUnlocked = true;
+            emailModal.classList.add('hidden');
+
+            if (pendingAction !== null) {
+                handleGenerate(pendingAction);
+                pendingAction = null;
+            }
+        });
+
+    </script>
+</body>
+</html>

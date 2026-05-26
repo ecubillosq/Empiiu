@@ -1,0 +1,659 @@
+[
+{
+"id": 0,
+"module": "INTRO",
+"stage": 0,
+"moduleTitle": "Bienvenida al Plan de Acción",
+"color": "bg-slate-900",
+"lightColor": "bg-slate-50",
+"textColor": "text-slate-900",
+"icon": "<Icons.Target />",
+"title": "Ingeniería de Tracción Comercial",
+"frontText": "De la validación técnica a la escala de ingresos reales.",
+"backContent": {
+"explanation": "Este plan transforma Woltmarkets de un producto funcional a una maquinaria de generación de ingresos. Pasaremos de la venta uno a uno a un sistema de adquisición y monetización automatizado.",
+"example": "Aprenderán a estructurar un embudo B2B para captar comercios masivamente y a lanzar 'Wolt Ads' como una nueva línea de ingresos que potencie la visibilidad de sus clientes y su flujo de caja.",
+"tip": "La disciplina en la ejecución es el algoritmo del éxito. Como ingenieros, traten cada tarjeta como un micro-servicio que, al integrarse, optimiza el rendimiento global de su modelo de negocio.",
+"action": "Comprométanse a dedicar 30 minutos diarios para ejecutar una tarjeta. Al finalizar los 8 módulos, habrán pasado del 43% de nacimiento a una estructura sólida lista para la etapa de crecimiento.",
+"resources_links": [
+{
+"title": "Recursos para emprendedores EMPIIU",
+"url": "https://www.empiiu.com/recursos-para-emprendedores"
+}
+]
+}
+},
+{
+"id": 1,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Estructura del Embudo B2B",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "<Icons.Cpu />",
+"title": "Arquitectura del Cliente Ideal",
+"frontText": "Definición técnica del perfil de comercio (ICP).",
+"backContent": {
+"explanation": "Para escalar deben segmentar comercios que carecen de infraestructura digital sólida pero tienen producto validado. No busquen a todos, busquen a los que la digitalización les urge ahora mismo.",
+"example": "Un negocio de calzado con 5 años de trayectoria que solo vende por local físico y estados de WhatsApp es el candidato perfecto para su propuesta de 'tienda, visibilidad y acompañamiento constante'.",
+"tip": "Apliquen lógica booleana en sus búsquedas para filtrar por sector y tamaño de empresa. La precisión en el origen del lead determina matemáticamente la tasa de conversión final del embudo comercial.",
+"action": "Redacten un documento técnico con 3 criterios de exclusión y 3 de inclusión para su prospecto B2B. Inviertan 20 minutos en esto para evitar el desperdicio futuro de valiosos recursos comerciales.",
+"resources_links": []
+}
+},
+{
+"id": 2,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Estructura del Embudo B2B",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "<Icons.Layout />",
+"title": "Diseño del Flujo de Conversión",
+"frontText": "Estructuración del embudo de adquisición de tiendas.",
+"backContent": {
+"explanation": "El flujo debe ser: Contenido Educativo -> Landing Page Técnica -> Contacto Automatizado -> Cierre. Cada etapa debe filtrar a los curiosos para que solo el comercio calificado llegue al cierre.",
+"example": "Diseñen una secuencia donde un anuncio en redes sobre 'Cómo digitalizar tu inventario' lleve a una página que explique los beneficios de Woltmarkets y termine en un agendamiento de demostración.",
+"tip": "Midan el 'tiempo de permanencia' en su landing page. Si el usuario sale rápido, su mensaje técnico es confuso. Simplifiquen la comunicación pero mantengan el rigor estratégico en la propuesta.",
+"action": "Dibujen el diagrama de flujo de su embudo comercial en una hoja. Identifiquen qué herramienta usarán en cada paso (ej. WhatsApp Business para el contacto) y aseguren que no existan cuellos de botella.",
+"resources_links": []
+}
+},
+{
+"id": 3,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Estructura del Embudo B2B",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "<Icons.Zap />",
+"title": "Propuesta de Valor Simplificada",
+"frontText": "Dejar de vender software para vender resultados.",
+"backContent": {
+"explanation": "Su oferta no es una tienda online, es: 'Te creamos tu tienda + te damos visibilidad + te acompañamos'. El comerciante paga por la solución al problema de ventas, no por la arquitectura del sitio.",
+"example": "En lugar de decir 'tenemos servidores rápidos', digan: 'Tu tienda estará lista en 48 horas con tráfico garantizado desde nuestra comunidad'. El cambio de enfoque aumenta el valor percibido hoy.",
+"tip": "Utilicen el modelo de 'Job to be Done'. El cliente no compra un martillo, compra el cuadro colgado. En Woltmarkets, el cliente compra la tranquilidad de estar presente en el mundo digital actual.",
+"action": "Escriban su nueva propuesta de valor en máximo 140 caracteres. Asegúrense de que incluya el beneficio principal (ventas) y el diferenciador de comunidad que los separa de los líderes globales.",
+"resources_links": [
+{
+"title": "Certificación en Ventas Inbound",
+"url": "https://academy.hubspot.com/es/courses/inbound-sales"
+}
+]
+}
+},
+{
+"id": 4,
+"module": "MÓDULO 1",
+"stage": 1,
+"moduleTitle": "Estructura del Embudo B2B",
+"color": "bg-blue-600",
+"lightColor": "bg-blue-50",
+"textColor": "text-blue-600",
+"icon": "<Icons.FileText />",
+"title": "Estandarización del Pitch Comercial",
+"frontText": "Creación de la presentación de ventas maestra.",
+"backContent": {
+"explanation": "Para no depender de explicaciones uno a uno, necesitan un pitch estandarizado en video o PDF. Debe atacar dolores, mostrar la solución técnica y presentar una llamada a la acción irresistible.",
+"example": "Un video de 3 minutos donde Alexander explique cómo un comercio duplicó sus visitas al unirse a la comunidad de Woltmarkets es más efectivo que una llamada de una hora sin estructura técnica.",
+"tip": "Apliquen la técnica de 'Storytelling Analítico': presenten datos duros de tráfico actual y mézclenlos con la historia de éxito de un vendedor real para generar confianza y deseo de pertenencia.",
+"action": "Diseñen un borrador de 5 diapositivas: 1. El Problema del Comercio, 2. La Solución Woltmarkets, 3. Cómo funciona (técnico), 4. Casos de Éxito, 5. Oferta de entrada con urgencia limitada.",
+"resources_links": []
+}
+},
+{
+"id": 5,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Arquitectura de Adquisición de Leads",
+"color": "bg-blue-700",
+"lightColor": "bg-blue-100",
+"textColor": "text-blue-700",
+"icon": "<Icons.WhatsApp />",
+"title": "WhatsApp Business Estratégico",
+"frontText": "Automatización del primer contacto comercial.",
+"backContent": {
+"explanation": "WhatsApp no es solo chat, es su CRM inicial. Configuren respuestas rápidas para las 10 preguntas frecuentes y usen etiquetas para clasificar leads por su etapa en el embudo de conversión actual.",
+"example": "Etiqueten a los comercios como: 'Lead Nuevo', 'En Demostración', 'Pendiente Pago' y 'Tienda Activa'. Esto les permitirá hacer seguimientos precisos sin perder ninguna oportunidad de cierre real.",
+"tip": "Eviten el spam. Usen las listas de difusión solo para contenido de altísimo valor. La regulación en Colombia es estricta con la protección de datos; aseguren siempre el consentimiento del usuario.",
+"action": "Configuren 3 mensajes de respuesta rápida en su WhatsApp Business que respondan: 1. ¿Qué es Woltmarkets?, 2. Costos de suscripción, 3. Requisitos para abrir la tienda hoy mismo de forma rápida.",
+"resources_links": []
+}
+},
+{
+"id": 6,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Arquitectura de Adquisición de Leads",
+"color": "bg-blue-700",
+"lightColor": "bg-blue-100",
+"textColor": "text-blue-700",
+"icon": "<Icons.Users />",
+"title": "Generación de Leads en Redes",
+"frontText": "Contenido que educa y atrae comercios B2B.",
+"backContent": {
+"explanation": "Sus redes sociales deben hablarle al dueño del negocio. Publiquen tutoriales cortos sobre digitalización y testimonios. El objetivo es posicionarse como expertos en el ecosistema digital local.",
+"example": "Un reel que muestre: '3 errores comunes al vender online y cómo Woltmarkets los soluciona'. Este contenido genera autoridad técnica y atrae leads calificados interesados en mejorar sus procesos.",
+"tip": "No busquen 'likes', busquen 'leads'. Cada publicación debe tener una llamada a la acción clara, como 'Comenta TIENDA para enviarte nuestra guía técnica gratuita'. Midan la conversión de cada post.",
+"action": "Programen 3 publicaciones para esta semana enfocadas 100% en atraer comercios. Usen herramientas como Canva para mantener una estética profesional y alineada a la marca Woltmarkets Colombia.",
+"resources_links": []
+}
+},
+{
+"id": 7,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Arquitectura de Adquisición de Leads",
+"color": "bg-blue-700",
+"lightColor": "bg-blue-100",
+"textColor": "text-blue-700",
+"icon": "<Icons.Target />",
+"title": "Landing Page de Alta Conversión",
+"frontText": "El nodo central de su estrategia de captación.",
+"backContent": {
+"explanation": "Su landing debe ser una máquina de captura de datos. Minimicen los puntos de fuga; el único objetivo es que el comerciante deje sus datos para recibir una asesoría técnica o demo del producto.",
+"example": "Una landing simple con un titular potente: 'Únete al Centro Comercial Digital más grande de Colombia'. Un formulario de 4 campos y un botón de WhatsApp flotante para cerrar dudas de inmediato.",
+"tip": "Midan la velocidad de carga. Como ingenieros saben que cada segundo de retraso disminuye la conversión. Optimicen imágenes y scripts para garantizar una experiencia de usuario móvil impecable hoy.",
+"action": "Revisen su página web actual. Eliminen cualquier enlace que distraiga del objetivo principal: captar el lead del comercio. Aseguren que el formulario de contacto funcione correctamente en móviles.",
+"resources_links": []
+}
+},
+{
+"id": 8,
+"module": "MÓDULO 2",
+"stage": 1,
+"moduleTitle": "Arquitectura de Adquisición de Leads",
+"color": "bg-blue-700",
+"lightColor": "bg-blue-100",
+"textColor": "text-blue-700",
+"icon": "<Icons.Activity />",
+"title": "Medición de KPIs Iniciales",
+"frontText": "Lo que no se mide no se puede optimizar.",
+"backContent": {
+"explanation": "Deben rastrear el número de leads mensuales, la tasa de conversión a clientes y el costo por adquisición (CAC). Estos datos les darán la base matemática para proyectar el crecimiento a escala.",
+"example": "Si invierten $100.000 en pauta y obtienen 10 comercios que pagan suscripción, su CAC es de $10.000. Si la suscripción es de $100.000, tienen un modelo saludable con retorno de inversión positivo.",
+"tip": "Utilicen una hoja de cálculo simple para llevar este control semanalmente. Los datos les dirán en qué parte del embudo están perdiendo personas y dónde deben aplicar ingeniería de procesos inmediata.",
+"action": "Creen un tablero de control en Google Sheets con 4 columnas: Leads, Presentaciones realizadas, Cierres y Ventas totales. Llenen los datos de la última semana para tener su línea base actual.",
+"resources_links": []
+}
+},
+{
+"id": 9,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "Ingeniería del Cierre de Ventas",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "<Icons.CheckCircle />",
+"title": "Protocolo de Seguimiento",
+"frontText": "Sistematización del 'Follow-up' comercial.",
+"backContent": {
+"explanation": "La mayoría de las ventas se pierden por falta de seguimiento. Implementen un protocolo de 3 toques: 24 horas después del contacto, 3 días después y 7 días después para maximizar la conversión.",
+"example": "Si un prospecto vio la demo pero no compró, a las 48 horas envíenle un caso de éxito técnico de su sector. A los 7 días, denle un incentivo de 'pago anual con descuento' para cerrar la venta.",
+"tip": "Usen recordatorios automáticos en su calendario. El seguimiento no es molestar, es ayudar al cliente a tomar la decisión de digitalizar su negocio antes de que la competencia lo haga primero.",
+"action": "Escriban 3 plantillas de seguimiento para WhatsApp. Cada una debe tener un objetivo diferente: resolver dudas técnicas, ofrecer un beneficio extra o recordar la propuesta de valor única hoy.",
+"resources_links": []
+}
+},
+{
+"id": 10,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "Ingeniería del Cierre de Ventas",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "<Icons.BarChart />",
+"title": "Manejo de Objeciones Técnicas",
+"frontText": "Superando las barreras de entrada del comercio.",
+"backContent": {
+"explanation": "Anticipen las dudas: ¿Es difícil de usar? ¿Cómo me pagan? ¿Hay soporte? Tengan respuestas técnicas preparadas que demuestren la solidez de la arquitectura y la facilidad del panel de control.",
+"example": "Ante la objeción 'no sé de tecnología', respondan: 'Nuestra plataforma está diseñada para ser gestionada desde el móvil en 10 min, y nosotros configuramos el inventario inicial por usted'.",
+"tip": "Documenten cada nueva objeción que escuchen. Conviértanlas en contenido para sus redes sociales. Si alguien pregunta algo, es probable que muchos otros tengan la misma duda técnica sin resolver.",
+"action": "Hagan una lista de las 5 objeciones más frecuentes que han recibido. Redacten una respuesta técnica y persuasiva para cada una, enfocada en la facilidad de uso y el soporte de Woltmarkets.",
+"resources_links": []
+}
+},
+{
+"id": 11,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "Ingeniería del Cierre de Ventas",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "<Icons.ShoppingBag />",
+"title": "Cierre de Ventas en Vivo",
+"frontText": "Técnicas para convertir prospectos en clientes.",
+"backContent": {
+"explanation": "En la llamada o reunión de cierre, enfoquen la conversación en el retorno de inversión (ROI). Muestren cómo la suscripción se paga sola con un par de ventas adicionales gracias a la visibilidad.",
+"example": "Digan: 'Su inversión mensual es de $X. Con que su tienda genere solo 2 ventas adicionales desde nuestro marketplace, el costo de la plataforma queda cubierto y el resto es utilidad pura'.",
+"tip": "Utilicen el 'Cierre por Amarrado'. Hagan preguntas donde la respuesta siempre sea 'Sí'. ¿Le gustaría tener más visibilidad? ¿Le parece bien que el sistema automatice sus cobros? El cierre es natural.",
+"action": "Practiquen su pitch de cierre con un colega. Asegúrense de que al final de la conversación siempre haya una pregunta clara de pago: '¿Desea iniciar con el plan mensual o aprovechar el descuento anual?'.",
+"resources_links": []
+}
+},
+{
+"id": 12,
+"module": "MÓDULO 3",
+"stage": 2,
+"moduleTitle": "Ingeniería del Cierre de Ventas",
+"color": "bg-green-600",
+"lightColor": "bg-green-50",
+"textColor": "text-green-600",
+"icon": "<Icons.Award />",
+"title": "Onboarding del Nuevo Comercio",
+"frontText": "Garantizando el éxito inicial del suscriptor.",
+"backContent": {
+"explanation": "Los primeros 7 días son críticos para evitar la deserción. Asegúrense de que el comercio suba sus productos y entienda cómo gestionar pedidos. Un cliente que usa la herramienta es un cliente que renueva.",
+"example": "Envíen un 'Kit de Bienvenida' digital con videos cortos de 1 minuto: 'Cómo subir tu primer producto', 'Cómo compartir tu link' y 'Cómo ver tus estadísticas de tráfico' de forma analítica y clara.",
+"tip": "Automaticen este proceso con una secuencia de correos o mensajes. La percepción de 'acompañamiento' es lo que genera lealtad en el sector de los marketplaces y diferencia su marca de gigantes de USA.",
+"action": "Creen una lista de chequeo de 5 pasos que todo nuevo comercio debe completar en sus primeras 48 horas. Verifiquen que cada paso sea ejecutable en menos de 10 minutos por el usuario final.",
+"resources_links": []
+}
+},
+{
+"id": 13,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Control Financiero y Recurrencia",
+"color": "bg-green-700",
+"lightColor": "bg-green-100",
+"textColor": "text-green-700",
+"icon": "<Icons.DollarSign />",
+"title": "Optimización del LTV Comercial",
+"frontText": "Maximizando el valor de vida del cliente.",
+"backContent": {
+"explanation": "El Lifetime Value (LTV) es cuánto dinero deja un cliente durante toda su relación con ustedes. Para aumentarlo, deben trabajar en la retención y en ofrecer servicios adicionales de valor agregado.",
+"example": "Un comercio que paga $300.000 al año tiene un LTV de $300.000. Si logran que dure 3 años y compre pauta interna (Wolt Ads), su valor para la empresa sube a más de $1.500.000 sin costo de adquisición.",
+"tip": "Escuchen las necesidades de sus comercios. Si muchos piden una funcionalidad técnica específica, es una oportunidad de crear un plan 'Premium' o un 'Add-on' pagado para aumentar sus ingresos hoy.",
+"action": "Calculen el tiempo promedio que un comercio permanece activo actualmente. Si es bajo, identifiquen la causa técnica o comercial y definan una estrategia de retención para el próximo mes.",
+"resources_links": []
+}
+},
+{
+"id": 14,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Control Financiero y Recurrencia",
+"color": "bg-green-700",
+"lightColor": "bg-green-100",
+"textColor": "text-green-700",
+"icon": "<Icons.Repeat />",
+"title": "Gestión de Cobranza Automatizada",
+"frontText": "Eliminando la fricción en los ingresos recurrentes.",
+"backContent": {
+"explanation": "Como ingenieros, saben que el flujo de caja es el combustible. Implementen sistemas de pago recurrentes para que la suscripción se debite automáticamente, reduciendo la gestión manual de cobranza.",
+"example": "Usen pasarelas de pago que permitan suscripciones (ej. Wompi o PayU). Esto evita que tengan que llamar cada mes para cobrar y reduce significativamente la tasa de cancelación por olvido.",
+"tip": "Ofrezcan un incentivo claro por el pago anual (ej. 2 meses gratis). Esto les da flujo de caja inmediato para reinvertir en pauta y adquirir más comercios masivamente, acelerando su crecimiento.",
+"action": "Revisen su pasarela de pago actual y verifiquen si permite la creación de planes de suscripción automática. Si no es así, evalúen el costo técnico de migrar a una que sí lo permita este mes.",
+"resources_links": []
+}
+},
+{
+"id": 15,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Control Financiero y Recurrencia",
+"color": "bg-green-700",
+"lightColor": "bg-green-100",
+"textColor": "text-green-700",
+"icon": "<Icons.AlertTriangle />",
+"title": "Prevención de la Deserción (Churn)",
+"frontText": "Analizando por qué los comercios se van.",
+"backContent": {
+"explanation": "El 'Churn Rate' es el porcentaje de comercios que cancelan. En un marketplace, la causa principal es la falta de ventas. Deben asegurar que el tráfico que generan llegue a los productos de sus clientes.",
+"example": "Si un comercio no ha tenido visitas en 15 días, disparen una alerta técnica y envíenle consejos sobre cómo mejorar sus fotos o descripciones para atraer al usuario final de la comunidad.",
+"tip": "La 'humanización' de la venta es su diferencial. Un mensaje de apoyo técnico preventivo puede salvar una cuenta antes de que el dueño decida que el gasto no vale la pena. Sean proactivos con la data.",
+"action": "Identifiquen a los 3 comercios con menos tráfico en el último mes. Llámenlos o escríbanles para ofrecerles una optimización técnica rápida de sus perfiles y midan el impacto en su actividad futura.",
+"resources_links": []
+}
+},
+{
+"id": 16,
+"module": "MÓDULO 4",
+"stage": 2,
+"moduleTitle": "Control Financiero y Recurrencia",
+"color": "bg-green-700",
+"lightColor": "bg-green-100",
+"textColor": "text-green-700",
+"icon": "<Icons.Coins />",
+"title": "Reinversión en Crecimiento",
+"frontText": "El ciclo de escala de Woltmarkets.",
+"backContent": {
+"explanation": "Una vez tengan ingresos recurrentes, destinen un porcentaje fijo (ej. 20%) a pauta para atraer clientes finales. Si atraen compradores, los vendedores vendrán por añadidura y pagarán más.",
+"example": "Si recaudan $5.000.000 en suscripciones, reinviertan $1.000.000 en anuncios de Facebook/Google dirigidos a compradores finales interesados en los productos que sus comercios ya ofrecen.",
+"tip": "No vean el marketing como un gasto, sino como una inversión técnica en adquisición de tráfico. Optimizando el costo por clic (CPC) maximizan la rentabilidad de cada peso invertido en el sistema.",
+"action": "Definan qué porcentaje de sus ingresos mensuales actuales van a reinvertir en marketing digital. Establezcan un presupuesto máximo de prueba para los próximos 30 días y midan el retorno técnico.",
+"resources_links": []
+}
+},
+{
+"id": 17,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "Lanzamiento de Wolt Ads",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "<Icons.Megaphone />",
+"title": "Nueva Línea: Wolt Ads",
+"frontText": "Monetización del tráfico interno del sitio.",
+"backContent": {
+"explanation": "Transformen su alcance digital en un producto vendible. 'Wolt Ads' permite que los comercios paguen por visibilidad destacada en banners y búsquedas, diversificando sus ingresos actuales.",
+"example": "Un comercio de tecnología paga un extra mensual para aparecer en el banner principal de la categoría 'Electrónica'. Esto aumenta sus ventas y a ustedes les genera un ingreso de margen casi 100%.",
+"tip": "Inicien con una prueba piloto. Ofrezcan el servicio gratis por 7 días a sus 3 mejores comercios y midan el aumento de clics. Usen esos datos reales para vender el paquete a los demás clientes.",
+"action": "Diseñen el esquema técnico de 'Wolt Ads'. Definan dónde aparecerán los anuncios (Home, categorías, búsquedas) y cómo se gestionará la subida de los banners por parte de los clientes B2B.",
+"resources_links": []
+}
+},
+{
+"id": 18,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "Lanzamiento de Wolt Ads",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "<Icons.Layers />",
+"title": "Paquetes Publicitarios (B/P/P)",
+"frontText": "Estructura de precios para visibilidad extra.",
+"backContent": {
+"explanation": "Creen tres niveles: Básico (banners laterales), Pro (banners en Home + 1 historia IG) y Premium (Posición #1 en búsquedas + Post dedicado). Esto profesionaliza su relación comercial hoy.",
+"example": "Paquete Premium: Por $150.000 extra al mes, el comercio garantiza 5.000 impresiones de su marca ante compradores calificados. Es una oferta clara que cualquier dueño de negocio entiende y valora.",
+"tip": "Miren referentes en USA como los sistemas de pauta interna de grandes retailers. El secreto está en la segmentación: que el anuncio aparezca a quien realmente está buscando ese producto específico.",
+"action": "Redacten el tarifario de sus 3 paquetes publicitarios. Asegúrense de que los precios sean accesibles pero que reflejen el valor del tráfico masivo que están construyendo en Woltmarkets.",
+"resources_links": [
+{
+"title": "Guía de Publicidad Digital",
+"url": "https://www.facebook.com/business/help"
+}
+]
+}
+},
+{
+"id": 19,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "Lanzamiento de Wolt Ads",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "<Icons.Smartphone />",
+"title": "Ads en Redes Sociales (Wolt Social)",
+"frontText": "Vendiendo su alcance en Instagram/FB.",
+"backContent": {
+"explanation": "Su Instagram no es solo para Woltmarkets, es una vitrina para sus clientes. Cobren por menciones, historias destacadas o reels dedicados. Ustedes ponen la audiencia, el comercio el producto.",
+"example": "Realicen un 'Especial de Viernes' donde por un pago extra promocionan 5 productos destacados de diferentes comercios. Esto atrae al usuario final y genera ingresos inmediatos por publicidad.",
+"tip": "Mantengan la calidad estética. Si el contenido se ve como publicidad barata, el usuario lo ignora. Inviertan tiempo en producir piezas que generen deseo de compra y confianza en el vendedor final.",
+"action": "Creen un calendario de contenidos para 'Wolt Social'. Definan cuántos espacios publicitarios tendrán disponibles a la semana para no saturar a su audiencia y mantener un alto 'engagement'.",
+"resources_links": [
+{
+"title": "Google Ads para Negocios",
+"url": "https://ads.google.com/home/"
+}
+]
+}
+},
+{
+"id": 20,
+"module": "MÓDULO 5",
+"stage": 3,
+"moduleTitle": "Lanzamiento de Wolt Ads",
+"color": "bg-orange-600",
+"lightColor": "bg-orange-50",
+"textColor": "text-orange-600",
+"icon": "<Icons.LineChart />",
+"title": "Reportes de Rendimiento de Ads",
+"frontText": "Demostrando el valor de la inversión publicitaria.",
+"backContent": {
+"explanation": "El comercio debe saber que su inversión funciona. Entreguen un reporte simple: cuántas personas vieron su banner y cuántas hicieron clic. La transparencia técnica asegura la renovación del servicio.",
+"example": "Un mensaje mensual: 'Hola Camilo, este mes tu pauta en Wolt Ads te generó 450 clics directos a tu tienda. Tu costo por clic fue de solo $200 pesos'. Esto valida su modelo ante cualquier cliente.",
+"tip": "Como ingenieros, automaticen la extracción de esta data desde su plataforma. Un dashboard sencillo que el cliente pueda consultar en tiempo real aumenta drásticamente el valor de su propuesta B2B.",
+"action": "Diseñen una plantilla de reporte de resultados para sus anunciantes. Debe incluir 3 métricas clave: Impresiones (vistas), Clics (interés) y CTR (efectividad del anuncio) de forma visual.",
+"resources_links": []
+}
+},
+{
+"id": 21,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "Seguridad, SIC y Confianza",
+"color": "bg-orange-700",
+"lightColor": "bg-orange-100",
+"textColor": "text-orange-700",
+"icon": "<Icons.ShieldCheck />",
+"title": "Cumplimiento Normativo SIC",
+"frontText": "Blindando el negocio legalmente en Colombia.",
+"backContent": {
+"explanation": "La SIC exige transparencia en precios, reversión de pagos y protección de datos. Aseguren que Woltmarkets cumpla al 100% para evitar multas y generar confianza en el comprador final de la plataforma.",
+"example": "Tener términos y condiciones claros y un botón de 'Peticiones, Quejas y Reclamos' (PQR) visible no es solo legal, es una señal de que Woltmarkets es una empresa seria y responsable con el cliente.",
+"tip": "No subestimen la regulación de comercio electrónico. Un marketplace legalmente sólido es mucho más atractivo para futuros inversionistas que uno que opera en zonas grises de la normativa actual.",
+"action": "Revisen sus Términos y Condiciones y su Política de Privacidad. Asegúrense de que estén actualizados según la Ley 1480 de 2011 (Estatuto del Consumidor en Colombia) y sean fáciles de leer.",
+"resources_links": [
+{
+"title": "Curso La protección del consumidor en el comercio electrónico",
+"url": "https://sedeelectronica.sic.gov.co/formacion/curso/la-proteccion-del-consumidor-en-el-comercio-electronico"
+}
+]
+}
+},
+{
+"id": 22,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "Seguridad, SIC y Confianza",
+"color": "bg-orange-700",
+"lightColor": "bg-orange-100",
+"textColor": "text-orange-700",
+"icon": "<Icons.Lock />",
+"title": "Transacciones Seguras",
+"frontText": "Garantizando la integridad del pago.",
+"backContent": {
+"explanation": "La mayor barrera del ecommerce es el miedo al fraude. Utilicen certificados SSL y pasarelas con protocolos 3D Secure. Comuniquen esto activamente al usuario para reducir la fricción en la compra.",
+"example": "Coloquen sellos de 'Pago Seguro' y los logos de las pasarelas reconocidas en el checkout. Esto psicológicamente baja la guardia del comprador y aumenta la tasa de conversión de carritos abandonados.",
+"tip": "Monitoreen transacciones sospechosas. Como ingenieros, pueden crear scripts que detecten comportamientos inusuales. Proteger al comprador es la mejor forma de proteger la reputación de Woltmarkets.",
+"action": "Verifiquen que el certificado SSL de su sitio esté activo y configurado correctamente. Realicen una compra de prueba para asegurar que el flujo de pago sea fluido y transmita total seguridad.",
+"resources_links": []
+}
+},
+{
+"id": 23,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "Seguridad, SIC y Confianza",
+"color": "bg-orange-700",
+"lightColor": "bg-orange-100",
+"textColor": "text-orange-700",
+"icon": "<Icons.UserCheck />",
+"title": "Validación de Vendedores",
+"frontText": "Curaduría para mantener la calidad del mall.",
+"backContent": {
+"explanation": "Un mal vendedor daña la reputación de todo el 'centro comercial'. Implementen un proceso de validación básico (KYC) para asegurar que los comercios que se unen sean reales y cumplan lo prometido.",
+"example": "Soliciten el RUT o documento de identidad antes de activar una tienda. Esto filtra a posibles estafadores y garantiza que la comunidad de Woltmarkets se mantenga como un lugar de confianza mutua.",
+"tip": "Creen un sistema de 'Vendedor Verificado' con un sello especial. Motiven a los comercios a cumplir con este proceso para obtener más visibilidad y confianza por parte de los compradores finales.",
+"action": "Definan los 3 documentos mínimos que solicitarán a cada nuevo comercio para verificar su identidad. Integren este paso en su proceso de onboarding comercial de manera sencilla pero obligatoria.",
+"resources_links": []
+}
+},
+{
+"id": 24,
+"module": "MÓDULO 6",
+"stage": 3,
+"moduleTitle": "Seguridad, SIC y Confianza",
+"color": "bg-orange-700",
+"lightColor": "bg-orange-100",
+"textColor": "text-orange-700",
+"icon": "<Icons.Heart />",
+"title": "Humanización y Reseñas",
+"frontText": "Construyendo confianza a través de la data social.",
+"backContent": {
+"explanation": "En Colombia, la historia detrás del vendedor importa. Permitan que los compradores dejen reseñas reales. La prueba social es el factor número uno de conversión en el comercio electrónico moderno.",
+"example": "Un producto con 5 estrellas y 10 comentarios positivos vende 4 veces más que uno sin reseñas. Incentiven a los compradores a calificar su experiencia para retroalimentar al sistema comercial.",
+"tip": "No borren las críticas constructivas. Úsenlas para mostrar cómo el comercio resuelve problemas. La transparencia en la resolución de conflictos genera más confianza que una perfección artificial hoy.",
+"action": "Activen o mejoren el sistema de calificaciones en su plataforma. Diseñen un mensaje automático que se envíe al comprador 3 días después de la entrega invitándolo a calificar su compra.",
+"resources_links": []
+}
+},
+{
+"id": 25,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "Social Commerce y Escala",
+"color": "bg-red-600",
+"lightColor": "bg-red-50",
+"textColor": "text-red-600",
+"icon": "<Icons.MessageCircle />",
+"title": "Estrategia de Social Commerce",
+"frontText": "Integrando la venta social al ecosistema técnico.",
+"backContent": {
+"explanation": "El Social Commerce es vender donde el usuario ya está. Woltmarkets debe facilitar la compartición de productos en WhatsApp, permitiendo que la transacción se cierre dentro de su estructura segura.",
+"example": "Añadan un botón de 'Pedir por WhatsApp' que envíe el link del producto y un mensaje pre-cargado. Esto capitaliza el hábito de uso masivo de esta app en Colombia pero mantiene el orden del inventario.",
+"tip": "La hiper-personalización es clave. Usen la data de navegación para recomendar productos por WhatsApp a usuarios interesados. Pasen del marketing masivo al marketing de precisión analítica hoy.",
+"action": "Asegúrense de que todos los productos en Woltmarkets tengan botones de compartir optimizados para WhatsApp. Verifiquen que el mensaje generado incluya toda la información relevante del pedido.",
+"resources_links": []
+}
+},
+{
+"id": 26,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "Social Commerce y Escala",
+"color": "bg-red-600",
+"lightColor": "bg-red-50",
+"textColor": "text-red-600",
+"icon": "<Icons.Sparkles />",
+"title": "Hyper-Personalización de Ofertas",
+"frontText": "Entregando el producto correcto al usuario ideal.",
+"backContent": {
+"explanation": "Utilicen algoritmos simples para mostrar productos basados en el historial de búsqueda del usuario. Si alguien buscó 'zapatos', la Home de Woltmarkets debe priorizar esa categoría en su visita.",
+"example": "Implementen una sección de 'Recomendados para ti'. Como ingenieros, pueden usar cookies o perfiles de usuario para dinamizar el catálogo y aumentar la probabilidad de compra en cada sesión.",
+"tip": "No saturen. La personalización debe sentirse como una ayuda, no como vigilancia. Ofrezcan valor sugiriendo complementos (Cross-selling), como medias si compraron zapatos, mejorando el ticket.",
+"action": "Definan qué datos de usuario están recolectando actualmente. Identifiquen cómo podrían usarlos para personalizar la experiencia de compra en el 'Home' de Woltmarkets el próximo trimestre.",
+"resources_links": []
+}
+},
+{
+"id": 27,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "Social Commerce y Escala",
+"color": "bg-red-600",
+"lightColor": "bg-red-50",
+"textColor": "text-red-600",
+"icon": "<Icons.Workflow />",
+"title": "Automatización de Contenidos",
+"frontText": "Escalando la visibilidad con IA y herramientas.",
+"backContent": {
+"explanation": "Crear contenido para 100 comercios es imposible manualmente. Usen herramientas de IA para generar descripciones de productos y creativos publicitarios masivos que alimenten su línea de Wolt Ads.",
+"example": "Usen LLMs para redactar posts de Instagram atractivos para cada comercio suscriptor. Esto les permite ofrecer 'Gestión de Redes' como parte del paquete Premium sin aumentar sus costos operativos.",
+"tip": "La eficiencia técnica es su mayor ventaja competitiva. Automatizar la creación de contenido les permite escalar a miles de comercios sin necesidad de un equipo gigante de marketing tradicional.",
+"action": "Integren una herramienta de IA (como ChatGPT o Canva Magic Studio) en su flujo de trabajo para generar los copys de las redes sociales de Woltmarkets. Midan cuánto tiempo ahorran semanalmente.",
+"resources_links": []
+}
+},
+{
+"id": 28,
+"module": "MÓDULO 7",
+"stage": 4,
+"moduleTitle": "Social Commerce y Escala",
+"color": "bg-red-600",
+"lightColor": "bg-red-50",
+"textColor": "text-red-600",
+"icon": "<Icons.Share2 />",
+"title": "Marketing de Afiliados Interno",
+"frontText": "Convirtiendo a la comunidad en su fuerza de ventas.",
+"backContent": {
+"explanation": "Permitan que los mismos comercios o usuarios recomienden otros comercios a cambio de beneficios. El crecimiento orgánico impulsado por incentivos técnicos es el más barato y sostenible a largo plazo.",
+"example": "Si un comercio trae a otro negocio referido, ambos reciben un mes gratis de Wolt Ads. Esto crea un efecto de red donde su comunidad trabaja para expandir la base de datos de Woltmarkets hoy.",
+"tip": "Midan la viralidad. Si cada cliente nuevo trae a 1.2 clientes adicionales, tienen un crecimiento exponencial garantizado. Diseñen el sistema técnico para que el seguimiento sea automático e infalible.",
+"action": "Diseñen las reglas de su programa de referidos. ¿Qué gana el que refiere? ¿Qué gana el nuevo? Asegúrense de que el costo del incentivo sea menor que su costo de adquisición (CAC) promedio.",
+"resources_links": []
+}
+},
+{
+"id": 29,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Dashboards y Escalabilidad",
+"color": "bg-red-700",
+"lightColor": "bg-red-100",
+"textColor": "text-red-700",
+"icon": "<Icons.BarChart2 />",
+"title": "Dashboards de Gestión Estratégica",
+"frontText": "Visualización técnica de la salud del negocio.",
+"backContent": {
+"explanation": "Como ingenieros, necesitan un tablero central con KPIs en tiempo real: MRR (Ingreso Recurrente Mensual), CAC, LTV y Churn. Estos datos guían sus decisiones sin sesgos emocionales ni suposiciones.",
+"example": "Un dashboard que les muestre que el 80% de sus ingresos viene del 20% de los comercios (Pareto). Esto les indica que deben enfocar sus esfuerzos de Wolt Ads en potenciar a esos clientes clave.",
+"tip": "No se pierdan en métricas de vanidad. El número de clics es bueno, pero el número de transacciones exitosas y el flujo de caja neto son lo que realmente mantiene viva la empresa y permite escalar.",
+"action": "Integren sus fuentes de datos (Pasarela, Analytics, CRM) en un solo panel de control visual. Pueden usar Looker Studio para tener una visión técnica 360 de Woltmarkets Colombia cada mañana.",
+"resources_links": [
+{
+"title": "Conceptos de Analítica Web",
+"url": "https://analytics.google.com/analytics/academy/"
+}
+]
+}
+},
+{
+"id": 30,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Dashboards y Escalabilidad",
+"color": "bg-red-700",
+"lightColor": "bg-red-100",
+"textColor": "text-red-700",
+"icon": "<Icons.TrendingUp />",
+"title": "Optimización del Unit Economics",
+"frontText": "Asegurando la rentabilidad de cada transacción.",
+"backContent": {
+"explanation": "Deben entender cuánto ganan por cada tienda después de todos los costos (servidores, soporte, pauta). El objetivo es que cada nueva tienda sea rentable desde el primer día de su suscripción.",
+"example": "Si el ingreso por tienda es $50.000 y el costo operativo es $10.000, tienen un margen del 80%. Esto les permite saber exactamente cuánto pueden gastar en marketing para adquirir más tiendas hoy.",
+"tip": "Busquen la eficiencia algorítmica. Si logran reducir el costo de soporte mediante automatización o tutoriales claros, su margen neto aumenta sin necesidad de subir los precios a los comercios.",
+"action": "Calculen su 'Margen de Contribución' por cliente. Tomen el precio de suscripción y réstenle los costos variables directos. Asegúrense de que este número sea positivo y suficiente para crecer.",
+"resources_links": []
+}
+},
+{
+"id": 31,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Dashboards y Escalabilidad",
+"color": "bg-red-700",
+"lightColor": "bg-red-100",
+"textColor": "text-red-700",
+"icon": "<Icons.Database />",
+"title": "Escalabilidad de Infraestructura",
+"frontText": "Preparando el sistema para el tráfico masivo.",
+"backContent": {
+"explanation": "A medida que crezcan, la carga técnica aumentará. Aseguren que su arquitectura soporte miles de transacciones concurrentes. La estabilidad del sitio es su promesa de valor fundamental al comercio.",
+"example": "Implementen balanceadores de carga y optimicen sus bases de datos. Un sitio que se cae durante una temporada de descuentos (como el Black Friday) destruye la confianza de toda la comunidad B2B.",
+"tip": "Realicen pruebas de estrés periódicas. Es mejor descubrir una falla técnica en un entorno controlado que durante el lanzamiento de una campaña publicitaria masiva de Wolt Ads en sus redes sociales.",
+"action": "Revisen su plan de hosting y arquitectura actual. Identifiquen cuál es el límite de usuarios simultáneos que soportan y tracen un plan técnico para duplicar esa capacidad en los próximos 6 meses.",
+"resources_links": []
+}
+},
+{
+"id": 32,
+"module": "MÓDULO 8",
+"stage": 4,
+"moduleTitle": "Dashboards y Escalabilidad",
+"color": "bg-red-700",
+"lightColor": "bg-red-100",
+"textColor": "text-red-700",
+"icon": "<Icons.Trophy />",
+"title": "Hoja de Ruta hacia Crecimiento",
+"frontText": "Hitos finales para pasar de Nacimiento a Escala.",
+"backContent": {
+"explanation": "Han pasado del 43% a un sistema estructurado. Su meta ahora es la consistencia. Con un embudo B2B y una línea de Ads funcionando, Woltmarkets está listo para dominar el mercado independiente local.",
+"example": "Su próximo hito: Llegar a 500 comercios activos con un Churn menor al 5% mensual. Con estos números, Woltmarkets será una plataforma atractiva para cualquier ronda de inversión en Latam.",
+"tip": "No pierdan la agilidad de ingenieros. El mercado de los marketplaces cambia rápido; manténganse actualizados y listos para pivotar su estrategia técnica según los datos que su propio sistema arroje.",
+"action": "Redacten los 3 objetivos principales para el próximo trimestre. Asegúrense de que sean específicos, medibles y alineados con la tracción comercial y la generación de ingresos inmediatos hoy.",
+"resources_links": []
+}
+}
+]
